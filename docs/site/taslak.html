@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taslağını gör — Erkam</title>
+<meta name="theme-color" content="#0A1220">
+<link rel="icon" href="img/erkam-simge.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A1220}
+a{color:inherit;text-decoration:none}
+.btn:hover{background:#34D399 !important;color:#0A1220 !important}
+.ghost:hover{background:rgba(242,244,241,.08) !important}
+a:focus-visible,button:focus-visible{outline:3px solid #34D399;outline-offset:4px}
+.bar{transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.reveal{animation:rv .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pulse{animation:pl 1s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
+@container (max-width:760px){.nav-links{display:none !important}.trio-b{border-left:0 !important;padding-left:0 !important}}
+@media (prefers-reduced-motion:reduce){.reveal,.pulse{animation:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+<div style="container-type:inline-size;width:100%;max-width:1440px;margin:0 auto;background:#0A1220;color:#F2F4F1;font-family:'Source Serif 4',Georgia,serif">
+
+<nav style="display:flex;gap:20px;align-items:center;justify-content:space-between;padding:clamp(20px,2.5cqw,36px) clamp(24px,5.2cqw,72px);font-family:'Bricolage Grotesque',sans-serif">
+  <a href="./" style="display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;letter-spacing:-0.02em"><img src="img/erkam-simge.png" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;display:block">erkam</a>
+  <div style="display:flex;gap:clamp(20px,2.5cqw,36px);align-items:center;font-size:17px;font-weight:500">
+    <a class="nav-links" href="./#studyo">Film stüdyosu</a>
+    <a class="nav-links" href="./#uygulamalar">Uygulamalar</a>
+    <a class="nav-links" href="taslak.html" aria-current="page" style="color:#34D399;text-decoration:underline;text-underline-offset:6px">Taslağını gör</a>
+    <a class="btn" href="./#teklif" style="border:1.5px solid #F2F4F1;border-radius:999px;padding:12px 24px;white-space:nowrap;transition:background .2s">Teklif iste</a>
+  </div>
+</nav>
+
+<header style="padding:clamp(40px,6cqw,96px) clamp(24px,5.2cqw,72px) clamp(48px,6cqw,88px);display:flex;flex-wrap:wrap;gap:32px 80px;align-items:flex-end;justify-content:space-between">
+  <h1 style="margin:0;flex:1 1 520px;max-width:860px;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(44px,6cqw,88px);line-height:1;letter-spacing:-0.035em">Fikrini yaz, filminin taslağını hemen gör.</h1>
+  <p style="margin:0;flex:1 1 300px;max-width:420px;font-size:clamp(19px,1.6cqw,22px);line-height:1.55;color:rgba(242,244,241,.8)">Ne anlatmak istediğini birkaç cümleyle yaz. Senaryo, sahne kareleri ve film önizlemesi aynı ekranda karşına çıksın. Beğenirsen teklifini o taslak üzerinden hazırlayalım.</p>
+</header>
+
+<section aria-label="Taslağı hazırlayan üç araç" style="padding:0 clamp(24px,5.2cqw,72px);display:flex;flex-wrap:wrap;gap:0">
+  <div style="flex:1 1 260px;min-width:0;padding:28px 28px 28px 0;border-top:1px solid rgba(242,244,241,.18)">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">Claude</div>
+    <div style="margin-top:8px;font-size:19px;line-height:1.5;color:rgba(242,244,241,.75)">Talebini okur, senaryoyu ve dış sesi saniye saniye yazar.</div>
+  </div>
+  <div class="trio-b" style="flex:1 1 260px;min-width:0;padding:28px;border-top:1px solid rgba(242,244,241,.18);border-left:1px solid rgba(242,244,241,.18)">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">Gemini</div>
+    <div style="margin-top:8px;font-size:19px;line-height:1.5;color:rgba(242,244,241,.75)">Her sahnenin karesini çizer, karakter her karede aynı kalır.</div>
+  </div>
+  <div class="trio-b" style="flex:1 1 260px;min-width:0;padding:28px 0 28px 28px;border-top:1px solid rgba(242,244,241,.18);border-left:1px solid rgba(242,244,241,.18)">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.02em">Google Flow</div>
+    <div style="margin-top:8px;font-size:19px;line-height:1.5;color:rgba(242,244,241,.75)">Onayladığın kareleri hareketli filme çevirir.</div>
+  </div>
+</section>
+
+<section style="margin-top:clamp(48px,6cqw,88px);padding:0 clamp(24px,5.2cqw,72px);display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+  <aside style="flex:1 1 340px;max-width:440px;min-width:0;background:#0F1B30;border:1px solid rgba(242,244,241,.1);border-radius:8px;padding:clamp(24px,2.6cqw,36px)">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:500;color:#34D399">Örnek talep</div>
+    <h2 style="margin:10px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:600;letter-spacing:-0.02em;line-height:1.1">Nağme için 15 saniyelik reklam</h2>
+    <dl style="margin:24px 0 0;display:flex;flex-direction:column;gap:18px">
+      <div><dt style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Ne tanıtılacak</dt><dd style="margin:4px 0 0;font-size:19px;line-height:1.45">Nağme, reklamsız müzik uygulaması</dd></div>
+      <div><dt style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Ana mesaj</dt><dd style="margin:4px 0 0;font-size:19px;line-height:1.45">Müziğin araya reklam girmeden, ekran kapalıyken de çalsın.</dd></div>
+      <div><dt style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Süre ve yayın yeri</dt><dd style="margin:4px 0 0;font-size:19px;line-height:1.45">15 saniye, Instagram Reels ve YouTube</dd></div>
+      <div><dt style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Tarz</dt><dd style="margin:4px 0 0;font-size:19px;line-height:1.45">Sinematik, gece yolculuğu, sakin ve umutlu</dd></div>
+    </dl>
+    <button class="btn" type="button" data-run style="margin-top:32px;width:100%;height:58px;border:0;border-radius:999px;background:#10B981;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer;transition:background .2s"><span id="run-label">Taslağı oluştur</span></button>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:rgba(242,244,241,.65)">Bu bir örnek. Kendi talebini yazdığında karşına aynı düzende senin taslağın çıkar.</p>
+  </aside>
+
+  <div style="flex:999 1 560px;min-width:0">
+
+    <div id="run-box" hidden>
+      <div style="background:#0F1B30;border:1px solid rgba(242,244,241,.1);border-radius:8px;padding:clamp(28px,3.4cqw,48px);min-height:420px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:34px">
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,2.6cqw,36px);font-weight:600;letter-spacing:-0.02em">Taslağın hazırlanıyor</div>
+        <div id="steps" style="display:flex;flex-direction:column;gap:30px"></div><template id="tpl-step"><div>
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-family:'Bricolage Grotesque',sans-serif">
+              <span style="font-size:20px;font-weight:600"><span data-f="who"></span> <span style="font-weight:400;color:rgba(242,244,241,.75)"><span data-f="what"></span></span></span>
+              <span data-f="state" style="font-size:16px"></span>
+            </div>
+            <div style="margin-top:12px;height:4px;border-radius:4px;background:rgba(242,244,241,.12);overflow:hidden"><div class="bar" data-f="bar" style="height:100%;border-radius:4px;background:#10B981;width:0%"></div></div>
+          </div></template>
+      </div>
+    </div>
+<div id="done-box">
+      <div class="reveal">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between">
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,3.2cqw,46px);font-weight:600;letter-spacing:-0.03em">Taslağın hazır</h2>
+          <div style="display:flex;gap:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;color:rgba(242,244,241,.75)"><span>15 saniye</span><span>4 sahne</span><span>Dikey ve yatay</span></div>
+        </div>
+
+        <div style="margin-top:28px;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000">
+          <img src="img/erkam-kare1.jpg" alt="Gece otobüsünde kulaklıkla müzik dinleyen genç" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,18,32,.85),rgba(10,18,32,0) 45%)"></div>
+          <div style="position:absolute;left:5%;top:6%;display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:600;background:rgba(10,18,32,.55);padding:8px 14px;border-radius:999px">Film önizlemesi, Google Flow</div>
+          <button type="button" aria-label="Önizlemeyi oynat" style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:2px solid #F2F4F1;background:rgba(10,18,32,.35);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M4 2 L24 15 L4 28 Z" fill="#F2F4F1"/></svg></button>
+          <div style="position:absolute;left:5%;right:5%;bottom:7%;display:flex;flex-direction:column;gap:12px">
+            <p style="margin:0;font-size:clamp(18px,1.7cqw,24px);font-style:italic;line-height:1.4;max-width:640px">"Yol uzun. Müziğin kesilmesin."</p>
+            <div style="display:flex;align-items:center;gap:14px;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-variant-numeric:tabular-nums">
+              <span>00:03</span>
+              <div style="flex:1;height:3px;border-radius:3px;background:rgba(242,244,241,.25)"><div style="width:22%;height:100%;border-radius:3px;background:#34D399"></div></div>
+              <span>00:15</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:clamp(40px,4cqw,56px) 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.02em">Sahne sahne</h3>
+        <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+          <template id="tpl-frame"><figure style="margin:0;min-width:0">
+              <div style="position:relative">
+                <img data-f="img" src="" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px">
+                <span style="position:absolute;left:10px;top:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:rgba(10,18,32,.7);padding:5px 10px;border-radius:999px"><span data-f="time"></span></span>
+              </div>
+              <figcaption style="margin-top:14px">
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600"><span data-f="title"></span></div>
+                <div style="margin-top:6px;font-size:17px;line-height:1.5;color:rgba(242,244,241,.75)"><span data-f="text"></span></div>
+                <div style="margin-top:10px;font-size:17px;line-height:1.45;font-style:italic;color:#9FE7CB"><span data-f="vo"></span></div>
+              </figcaption>
+            </figure></template>
+          <figure style="margin:0;min-width:0">
+            <div style="position:relative;aspect-ratio:16/9;border-radius:6px;background:#07493A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden">
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,2.6cqw,38px);font-weight:700;letter-spacing:-0.03em">Nağme</div>
+              <div style="font-size:15px;color:rgba(242,244,241,.85)">Reklamsız. Arka planda.</div>
+              <span style="position:absolute;left:10px;top:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:rgba(10,18,32,.5);padding:5px 10px;border-radius:999px">00:12 ile 00:15</span>
+            </div>
+            <figcaption style="margin-top:14px">
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600">Kapanış</div>
+              <div style="margin-top:6px;font-size:17px;line-height:1.5;color:rgba(242,244,241,.75)">Logo ve tek cümle. Altında indirme bağlantısı.</div>
+              <div style="margin-top:10px;font-size:17px;line-height:1.45;font-style:italic;color:#9FE7CB">"Nağme. Müzik sende kalsın."</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div style="margin-top:clamp(40px,4cqw,56px);display:flex;flex-wrap:wrap;gap:24px">
+          <div style="flex:1 1 280px;min-width:0;padding-top:20px;border-top:1px solid rgba(242,244,241,.18)">
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Müzik</div>
+            <div style="margin-top:6px;font-size:18px;line-height:1.5">Yumuşak piyanoyla açılır, otobüsten inerken ritim girer.</div>
+          </div>
+          <div style="flex:1 1 280px;min-width:0;padding-top:20px;border-top:1px solid rgba(242,244,241,.18)">
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Dış ses</div>
+            <div style="margin-top:6px;font-size:18px;line-height:1.5">Sakin, genç bir erkek sesi. Toplam üç cümle.</div>
+          </div>
+          <div style="flex:1 1 280px;min-width:0;padding-top:20px;border-top:1px solid rgba(242,244,241,.18)">
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;color:rgba(242,244,241,.65)">Teslim</div>
+            <div style="margin-top:6px;font-size:18px;line-height:1.5">Reels için dikey, YouTube için yatay iki kurgu.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:clamp(40px,4cqw,56px);padding:clamp(28px,3cqw,40px);border-radius:8px;background:#07493A;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">
+          <div style="flex:1 1 320px;min-width:0">
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,2.4cqw,34px);font-weight:600;letter-spacing:-0.02em">Bu taslak hoşuna gitti mi?</div>
+            <div style="margin-top:8px;font-size:18px;line-height:1.5;color:rgba(242,244,241,.85)">Taslakla birlikte teklif iste. Değiştirmek istediğin sahneyi söyle, filmi ona göre çekelim.</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn" href="./#teklif" style="display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;background:#F2F4F1;color:#0A1220;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;transition:background .2s">Bu taslakla teklif iste</a>
+            <button class="ghost" type="button" data-run style="height:56px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(242,244,241,.6);background:transparent;color:#F2F4F1;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;cursor:pointer;transition:background .2s">Yeniden oluştur</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="margin-top:clamp(72px,8cqw,120px);padding:40px clamp(24px,5.2cqw,72px);border-top:1px solid rgba(242,244,241,.12);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;color:rgba(242,244,241,.7)">
+  <span>Taslaklar örnek amaçlıdır. Son film, onayından sonra çekilir ve düzenlenir.</span>
+  <span>© 2026 Erkam</span>
+</footer>
+
+</div>
+<script>
+(function(){
+var FRAMES=[
+        { src: 'img/erkam-kare1.jpg', alt: 'Gece otobüsünde gözleri kapalı müzik dinleyen genç', time: '00:00 ile 00:04', title: 'Gece yolculuğu', text: 'Şehir ışıkları cama vuruyor. Kulaklıkta müzik, yüzünde huzur.', vo: '"Yol uzun."' },
+        { src: 'img/erkam-kare2.jpg', alt: 'Telefonda yeşil ışıklı müzik çalar ekranı', time: '00:04 ile 00:08', title: 'Tek dokunuş', text: 'Ekranda Nağme. Araya hiçbir reklam girmiyor.', vo: '"Araya kimse girmesin."' },
+        { src: 'img/erkam-kare3.jpg', alt: 'Şafakta köy yolunda otobüsten inen genç', time: '00:08 ile 00:12', title: 'Sabah, köy yolu', text: 'Telefon cepte, ekran kapalı. Müzik hâlâ çalıyor.', vo: '"Müziğin kesilmesin."' }
+      ];
+var STEPS=[{who:'Claude',what:'senaryoyu yazıyor'},{who:'Gemini',what:'sahne karelerini çiziyor'},{who:'Google Flow',what:'film önizlemesini hazırlıyor'}];
+var tf=document.getElementById('tpl-frame');
+FRAMES.forEach(function(f){var c=tf.content.firstElementChild.cloneNode(true);var im=c.querySelector('[data-f=img]');im.src=f.src;im.alt=f.alt;
+ ['time','title','text','vo'].forEach(function(k){c.querySelector('[data-f='+k+']').textContent=f[k]});tf.parentNode.insertBefore(c,tf)});
+var ts=document.getElementById('tpl-step'),box=document.getElementById('steps'),rows=STEPS.map(function(d){var c=ts.content.firstElementChild.cloneNode(true);
+ c.querySelector('[data-f=who]').textContent=d.who;c.querySelector('[data-f=what]').textContent=d.what;box.appendChild(c);return c});
+var runBox=document.getElementById('run-box'),doneBox=document.getElementById('done-box'),label=document.getElementById('run-label'),timer;
+function paint(st){rows.forEach(function(r,i){var done=i<st,act=i===st,s=r.querySelector('[data-f=state]');
+ s.textContent=done?'Hazır':act?'Çalışıyor':'Sırada';s.className=act?'pulse':'';s.style.color=done?'#34D399':act?'#F2F4F1':'rgba(242,244,241,.55)';
+ r.querySelector('[data-f=bar]').style.width=done?'100%':act?'55%':'0%'})}
+function run(){clearInterval(timer);var st=0;doneBox.hidden=true;runBox.hidden=false;label.textContent='Hazırlanıyor';paint(0);
+ runBox.scrollIntoView({behavior:'smooth',block:'center'});
+ timer=setInterval(function(){st++;paint(st);if(st>=3){clearInterval(timer);setTimeout(function(){runBox.hidden=true;doneBox.hidden=false;doneBox.classList.remove('reveal');void doneBox.offsetWidth;doneBox.classList.add('reveal');label.textContent='Taslağı oluştur'},700)}},1400)}
+document.querySelectorAll('[data-run]').forEach(function(b){b.addEventListener('click',run)});
+})();
+</script>
+</body>
+</html>
