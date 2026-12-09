@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
 @container (max-width:760px){.wa{width:60px;padding:0;justify-content:center}.wa-label{display:none}}
 @container (max-width:480px){.nav-cta{display:none !important}}
 @container (max-width:760px){.nav-links{display:none !important}.vf-note{display:none}}
-@media (prefers-reduced-motion:reduce){.intro{display:none}.rec{animation:none}.app{transition:none}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}.app{transition:none}}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 </head>
@@ -261,8 +261,8 @@ var intro=document.getElementById('intro'),svg=intro.innerHTML,timer;
 function play(){clearTimeout(timer);intro.innerHTML='';intro.className='intro';intro.style.display='flex';
   var fonts=document.fonts&&document.fonts.load?document.fonts.load("700 118px 'Dancing Script'"):Promise.resolve();
   Promise.race([fonts,new Promise(function(r){setTimeout(r,1200)})]).then(function(){intro.innerHTML=svg;intro.className='intro out';timer=setTimeout(function(){intro.style.display='none'},3900)});}
-if(reduce)intro.style.display='none';else play();
-document.getElementById('logo').addEventListener('click',function(){if(!reduce)play()});
+play();
+document.getElementById('logo').addEventListener('click',function(){play()});
 document.getElementById('teklif-form').addEventListener('submit',function(e){e.preventDefault();
   var v=function(id){return (document.getElementById(id).value||'').trim()};
   var L=lang==='en'?['New request','Name','Contact','Need','When','Details']:['Yeni talep','Ad','İletişim','İstek','Ne zaman','Açıklama'];
