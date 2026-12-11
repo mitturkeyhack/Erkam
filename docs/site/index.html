@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible,.field:focus-visible{outline:3px solid #34D
       <image class="mk" href="img/erkam-isaret-beyaz.png" x="18" y="47" width="72" height="72"></image>
       <g clip-path="url(#penClip)"><text class="ink" x="112" y="112" style="font-family:'Dancing Script',cursive;font-weight:700;font-size:118px">erkam</text></g>
     </svg></div>
-<a class="wa" href="https://wa.me/905373157687" aria-label="WhatsApp’tan mesaj gönder" data-i18n-aria-label="waAria"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;display:block"><path d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25D366"/><path transform="translate(5.6 5.5) scale(.54)" fill="#FFFFFF" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="wa-label"><span data-i18n="wa">WhatsApp’tan yaz</span></span></a>
+
 
 <section style="background:#07493A;color:#F2F4F1;padding:0 clamp(24px,5.2cqw,72px);overflow:hidden">
   <nav class="nav" style="display:flex;gap:20px;align-items:center;justify-content:space-between;padding:clamp(20px,2.5cqw,36px) 0;font-family:'Bricolage Grotesque',sans-serif">
@@ -268,7 +268,7 @@ document.getElementById('teklif-form').addEventListener('submit',function(e){e.p
   var v=function(id){return (document.getElementById(id).value||'').trim()};
   var L=lang==='en'?['New request','Name','Contact','Need','When','Details']:['Yeni talep','Ad','İletişim','İstek','Ne zaman','Açıklama'];
   var msg='*'+L[0]+'*\n'+L[1]+': '+v('ad')+'\n'+L[2]+': '+v('iletisim')+'\n'+L[3]+': '+v('tur')+'\n'+L[4]+': '+v('tarih')+'\n'+L[5]+': '+v('anlat');
-  window.open('https://wa.me/905373157687?text='+encodeURIComponent(msg),'_blank');});
+  window.location.href='mailto:erkamsocialmedya@gmail.com?subject='+encodeURIComponent(L[0])+'&body='+encodeURIComponent(msg.replace(/\*/g,''));});
 })();
 </script>
 </body>
