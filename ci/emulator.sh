@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Emülatör testi: APK'yı kur, aç, misafir akışını dene, ekran görüntüsü al.
+set -u
+mkdir -p ekran
+adb install -r apk/Erkam.apk
+PKG=$(adb shell pm list packages | grep -i erkam | head -1 | cut -d: -f2 | tr -d '\r')
+echo "paket: $PKG"
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+sleep 25
+adb exec-out screencap -p > ekran/01-giris.png
+dokun() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  local B
+  B=$(grep -o "text=\"$1\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" /tmp/ui.xml | head -1 | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | tr '\n' ' ')
+  if [ -z "$B" ]; then
+    B=$(grep -o "content-desc=\"$1\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" /tmp/ui.xml | head -1 | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | tr '\n' ' ')
+  fi
+  if [ -n "$B" ]; then set -- $B; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); echo "dokunuldu ($B)"; else echo "bulunamadı: $1"; cp /tmp/ui.xml "ekran/ui-$(date +%s).xml"; fi
+}
+dokun "Misafir olarak gez"; sleep 12
+adb exec-out screencap -p > ekran/02-misafir-sura.png
+dokun "Neşret"; sleep 3
+adb exec-out screencap -p > ekran/03-yoldas-ol.png
+dokun "Kapat"; sleep 2
+dokun "Suffe"; sleep 10
+adb exec-out screencap -p > ekran/04-suffe.png
+dokun "Mesajlar"; sleep 3
+adb exec-out screencap -p > ekran/05-mesajlar-kapi.png
+dokun "Meclise Katıl"; sleep 4
+adb exec-out screencap -p > ekran/06-kayit.png
+adb logcat -d | grep -iE "chromium|console" | tail -200 > ekran/logcat.txt || true
+exit 0

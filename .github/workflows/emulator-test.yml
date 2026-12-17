@@ -1,0 +1,46 @@
+name: Emülatör Testi
+
+# Yalnızca elle çalışır: en son Release'teki Erkam.apk'yı Android emülatörüne kurar,
+# misafir akışını dener ve ekran görüntülerini "emulator-ekranlar" artifact'ına koyar.
+on:
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: 'Release etiketi (boş = en son)'
+        required: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: KVM aç
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: APK indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          E="${{ github.event.inputs.etiket }}"
+          if [ -z "$E" ]; then gh release download -R "$GITHUB_REPOSITORY" -p Erkam.apk -D apk; else gh release download "$E" -R "$GITHUB_REPOSITORY" -p Erkam.apk -D apk; fi
+          ls -la apk
+
+      - name: Emülatörde dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/emulator.sh
+
+      - name: Ekranları yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-ekranlar
+          path: ekran/
