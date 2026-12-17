@@ -85,10 +85,10 @@ Tasarım (onaylı): https://claude.ai/artifact/E5YJ9TBKwL3WPnPiw2hHST — 4 ekra
 ### Sunucu: `supabase/migrations/019_misafir_acilis.sql`
 - Tablo `acilislar` (cihaz kodu, varsa kullanıcı, marka/model/android/sürüm, zaman). RLS açık, politika yok; 90 günden eski kayıtlar silinir.
 - RPC'ler: `acilis_kaydet` (anon+authenticated, aynı cihaz 10 dk'da bir), `misafir_sura`, `misafir_suffe`, `misafir_ders` (anon; yalnız herkese açık hesapların ana kelamları ve yayındaki dersler), `yonetim_acilislar` (yalnız yönetim).
-- ⚠️ **DURUM: Henüz Supabase'e UYGULANMADI.** Claude'un otomatik modu veritabanı değişikliğini engelledi. Uygulamak için: Supabase paneli → `erkam` projesi → SQL Editor → `019_misafir_acilis.sql` içeriğini yapıştır → Run. Uygulanmadan misafir Şûra'sı "hata" gösterir, sayaç yazmaz (uygulamanın geri kalanı etkilenmez).
+- ✅ **DURUM: 17 Ara 2026'da Supabase'e uygulandı.** Misafir olarak denendi: Şûra 3 kelam, Suffe 5 ders, ders içeriği açılıyor.
 
 ### Kalan işler
-- [ ] Migration 019'u Supabase'e uygula (yukarıda).
+- [x] Migration 019 Supabase'e uygulandı.
 - [ ] APK'yı emülatörde dene: giriş → Misafir olarak gez → Şûra/Suffe okunuyor mu, tasdik/neşret/mesaj "Yoldaş ol" açıyor mu, Meclise Katıl kayıt ekranına gidiyor mu; yönetim hesabıyla Yönetim › Açılışlar dolu mu.
 - [ ] `ci/deneme.js`'e misafir akışı adımı eklenebilir.
 - [ ] Play Console › Uygulama içeriği › **Veri güvenliği** formu: "Uygulama etkinliği" ve "Cihaz veya diğer kimlikler" (amaç: analiz) eklenmeli; `docs/gizlilik` ve `docs/kvkk` metinlerine açılış sayacı cümlesi eklenmeli.
