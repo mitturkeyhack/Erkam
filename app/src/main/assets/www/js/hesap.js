@@ -32,6 +32,8 @@
     b.surum = s;
     return b;
   }
+  E.buCihaz = buCihaz;
+  E.modelAdi = function (marka, model) { return modelAdi(marka, model) || model || ''; };
   // giriş sonrası bir kez: bu oturumun hangi telefonda açık olduğunu kaydet
   E.oturumKaydet = function () {
     var b = buCihaz();

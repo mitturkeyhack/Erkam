@@ -40,8 +40,12 @@
         : '<button class="unuttum" id="g-unuttum">Şifreni mi unuttun?</button>') +
       '<button class="dugme" id="g-dugme">' + (kayit ? 'Meclise Katıl' : 'Meclise Gir') + '</button>' +
       (kayit ? '<div class="g-hukuk">Katılarak verilerinin <a data-hk="aydinlatma">KVKK Aydınlatma Metni</a> uyarınca işleneceğini öğrenmiş olursun. <a data-hk="sartlar">Kullanım Şartları</a>\'nı ilk girişte onaylayacaksın.</div>' : '') +
+      (kayit ? '' : '<div class="g-ayrac"><span></span>ya da<span></span></div>' +
+        '<button class="dugme misafir-dugme" id="g-misafir">' + ikon('compass-outline') + 'Misafir olarak gez</button>' +
+        '<div class="not g-misafir-not">Kayıt olmadan Şûra\'yı ve Suffe\'yi oku.</div>') +
       '<button class="gecis" id="g-gecis">' + (kayit ? 'Zaten yoldaş mısın? <b>Meclise Gir</b>' : 'Henüz yoldaş değil misin? <b>Meclise Katıl</b>') + '</button>';
     g.hidden = false;
+    if (!kayit && E.misafirAc) E.$('#g-misafir').onclick = function () { E.misafirAc(); };
     gozBagla(g);
     E.$('#g-gecis').onclick = function () { girisModu = kayit ? 'giris' : 'kayit'; girisCiz(); };
     E.$('#g-dugme').onclick = kayit ? kayitOl : girisYap;
@@ -288,12 +292,20 @@
   }
 
   // ---------- Oturum ----------
+  // misafir modundan giriş/kayıt ekranına dönüş
+  E.girisGoster = function (mod) {
+    girisModu = mod === 'kayit' ? 'kayit' : 'giris';
+    E.$('#acilis').hidden = true;
+    girisCiz();
+  };
   function iceriAl(oturum) {
+    if (E.misafir && E.misafirKapat) E.misafirKapat();
     if (girenKimlik && oturum.user && girenKimlik === oturum.user.id) { E.oturum = oturum; return; }
     girenKimlik = oturum.user ? oturum.user.id : null;
     E.oturum = oturum;
     E.$('#acilis').hidden = false;
     E.$('#giris').hidden = true;
+    if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     profiliBekle(0);
   }
   function profiliBekle(deneme) {
@@ -462,7 +474,7 @@
     E.sb.auth.getSession().then(function (r) {
       var o = r && r.data && r.data.session;
       if (o) iceriAl(o);
-      else { E.$('#acilis').hidden = true; girisCiz(); }
+      else { E.$('#acilis').hidden = true; girisCiz(); if (E.acilisKaydet) E.acilisKaydet(); }
     }).catch(function () { E.$('#acilis').hidden = true; girisCiz(); });
   }
 

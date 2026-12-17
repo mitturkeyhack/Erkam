@@ -3,7 +3,7 @@
   'use strict';
   var E = window.E, esc = E.esc, ikon = E.ikon;
 
-  var SEKME = [['genel', 'view-dashboard-outline', 'Genel'], ['sikayet', 'flag-outline', 'Şikâyetler'],
+  var SEKME = [['genel', 'view-dashboard-outline', 'Genel'], ['acilis', 'cellphone', 'Açılışlar'], ['sikayet', 'flag-outline', 'Şikâyetler'],
     ['yoldas', 'account-group-outline', 'Yoldaşlar'], ['duyuru', 'bullhorn-outline', 'Duyuru'], ['suffe', 'book-open-variant', 'Suffe'], ['basvuru', 'gavel', 'KVKK']];
   var KAT = { siber: 'Siber Güvenlik', yazilim: 'Yazılım', adap: 'Adap' };
 
@@ -52,7 +52,7 @@
           [].forEach.call(sek.children, function (b) { b.classList.toggle('on', b.getAttribute('data-s') === s); });
           ic.scrollTop = 0;
           ic.innerHTML = cark();
-          ({ genel: genel, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru })[s](ic, rozet, ac);
+          ({ genel: genel, acilis: acilislar, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru })[s](ic, rozet, ac);
         }
         sek.onclick = function (o) { var b = o.target.closest('[data-s]'); if (b) ac(b.getAttribute('data-s')); };
         tanim.donunce = function () { ac(aktif); };
@@ -148,6 +148,53 @@
         '<b>' + sayi(n) + '</b><span class="ym-ad">' + ad + '</span><small>' + esc(alt) + '</small></button>';
     }
     function ufak(ik, ad, n) { return '<div>' + ikon(ik) + '<b>' + sayi(n) + '</b><span>' + ad + '</span></div>'; }
+  }
+
+  // ---------- Açılışlar (misafir + yoldaş cihaz sayacı) ----------
+  var acilisGun = 1;
+  function acilislar(ic) {
+    function kutu(ik, ad, n, alt, sinif) {
+      return '<div class="ym-kutu ' + sinif + '"><span class="ym-ik">' + ikon(ik) + '</span><b>' + n + '</b><span class="ym-ad">' + ad + '</span><small>' + esc(alt) + '</small></div>';
+    }
+    function ciz() {
+      ic.innerHTML = '<div class="ym-cipler">' + [[1, 'Bugün'], [7, '7 gün'], [30, '30 gün']].map(function (x) {
+        return '<button data-gun="' + x[0] + '" class="' + (acilisGun === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+      }).join('') + '</div><div class="ym-acilis">' + cark() + '</div>';
+      E.$('.ym-cipler', ic).onclick = function (o) {
+        var b = o.target.closest('[data-gun]');
+        if (b) { acilisGun = +b.getAttribute('data-gun'); ciz(); }
+      };
+      var kap = E.$('.ym-acilis', ic);
+      E.rpc('yonetim_acilislar', { p_gun: acilisGun }).then(function (o) {
+        var g = o.gunler || [], enc = 1, GUN = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+        g.forEach(function (x) { enc = Math.max(enc, x.acilis); });
+        var oran = o.misafir_toplam ? Math.round(o.gecen / o.misafir_toplam * 100) : 0;
+        var donem = acilisGun === 1 ? 'son 24 saat' : 'son ' + acilisGun + ' gün';
+        kap.innerHTML =
+          '<div class="ym-kutular">' +
+            kutu('cellphone', 'Açan cihaz', o.cihaz, donem, 'y2') +
+            kutu('compass-outline', 'Misafir', o.misafir, 'kayıtsız gezen', 'y4') +
+            kutu('account-group', 'Yoldaş', o.yoldas, 'giriş yapmış', 'y1') +
+            kutu('account-plus-outline', 'Misafirden yoldaşa', '%' + oran, o.gecen + ' cihaz kayıt oldu', 'y3') +
+          '</div>' +
+          '<div class="ym-kart" style="margin-top:10px"><div class="ym-kb"><b>Son 7 gün</b><span><i class="n1"></i>Açılış<i class="n2"></i>Misafir</span></div>' +
+            '<div class="ym-grafik">' + g.map(function (x) {
+              var d = new Date(x.gun + 'T12:00:00');
+              return '<div class="ym-gun"><div class="ym-cubuk"><i class="c1" style="height:' + Math.round(x.acilis / enc * 100) + '%"><span>' + (x.acilis || '') + '</span></i>' +
+                '<i class="c2" style="height:' + Math.round(x.misafir / enc * 100) + '%"></i></div><small>' + GUN[d.getDay()] + '</small></div>';
+            }).join('') + '</div></div>' +
+          '<div class="ym-bolum">SON AÇILIŞLAR</div>' +
+          ((o.son || []).length ? '<div class="ym-kart ym-acilis-liste">' + o.son.map(function (a) {
+            var cihaz = [E.modelAdi ? E.modelAdi(a.marka, a.model) : a.model, a.android ? 'Android ' + a.android : '', a.surum ? 'v' + a.surum : ''].filter(Boolean).join(' · ');
+            var kim = a.kunye ? '@' + esc(a.kunye) : 'Misafir · #' + esc(a.kod);
+            return '<div class="ym-ac-satir">' + (a.kunye ? E.avatar(a) : '<span class="avatar misafir-av">' + ikon('compass-outline') + '</span>') +
+              '<div class="ym-ac-ad"><b>' + kim + '</b><small>' + esc(cihaz || 'Bilinmeyen cihaz') + '</small></div>' +
+              '<small class="ym-ac-zaman">' + esc(E.kelamSure ? E.kelamSure(a.zaman) : '') + '</small></div>';
+          }).join('') + '</div>' : bos('cellphone', 'Bu dönemde açılış yok.')) +
+          '<div class="ym-ac-not">Misafirler için yalnızca rastgele cihaz kodu, model ve sürüm tutulur; isim ve e-posta tutulmaz. Kayıtlar 90 gün sonra silinir.</div>';
+      }, hata(kap));
+    }
+    ciz();
   }
 
   // ---------- Şikâyetler ----------

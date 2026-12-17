@@ -1576,3 +1576,36 @@ html:not([data-tema="acik"]) .ba-ik.koyu { background: #020617; }
 .ba-kapali .ba-ik { filter: grayscale(1); }
 .ba-not { display: flex; gap: 10px; margin: 14px 22px 30px; color: var(--soluk); font-size: 13px; line-height: 1.45; }
 .ba-not svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+
+/* ---------- Misafir girişi ---------- */
+.giris .g-ayrac { display: flex; align-items: center; gap: 12px; margin: 20px 0 16px; color: var(--soluk); font-size: 13px; font-weight: 700; }
+.giris .g-ayrac span { flex: 1; height: 1px; background: var(--cizgi); }
+.giris .misafir-dugme { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--vurgu-zemin);
+  color: var(--vurgu); border: 1px solid var(--vurgu-cizgi); box-shadow: none; }
+.giris .misafir-dugme svg { width: 24px; height: 24px; }
+.giris .g-misafir-not { margin: 10px 4px 0; text-align: center; }
+.ust .katil-dugme { height: 38px; padding: 0 14px; border-radius: 14px; background: var(--vurgu-zemin); color: var(--vurgu);
+  font-weight: 800; font-size: 14px; }
+.misafir-serit { cursor: pointer; }
+.alt .orta.kapali i { background: var(--soluk2); box-shadow: none; }
+.misafir-kapi { padding: 0 22px 28px; text-align: center; }
+.misafir-kapi .kod-simge { width: 86px; height: 86px; margin: 6px auto 18px; border-radius: 28px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #10b981, #047857); color: #fff; box-shadow: 0 14px 34px rgba(5, 150, 105, 0.35); }
+.misafir-kapi .kod-simge svg { width: 46px; height: 46px; }
+.misafir-kapi p { margin: 0 0 18px; color: var(--soluk); font-size: 15px; line-height: 1.5; }
+.misafir-kapi .serit { margin: 0 0 18px; text-align: left; }
+.misafir-kapi .mk-dugme { width: 100%; height: 54px; border-radius: 16px; background: var(--vurgu); color: #fff; font-weight: 800; font-size: 17px; }
+.misafir-kapi .mk-gecis { margin-top: 18px; color: var(--soluk); font-size: 15px; }
+.misafir-kapi .mk-gecis b { color: var(--vurgu); font-weight: 700; }
+
+/* ---------- Yönetim: Açılışlar ---------- */
+.ym-acilis-liste { padding-top: 4px; padding-bottom: 4px; }
+.ym-ac-satir { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--cizgi-ince); }
+.ym-ac-satir:first-child { border-top: 0; }
+.ym-ac-satir .avatar { width: 36px; height: 36px; }
+.ym-ac-satir .misafir-av { background: var(--kutu); color: var(--soluk); }
+.ym-ac-ad { flex: 1; min-width: 0; }
+.ym-ac-ad b { display: block; font-size: 14.5px; }
+.ym-ac-ad small { display: block; font-size: 12px; color: var(--soluk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ym-ac-zaman { color: var(--soluk); font-weight: 700; font-size: 12px; }
+.ym-ac-not { margin: 12px 4px 0; font-size: 12px; color: var(--soluk); line-height: 1.45; text-align: center; }

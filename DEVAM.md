@@ -65,25 +65,33 @@ Testçilerin uygulamaya kayıt olması zorunlu değil; ama birkaç kişinin hesa
 
 ---
 
-## 4. Sıradaki iş — fikir aşamasında, TASARIM ONAYI BEKLİYOR
+## 4. Misafir girişi ve açılış sayacı (17 Ara 2026 — KODLANDI)
 
-> Kural: Tasarım onaylanmadan koda başlanmaz.
+Tasarım (onaylı): https://claude.ai/artifact/E5YJ9TBKwL3WPnPiw2hHST — 4 ekran: Giriş, Misafir Şûra, "Yoldaş ol" yaprağı, Yönetim › Açılışlar.
 
-Giriş (e-posta) ekranıyla ilgili iki özellik konuşuldu, öneri ikisini birlikte yapmak:
+### Yapılanlar (uygulama, `app/src/main/assets/www/`)
+- `js/misafir.js` (YENİ): misafir modu + açılış sayacı.
+  - `E.misafirAc()` / `E.misafirKapat()`; misafirken `E.ben = null`, `E.misafir = true`.
+  - Misafir yalnızca Şûra ve Suffe sekmelerini, Suffe çiplerini ve ders okumayı kullanabilir. Diğer HER `data-is` tıklaması (tasdik, cevap, nakil, kelam aç, yoldaş, mühür, menü, arama, Neşret, Mesajlar, Katıl) yakalanır ve **"Yoldaş ol"** yaprağı açılır (`E.yoldasOl()`).
+  - Yaprakta "Meclise Katıl" → kayıt ekranı, "Meclise Gir" → giriş ekranı (`E.girisGoster`).
+  - `E.cihazKodu()`: localStorage'da `erkam_cihaz` (rastgele UUID). `E.acilisKaydet()`: her açılışta ve girişten sonra `acilis_kaydet` RPC'si; hata uygulamayı durdurmaz.
+- `js/baslat.js`: giriş ekranına "ya da" + **Misafir olarak gez** butonu; `E.girisGoster(mod)`; girişte misafir modu kapanır; açılış kaydı çağrıları.
+- `js/ekranlar.js`: misafirken üst çubukta zil yerine **Katıl**, Şûra'da misafir şeridi, alt menüde Neşret gri, Profil yerine Katıl; Şûra `misafir_sura`, Suffe `misafir_suffe` ile yüklenir. `E.kelamListe` artık `arg.rpc` alabiliyor.
+- `js/sayfalar.js`: misafir ders sayfası `misafir_ders` kullanır, ilerleme kaydetmez.
+- `js/yonetim.js`: Yönetim Merkezi'ne **Açılışlar** sekmesi (Bugün / 7 gün / 30 gün; açan cihaz, misafir, yoldaş, misafirden yoldaşa oran, 7 günlük grafik, son açılışlar).
+- `js/hesap.js`: `E.buCihaz` ve `E.modelAdi` dışarı açıldı.
+- `css/app.css`: sonuna misafir ve Açılışlar stilleri eklendi.
 
-1. **Açılış sayacı (Supabase'de)**
-   - Uygulama ilk açılışta rastgele bir cihaz kimliği (UUID) üretip saklar; her açılışta Supabase'e anonim kayıt atar (cihaz kimliği, tarih, Android sürümü, uygulama sürümü).
-   - E-posta/isim tutulmaz. Amaç: kayıt olmayan testçileri de görmek ("bugün 15 cihaz açtı, 3'ü kaydoldu").
-   - Yeni tablo örneği: `acilislar (cihaz_id uuid, surum text, android text, zaman timestamptz default now())` + sadece insert'e izin veren RLS politikası.
-2. **Misafir girişi**
-   - Giriş ekranına "Misafir olarak gez" butonu. Misafir Şûra'yı ve Suffe'yi okuyabilir; kelam neşretmek, tasdik, mesaj için kayıt istenir.
-   - Supabase'in anonim girişi (`signInAnonymously`) kullanılabilir.
+### Sunucu: `supabase/migrations/019_misafir_acilis.sql`
+- Tablo `acilislar` (cihaz kodu, varsa kullanıcı, marka/model/android/sürüm, zaman). RLS açık, politika yok; 90 günden eski kayıtlar silinir.
+- RPC'ler: `acilis_kaydet` (anon+authenticated, aynı cihaz 10 dk'da bir), `misafir_sura`, `misafir_suffe`, `misafir_ders` (anon; yalnız herkese açık hesapların ana kelamları ve yayındaki dersler), `yonetim_acilislar` (yalnız yönetim).
+- ⚠️ **DURUM: Henüz Supabase'e UYGULANMADI.** Claude'un otomatik modu veritabanı değişikliğini engelledi. Uygulamak için: Supabase paneli → `erkam` projesi → SQL Editor → `019_misafir_acilis.sql` içeriğini yapıştır → Run. Uygulanmadan misafir Şûra'sı "hata" gösterir, sayaç yazmaz (uygulamanın geri kalanı etkilenmez).
 
-**Play Store kuralı:** İkisi de serbest, ama toplanan veri **Play Console > Uygulama içeriği > Veri güvenliği** formunda ve uygulamanın gizlilik/KVKK metninde (`docs/gizlilik`, `docs/kvkk`) beyan edilmeli ("uygulama etkinliği", "cihaz kimliği", amaç: analiz).
-
-Alternatif: Firebase Analytics (projede Firebase zaten var, FCM için). En az kod, ama veriler Google'da durur.
-
----
+### Kalan işler
+- [ ] Migration 019'u Supabase'e uygula (yukarıda).
+- [ ] APK'yı emülatörde dene: giriş → Misafir olarak gez → Şûra/Suffe okunuyor mu, tasdik/neşret/mesaj "Yoldaş ol" açıyor mu, Meclise Katıl kayıt ekranına gidiyor mu; yönetim hesabıyla Yönetim › Açılışlar dolu mu.
+- [ ] `ci/deneme.js`'e misafir akışı adımı eklenebilir.
+- [ ] Play Console › Uygulama içeriği › **Veri güvenliği** formu: "Uygulama etkinliği" ve "Cihaz veya diğer kimlikler" (amaç: analiz) eklenmeli; `docs/gizlilik` ve `docs/kvkk` metinlerine açılış sayacı cümlesi eklenmeli.
 
 ## 5. Hatırlatmalar
 - APK, GitHub Releases'tan doğrudan indirme linkiyle verilir (Actions zip değil).

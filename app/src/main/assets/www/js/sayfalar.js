@@ -262,6 +262,7 @@
           y = Math.max(yuzde, Math.min(100, Math.round(y)));
           if (y === yuzde && sonGonderilen >= 0) return;
           yuzde = y; cubuk.style.width = y + '%';
+          if (E.misafir) return;
           if (y - sonGonderilen >= 10 || y === 100) {
             sonGonderilen = y;
             E.rpc('ders_ilerlet', { p_id: id, p_yuzde: y }).then(function () {
@@ -269,7 +270,7 @@
             }).catch(function () { /* sonraki kaydırmada tekrar denenir */ });
           }
         }
-        E.rpc('ders_getir', { p_id: id }).then(function (d) {
+        E.rpc(E.misafir ? 'misafir_ders' : 'ders_getir', { p_id: id }).then(function (d) {
           if (!d) { ic.innerHTML = '<div class="bos-not">Ders bulunamadı.</div>'; return; }
           yuzde = d.yuzde || 0; cubuk.style.width = yuzde + '%';
           var h = '<div class="baslik" style="padding-bottom:6px"><span class="ikon-kutu">' + ikon(d.ikon) + '</span><div><h2 style="font-size:24px">' + esc(d.baslik) + '</h2><p>' + d.sure_dk + ' dk okuma</p></div></div><div class="okuma">';

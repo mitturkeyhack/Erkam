@@ -75,7 +75,8 @@
       if (!devam) kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
       var p = { p_kaynak: arg.kaynak, p_yazar: arg.yazar || null, p_metin: arg.metin || null, p_limit: 20,
         p_once: devam && liste.length ? (liste[liste.length - 1].nakil_tarih || liste[liste.length - 1].olusturma) : null };
-      return E.rpc('kelam_listesi', p).then(function (d) {
+      var cagri = arg.rpc ? E.rpc(arg.rpc, { p_once: p.p_once, p_limit: 20 }) : E.rpc('kelam_listesi', p);
+      return cagri.then(function (d) {
         d = d || [];
         liste = devam ? liste.concat(d) : d;
         bitti = d.length < 20 || arg.kaynak === 'heybe';
@@ -159,7 +160,9 @@
       '<div class="ust"><button class="ikb yesil" data-is="cekmece" aria-label="Menü">' + ikon('menu') + '</button>' +
       '<div class="marka">' + ikon('star-crescent') + 'ERKAM</div>' +
       '<button class="ikb" data-is="ara" aria-label="Ara">' + ikon('magnify') + '</button>' +
-      '<button class="ikb" data-is="bildirimler" aria-label="Bildirimler" id="zil">' + ikon('bell-outline') + '</button></div>' +
+      (E.misafir
+        ? '<button class="katil-dugme" data-is="misafir-kapi" aria-label="Meclise katıl">Katıl</button></div>'
+        : '<button class="ikb" data-is="bildirimler" aria-label="Bildirimler" id="zil">' + ikon('bell-outline') + '</button></div>') +
       '<div id="govde"></div><div id="yuzen-kok"></div><nav class="alt" id="alt"></nav>';
     k.hidden = false;
     E.altCiz();
@@ -169,6 +172,9 @@
     var a = E.$('#alt');
     if (!a) return;
     a.innerHTML = SEKME.map(function (s) {
+      if (E.misafir && s.orta) return '<button class="orta kapali" data-is="misafir-kapi"><i>' + ikon(s.ikon) + '</i>' + s.etiket + '</button>';
+      if (E.misafir && s.ad === 'mesajlar') return '<button data-is="misafir-kapi">' + ikon(s.ikon) + s.etiket + '</button>';
+      if (E.misafir && s.ad === 'profil') return '<button data-is="misafir-kapi">' + ikon('account-plus-outline') + 'Katıl</button>';
       if (s.orta) return '<button class="orta" data-is="nesret"><i>' + ikon(s.ikon) + '</i>' + s.etiket + '</button>';
       var aktif = E.ekran === s.ad;
       return '<button data-is="sekme" data-ekran="' + s.ad + '" class="' + (aktif ? 'aktif' : '') + '">' + ikon(aktif ? s.dolu : s.ikon) +
@@ -177,7 +183,7 @@
   };
   E.rozetCiz = function () {
     var z = E.$('#zil');
-    if (!z || !E.ben) return;
+    if (!z || !E.ben) { E.altCiz(); return; }
     var n = (E.ben.okunmamis_bildirim || 0);
     z.innerHTML = ikon('bell-outline') + (n > 0 ? '<span class="rozet">' + Math.min(n, 99) + '</span>' : '');
     E.altCiz();
@@ -227,8 +233,11 @@
 
   // ---------- Şûra ----------
   EKRAN.sura = function (g) {
-    g.innerHTML = '<div style="height:22px"></div><div id="sura-liste"></div>';
-    E._suraListe = E.kelamListe(E.$('#sura-liste'), { kaynak: 'sura' }, { bos: 'Henüz bir kelam nakşedilmemiş. İlk sen ol.', bosIkon: 'feather' });
+    g.innerHTML = (E.misafir
+      ? '<div class="serit misafir-serit" data-is="misafir-kapi">' + ikon('compass-outline') + '<span>Misafir olarak geziyorsun. Kelam neşretmek ve tasdiklemek için meclise katıl.</span></div>'
+      : '<div style="height:22px"></div>') + '<div id="sura-liste"></div>';
+    E._suraListe = E.kelamListe(E.$('#sura-liste'), { kaynak: 'sura', rpc: E.misafir ? 'misafir_sura' : null },
+      { bos: E.misafir ? 'Mecliste henüz herkese açık bir kelam yok.' : 'Henüz bir kelam nakşedilmemiş. İlk sen ol.', bosIkon: 'feather' });
   };
 
   // ---------- Suffe ----------
@@ -251,7 +260,7 @@
     }
     E._suffeCiz = ciz;
     if (E.veri.suffe) ciz();
-    E.rpc('suffe_listesi').then(function (d) { E.veri.suffe = d || []; if (E.ekran === 'suffe') ciz(); }).catch(function (h) {
+    E.rpc(E.misafir ? 'misafir_suffe' : 'suffe_listesi').then(function (d) { E.veri.suffe = d || []; if (E.ekran === 'suffe') ciz(); }).catch(function (h) {
       if (!E.veri.suffe && E.ekran === 'suffe') E.$('#suffe-liste').innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>';
     });
   };
