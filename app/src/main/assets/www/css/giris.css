@@ -118,6 +118,7 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .tn .ter p.eski { opacity:.42; transition:opacity .3s }
 .ter i { display:inline-block; width:.58em; height:1.12em; margin-left:2px; vertical-align:-.2em; background:var(--vurgu); animation:imlecTer .9s steps(1) infinite }
 .ter .eski i { display:none }
+.dar .ter { min-width:min(246px,70vw) }          /* mahyada yazı iki minarenin arasında durur */
 @keyframes imlecTer { 50% { opacity:0 } }
 .tn-gec { transition:opacity .22s; position:absolute; z-index:3; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); min-width:64px; min-height:48px; font-size:15px; font-weight:600; color:var(--yazi2) }
 @keyframes sabirY { from { opacity:0; transform:translateY(14px) } }

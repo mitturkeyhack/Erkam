@@ -208,8 +208,8 @@
       if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
-    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve terminal, ses dalgası,
-    // halka, halkadaki boş yere oturan ışık ve o ışığın açtığı kapı: içinden gerçek Şûra'ya geçilir. Bütün anlar müzikle aynı saattedir.
+    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve terminal, ses dalgası, mahya.
+    // Mahyanın boş satırında yoldaşın adı yanar, gün ağarır ve gerçek Şûra görünür. Bütün anlar müzikle aynı saattedir.
     function muhurle(genc) {
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
       var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [];
@@ -225,7 +225,7 @@
         if (devir || kapandi || !kok.isConnected || !E.oturum || !E.ben || E.ben.id !== b.id) return false;
         devir = document.createElement('div'); devir.className = 'acilis-isik kapi tn bitti';
         document.getElementById('uyg').appendChild(devir);
-        yazi.className = 'kapi-yazi'; yazi.style.top = ust + 'px'; devir.appendChild(yazi);
+        yazi.className = 'kapi-yazi dar'; yazi.style.top = ust + 'px'; devir.appendChild(yazi);
         var g = E.$('.tn-gec', kok); if (g) devir.appendChild(g);
         devir.addEventListener('click', dokun);
         E.sahne.tasi(devir);
@@ -267,20 +267,21 @@
         [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
         [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
         [1550, function () { E.sahne.vur(); }],
-        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).halka(saat).vur(); ter.yaz(FILM[0]); }],
+        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).film({ saat: saat, ad: ad, ust: ust, imlec: function () { var i = E.$('.ter p:last-child i', yazi); return i && i.getBoundingClientRect(); } }).vur(); ter.yaz(FILM[0]); }],
         [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
         [OLCU * 2, function () { ter.yaz(FILM[2]); }],
         [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],
-        [OLCU * 3 + 120, function () { ter.sil(); ter.yaz('Halkada bir yer boş.'); }],
-        [OLCU * 4, function () { ter.yaz('Artık senin.', 'altin'); }],
+        [OLCU * 3, function () { ter.sil(); yazi.classList.add('dar'); }],
+        [OLCU * 3 + 280, function () { ter.yaz('Mahyada bir satır boş.'); }],
+        [OLCU * 4, function () { ter.yaz('O satır senin.', 'altin'); }],
         [OLCU * 4.55, function () {
           if (!devret()) return;
           var kb = E.$('#kabuk'); kb.style.willChange = 'transform';
-          E.sahne.kapi(function (o) { kb.style.transform = 'scale(' + o.toFixed(4) + ')'; });
+          E.sahne.safak(function (o) { kb.style.transform = 'scale(' + o.toFixed(4) + ')'; });
         }],
         [OLCU * 5 - 160, function () { ter.sil(); }],
         [OLCU * 5, function () { E.dokun('basari'); ter.yaz('kapı açık. gir' + (kisa ? ', ' + ad.toLocaleLowerCase('tr') : '') + '.'); }],
-        [OLCU * 5 + 1500, function () { yazi.classList.add('sonsun'); var g = E.$('.tn-gec', devir); if (g) g.classList.add('sonsun'); }],
+        [OLCU * 5 + 1080, function () { yazi.classList.add('sonsun'); var g = E.$('.tn-gec', devir); if (g) g.classList.add('sonsun'); }],
         [OLCU * 6 + 20, function () { son(); }]
       ]);
       kok.addEventListener('click', dokun);      // dokunan bekletilmez

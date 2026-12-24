@@ -6,7 +6,7 @@
   var ADET = 1250, KAFES = 38;
   var tuval, c, ev, en = 0, boy = 0, dpr = 1, kare = 0, once = 0, p = [];
   var merkez = { x: 0, y: 0, b: 190 }, sekil = 'star-crescent', nokta = [], bellek = {};
-  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, halka = null, solgun = false;
+  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, film = null, solgun = false;
 
   // ---------- şekiller ----------
   var YILDIZ = 'M19.78 19.78 4.22 19.78 4.22 4.22 19.78 4.22ZM12 23 1 12 12 1 23 12Z';
@@ -64,7 +64,7 @@
     o.tx = Math.random() * en; o.ty = Math.random() * boy;
   }
   function hedefle() {
-    if (halka) return;                      // halkada her kare yeniden hesaplanır
+    if (film) return;                       // filmde her kare yeniden hesaplanır
     p.forEach(function (o) {
       if (o.toz || !o.n) return;
       var b = nokta.px ? 1 : merkez.b;
@@ -73,34 +73,25 @@
     });
   }
   function dagit(ad) {
-    halka = null; sekil = ad; nokta = noktalar(ad);
+    film = null; sekil = ad; nokta = noktalar(ad);
     var sirali = nokta.slice().sort(function (a, b) { return a.u - b.u; });
     p.sort(function (a, b) { return a.x - b.x; });
     var adim = p.length / sirali.length, i = 0, j = 0;
     p.forEach(function (o, s) {
-      if (o.e) { o.e = null; toz(o); }
+      if (o.m || o.l) { o.m = o.l = null; toz(o); }
       if (j < sirali.length && s >= Math.floor(i)) { o.n = sirali[j++]; o.toz = false; o.k = o.n.k; i += adim; }
       else if (!o.toz) toz(o);
     });
     hedefle();
   }
 
-  // ---------- giriş filmi: ses dalgası -> kıvrılan şeritler -> halka ----------
+  // ---------- giriş filmi: ses dalgası -> mahya -> şafak ----------
   // 104,5 vuruş/dk; bir ölçü 2296 ms. Zamanlar ses/giris.mp3 ile aynıdır.
-  var OLCU = E.FILM_OLCU = 2296.08, DALGA = OLCU, KIVRIL = OLCU * 3, KILIT = OLCU * 2, YOL = KIVRIL + 520, OTUR = OLCU * 4, SIRA = 11, BOSLUK = 8;
-  // KAPI: halka gerilir, ayağa kalkar, yoldaşın ışığı ortada yarık olur, yarık açılır, içinden geçilir.
-  var DIK = OLCU * 5, YARIK = DIK + 760, ACIL = DIK + 1170, DAL = DIK + 1600, VARIS = OLCU * 6;
+  // Dalganın ışıkları uçup iki minare arasındaki lambalara dizilir; boş satır, yoldaşın ışığıyla onun adını yakar.
+  var OLCU = E.FILM_OLCU = 2296.08, KILIT = OLCU * 2, MAHYA = OLCU * 3, YANIS = OLCU * 4, SAFAK = OLCU * 5, VARIS = OLCU * 6, SIRA = 11, UCUS = 960;
   function oran01(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function yumus(q) { return q * q * (3 - 2 * q); }
   function yumusak(q) { return 1 - Math.pow(1 - q, 4); }                       // hızlı çıkar, ağır oturur
-  function dalis(q) { return q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2; }
-  function kapiHal(t) {
-    if (!halka || !halka.kapi || t < DIK - 200) return null;
-    var dik = yumusak(oran01(t, DIK, DIK + 780)), gir = dalis(oran01(t, DAL, VARIS)), ac = yumusak(oran01(t, ACIL, DAL));
-    var k = t < DIK ? 1 - .06 * oran01(t, DIK - 200, DIK) : .94 + .06 * dik;
-    k *= (1 + .16 * ac) * Math.pow(5.6, gir);
-    var ro = merkez.b * .76 * k, y = oran01(t, YARIK, ACIL);
-    return { dik: dik, ac: ac, gir: gir, k: k, rx: t < YARIK ? 0 : (1 + 6 * y) * (1 - ac) + ro * ac, ry: ro * yumusak(oran01(t, YARIK, YARIK + 330)), yan: y };
-  }
   // ses/giris.mp3'ün gerçek bas ve orta ses gücü (saniyede 30 örnek, 36'lık tabanda): dalga müziği böyle duyar.
   var BAS = '000000011222275111000000007310000000000000000000000000000000000011018nromblegtttsptrnonpnkoohklouqqekpnloklnrmsoqnpmjilhjhjcdjcdcd9bb9886forrleeljllmkipoojahkmhklkgjkki7eiiilkkijllfnqpjacjhhmlqonmmkjnmmkjkkhoopjbfijjhjigmmmi8gjjgkkjipoqk9fkja210000000000000000000000000001101eputkdlfgpomnlokjlkolinlfhlmpnl9elie555324543636433467755633455574554epnoie9522222fomohc6532223gommjb74346456544boonjf743dgcdejffejgffmlik',
     ORTA = '00000122235467555a767b75556778aadidh42222222222221111111011000111246uf877779aaacbc9bbbdbccbc97xecd9b98ada88aa8766766665597899899898654423rd8777757a856q654698576656sfb998757a7556644ue977654gha867777bd888c867rc658c8769b76oa556a868b765ufb9ac868bgea8cbe966659eb8fb977ac77a8768bb9rcegdadaaacdeb9a98adghikdckeffknhenkjecb99abb987bcd98cjiedebacgeca86awe97dgabcbcaatb878cedlklfftijjkrmkppkjgeegcuggdggigjjimkkhefqnnkpfefd';
@@ -108,82 +99,159 @@
     var y = Math.max(0, t * .03), i = y | 0, a = parseInt(dizi[i] || '0', 36), b = parseInt(dizi[i + 1] || '0', 36);
     return (a + (b - a) * (y - i)) / 28;
   }
-  function halkaKur() {
+  function filmKur() {
     var toplam = 0, yer = [], i, k;
     for (i = 0; i < SIRA; i++) toplam += i + 4;
     for (i = 0; i < SIRA; i++) {
       var adet = Math.round((ADET - 275) * (i + 4) / toplam);
-      for (k = 0; k < adet; k++) {
-        var a = k / adet * 6.2832;
-        if (i === BOSLUK && Math.min(a, 6.2832 - a) < .17) continue;      // senin yerin
-        yer.push({ s: i, a: a, r: (i + 4) / (SIRA + 3) });
-      }
+      for (k = 0; k < adet; k++) yer.push({ s: i, v: k / adet - .5 });
     }
-    // Halkanın ortasında küçük bir ay-yıldız kalır
-    var sec = topla(cizim('star-crescent'), 240, 240, 240 / 18);
-    sec.forEach(function (n) { n.u = n.u / 240 - .5; n.v = n.v / 240 - .5; });
     p.sort(function (a, b) { return a.x - b.x; });
-    var sirali = yer.slice().sort(function (a, b) { return a.a - b.a; });
-    p.forEach(function (o, n) { o.h = sirali[n] || null; o.e = null; if (o.h) { o.toz = false; o.k = 0; } else toz(o); });
-    var kilit = topla(cizim('lock'), 240, 240, 240 / 20);
-    kilit.forEach(function (n) { n.u = n.u / 240 - .5; n.v = n.v / 240 - .5; });
-    p.filter(function (o) { return o.toz; }).slice(0, Math.max(sec.length, kilit.length)).forEach(function (o, i) { o.e = sec[i] || sec[i % sec.length]; o.l = kilit[i] || null; });
+    yer.sort(function (a, b) { return a.v - b.v; });
+    p.forEach(function (o, n) { o.h = yer[n] || null; o.m = o.l = null; if (o.h) { o.toz = false; o.k = 0; } else toz(o); });
+    var kilit = topla(cizim('lock'), 240, 240, 240 / 20), sira = 0;
+    p.forEach(function (o) { if (o.toz && kilit[sira]) o.l = kilit[sira++]; });
   }
-  function egim(t) { return .46 + .5 * Math.exp(-Math.max(0, t - KIVRIL - 700) / 700); }
-  function donus(sira, t) {                 // boş yer, ışık oturduğu anda tam önde olur
-    return (t - OTUR) / 1000 * .42 * (sira === BOSLUK ? 1 : (sira % 2 ? -1 : 1) * (1.15 - sira * .05));
+  function dalgaYer(o, t) {
+    var h = o.h, g = t / 1000, zarf = Math.pow(Math.cos(h.v * 3.1416), 1.4);
+    o.tx = merkez.x + (en + 60) * h.v;
+    o.ty = merkez.y + zarf * boy * (.018 + .078 * guc(BAS, t)) * (.3 + h.s * .085) *
+      (Math.sin(h.v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(h.v * 17 - g * 2.9 + h.s * .62) + .2 * guc(ORTA, t) * Math.sin(h.v * 61 + g * 9 + h.s));
+    o.k = t > KILIT || h.s % 3 === 1 ? 3 : 0; o.r = .75 + h.s * .085;
   }
-  // Düz şerit, eğriliği artarak çembere kapanır (m: 0 dalga, 1 halka)
-  function seritYer(h, t) {
-    var v = h.a / 6.2832 - .5, m = Math.max(0, Math.min(1, (t - KIVRIL - (SIRA - h.s) * 45) / 950)); m = m * m * (3 - 2 * m);
-    var R = h.r * merkez.b, f = Math.max(.001, m * 6.2832), L = (en + 60) * (1 - m) + 6.2832 * R * m;
-    var x = L * Math.sin(f * v) / f, y = m * (L * (1 - Math.cos(f * v)) / f - L / f), don = donus(h.s, t) * m;
-    var c1 = Math.cos(don), s1 = Math.sin(don), hx = x * c1 - y * s1, hy = x * s1 + y * c1, z = m * hy / Math.max(1, R), dalgaY = 0;
-    if (m < 1) {
-var vurus = guc(BAS, t), tiz = guc(ORTA, t);
-      var zarf = Math.pow(Math.cos(v * 3.1416), 1.4), g = t / 1000, son = Math.max(0, 1 - (t - KIVRIL) / 500);
-      dalgaY = zarf * boy * (.018 + .078 * vurus) * (.3 + h.s * .085) * Math.min(1, Math.max(0, son)) *
-        (Math.sin(v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(v * 17 - g * 2.9 + h.s * .62) + .2 * tiz * Math.sin(v * 61 + g * 9 + h.s));
-    }
-    var kp = m === 1 && kapiHal(t);
-    if (kp) {                                // ayağa kalkar: ön yay öne, arka yay arkaya; iç sıralar kasaya çekilir
-      var e0 = egim(t), e1 = e0 + (1 - e0) * kp.dik, der = 1 + z * (.07 + .34 * Math.sin(kp.dik * 3.1416)) * (1 - kp.dik * .5);
-      var rr = h.r + (.82 + .18 * h.s / 10 - h.r) * kp.ac, olc2 = rr / h.r * kp.k * Math.pow(kp.k, kp.gir * .16 * h.s / 10) * (kp.dik < 1 ? der : 1);
-      return { x: merkez.x + hx * olc2, y: merkez.y + hy * e1 * olc2, z: z * (1 - kp.dik) + .35 * kp.dik, m: 1 };
-    }
-    return { x: merkez.x + hx * (1 + z * .07), y: merkez.y + hy * (1 - m + m * egim(t)) * (1 + z * .07) + dalgaY * (1 - m), z: z, m: m };
+
+  // Lamba harfleri: 5x7; her satır 5 bit, 32'lik tabanda. Noktalı ve çengelli harfler eklerle kurulur.
+  var LAMBA = { A: 'ehhvhhh', B: 'uhhuhhu', C: 'fgggggf', D: 'uhhhhhu', E: 'vgguggv', F: 'vgguggg', G: 'fggjhhf', H: 'hhhvhhh', I: 'e44444e', J: '72222ic', K: 'hikokih', L: 'ggggggv', M: 'hrllhhh', N: 'hpljhhh', O: 'ehhhhhe', P: 'uhhuggg', Q: 'ehhhlid', R: 'uhhukih', S: 'fgge11u', T: 'v444444', U: 'hhhhhhe', V: 'hhhhha4', W: 'hhhllrh', X: 'hha4ahh', Y: 'hha4444', Z: 'v1248gv', 0: 'ehjlphe', 1: '4c4444e', 2: 'eh168gv', 3: 'u11e11u', 4: '26aiv22', 5: 'vgu11he', 6: '68guhhe', 7: 'v124888', 8: 'ehhehhe', 9: 'ehhf12c' },
+    LEK = { 'Ç': 'Cc', 'Ş': 'Sc', 'Ğ': 'Gg', 'Ö': 'On', 'Ü': 'Un', 'İ': 'Ii' }, LNOK = { c: [[2, 7.2]], i: [[1, -1.7]], n: [[1, -1.7], [3, -1.7]], g: [[1, -2.1], [2, -1.5], [3, -2.1]] };
+  function lambalar(m) {
+    var l = [], x = 0;
+    m.split('').forEach(function (h) {
+      var ek = LEK[h] || h, b = LAMBA[ek[0]], dar = ek[0] === 'I', y, k;
+      if (!b) { x += 3; return; }
+      for (y = 0; y < 7; y++) for (k = 0; k < 5; k++) if (parseInt(b[y], 32) >> (4 - k) & 1) l.push([x + k - (dar ? 1 : 0), y]);
+      (LNOK[ek[1]] || []).forEach(function (n) { l.push([x + n[0], n[1]]); });
+      x += dar ? 4 : 6;
+    });
+    l.en = x - 1; return l;
   }
-  function senYeri(t) {
-    var a = 1.5708 + donus(BOSLUK, t), r = (BOSLUK + 4) / (SIRA + 3), z = Math.sin(a), b = merkez.b * (1 + z * .07);
-    return { x: merkez.x + Math.cos(a) * r * b, y: merkez.y + z * r * b * egim(t) };
+  function mahyaAdi(ad) {
+    function var_(h) { return LAMBA[h] || LEK[h]; }
+    var b = String(ad || '').toLocaleUpperCase('tr').split('').map(function (h) { return var_(h) ? h : h.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }).filter(var_).join('');
+    return b.length > 1 && b.length < 13 ? b : 'YOLDAŞ';
   }
-  function senCiz(t) {
-    var son = senYeri(t), q = Math.max(0, Math.min(1, (t - YOL) / (OTUR - YOL))), i;
-    if (t > KIVRIL + 900 && t < OTUR) {               // boş yerin nabzı
-      var n0 = (t - KIVRIL) / 582 % 1; c.lineWidth = 1.4; c.strokeStyle = RENK[1];
-      c.globalAlpha = Math.min(1, (t - KIVRIL - 900) / 250) * .95; c.beginPath(); c.arc(son.x, son.y, 6, 0, 6.3); c.stroke();
-      c.globalAlpha = .7 * (1 - n0); c.beginPath(); c.arc(son.x, son.y, 6 + n0 * 13, 0, 6.3); c.stroke();
+  function isima(r) {                       // önceden çizilmiş yumuşak ışık
+    var t = document.createElement('canvas'), x = t.getContext('2d'), g; t.width = t.height = 64; g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, r + 'ff'); g.addColorStop(.16, r + '99'); g.addColorStop(.45, r + '2b'); g.addColorStop(1, r + '00'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return t;
+  }
+  var ISI = null, AYY = null;
+  function parla(i, x, y, r, a) { if (a > 0) { c.globalAlpha = Math.min(1, a); c.drawImage(ISI[i], x - r, y - r, r * 2, r * 2); } }
+  // Çizim 360 birim eninde düşünülür; S ile ekrana büyür. x: orta 180.
+  function ipY(n, u, t) { return (n ? 240 : 160) + 16 * (1 - Math.pow(u * 2 - 1, 2)) + Math.sin(t / 667 + n * 2 + u * 3) * 1.6; }
+  function mahyaKur() {
+    var S = Math.min(en / 360, boy / 560, 1.7), m = film.m = { S: S, x: en / 2, y: boy * .42 - 232 * S, sut: [], par: [] }, hedef = [], i;
+    m.k = Math.min(boy - 104 * S, Math.max((film.ust || boy * .62) + 78, boy * .74));       // büyük kubbenin tepesi
+    if (!ISI) { ISI = [isima('#DDF5EB'), isima('#F0AE4B')]; var d = window.IKON['star-crescent'].match(/^(M[^M]+Z)\s*(M[^M]+)$/); AYY = [new Path2D(d[1]), new Path2D(d[2])]; }
+    ['HOŞ GELDİN', mahyaAdi(film.ad)].forEach(function (yazi, n) {
+      var l = lambalar(yazi), b = n ? Math.max(3.3, Math.min(6.2, 238 / l.en)) : 4.25, s = {};
+      l.forEach(function (d) {
+        var x = 180 + (d[0] - l.en / 2) * b, o = { t: n, x: x, u: (x - 48) / 264, r: 11 + d[1] * b, c: d[0], an: n ? YANIS + Math.abs(d[0] / l.en - .5) * 900 : MAHYA + 560 + d[0] / l.en * 900 };
+        hedef.push(o); if (!s[d[0]] || s[d[0]].r < o.r) s[d[0]] = o;
+      });
+      for (var k in s) m.sut.push(s[k]);
+    });
+    topla(cizim('star-crescent'), 240, 240, 240 / 24).forEach(function (n) { hedef.push({ t: 2, x: 180 + (n.u / 240 - .5) * 54, y: 92 + (n.v / 240 - .5) * 54, k: n.k }); });
+    for (i = 0; i < 37; i++) { var a = Math.PI * (1 + i / 36); hedef.push({ t: 4, x: 180 + 72 * Math.cos(a), y: 84 + 84 * Math.sin(a), s: Math.abs(i - 18) * 16 }); }     // kubbenin kandilleri
+    while (hedef.length < p.length) { i = Math.random(); hedef.push({ t: 3, x: 180 + (Math.random() - .5) * en / S, y: i * boy * .7, r: hedef.length % 5 ? .28 + Math.random() * .3 : .6 + Math.random() * .8 }); }
+    hedef.sort(function (a, b) { return a.x - b.x; }); p.sort(function (a, b) { return a.x - b.x; });
+    p.forEach(function (o, n) { o.m = hedef[n]; o.toz = o.m.t === 3; if (o.m.t < 2) m.par.push(o); });
+  }
+  function mahyaHedef(o, t) {
+    var h = o.m, m = film.m, S = m.S;
+    o.tx = m.x + (h.x - 180) * S;
+    if (h.t < 2) {
+      o.ty = m.y + (ipY(h.t, h.u, t) + h.r) * S; o.r = 1.4 * S;
+      if (!h.geldi && (t > MAHYA + 950 || Math.abs(o.x - o.tx) + Math.abs(o.y - o.ty) < 5 * S)) h.geldi = true;
+      o.k = h.geldi ? -1 : h.t ? 3 : 0;                                          // yerine oturan lambayı mahyaLamba çizer
+    } else if (h.t === 2) { o.ty = m.y + h.y * S; o.r = .85 * S; o.k = t > MAHYA + 1500 ? -1 : 0; }
+    else if (h.t === 3) { o.ty = h.y; o.r = h.r * Math.min(1.2, S); o.k = 3; }
+    else { var y = t - YANIS - h.s; o.ty = m.k + h.y * S; o.k = y > 0 ? 1 : 3; o.r = (y > 0 ? 1.05 + 1.2 * Math.exp(-y / 220) : .6) * S; }
+  }
+  function yol(l) { c.beginPath(); l.forEach(function (n, i) { c[i ? 'lineTo' : 'moveTo'](n[0], n[1]); }); }
+  function cizgi(renk, kalin, a) { c.globalAlpha = a; c.strokeStyle = renk; c.lineWidth = kalin; c.stroke(); }
+  function boya(renk) { c.globalAlpha = 1; c.fillStyle = renk; c.fill(); }
+  function hilal(x, y, r) {                 // alem: ağzı yukarı bakan hilal
+    c.beginPath(); c.arc(x, y, r, -.72, 3.86); c.arc(x, y - r * .34, r * .80, 3.52, -.38, true); c.closePath(); boya('#F0AE4B');
+  }
+  function pencere(x, y, w, h, a) { c.globalAlpha = a; c.beginPath(); c.moveTo(x - w / 2, y + h); c.lineTo(x - w / 2, y + w / 2); c.arc(x, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w / 2, y + h); c.closePath(); c.fillStyle = '#F0AE4B'; c.fill(); }
+  // Gökyüzü, tepeler, cami, minareler, ipler. Şafakta görüntü ada doğru yaklaşır; dönen değer şafağın ilerlemesi.
+  function mahyaArka(t) {
+    var m = film.m, S = m.S, q = yumusak(oran01(t, MAHYA, MAHYA + 1050)), g = m.g = oran01(t, SAFAK, VARIS - 40), e = g * g * g, yanan = t - YANIS, i, a;
+    var z = (1 + .05 * yumus(oran01(t, MAHYA, SAFAK))) * (1 + 2.2 * e), my = m.y + 262 * S, alt = (boy - m.y) / S + 60;
+    a = c.createLinearGradient(0, 0, 0, boy); a.addColorStop(0, '#020C09'); a.addColorStop(.5, '#031410'); a.addColorStop(1, '#0B3529');
+    c.globalAlpha = oran01(t, MAHYA, MAHYA + 420); c.fillStyle = a; c.fillRect(0, 0, en, boy);
+    c.translate(m.x, my); c.scale(z, z); c.translate(-m.x, -my);
+    if (g > 0) {                                         // gün, büyük kubbenin arkasından ağarır
+      var gx = m.x, gy = m.k + 62 * S, gr = (.14 + 1.25 * yumus(oran01(g, .10, .92))) * boy / Math.sqrt(z), ga = yumus(oran01(g, .12, .46));
+      a = c.createRadialGradient(gx, gy, 0, gx, gy, gr); a.addColorStop(0, 'rgba(255,240,208,1)'); a.addColorStop(.16, 'rgba(250,206,128,.96)'); a.addColorStop(.36, 'rgba(236,160,72,.72)'); a.addColorStop(.62, 'rgba(74,122,84,.42)'); a.addColorStop(1, 'rgba(12,60,46,0)');
+      c.globalAlpha = ga; c.fillStyle = a; c.fillRect(m.x - en, my - boy, en * 2, boy * 2);
     }
-    if (t < YOL) return;
-    function yol(q) {                       // aşağıdan kavis çizerek gelir
-      var e = q * q * (3 - 2 * q), u = 1 - e, bx = en / 2, by = boy + 30, kx = en * .98, ky = son.y + (boy - son.y) * .42;
-      return { x: u * u * bx + 2 * u * e * kx + e * e * son.x, y: u * u * by + 2 * u * e * ky + e * e * son.y };
-    }
-    var kp = kapiHal(t);
-    if (kp) {
-      var g = oran01(t, DIK + 180, YARIK - 40), gy = g * g * (3 - 2 * g), e0 = egim(t);
-      son = { x: son.x + (merkez.x - son.x) * gy, y: merkez.y + (son.y - merkez.y) * (1 + ((e0 + (1 - e0) * kp.dik) / e0 - 1)) * (1 - gy) };
-      if (t >= YARIK) return;
-    }
-    var n = q < 1 ? yol(q) : son;
-    if (q < 1) for (i = 1; i < 16; i++) {
-      var iz = yol(Math.max(0, q - i * .014)); c.globalAlpha = .5 * (1 - i / 16);
-      c.beginPath(); c.arc(iz.x, iz.y, 5 * (1 - i / 18), 0, 6.3); c.fillStyle = RENK[1]; c.fill();
-    }
-    var buyuk = q < 1 ? 26 : 26 + 46 * Math.exp(-(t - OTUR) / 260), isima = c.createRadialGradient(n.x, n.y, 0, n.x, n.y, buyuk);
-    isima.addColorStop(0, 'rgba(240,174,75,.75)'); isima.addColorStop(1, 'rgba(240,174,75,0)');
-    c.globalAlpha = 1; c.fillStyle = isima; c.beginPath(); c.arc(n.x, n.y, buyuk, 0, 6.3); c.fill();
-    c.fillStyle = '#FFE3B3'; c.beginPath(); c.arc(n.x, n.y, 5.5, 0, 6.3); c.fill();
+    // uzak tepeler
+    c.save(); c.translate(m.x, m.k + (1 - q) * 90 * S); c.scale(S, S);
+    c.beginPath(); c.moveTo(-600, 400); c.lineTo(-600, 40); c.bezierCurveTo(-330, 66, -260, 6, -150, 34); c.bezierCurveTo(-60, 58, 40, 60, 130, 30); c.bezierCurveTo(230, -2, 330, 58, 600, 34); c.lineTo(600, 400); c.closePath(); boya('#05201A');
+    for (i = 0; i < 26; i++) { a = ((i * 137) % 400) - 200; if (Math.abs(a) > 92) { c.globalAlpha = (.25 + .35 * Math.abs(Math.sin(t / 900 + i))) * q; c.fillStyle = '#F0AE4B'; c.fillRect(a, 58 + (i * 53) % 34, 1.3, 1.3); } }
+    // yan kubbeler, büyük kubbe, gövde
+    [-1, 1].forEach(function (y) { c.beginPath(); c.arc(y * 76, 86, 29, Math.PI, 0); c.lineTo(y * 76 + 29, 104); c.lineTo(y * 76 - 29, 104); c.closePath(); boya('#07261E'); cizgi('#1A6B54', .9, .9); c.beginPath(); c.moveTo(y * 76, 57); c.lineTo(y * 76, 49); cizgi('#F0AE4B', 1, .8); });
+    c.beginPath(); c.ellipse(0, 84, 72, 84, 0, Math.PI, 0); c.closePath(); a = c.createLinearGradient(-60, 0, 60, 84); a.addColorStop(0, '#0D3D30'); a.addColorStop(1, '#05201A'); boya(a); cizgi('#23836A', 1, 1);
+    [-.62, -.25, .25, .62].forEach(function (k) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(k * 82, 22, k * 72, 84); cizgi('#23836A', .6, .3); });
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -13); cizgi('#F0AE4B', 1.3, 1); hilal(0, -18, 4.6);
+    yol([[-600, 400], [-600, 108], [-112, 108], [-112, 100], [-84, 100], [-84, 84], [84, 84], [84, 100], [112, 100], [112, 108], [600, 108], [600, 400]]); c.closePath(); boya('#061D17'); cizgi('#1A6B54', .9, 1);
+    for (i = -5; i <= 5; i++) { a = yanan - Math.abs(i) * 60 - 120; pencere(i * 14, 89, 5, 8, a > 0 ? .85 + .15 * Math.exp(-a / 200) : .13 * q); }
+    for (i = -12; i <= 12; i++) { a = yanan - Math.abs(i) * 60 - 260; pencere(i * 24, 121, 9, 17, a > 0 ? .62 : .07 * q); }
+    c.restore();
+    // minareler
+    [-1, 1].forEach(function (y) {
+      c.save(); c.translate(m.x + y * 140 * S, m.y + (1 - q) * 300 * S); c.scale(S, S);
+      yol([[-9, alt], [-8, 250], [-15, 243], [-15, 235], [-7, 235], [-6.5, 168], [-12, 162], [-12, 155], [-5.5, 155], [-5.5, 112], [-7.5, 110], [0, 62], [7.5, 110], [5.5, 112], [5.5, 155], [12, 155], [12, 162], [6.5, 168], [7, 235], [15, 235], [15, 243], [8, 250], [9, alt]]); c.closePath();
+      a = c.createLinearGradient(-9, 0, 9, 0); a.addColorStop(0, '#0F4636'); a.addColorStop(.55, '#08281F'); a.addColorStop(1, '#051A14'); boya(a); cizgi('#23836A', .9, 1);
+      [-2.6, 2.6].forEach(function (x) { c.beginPath(); c.moveTo(x, alt); c.lineTo(x, 252); c.moveTo(x, 233); c.lineTo(x * .9, 170); c.moveTo(x * .8, 153); c.lineTo(x * .8, 114); cizgi('#23836A', .55, .35); });
+      c.beginPath(); c.moveTo(0, 62); c.lineTo(0, 51); cizgi('#F0AE4B', 1.3, 1); hilal(0, 45.5, 4.6);
+      var is = yanan > 0 ? 1 : .32;
+      [[-10, 233], [-3.4, 233], [3.4, 233], [10, 233], [-7.5, 153], [0, 153], [7.5, 153]].forEach(function (n) { parla(1, n[0], n[1], 5.5 + 5 * (yanan > 0 ? Math.exp(-yanan / 260) : 0), .8 * is); c.globalAlpha = .35 + .65 * is; c.beginPath(); c.arc(n[0], n[1], 1.15, 0, 6.3); c.fillStyle = '#FFE2AE'; c.fill(); });
+      c.restore();
+    });
+    // ipler ve lamba telleri
+    a = yumus(oran01(t, MAHYA + 260, MAHYA + 860)); c.save(); c.translate(m.x, m.y); c.scale(S, S); c.translate(-180, 0);
+    if (a > 0) for (var n = 0; n < 2; n++) { var l = []; for (i = 0; i <= 26 * a; i++) l.push([50 + 260 * i / 26, ipY(n, i / 26, t)]); yol(l); cizgi('#5E8F80', .9, .8); }
+    c.beginPath(); m.sut.forEach(function (h) { if (h.u < a) { c.moveTo(h.x, ipY(h.t, h.u, t)); c.lineTo(h.x, ipY(h.t, h.u, t) + h.r); } }); cizgi('#5E8F80', .5, .32); c.restore();
+    return e;
+  }
+  // Lambalar, gökteki ay-yıldız, yoldaşın ışığı
+  function mahyaOn(t) {
+    var m = film.m, S = m.S, yanan = t - YANIS, vur = guc(BAS, t), cekirdek = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], i, q, x, y;
+    x = m.x; y = m.y + 92 * S; q = yumus(oran01(t, MAHYA + 650, MAHYA + 1400));
+    parla(0, x - 4 * S, y, 64 * S, .17 * q); if (yanan > 0) parla(1, x + 9 * S, y, (20 + 30 * Math.exp(-yanan / 300)) * S, .55);
+    c.save(); c.translate(x, y); q = (54 + (yanan > 0 ? 5 * vur : 0)) * S / 24; c.scale(q, q); c.translate(-12, -12); c.globalAlpha = .95 * yumus(oran01(t, MAHYA + 650, MAHYA + 1400)); c.fillStyle = RENK[0]; c.fill(AYY[0]); c.fillStyle = yanan > 0 ? RENK[1] : RENK[0]; c.fill(AYY[1]); c.restore();
+    if (yanan > 0) parla(1, m.x, m.y + 272 * S, 210 * S, (.13 + .10 * vur) * Math.min(1, yanan / 400));
+    m.par.forEach(function (o) {
+      var h = o.m; if (!h.geldi) return;
+      var ge = t - h.an, f = ge > 0 ? Math.exp(-ge / 200) : 0, r;
+      if (ge > 0) parla(h.t, o.x, o.y, ((h.t ? 8.5 : 6.5) + 7 * f) * S, (h.t ? .6 : .4) * (.8 + .45 * vur) * (.88 + .12 * Math.sin(t / 111 + h.c * 1.7 + h.r)) + f);
+      r = (ge > 0 ? (h.t ? 1.8 : 1.45) + .7 * f : 1.25 + (h.t && t > YANIS - 760 ? .35 * Math.max(0, Math.sin(t / 45 + h.c)) : 0)) * S; i = h.t * 2 + (ge > 0 ? 1 : 0);
+      cekirdek[i].moveTo(o.x + r, o.y); cekirdek[i].arc(o.x, o.y, r, 0, 6.3);
+    });
+    c.globalAlpha = 1; ['#2B4B41', '#FFFFFF', '#7A6234', '#FFE6B8'].forEach(function (r, i) { c.fillStyle = r; c.fill(cekirdek[i]); });
+    // yoldaşın ışığı: terminalin imlecinden çıkar, kavisle boş satırın ortasına varır
+    q = oran01(t, YANIS - UCUS, YANIS);
+    if (q > 0 && yanan < 0) {
+      if (!film.k) { var r = film.imlec && film.imlec(), k = tuval.getBoundingClientRect(); film.k = r ? { x: r.left - k.left + r.width / 2, y: r.top - k.top + r.height / 2 } : { x: en / 2, y: m.k }; }
+      var A0 = film.k, sx = m.x, sy = m.y + 276 * S;
+      for (i = 0; i < 18; i++) {
+        var u = yumus(Math.max(0, q - i * .012)), v = 1 - u, kx = Math.min(en - 26, Math.max(A0.x, sx) + 96 * S), ky = (A0.y + sy) / 2;
+        x = v * v * A0.x + 2 * v * u * kx + u * u * sx; y = v * v * A0.y + 2 * v * u * ky + u * u * sy;
+        parla(1, x, y, (15 - i * .7) * S, (1 - i / 18) * .85); if (!i) { c.globalAlpha = 1; c.beginPath(); c.arc(x, y, 3 * S, 0, 6.3); c.fillStyle = '#FFF1D6'; c.fill(); }
+      }
+    } else if (yanan >= 0 && yanan < 900) parla(1, m.x, m.y + 276 * S, (40 + 120 * yumusak(yanan / 900)) * S, .9 * (1 - yanan / 900));
+    c.globalAlpha = 1;
   }
 
   // ---------- çizim ----------
@@ -194,7 +262,8 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
     var dt = Math.min(.033, once ? (t - once) / 1000 : .016), hareket = 0, i, o;
     if (once && !dalga && !sars && !savrul && !dokunus && son < t && t - once < 30) { iste(); return; }
     once = t;
-    var ht = halka ? (halka.saat ? halka.saat() : t - halka.bas) : 0, hal = kapiHal(ht);
+    var ht = film ? film.saat() : 0, mahya = film && ht >= MAHYA, safak = 0;
+    if (mahya && !film.m) mahyaKur();
     for (i = 0; i < p.length; i++) {
       o = p[i]; o.ox = o.x; o.oy = o.y;
       if (o.bas) {                                   // yağış: süreye bağlı, vuruşa tam yetişir
@@ -204,34 +273,19 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
         else { q = 1 - Math.pow(1 - q, 3); o.x = o.tx; o.y = o.y0 + (o.ty - o.y0) * q; }
         hareket = 1; continue;
       }
-      if (halka) {
-        if (o.h) {
-          var yer = seritYer(o.h, ht); o.tx = yer.x; o.ty = yer.y;
-          if (ht < KIVRIL) { o.k = ht > KILIT || o.h.s % 3 === 1 ? 3 : 0; o.r = .75 + o.h.s * .085; }
-          else {
-            var gec = ht - OTUR - Math.abs(((o.h.a + 3.1416) % 6.2832) - 3.1416) * 210 - Math.abs(o.h.s - BOSLUK) * 26;
-            o.r = merkez.b * .0088 * (.78 + .34 * yer.z); o.k = gec < 0 ? 3 : gec < 230 ? 1 : 0;
-            if (gec > 0) o.r *= 1 + .7 * Math.exp(-gec / 160);
-          }
-        } else if (o.l && ht > KILIT && ht < KIVRIL) {      // ikinci bölümde dalga sönükleşir, ortada kilit belirir
-          o.tx = merkez.x + o.l.u * merkez.b * .72; o.ty = merkez.y + o.l.v * merkez.b * .72; o.k = 0; o.r = merkez.b * .0125;
-        } else if (o.e && ht > KIVRIL) {
-          o.tx = merkez.x + o.e.u * merkez.b * .36; o.ty = merkez.y + o.e.v * merkez.b * .36 - merkez.b * .02;
-          o.k = ht < OTUR ? 3 : o.e.k; o.r = merkez.b * .0085;
-          if (hal && ht > DIK + 420) {
-            var ka = i * 2.399, kr = merkez.b * (.8 + .22 * ((i * 7) % 10) / 10) * hal.k;
-            o.tx = merkez.x + Math.cos(ka) * kr; o.ty = merkez.y + Math.sin(ka) * kr; o.k = i % 3 ? 0 : 1;
-          }
+      if (film) {
+        if (mahya) mahyaHedef(o, ht);
+        else if (o.h) dalgaYer(o, ht);
+        else if (o.l && ht > KILIT) {                    // ikinci bölümde dalga sönükleşir, ortada kilit belirir
+          o.tx = merkez.x + (o.l.u / 240 - .5) * merkez.b * .72; o.ty = merkez.y + (o.l.v / 240 - .5) * merkez.b * .72; o.k = 0; o.r = merkez.b * .0125;
         }
-        if (ht >= OTUR && !halka.oturdu) { halka.oturdu = true; solgun = false; dalga = t; E.dokun('orta'); }
         hareket = 1;
       }
-      if (hal && ht > ACIL && (o.h || o.e)) { var sk = hal.gir > 0 ? 1 : .35; o.vx = o.vy = 0; o.x += (o.tx - o.x) * sk; o.y += (o.ty - o.y) * sk; }
-      else if (savrul) { o.vx *= .985; o.vy *= .985; }
+      if (savrul) { o.vx *= .985; o.vy *= .985; }
       else if (az.matches) { o.x = o.ox = o.tx; o.y = o.oy = o.ty; o.vx = o.vy = 0; }
       else {
         var hx = o.tx, hy = o.ty;
-        if (o.toz && !(halka && o.e && ht > KILIT)) { hx += Math.sin(t / 3100 + o.f) * 9; hy += Math.cos(t / 2700 + o.f * 2) * 9; }
+        if (o.toz && !(film && o.l && ht > KILIT && !mahya)) { hx += Math.sin(t / 3100 + o.f) * 9; hy += Math.cos(t / 2700 + o.f * 2) * 9; }
         o.vx += ((hx - o.x) * o.s - o.vx * o.d) * dt; o.vy += ((hy - o.y) * o.s - o.vy * o.d) * dt;
         if (dokunus) {
           var ax = o.x - dokunus.x, ay = o.y - dokunus.y, m = ax * ax + ay * ay;
@@ -243,21 +297,8 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
     }
     if (hareket) son = t + 200;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, en, boy);
-    if (halka && halka.kapi) {
-      c.globalAlpha = 1; c.fillStyle = '#020C09'; c.fillRect(0, 0, en, boy);
-      if (hal && hal.rx > 0 && hal.ry > 0) {
-        c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.ellipse(merkez.x, merkez.y, hal.rx, hal.ry, 0, 0, 6.3); c.fill();
-        c.globalCompositeOperation = 'source-over';
-        var kor = 1 - oran01(ht, ACIL, ACIL + 330);          // yarığın akkor çekirdeği
-        if (kor > 0) { c.globalAlpha = kor; c.fillStyle = '#FFF4D2'; c.fill(); }
-        c.strokeStyle = '#E8BE68';
-        for (var hh = 1; hh <= 8; hh++) {      // yumuşak altın hâle
-          c.globalAlpha = .13 * (1 - hal.gir * .7); c.lineWidth = hh * hh * .68 + 1;
-          c.beginPath(); c.ellipse(merkez.x, merkez.y, hal.rx + 1, hal.ry + 1, 0, 0, 6.3); c.stroke();
-        }
-        if (halka.oranla) halka.oranla(.93 + .07 * hal.gir);
-      }
-    }
+    if (film && ht >= YANIS && !film.yandi) { film.yandi = true; solgun = false; E.dokun('orta'); }
+    if (mahya) safak = mahyaArka(ht);
     if (sars) { var gecen = t - sars; if (gecen > 420) sars = 0; else c.translate(Math.sin(gecen / 26) * 9 * (1 - gecen / 420), 0); }
     isik = Math.max(0, isik - dt * 2.2);
     if (dalga) {
@@ -270,20 +311,32 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
       var yol = new Path2D();
       for (i = 0; i < p.length; i++) {
         o = p[i];
-        if (o.bas && t < o.bas) continue;
-        var kk = o.k === 1 && solgun ? 0 : o.k, sonuk = !halka && !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
+        if (o.k < 0 || o.bas && t < o.bas) continue;
+        var kk = o.k === 1 && solgun ? 0 : o.k, sonuk = !film && !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
         if ((sonuk ? 2 : kk) !== kat) continue;
         var r = o.r;
-        if (!o.toz && !halka) r *= sonuk ? .62 : .9 + .16 * Math.sin((o.n.u * 5 - o.n.v * 3) * (nokta.px ? .008 : 1) - faz) + (o.k === 1 ? isik * .35 : 0);
+        if (!o.toz && !film) r *= sonuk ? .62 : .9 + .16 * Math.sin((o.n.u * 5 - o.n.v * 3) * (nokta.px ? .008 : 1) - faz) + (o.k === 1 ? isik * .35 : 0);
         var hx2 = o.x - o.ox, hy2 = o.y - o.oy;
         if (!o.toz && hx2 * hx2 + hy2 * hy2 > 20) { iz.moveTo(o.x, o.y); iz.lineTo(o.x - hx2 * 1.7, o.y - hy2 * 1.7); izVar = true; }
         if (r < .85) yol.rect(o.x - r, o.y - r, r * 2, r * 2);
         else { yol.moveTo(o.x + r, o.y); yol.arc(o.x, o.y, r, 0, 6.3); }
       }
-      c.globalAlpha = kat === 2 ? .2 : kat === 3 ? (halka ? .46 : .26) : 1; c.fillStyle = RENK[kat]; c.fill(yol);
+      c.globalAlpha = kat === 2 ? .2 : kat === 3 ? (film ? .46 * (1 - oran01(film.m ? film.m.g || 0 : 0, .16, .5)) : .26) : 1; c.fillStyle = RENK[kat]; c.fill(yol);
     }
-    if (izVar) { c.globalAlpha = .28; c.strokeStyle = RENK[3]; c.lineWidth = Math.max(1, (halka ? 2.4 : nokta.aralik * (nokta.px ? 1 : merkez.b)) * .5); c.lineCap = 'round'; c.stroke(iz); }
-    if (halka) senCiz(ht);
+    if (izVar) { c.globalAlpha = .28; c.strokeStyle = RENK[3]; c.lineWidth = Math.max(1, (film ? 2.4 : nokta.aralik * (nokta.px ? 1 : merkez.b)) * .5); c.lineCap = 'round'; c.stroke(iz); }
+    if (mahya) {
+      mahyaOn(ht);
+      var gun = film.m.g;
+      if (gun > .42) {                                   // ışık bütün ekrana yayılır, sonra çözülür; altındaki Şûra görünür
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var doy = oran01(gun, .42, .84), cy = boy * (.86 - .3 * doy), R = Math.hypot(en, boy) * (.1 + 1.25 * doy * doy), h = c.createRadialGradient(en / 2, cy, 0, en / 2, cy, R);
+        h.addColorStop(0, 'rgba(255,248,232,1)'); h.addColorStop(.45, 'rgba(255,244,218,.96)'); h.addColorStop(.78, 'rgba(252,214,146,.5)'); h.addColorStop(1, 'rgba(240,174,75,0)');
+        c.globalAlpha = yumus(oran01(gun, .42, .62)); c.fillStyle = h; c.fillRect(0, 0, en, boy);
+        c.globalAlpha = yumus(oran01(gun, .72, .85)); c.fillStyle = '#FFF8E8'; c.fillRect(0, 0, en, boy);
+        c.globalCompositeOperation = 'destination-out'; c.globalAlpha = yumus(oran01(gun, .79, 1)); c.fillRect(0, 0, en, boy); c.globalCompositeOperation = 'source-over';
+      }
+      if (film.oranla) film.oranla(.94 + .06 * yumus(safak));
+    }
     c.globalAlpha = 1;
     if (az.matches && !hareket && !dalga && !sars) return;
     if (!hareket && document.activeElement && document.activeElement.matches('input')) { setTimeout(iste, 250); return; }
@@ -298,7 +351,7 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
     en = w; boy = Math.max(h, w === en && !zorla ? boy : h);
     dpr = Math.min(2, window.devicePixelRatio || 1);
     tuval.width = en * dpr; tuval.height = boy * dpr; tuval.style.width = en + 'px'; tuval.style.height = boy + 'px';
-    p.forEach(function (o) { if (o.toz) toz(o); });
+    if (film) film.m = null; else p.forEach(function (o) { if (o.toz) toz(o); });
     iste();
   }
   function konum(o) { var r = tuval.getBoundingClientRect(), n = o.touches ? o.touches[0] : o; dokunus = { x: n.clientX - r.left, y: n.clientY - r.top }; iste(); }
@@ -330,14 +383,11 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
       if (JSON.stringify(ad) === JSON.stringify(sekil) && nokta.length) return S;
       dagit(ad); son = performance.now() + 900; iste(); return S;
     },
-    // Ay-yıldız çözülür, ses dalgası olur, şeritler kıvrılıp halkayı kurar. saat: müziğin süresi (ms).
-    halka: function (saat) {
-      halkaKur(); oran = 1;
-      halka = { bas: performance.now() - DALGA, saat: saat };
-      iste(); return S;
-    },
-    // Tuval artık uygulamanın üstünde durur; karanlığı kendisi boyar, kapıyı kendisi deler.
-    kapi: function (oranla) { if (halka) { halka.kapi = true; halka.oranla = oranla; } return S; },
+    // Ay-yıldız çözülür, ses dalgası olur, dalganın ışıkları mahyaya dizilir.
+    // f: { saat(): müziğin süresi (ms), ad: yoldaşın adı, ust: terminal yazısının üstü, imlec(): ışığın çıkacağı yer }
+    film: function (f) { film = f; filmKur(); oran = 1; iste(); return S; },
+    // Tuval artık uygulamanın üstünde durur; şafakta kendini siler, altındaki kabuk yaklaşır.
+    safak: function (oranla) { if (film) film.oranla = oranla; return S; },
     // Dikey akan noktalar tam 700. milisaniyede kilitlenir (ses vuruşuyla aynı an).
     yagdir: function () {
       dagit(sekil);
@@ -359,20 +409,20 @@ var vurus = guc(BAS, t), tiz = guc(ORTA, t);
       });
       iste(); return S;
     },
-    // Sarı ışık yalnız yoldaş halkaya oturunca yanar
+    // Sarı ışık yalnız yoldaşın adı yanınca görünür
     solgun: function () { solgun = true; return S; },
     sars: function () { if (!az.matches) sars = performance.now(); iste(); },
     kay: function (y) { if (tuval) tuval.style.transform = y ? 'translateY(' + -y + 'px)' : ''; },
     // Noktalar ekrandan dışarı saçılır, arkadaki akış görünür.
     sac: function () {
-      savrul = true; halka = null;
+      savrul = true; film = null;
       p.forEach(function (o) {
         var x = o.x - merkez.x || 1, y = o.y - merkez.y || 1, m = Math.hypot(x, y), g = 260 + Math.random() * 900;
         o.bas = 0; o.vx = x / m * g; o.vy = y / m * g;
       });
       iste();
     },
-    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; halka = null; solgun = false; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
+    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; film = null; solgun = false; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
   };
   addEventListener('resize', function () { olc(false); });
   document.addEventListener('visibilitychange', iste);
