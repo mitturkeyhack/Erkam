@@ -451,7 +451,7 @@
       return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '">' + ikon(x[1]) + x[2] + '</button>';
     }
     E.$('#cekmece-kok').innerHTML = '<div class="perde" data-is="cekmece-kapat"></div><div class="cekmece">' +
-      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' + E.nakis(b.kunye || 'erkam') +
+      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' +
       '<span class="cm-lg">' + ikon('star-crescent') + 'ERKAM</span>' + E.avatar(b, 'cm-av') +
       '<b>' + esc(b.isim || '') + '</b><span class="cm-kn">@' + esc(b.kunye || '') + '</span></button>' +
       '<div class="cm-ic"><div class="cm-gb">MECLİS</div>' +
@@ -717,9 +717,7 @@
         return '<button data-is="ayar-renk" data-renk="' + r[0] + '" aria-pressed="' +
           (document.documentElement.dataset.renk === r[0]) + '"><i></i>' + r[1] + '</button>';
       }).join('') + '</div>' +
-      '<div class="sesler"><b>Açılış Sesi</b><div>'+['kandil','ney','muhur','kapali'].map(function (ad,i) {
-        return '<button data-is="ayar-acilis-ses" data-ses="'+ad+'" aria-pressed="'+((E.tercih('acilis-ses')||'kandil')===ad)+'">'+['Kandil','Ney','Mühür','Kapalı'][i]+'</button>';
-      }).join('')+'</div></div>'+
+      (E.acilisSesi ? '<button class="satir" data-is="ayar-acilis-ses"><span class="ikon-kutu">' + ikon('volume-high') + '</span><span class="orta"><b>Açılış Sesi</b><span>Uygulama açılırken çalar</span></span>' + anahtar(E.tercih('acilis-ses') !== 'kapali') + '</button>' : '') +
       '<button class="satir" data-is="bildirim-ayar-ac" ><span class="ikon-kutu">' + ikon('bell-ring') + '</span><span class="orta"><b>Bildirim Ayarları</b><span>' + (E.tercih('bildirim') !== '0' ? 'Hangi bildirimlerin telefonuna geleceğini seç' : 'Telefon bildirimleri kapalı') + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="bolum">MECLİS HUZURU</div><div class="grup">' +
       '<button class="satir duz" data-is="engeller-ac">' + ikon('account-cancel-outline') + '<span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
@@ -735,6 +733,11 @@
       '<div class="grup"><button class="satir duz kirmizi" data-is="hesap-sil">' + ikon('account-remove') + '<span class="orta"><b>Hesabımı Kalıcı Olarak Sil</b></span></button></div>' +
       (E.playSurumu && E.playSurumu() ? '' : '<div class="grup"><button class="satir duz" data-is="guncelleme-denetle">' + ikon('cellphone-arrow-down') + '<span class="orta"><b>Güncellemeleri Denetle</b><span>Şu an: ERKAM v' + esc(surum) + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>') +
       '<div class="surum">ERKAM v' + esc(surum) + '</div>';
+  };
+  E.is['ayar-acilis-ses'] = function (el) {
+    var acik = E.tercih('acilis-ses') === 'kapali';
+    E.tercih('acilis-ses', acik ? '1' : 'kapali');
+    E.$('.anahtar', el).classList.toggle('acik', acik);
   };
   E.is['ayar-renk'] = function (el) {
     var renk = el.dataset.renk;

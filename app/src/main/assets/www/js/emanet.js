@@ -18,186 +18,47 @@
     x.restore();
   };
 
-  // ---------- çizim yardımcıları ----------
-  function ip(ad, x, y, boy, renk, ek) {
-    return '<path transform="translate(' + x + ' ' + y + ') scale(' + (boy / 24) + ')" d="' + ((window.IKON || {})[ad] || '') + '" fill="' + renk + '"' + (ek || '') + '/>';
+  // ---------- tanıtım adımları: [şekil, başlık, içerik] ----------
+  function liste(l) {
+    return '<dl class="tn-l">' + l.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
-  function yildiz(cx, cy, r, renk, ek) {
-    var s = r / 11;
-    return '<path transform="translate(' + (cx - 12 * s) + ' ' + (cy - 12 * s) + ') scale(' + s + ')" d="' + YILDIZ + '" fill="' + renk + '"' + (ek || '') + '/>';
-  }
-  var DEF = '<defs>' +
-    '<linearGradient id="eg-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1530"/><stop offset="1" stop-color="#123a3a"/></linearGradient>' +
-    '<linearGradient id="eg-yes" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>' +
-    '<linearGradient id="eg-alt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>' +
-    '<radialGradient id="eg-isik" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fcd34d" stop-opacity=".9"/><stop offset="1" stop-color="#fcd34d" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="eg-hale" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>' +
-    '</defs>';
-  function yildizlar() {
-    var s = '', n = [[22, 18, 1.2], [58, 34, .8], [96, 14, 1], [140, 28, .7], [188, 12, 1.1], [262, 88, .8], [262, 56, 1], [30, 60, .7], [120, 50, .6], [178, 64, .6]];
-    n.forEach(function (p, i) { s += '<circle class="pirilti" style="animation-delay:' + (i * 0.37).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#fff"/>'; });
-    return s;
-  }
-  var CIZIM = {
-    // Safa tepesinin eteğinde, kapısından ışık sızan Erkam'ın evi
-    ev: function () {
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + yildizlar() +
-        '<defs><mask id="eg-hm"><rect width="280" height="180" fill="#fff"/><circle cx="230" cy="39.6" r="14" fill="#000"/></mask><filter id="eg-bl" filterUnits="userSpaceOnUse" x="170" y="-10" width="110" height="100"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
-        '<g filter="url(#eg-bl)" opacity=".6"><circle cx="224" cy="40" r="17" fill="#fbbf24" mask="url(#eg-hm)"/><path d="M232.40 33.20 L233.99 37.82 L238.87 37.90 L234.97 40.83 L236.40 45.50 L232.40 42.70 L228.40 45.50 L229.83 40.83 L225.93 37.90 L230.81 37.82Z" fill="#fbbf24"/></g>' +
-        '<circle cx="224" cy="40" r="17" fill="url(#eg-alt)" mask="url(#eg-hm)"/><path d="M232.40 33.20 L233.99 37.82 L238.87 37.90 L234.97 40.83 L236.40 45.50 L232.40 42.70 L228.40 45.50 L229.83 40.83 L225.93 37.90 L230.81 37.82Z" fill="url(#eg-alt)"/>' +
-        '<path d="M0 132 C50 104 92 112 140 120 S230 100 280 116 V180 H0Z" fill="#163f3b"/>' +
-        '<path d="M0 150 C60 132 120 142 170 140 S250 128 280 136 V180 H0Z" fill="#0f2f2c"/>' +
-        '<ellipse cx="140" cy="142" rx="70" ry="20" fill="url(#eg-isik)" opacity=".55"/>' +
-        '<rect x="92" y="88" width="96" height="54" rx="3" fill="#e7d3b1"/><rect x="92" y="88" width="96" height="54" rx="3" fill="#000" opacity=".08"/>' +
-        '<rect x="88" y="82" width="104" height="9" rx="2" fill="#cdb48c"/><rect x="104" y="72" width="40" height="12" rx="2" fill="#d9c29c"/>' +
-        '<path d="M128 142 V114 a12 12 0 0 1 24 0 V142Z" fill="#fbbf24"/><path d="M128 142 V114 a12 12 0 0 1 24 0 V142Z" fill="url(#eg-isik)"/>' +
-        '<rect x="102" y="100" width="14" height="12" rx="7" fill="#fcd34d" opacity=".9"/><rect x="164" y="100" width="14" height="12" rx="7" fill="#fcd34d" opacity=".9"/>' +
-        '<path d="M140 142 L118 180 H162Z" fill="#fcd34d" opacity=".18"/>' +
-        '<circle cx="64" cy="150" r="3" fill="#fde68a" opacity=".7"/><path d="M60 162 q4 -10 8 0" stroke="#fde68a" stroke-width="2" fill="none" opacity=".5"/>' +
-        '<circle cx="214" cy="148" r="3" fill="#fde68a" opacity=".7"/><path d="M210 160 q4 -10 8 0" stroke="#fde68a" stroke-width="2" fill="none" opacity=".5"/>' +
-        '</svg>';
-    },
-    // emanet kalkanı
-    kalkan: function () {
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + yildizlar() +
-        '<circle cx="140" cy="92" r="78" fill="url(#eg-hale)"/>' +
-        '<circle cx="140" cy="92" r="62" fill="none" stroke="#34d399" stroke-opacity=".25" stroke-dasharray="3 6"/>' +
-        '<circle cx="140" cy="92" r="48" fill="none" stroke="#fde68a" stroke-opacity=".25"/>' +
-        '<path d="M140 40 L180 56 V92 C180 118 162 136 140 146 C118 136 100 118 100 92 V56Z" fill="url(#eg-yes)"/>' +
-        '<path d="M140 40 L180 56 V92 C180 118 162 136 140 146Z" fill="#000" opacity=".12"/>' +
-        yildiz(140, 90, 20, '#0b1530', ' opacity=".35"') + ip('lock', 126, 76, 28, '#fff') +
-        '<g class="yuzer">' + '<circle cx="62" cy="64" r="17" fill="#0b1530" stroke="#34d399" stroke-opacity=".6"/>' + ip('cash-off', 52, 54, 20, '#34d399') + '</g>' +
-        '<g class="yuzer g2"><circle cx="218" cy="64" r="17" fill="#0b1530" stroke="#34d399" stroke-opacity=".6"/>' + ip('eye-off-outline', 208, 54, 20, '#34d399') + '</g>' +
-        '<g class="yuzer g3"><circle cx="70" cy="138" r="15" fill="#0b1530" stroke="#fde68a" stroke-opacity=".6"/>' + ip('hand-heart-outline', 61, 129, 18, '#fde68a') + '</g>' +
-        '<g class="yuzer"><circle cx="210" cy="138" r="15" fill="#0b1530" stroke="#fde68a" stroke-opacity=".6"/>' + ip('delete-outline', 201, 129, 18, '#fde68a') + '</g>' +
-        '</svg>';
-    },
-    // şeffaf defter: alınanlar ve alınmayanlar
-    defter: function () {
-      function satir(y, ad, ok) {
-        return '<rect x="96" y="' + y + '" width="104" height="16" rx="8" fill="' + (ok ? '#123a3a' : '#3b1420') + '"/>' +
-          ip(ad, 101, y + 2, 12, ok ? '#6ee7b7' : '#fca5a5') + '<rect x="118" y="' + (y + 6) + '" width="' + (ok ? 52 : 44) + '" height="4" rx="2" fill="' + (ok ? '#6ee7b7' : '#fca5a5') + '" opacity=".5"/>' +
-          ip(ok ? 'check' : 'close', 182, y + 2, 12, ok ? '#34d399' : '#f87171');
-      }
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + yildizlar() +
-        '<circle cx="148" cy="92" r="80" fill="url(#eg-hale)"/>' +
-        '<rect x="84" y="24" width="128" height="146" rx="14" fill="#0e1f38" stroke="#34d399" stroke-opacity=".5"/>' +
-        '<rect x="84" y="24" width="128" height="22" rx="14" fill="#10b981" opacity=".18"/>' + yildiz(100, 35, 6, '#34d399') +
-        '<rect x="112" y="32" width="56" height="5" rx="2.5" fill="#6ee7b7" opacity=".7"/>' +
-        satir(54, 'email-outline', 1) + satir(74, 'account-circle-outline', 1) + satir(94, 'message-text-outline', 1) +
-        '<line x1="96" y1="117" x2="200" y2="117" stroke="#64748b" stroke-dasharray="3 4"/>' +
-        satir(124, 'map-marker-off', 0) + satir(144, 'microphone-off', 0) +
-        '<g class="yuzer"><circle cx="234" cy="50" r="20" fill="url(#eg-alt)"/>' + ip('magnify', 222, 38, 24, '#0b1530') + '</g>' +
-        '</svg>';
-    },
-    // hakların: ortada yoldaş, etrafında dört hak
-    haklar: function () {
-      function uydu(x, y, ad, renk, s) { return '<g class="yuzer ' + s + '"><circle cx="' + x + '" cy="' + y + '" r="19" fill="#0b1530" stroke="' + renk + '" stroke-opacity=".7"/>' + ip(ad, x - 11, y - 11, 22, renk) + '</g>'; }
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + yildizlar() +
-        '<circle cx="140" cy="94" r="74" fill="url(#eg-hale)"/>' +
-        '<circle cx="140" cy="94" r="56" fill="none" stroke="#34d399" stroke-opacity=".3"/>' +
-        '<circle cx="140" cy="94" r="30" fill="url(#eg-yes)"/>' + ip('account', 124, 78, 32, '#fff') +
-        uydu(84, 60, 'download-outline', '#34d399', '') + uydu(196, 60, 'pencil-outline', '#34d399', 'g2') +
-        uydu(84, 130, 'delete-outline', '#fde68a', 'g3') + uydu(196, 130, 'gavel', '#fde68a', '') +
-        '</svg>';
-    },
-    // meclis nizamı: Selçuklu yıldızı içinde musafaha
-    nizam: function () {
-      var desen = '';
-      for (var i = 0; i < 7; i++) desen += yildiz(20 + i * 40, 160, 9, 'none', ' stroke="#34d399" stroke-opacity=".25" stroke-width="1.2"');
-      for (i = 0; i < 6; i++) desen += yildiz(40 + i * 40, 20, 7, 'none', ' stroke="#fde68a" stroke-opacity=".2" stroke-width="1.2"');
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + desen +
-        '<circle cx="140" cy="90" r="76" fill="url(#eg-hale)"/>' +
-        '<g class="don">' + yildiz(140, 90, 58, 'none', ' stroke="#fde68a" stroke-opacity=".55" stroke-width="1"') + '</g>' +
-        yildiz(140, 90, 46, 'url(#eg-yes)') + yildiz(140, 90, 46, '#000', ' opacity=".1" transform-origin="140 90"') +
-        ip('musafaha', 122, 72, 36, '#fff') + '</svg>';
-    },
-    // ahid: mühür
-    muhur: function () {
-      return '<svg viewBox="0 0 280 180">' + DEF + '<rect width="280" height="180" fill="url(#eg-gok)"/>' + yildizlar() +
-        '<circle cx="140" cy="96" r="80" fill="url(#eg-hale)"/>' +
-        '<rect x="74" y="48" width="132" height="104" rx="6" fill="#f3e7cf"/><rect x="74" y="48" width="132" height="10" rx="5" fill="#e2cfa8"/><rect x="74" y="142" width="132" height="10" rx="5" fill="#e2cfa8"/>' +
-        '<rect x="90" y="68" width="70" height="5" rx="2.5" fill="#a8916a"/><rect x="90" y="80" width="96" height="4" rx="2" fill="#c7b38c"/>' +
-        '<rect x="90" y="90" width="88" height="4" rx="2" fill="#c7b38c"/><rect x="90" y="100" width="60" height="4" rx="2" fill="#c7b38c"/>' +
-        '<g class="bas">' + yildiz(178, 124, 24, 'url(#eg-alt)') + '<path d="M168.5 124.4 174.5 130.4 186.5 118" stroke="#7c2d12" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' +
-        '</svg>';
-    }
-  };
-
-  E.CIZIM = CIZIM;
-
-  // ---------- tanıtım adımları ----------
-  function maddeler(l) {
-    return '<div class="emn-md">' + l.map(function (m) {
-      return '<div class="emn-m' + (m[3] ? ' ' + m[3] : '') + '"><span>' + ikon(m[0]) + '</span><div><b>' + esc(m[1]) + '</b><small>' + esc(m[2]) + '</small></div></div>';
-    }).join('') + '</div>';
-  }
-  var ADIM = [
-    { cizim: 'ev', ust: 'BİR EVİN HİKÂYESİ', baslik: "Dârü'l-Erkam'a hoş geldin",
-      govde: function () {
-        return '<p>Mekke\'de, Safa tepesinin eteğinde bir ev vardı. Erkam bin Ebi\'l-Erkam\'ın bu evi; ilk Müslümanların emniyet içinde toplandığı, ilim öğrendiği ve birbirine yoldaş olduğu yerdi.</p>' +
-          '<p><b>ERKAM</b>, o evin emniyetini dijital dünyaya taşıma gayretidir. Kapıdan girmeden önce, bu evin sana verdiği sözleri ve senden beklediklerini anlatalım.</p>' +
-          '<div class="emn-uc"><div>' + ikon('shield-check-outline') + '<b>Emniyet</b></div><div>' + ikon('book-open-variant') + '<b>İlim</b></div><div>' + ikon('musafaha') + '<b>Yoldaşlık</b></div></div>';
-      } },
-    { cizim: 'kalkan', ust: 'EMANET', baslik: 'Verin, sana ait bir emanettir',
-      govde: function () {
-        return '<p>Bir emanet nasıl korunursa, verilerini de öyle koruyoruz. Bu sözlerimiz yazılıdır ve sözleşmemizin parçasıdır.</p>' + maddeler([
-          ['cash-off', 'Satılmaz, kiralanmaz', 'Verilerin hiçbir şirkete, hiçbir bedelle verilmez.'],
-          ['eye-off-outline', 'Reklam yok, takip yok', 'Profil çıkarılmaz, reklam gösterilmez, izleme aracı kullanılmaz.'],
-          ['hand-heart-outline', 'Gerekenden fazlası istenmez', 'Yalnızca meclisin çalışması için zorunlu olan bilgiler alınır.'],
-          ['delete-outline', 'Son söz senin', 'İstediğin an indirir, düzeltir ya da tamamen silersin.']
-        ]);
-      } },
-    { cizim: 'defter', ust: 'ŞEFFAFLIK', baslik: 'Neyi, niçin alıyoruz?',
-      govde: function () {
-        return maddeler([
-          ['email-outline', 'E-posta adresin', 'Giriş, kod ile tasdik ve şifre yenileme için. Kimse göremez.'],
-          ['account-circle-outline', 'Profilin ve kelamların', 'Meclisle paylaşmayı kendin seçtiklerin.'],
-          ['message-text-outline', 'Mesajların', 'Yalnızca sen ve karşındaki yoldaş görür.'],
-          ['cake-variant-outline', 'Doğum tarihin', 'Yasal yaş sınırı için. Kimseye gösterilmez.'],
-          ['bell-ring-outline', 'Bildirim anahtarın', 'Sadece sana ulak gönderebilmek için.']
-        ]) + '<div class="emn-yok">' + ikon('cancel') + '<div><b>Asla almadıklarımız</b><small>Konum · Rehber · Mikrofon · Arama kayıtları · Reklam kimliği</small></div></div>';
-      } },
-    { cizim: 'haklar', ust: 'HAKLARIN', baslik: 'Söz senin, karar senin',
-      govde: function () {
-        return '<p>KVKK sana güçlü haklar tanır. ERKAM bunları uzun dilekçelere gerek bırakmadan, birkaç dokunuşla kullanabilmen için tasarlandı.</p>' +
-          '<div class="emn-izgara">' +
-            '<div>' + ikon('download-outline') + '<b>Verilerini indir</b><small>Hepsi tek dosyada</small></div>' +
-            '<div>' + ikon('pencil-outline') + '<b>Düzelt</b><small>Künye ve profil</small></div>' +
-            '<div>' + ikon('delete-outline') + '<b>Hesabını sil</b><small>Tek dokunuşla, kalıcı</small></div>' +
-            '<div>' + ikon('gavel') + '<b>KVKK başvurusu</b><small>30 gün içinde cevap</small></div>' +
-          '</div>' +
-          '<div class="emn-not">' + ikon('server-network') + '<span>Verilerin Almanya\'daki (AB) sunucularda, şifreli bağlantıyla saklanır.</span></div>';
-      } },
-    { cizim: 'nizam', ust: 'MECLİS NİZAMI', baslik: 'Bu evin bir edebi var',
-      govde: function () {
-        return maddeler([
-          ['account-heart-outline', 'Edep', 'Kişiye değil söze itiraz edilir; hakaret ve alay yoktur.'],
-          ['incognito-circle', 'Mahremiyet', 'Kimsenin fotoğrafı, sırrı, mesajı izinsiz paylaşılmaz.'],
-          ['check-circle-outline', 'Doğruluk', 'Yalan haber, iftira ve fitne yayılmaz.'],
-          ['shield-sword', 'Temiz içerik', 'Müstehcenlik, şiddet ve yasa dışı içerik barınmaz.']
-        ]) + '<div class="emn-uyar">' + ikon('feather') + '<span><b>Kelamının mesuliyeti sana aittir.</b> Kurala aykırı içerik kaldırılır; gerekirse hesap susturulur veya meclisten uzaklaştırılır.</span></div>';
-      } },
-    { cizim: 'muhur', ust: 'AHİD', baslik: 'Ahdini ver, meclise gir', son: true }
+  var ANLAT = [
+    { sekil: 'star-crescent', baslik: 'Burası bir meclis.',
+      govde: '<p>Adını, ilk Müslümanların emniyetle toplanıp ilim öğrendiği evden alıyor: Safa tepesinin eteğindeki Erkam\'ın evi.</p>' +
+        '<p>ERKAM, o evin emniyetini dijital dünyaya taşıma gayretidir.</p>' },
+    { sekil: 'lock', baslik: 'Verilerin satılmaz.',
+      govde: liste([
+        ['Reklam da takip de yok', 'Reklam gösterilmez, profilin çıkarılmaz, izleme aracı kullanılmaz.'],
+        ['Gerekenden fazlası istenmez', 'Yalnızca meclisin çalışması için zorunlu olan bilgiler alınır.'],
+        ['Son söz senin', 'Verilerini istediğin an indirir, düzeltir ya da tamamen silersin.']]) },
+    { sekil: 'eye', baslik: 'Neyi, niçin aldığımızı bil.',
+      govde: liste([
+        ['E-posta', 'Giriş, kod ile tasdik ve şifre yenileme için. Kimse göremez.'],
+        ['Doğum tarihi', 'Yasal yaş sınırı için. Kimseye gösterilmez.'],
+        ['Profil ve kelamlar', 'Meclisle paylaşmayı kendin seçtiklerin.'],
+        ['Mesajlar', 'Yalnızca sen ve karşındaki yoldaş görür.'],
+        ['Bildirim anahtarı', 'Sadece sana ulak gönderebilmek için.']]) +
+        '<p class="tn-yok"><b>Asla almadıklarımız:</b> konum, rehber, mikrofon, arama kayıtları, reklam kimliği.</p>' +
+        '<p class="tn-kucuk">Verilerin Almanya\'daki (AB) sunucularda, şifreli bağlantıyla saklanır. KVKK başvurularına 30 gün içinde cevap verilir.</p>' },
+    { sekil: 'scale-balance', baslik: 'Söze itiraz et, kişiye değil.',
+      govde: liste([
+        ['Edep', 'Hakaret ve alay yoktur.'],
+        ['Mahremiyet', 'Kimsenin fotoğrafı, sırrı, mesajı izinsiz paylaşılmaz.'],
+        ['Doğruluk', 'Yalan haber, iftira ve fitne yayılmaz.'],
+        ['Temiz içerik', 'Müstehcenlik, şiddet ve yasa dışı içerik barınmaz.']]) +
+        '<p class="tn-kucuk"><b>Kelamının mesuliyeti sana aittir.</b> Kurala aykırı içerik kaldırılır; gerekirse hesap susturulur veya meclisten uzaklaştırılır.</p>' }
   ];
+  var DOGUM = { sekil: { yazi: '15+' }, baslik: 'Doğum tarihin ne?', dogum: true,
+    govde: '<p>15 yaşından küçükler meclise katılamaz. Doğum tarihin kimseye gösterilmez.</p><div class="tkr-k" id="em-dogum"></div>' +
+      '<div id="em-uyari" role="alert" hidden>Geçersiz tarih; günü veya ayı kontrol et.</div>' };
+  var AHID = { sekil: 'muhur', baslik: 'Son adım, ahdin.', son: true };
 
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  function secenek(bas, l) { return '<option value="">' + bas + '</option>' + l.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join(''); }
-
-  function ahidHtml(guncelleme, dogumVar) {
-    var yil = new Date().getFullYear(), gun = [], ay = [], yl = [];
-    for (var i = 1; i <= 31; i++) gun.push([i, i]);
-    AY.forEach(function (a, i) { ay.push([i + 1, a]); });
-    for (i = yil - 15; i >= yil - 100; i--) yl.push([i, i]);
-    return (guncelleme ? '<div class="emn-guncel">' + ikon('update') + '<span>Emanet metinlerimiz güncellendi. Devam etmeden önce yeni hâllerini onaylaman gerekiyor.</span></div>' : '') +
-      (dogumVar ? '' :
-      '<label class="emn-et">Doğum tarihin</label><div class="emn-dogum">' +
-        '<select id="em-g">' + secenek('Gün', gun) + '</select><select id="em-a">' + secenek('Ay', ay) + '</select><select id="em-y">' + secenek('Yıl', yl) + '</select></div>' +
-      '<div id="em-uyari" role="alert" hidden style="margin:8px 2px 0;color:var(--hata);font-size:13px;font-weight:700">Geçersiz tarih; günü veya ayı kontrol et.</div>' +
-      '<small class="emn-ipucu">' + ikon('lock-outline') + '15 yaşından küçükler meclise katılamaz. Doğum tarihin kimseye gösterilmez.</small>') +
-      '<button class="emn-onay" data-o="sartlar"><i>' + ikon('check') + '</i><span><a data-metin="sartlar">Kullanım Şartları</a>\'nı ve <a data-metin="nizam">Topluluk Nizamı</a>\'nı okudum; kabul ediyorum.</span></button>' +
-      '<button class="emn-onay" data-o="aydinlatma"><i>' + ikon('check') + '</i><span><a data-metin="aydinlatma">KVKK Aydınlatma Metni</a>\'ni ve <a data-metin="gizlilik">Gizlilik Politikası</a>\'nı okudum.</span></button>' +
-      '<div class="emn-sorumlu">Veri sorumlusu: ' + esc(H.sorumlu) + ' · ' + esc(H.eposta) + '</div>';
+  function ahidHtml(guncelleme) {
+    return (guncelleme ? '<p>Emanet metinlerimiz güncellendi. Devam etmeden önce yeni hâllerini onaylaman gerekiyor.</p>' : '') +
+      '<button class="tn-onay" data-o="sartlar" aria-pressed="false"><i>' + ikon('check') + '</i><span><a data-metin="sartlar">Kullanım Şartları</a>\'nı ve <a data-metin="nizam">Topluluk Nizamı</a>\'nı okudum; kabul ediyorum.</span></button>' +
+      '<button class="tn-onay" data-o="aydinlatma" aria-pressed="false"><i>' + ikon('check') + '</i><span><a data-metin="aydinlatma">KVKK Aydınlatma Metni</a>\'ni ve <a data-metin="gizlilik">Gizlilik Politikası</a>\'nı okudum.</span></button>' +
+      '<p class="tn-kucuk">Veri sorumlusu: ' + esc(H.sorumlu) + ', ' + esc(H.eposta) + '</p>';
   }
 
   // Tanıtım + onay. tamam(): meclise giriş devam eder.
@@ -206,47 +67,63 @@
     if (E.$('.emn')) return;
     var izle=ayar && ayar.izle, kilit=false, kapandi=false, muhurZ=null;
     var b = E.ben || {}, guncelleme = !izle && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
-    var sira = guncelleme ? ADIM.length - 1 : 0, onay = { sartlar: false, aydinlatma: false };
+    var A = guncelleme ? [] : ANLAT.slice();
+    if (!izle) { if (!dogumVar) A.push(DOGUM); A.push(AHID); }
+    var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null;
     var kok = document.createElement('div');
-    kok.className = 'emn';
-    kok.innerHTML = '<div class="emn-ust"><div class="emn-nokta">' + ADIM.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
-      E.dunya()+'<div class="emn-sahne"></div>' +
-      '<div class="emn-alt"><button class="emn-geri">' + ikon('arrow-left') + '</button><button class="emn-ileri"></button></div>';
+    kok.className = 'emn tn';
+    kok.innerHTML = '<div class="tn-ust"><button class="tn-geri" aria-label="Geri">' + ikon('arrow-left') + '</button><div class="tn-cizgi">' + A.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
+      '<div class="tn-sahne"></div><div class="tn-alt"><button class="tn-ileri"></button></div>';
     document.getElementById('uyg').appendChild(kok);
     document.body.classList.add('emn-acik');
-    var sahne = E.$('.emn-sahne', kok), ileri = E.$('.emn-ileri', kok), geri = E.$('.emn-geri', kok);
-
-    function ciz(yon) {
-      var a = ADIM[sira];
-      var dunya=E.$('.ev',kok);
-      E.$$('.oda',dunya).forEach((x,i)=>x.classList.toggle('burada',i===sira));
-      E.$('.gezgin',dunya).style.transform='translate('+['201px,201px','200px,156px','200px,111px','200px,143px','200px,150px','200px,210px'][sira]+')';
-      onay={sartlar:false,aydinlatma:false};
-      [].forEach.call(E.$('.emn-nokta', kok).children, function (n, i) { n.className = i < sira ? 'gecti' : i === sira ? 'on' : ''; });
-      sahne.innerHTML = '<div class="emn-kart ' + (yon || '') + '">' +
-        '<div class="emn-yazi"><div class="emn-eb">' + yildizMini() + a.ust + '</div><h2>' + esc(a.baslik) + '</h2>' +
-        (a.son ? (izle?'':ahidHtml(guncelleme, dogumVar)) : a.govde()) + '</div></div>';
-      E.$$('.emn-yazi h2,.emn-yazi p,.emn-m,.emn-izgara div,.emn-onay',sahne).forEach(E.belir);
-      sahne.scrollTop = 0;
-      if(izle){ geri.style.visibility='visible'; ileri.textContent=a.son?'Bitti':'Devam'; return; }
-      geri.style.visibility = sira === 0 || guncelleme ? 'hidden' : '';
-      if (a.son) {
-        ileri.innerHTML = 'Ahdimi Veriyorum';
-        ileri.classList.add('son');
-        geri.style.visibility = 'visible';
-        geri.innerHTML = guncelleme ? 'Çıkış' : ikon('arrow-left');
-        denetle();
-        [].forEach.call(sahne.querySelectorAll('select'), function (s) { s.onchange = denetle; });
-      } else {
-        ileri.innerHTML = (sira === 0 ? 'Kapıdan Gir' : 'Devam') + ikon('arrow-right');
-        ileri.classList.remove('son'); ileri.disabled = false;
-        geri.innerHTML = ikon('arrow-left');
-      }
+    var sahne = E.$('.tn-sahne', kok), ileri = E.$('.tn-ileri', kok), geri = E.$('.tn-geri', kok);
+    // Noktaların yeri: başlığın üstündeki boşluğun ortası
+    function yerles() {
+      var h = kok.clientHeight, ust = h * (h < 700 ? .27 : .34);
+      kok.style.setProperty('--ust', ust + 'px');
+      E.sahne.yer(kok.clientWidth / 2, ust * .56, Math.min(200, ust * .66));
     }
-    function yildizMini() { return '<svg viewBox="0 0 24 24"><path d="' + YILDIZ + '" fill="currentColor"/></svg>'; }
+    E.sahneIste(function () {
+      if (kapandi) return;
+      E.sahne.tasi(kok).oran(1); yerles(); E.sahne.bicim(sekil());
+    });
+    function sekil() {
+      var a = A[sira];
+      if (!a.dogum || !tarih) return a.sekil;
+      return tarih[2] ? { yazi: String(tarih[2]) } : a.sekil;
+    }
+    function ciz(yon) {
+      var a = A[sira];
+      onay = { sartlar: false, aydinlatma: false };
+      [].forEach.call(E.$('.tn-cizgi', kok).children, function (n, i) { n.className = i <= sira ? 'dolu' : ''; });
+      sahne.innerHTML = '<div class="tn-kart"><h2>' + esc(a.baslik) + '</h2>' + (a.son ? ahidHtml(guncelleme) : a.govde) + '</div>';
+      sahne.scrollTop = 0;
+      if (sahne.firstChild.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && yon)
+        sahne.firstChild.animate([{ opacity: 0, transform: 'translateX(' + (yon === 'geri' ? -44 : 44) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      if (E.sahne.burada(kok)) E.sahne.bicim(sekil());
+      geri.style.visibility = sira === 0 && !izle && !guncelleme ? 'hidden' : '';
+      ileri.classList.toggle('son', !!a.son);
+      ileri.textContent = a.son ? 'Ahdimi veriyorum' : izle && sira === A.length - 1 ? 'Bitti' : 'Devam';
+      if (a.dogum) dogumKur();
+      denetle();
+    }
+    function dogumKur() {
+      var yil = new Date().getFullYear(), g = [], y = [], i, k = E.$('#em-dogum', sahne), eski = tarih;
+      for (i = 1; i <= 31; i++) g.push([i, i]);
+      for (i = yil - 15; i >= yil - 100; i--) y.push([i, i]);
+      tkr = [E.tekerlek(k, 'Gün', g, degisti), E.tekerlek(k, 'Ay', AY.map(function (a, i) { return [i + 1, a]; }), degisti), E.tekerlek(k, 'Yıl', y, degisti)];
+      if (eski) tkr.forEach(function (t, i) { if (eski[i]) t.sec(eski[i]); });
+    }
+    function degisti() {
+      if (!tkr || tkr.length < 3) return;
+      tarih = tkr.map(function (t) { return t.deger(); });
+      denetle();
+      clearTimeout(tz); tz = setTimeout(function () { if (!kapandi && A[sira].dogum && E.sahne.burada(kok)) E.sahne.bicim(sekil()); }, 140);
+    }
     function dogum() {
       if (dogumVar) return null;
-      var g = +E.$('#em-g', kok).value, a = +E.$('#em-a', kok).value, y = +E.$('#em-y', kok).value;
+      if (!tarih) return undefined;
+      var g = tarih[0], a = tarih[1], y = tarih[2];
       if (g && a && new Date(y || 2000, a - 1, g).getMonth() !== a - 1) return false;
       if (!g || !a || !y) return undefined;
       return y + '-' + (a < 10 ? '0' : '') + a + '-' + (g < 10 ? '0' : '') + g;
@@ -258,33 +135,33 @@
       return (by - y < 15) || (by - y === 15 && (ba < a || (ba === a && bg < g)));
     }
     function denetle() {
-      var d = dogum(), u = E.$('#em-uyari', kok);
+      var a = A[sira], d = dogum(), u = E.$('#em-uyari', kok);
       if (u) u.hidden = d !== false;
-      ileri.disabled = !(onay.sartlar && onay.aydinlatma && d !== undefined && d !== false);
+      ileri.disabled = a.dogum ? !d : a.son ? !(onay.sartlar && onay.aydinlatma) : false;
     }
     sahne.addEventListener('click', function (o) {
       if(kilit || izle) return;
       var m = o.target.closest('[data-metin]');
       if (m) { o.preventDefault(); o.stopPropagation(); metinAc(m.getAttribute('data-metin'), true); return; }
       var k = o.target.closest('[data-o]');
-      if (k) { var ad = k.getAttribute('data-o'); onay[ad] = !onay[ad]; k.classList.toggle('on', onay[ad]); try { if (window.Android && Android.titret) Android.titret(12); } catch (e) { /* yok */ } denetle(); }
+      if (k) { var ad = k.getAttribute('data-o'); onay[ad] = !onay[ad]; k.classList.toggle('on', onay[ad]); k.setAttribute('aria-pressed', onay[ad]); E.dokun('hafif'); denetle(); }
     });
     var bas;
-    kok.addEventListener('touchstart',o=>{bas=o.touches.length===1 && !o.target.closest('select,button')?o.touches[0]:null;},{passive:true});
+    kok.addEventListener('touchstart',o=>{bas=o.touches.length===1 && !o.target.closest('.tkr,button')?o.touches[0]:null;},{passive:true});
     kok.addEventListener('touchcancel',()=>{bas=null;});
     kok.addEventListener('touchend',o=>{
       if (!bas || kilit) return;
       var t=o.changedTouches[0],dx=t.clientX-bas.clientX,dy=t.clientY-bas.clientY;
       bas=null;
       if(Math.abs(dx)<Math.max(65,Math.abs(dy)*1.6)) return;
-      if(dx<0 && !ADIM[sira].son) ileri.click();
-      if(dx>0 && sira && !guncelleme) geri.click();
+      if(dx<0 && !A[sira].son && !(izle && sira===A.length-1)) ileri.click();
+      if(dx>0 && sira) geri.click();
     },{passive:true});
     kok._geri=()=>geri.click();
     geri.onclick = function () {
       if(kilit) return;
       if(izle && !sira){ kapat(); tamam(); return; }
-      if (ADIM[sira].son && (guncelleme || sira === 0)) {
+      if (guncelleme && !sira) {
         E.sor('Ahid vermeden çık', 'Onay vermeden meclise giremezsin. Oturumun kapatılacak; istediğin zaman geri dönebilirsin.', 'Çıkış Yap', true).then(function (e) {
           if (!kapandi && e) { kapat(); E.cikisYap(); }
         });
@@ -304,43 +181,47 @@
         if(kapandi || !kok.isConnected) return;
         var m = String(h && h.message || '');
         if (m.indexOf('yas_kucuk') !== -1) { kucukEkrani(); return; }
-        kilit=geri.disabled=sahne.inert=false; ileri.innerHTML = 'Ahdimi Veriyorum'; denetle();
+        kilit=geri.disabled=sahne.inert=false; ileri.textContent = 'Ahdimi veriyorum'; denetle(); E.sahne.sars();
         E.tost(m.indexOf('dogum_gecersiz') !== -1 ? 'Geçerli bir doğum tarihi seç.' : E.hataMetni(h), 'kotu');
       });
     }
     ileri.onclick = function () {
       if(kilit) return;
-      if (!ADIM[sira].son) { sira++; ciz('ileri'); return; }
-      if(izle){ kapat(); tamam(); return; }
-      var d = dogum();
-      if (!onay.sartlar || !onay.aydinlatma || d===undefined) return;
-      if (d === false) { E.tost('Geçerli bir doğum tarihi seç.', 'kotu'); return; }
-      if (yasKucukMu(d)) {
-        var p = d.split('-'), tarih = (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0];
+      var a = A[sira], d = dogum();
+      if (izle && sira === A.length - 1) { kapat(); tamam(); return; }
+      if (a.dogum && !d) return;
+      if (a.dogum && yasKucukMu(d)) {
+        var p = d.split('-'), yazi = (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0];
         kilit = true;
-        E.sor('Doğum tarihin doğru mu?', 'Seçtiğin tarih ' + tarih + '. 15 yaşını doldurmamış kişilerin hesabı kalıcı olarak silinir. Tarihi yanlış seçtiysen iptal edip düzeltebilirsin.', 'Evet, doğru', true).then(function (evet) {
+        E.sor('Doğum tarihin doğru mu?', 'Seçtiğin tarih ' + yazi + '. 15 yaşını doldurmamış kişilerin hesabı kalıcı olarak silinir. Tarihi yanlış seçtiysen iptal edip düzeltebilirsin.', 'Evet, doğru', true).then(function (evet) {
           if (kapandi || !kok.isConnected) return;
-          if (!evet) { kilit = false; return; }
-          gonder(d);
+          kilit = false;
+          if (evet) { sira++; ciz('ileri'); }
         });
         return;
       }
+      if (!a.son) { sira++; ciz('ileri'); return; }
+      if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
+    // Ahit verilince noktalar yoldaşın adını yazar, sonra saçılıp meclisi açar.
     function muhurle(genc) {
+      var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '';
       E.dokun('basari'); kok.classList.add('bitti');
-      sahne.innerHTML = '<div class="emn-tamam"><div class="emn-muhur">' + E.rozet() + '</div><h2>Meclise hoş geldin, yoldaş</h2>' +
-        '<p>' + (genc ? 'Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.' : 'Ahdin mühürlendi. Kapı artık sana açık.') + '</p></div>';
-      E.$('.emn-alt', kok).style.display = 'none';
+      sahne.innerHTML = '<div class="tn-hazir" role="status"><h2>' + (genc ? 'Hesabın hazır.' : 'Hazırsın' + (ad.length > 9 ? ', ' + esc(ad) : '') + '.') + '</h2>' +
+        (genc ? '<p>Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.</p>' : '') + '</div>';
+      var w = kok.clientWidth, h = kok.clientHeight;
+      E.sahne.yer(w / 2, h * .42, Math.min(200, w * .5));
+      E.sahne.bicim(ad && ad.length <= 9 ? { yazi: ad.toLocaleUpperCase('tr') } : 'star-crescent').vur();
       clearTimeout(muhurZ);
       muhurZ = setTimeout(function () {
         muhurZ = null;
-        if (!kapandi && kok.isConnected && E.oturum && E.ben && E.ben.id === b.id) { kapat(); tamam(); }
-      }, genc ? 2800 : 1600);
+        if (!kapandi && kok.isConnected && E.oturum && E.ben && E.ben.id === b.id) { E.sahneSac(); kapat(); tamam(); }
+      }, genc ? 3600 : 2100);
     }
     function kucukEkrani() {
       kok.classList.add('bitti');
-      sahne.innerHTML='<div class="emn-tamam kucuk"><h2>Biraz daha büyümelisin</h2><p></p></div>';
+      sahne.innerHTML='<div class="tn-hazir"><h2>Biraz daha büyümelisin</h2><p></p></div>';
       var bilgi=E.$('p',sahne);
       function sil(){
         ileri.disabled=true; ileri.textContent='…';
@@ -358,17 +239,18 @@
           ileri.disabled=false; ileri.textContent='Tekrar dene'; ileri.onclick=sil;
         });
       }
-      geri.hidden=true; sil();
+      kok.classList.add('kucuk'); geri.hidden=true; E.sahne.bicim('star-crescent'); sil();
     }
     function kapat() {
       kapandi = true;
-      clearTimeout(muhurZ); muhurZ = null;
+      clearTimeout(muhurZ); muhurZ = null; clearTimeout(tz); removeEventListener('resize', yerles);
+      if (E.sahne.burada(kok)) E.sahne.birak();
       document.body.classList.remove('emn-acik');
       if (kok.parentNode) kok.parentNode.removeChild(kok);
       if (E._emanetKapat === kapat) E._emanetKapat = null;
     }
     E._emanetKapat = kapat;
-    ciz();
+    ciz(); addEventListener('resize', yerles);
   };
   E.emanetGerekli = function () { return E.ben && (E.ben.emanet_surum || 0) < H.surum; };
 
@@ -417,7 +299,7 @@
     E.sayfaAc({
       ad: 'emanet',
       html: E.sayfaBasligi('<div class="ad">Emanet ve Hukuk</div>') + '<div class="ic emh">' +
-        '<div class="emh-kahraman">' + CIZIM.kalkan() + '<div class="emh-yazi"><b>Verilerin sana emanettir</b><span>Satılmaz · reklama verilmez · istediğinde silinir</span>' +
+        '<div class="emh-kahraman">' + '<div class="emh-yazi"><b>Verilerin sana emanettir</b><span>Satılmaz · reklama verilmez · istediğinde silinir</span>' +
           (tarih ? '<em>' + E.rozet() + 'Ahdin ' + esc(tarih) + ' tarihinde mühürlendi · Sürüm ' + (b.emanet_surum || 0) + '</em>' : '') + '</div></div>' +
         satir('book-open-variant','Tanıtımı yeniden izle','',['tanitim-izle'])+
         '<div class="bolum">METİNLER</div><div class="grup">' +
