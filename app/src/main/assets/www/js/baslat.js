@@ -462,6 +462,7 @@
       return;
     }
     E.baglan();
+    E.acilisIsigi();
     E.sb.auth.onAuthStateChange(function (olay, oturum) {
       // dinleyici içinde doğrudan sunucu çağrısı yapma: bir sonraki tura bırak
       setTimeout(function () {

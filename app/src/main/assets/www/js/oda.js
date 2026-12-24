@@ -141,6 +141,7 @@
             '<span>' + esc(o.ad) + '<small>' + (veri.uyeler || []).length + ' yoldaş</small></span>';
         }
         function ciz(dibe) {
+          var gelen = E.yeniBalon(ic, mesajlar);
           if (!mesajlar.length) { ic.innerHTML = '<div class="bos-not">' + ikon('account-group-outline') + 'Meclise ilk selamı sen ver.</div>'; return; }
           var h = '', sonGun = '', sonKisi = null;
           mesajlar.forEach(function (m) {
@@ -159,6 +160,7 @@
           var dipte = ic.scrollHeight - ic.scrollTop - ic.clientHeight < 80;
           ic.innerHTML = '<div class="balonlar">' + h + '</div>';
           if (dibe || dipte) ic.scrollTop = ic.scrollHeight;
+          gelen();
         }
         function yukle(ilk) {
           return E.rpc('oda_getir', { p_oda: id, p_once: null, p_limit: 80 }).then(function (d) {

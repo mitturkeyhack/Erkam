@@ -224,11 +224,12 @@
     sar.innerHTML = '<div class="perde" data-is="katman-kapat"></div><div class="' + (sinif || 'yaprak') + '">' + html + '</div>';
     kok.appendChild(sar);
     E.katmanlar.push(sar);
+    E.katmanHareket(sar, false);
     return sar.lastChild;
   };
   E.katmanKapat = function () {
     var s = E.katmanlar.pop();
-    if (s && s.parentNode) s.parentNode.removeChild(s);
+    if (s && s.parentNode) E.katmanHareket(s, true);
     if (s && s._kapaninca) s._kapaninca();
   };
   E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(); };
@@ -254,9 +255,11 @@
   E.sayfaAc = function (tanim) {
     var el = document.createElement('div');
     el.className = 'sayfa';
+    el.dataset.sayfa = tanim.ad || '';
     el.innerHTML = tanim.html;
     E.$('#sayfalar').appendChild(el);
     tanim.el = el;
+    E.sayfaHareket(el, false);
     E.yigin.push(tanim);
     if (tanim.kur) tanim.kur(el);
     return el;
@@ -264,7 +267,7 @@
   E.sayfaKapat = function () {
     var t = E.yigin.pop();
     if (!t) return;
-    if (t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el);
+    if (t.el && t.el.parentNode) E.sayfaHareket(t.el, true);
     if (t.kapaninca) t.kapaninca();
     var ust = E.yigin[E.yigin.length - 1];
     if (ust && ust.donunce) ust.donunce();
@@ -273,6 +276,7 @@
   E.tumSayfalariKapat = function () {
     while (E.yigin.length) {
       var t = E.yigin.pop();
+      if (t.el && t.el._olcu) t.el._olcu.disconnect();
       if (t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el);
       if (t.kapaninca) t.kapaninca();
     }

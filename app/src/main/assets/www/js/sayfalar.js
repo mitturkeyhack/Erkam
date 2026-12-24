@@ -14,7 +14,7 @@
       kur: function (el) {
         var ic = E.$('.ic', el), alan = E.$('.yaz textarea', el), dgm = E.$('.yaz button', el), kime = E.$('.kime', el);
         function ciz() {
-          ic.innerHTML = '<div style="height:20px"></div>' + E.kelamKart(veri.kelam, { acik: true }) +
+          ic.innerHTML = E.kelamKart(veri.kelam, { acik: true }) +
             (veri.cevaplar.length ? '<div class="ara-bolum">CEVAPLAR</div>' + veri.cevaplar.map(function (c) { return E.kelamKart(c, { cevap: true, zamanUstte: true }); }).join('')
               : '<div class="bos-not" style="padding:30px">Henüz verilmiş bir cevap yok. İlk cevabı sen nakşet.</div>');
         }
@@ -22,6 +22,7 @@
           return E.rpc('kelam_detay', { p_id: id }).then(function (d) {
             if (!d || !d.kelam) { ic.innerHTML = '<div class="bos-not">' + ikon('alert-circle-outline') + 'Aradığın kelam mecliste bulunamadı.</div>'; E.$('.yaz-kap', el).hidden = true; return; }
             veri = d; tanim.veri = d; ciz();
+            E.ilkListe(ic, 'kelam-' + id);
             var y = d.kelam.yazar || {};
             kime.hidden = false;
             kime.innerHTML = ikon('handshake-outline') + (E.ben && y.id === E.ben.id ? 'Kendi kelamına cevap' : '<b>@' + esc(y.kunye || '') + '</b> kelamına cevap');
@@ -164,6 +165,7 @@
       kur: function (el) {
         var ic = E.$('.ic', el), alan = E.$('.yaz textarea', el), dgm = E.$('.yaz button', el);
         function ciz(dibe) {
+          var gelen = E.yeniBalon(ic, mesajlar);
           if (!mesajlar.length) { ic.innerHTML = '<div class="bos-not">' + ikon('message-text-outline') + 'Selam ile başla yoldaş.</div>'; return; }
           var h = '', sonGun = '';
           mesajlar.forEach(function (m) {
@@ -174,6 +176,7 @@
           var dipte = ic.scrollHeight - ic.scrollTop - ic.clientHeight < 80;
           ic.innerHTML = '<div class="balonlar">' + h + '</div>';
           if (dibe || dipte) ic.scrollTop = ic.scrollHeight;
+          gelen();
         }
         function yukle(ilk) {
           return E.rpc('sohbet_getir', { p_kisi: kisi.id }).then(function (d) {
@@ -261,7 +264,8 @@
         function ilerlet(y) {
           y = Math.max(yuzde, Math.min(100, Math.round(y)));
           if (y === yuzde && sonGonderilen >= 0) return;
-          yuzde = y; cubuk.style.width = y + '%';
+          if (y === 100 && yuzde < 100) { el.classList.add('okundu'); E.dokun('basari'); }
+          yuzde = y; cubuk.style.transform = 'scaleX(' + y / 100 + ')';
           if (E.misafir) return;
           if (y - sonGonderilen >= 10 || y === 100) {
             sonGonderilen = y;
@@ -272,7 +276,11 @@
         }
         E.rpc(E.misafir ? 'misafir_ders' : 'ders_getir', { p_id: id }).then(function (d) {
           if (!d) { ic.innerHTML = '<div class="bos-not">Ders bulunamadı.</div>'; return; }
-          yuzde = d.yuzde || 0; cubuk.style.width = yuzde + '%';
+          if (el.inert || !el.isConnected) return;
+          yuzde = d.yuzde || 0;
+          if (yuzde >= 100) el.classList.add('okundu', 'eski-ders');
+          cubuk.style.width = '100%';
+          cubuk.style.transform = 'scaleX(' + yuzde / 100 + ')';
           var h = '<div class="baslik" style="padding-bottom:6px"><span class="ikon-kutu">' + ikon(d.ikon) + '</span><div><h2 style="font-size:24px">' + esc(d.baslik) + '</h2><p>' + d.sure_dk + ' dk okuma</p></div></div><div class="okuma">';
           if (!String(d.icerik || '').trim()) {
             ic.innerHTML = h + '<div class="bos-not">' + ikon('book-open-variant') + 'Bu dersin içeriği yakında eklenecek yoldaş.</div></div>';
@@ -287,11 +295,26 @@
           });
           h += '<div class="son">' + ikon('check-decagram') + ' Dersin sonuna geldin yoldaş. İlmini infak etmeyi unutma.</div></div>';
           ic.innerHTML = h;
+          E.ilkListe(ic, 'ders-' + id);
+          var toplam, kare;
           function olc() {
-            var toplam = ic.scrollHeight - ic.clientHeight;
+            if (el.inert || !el.isConnected) return;
+            toplam = ic.scrollHeight - ic.clientHeight;
+            oku();
+          }
+          function oku() {
+            kare = null;
             ilerlet(toplam <= 8 ? 100 : (ic.scrollTop / toplam) * 100);
           }
-          ic.onscroll = olc;
+          ic.addEventListener('scroll', function () {
+            if (!kare) kare = requestAnimationFrame(oku);
+          }, { passive: true });
+          olc();
+          if (window.ResizeObserver) {
+            var iz = new ResizeObserver(olc);
+            iz.observe(ic); iz.observe(E.$('.okuma', ic));
+            el._olcu = iz;
+          }
           setTimeout(olc, 400);
         }).catch(function (h) { ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
       },
@@ -322,6 +345,7 @@
                   '<span class="rv-o"><small>' + (i < 3 ? 'Mecliste revaçta' : 'Meclis gündeminde') + (m.yoldas > 1 ? ' · ' + m.yoldas + ' yoldaş' : '') + '</small>' +
                   '<b>#' + esc(m.muhur) + '</b><small>' + m.sayi + ' kelam</small></span>' + ikon('chevron-right') + '</button>';
               }).join('');
+            E.ilkListe(ic, 'revacta');
           }).catch(function () { if (s === sayac) ic.innerHTML = '<div class="bos-not">' + ikon('magnify') + 'Kelam, yoldaş veya mühür ara.</div>'; });
         }
         function ara() {
@@ -347,6 +371,7 @@
               h += '<div class="ara-bolum">KELAMLAR</div>' + d.kelamlar.map(function (k) { return E.kelamKart(k, { muhurlu: true }); }).join('');
             }
             ic.innerHTML = h || '<div class="bos-not">' + ikon('magnify') + 'Aradığın kelam mecliste bulunamadı.</div>';
+            E.ilkListe(ic, 'ara');
           }).catch(function (h) { if (s === sayac) ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
         }
         g.oninput = function () { clearTimeout(bekle); bekle = setTimeout(ara, 320); };
@@ -459,6 +484,7 @@
         liste = (d || []).map(function (b) { b._okundu = b.okundu; return b; });
         yeniSayi = liste.filter(function (b) { return !b.okundu; }).length;
         ciz();
+        E.ilkListe(kap, "bildirimler");
         if (yeniSayi) E.rpc('bildirimleri_okundu').then(function () { E.ben.okunmamis_bildirim = 0; E.rozetCiz(); }).catch(function () { /* önemsiz */ });
       }).catch(function (h) { kap.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
     }
@@ -886,7 +912,7 @@
           halkaEl.style.setProperty('--p', '100%');
           halkaEl.classList.add('bas');
           E.$('h3', ek).textContent = 'Kelamın nakşedildi';
-          try { if (window.Android && Android.titret) Android.titret(25); } catch (e) { /* köprü yok */ }
+          E.dokun('basari');
           setTimeout(function () {
             E.katmanKapat();
             E.tumSayfalariKapat();
