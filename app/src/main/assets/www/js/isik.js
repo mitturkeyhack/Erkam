@@ -6,7 +6,7 @@
   var ADET = 1250, KAFES = 38;
   var tuval, c, ev, en = 0, boy = 0, dpr = 1, kare = 0, once = 0, p = [];
   var merkez = { x: 0, y: 0, b: 190 }, sekil = 'star-crescent', nokta = [], bellek = {};
-  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, film = null, solgun = false;
+  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, film = null, solgun = false, yavas = 16;
 
   // ---------- şekiller ----------
   var YILDIZ = 'M19.78 19.78 4.22 19.78 4.22 4.22 19.78 4.22ZM12 23 1 12 12 1 23 12Z';
@@ -150,6 +150,10 @@
   function mahyaKur() {
     var S = Math.min(en / 360, boy / 560, 1.7), m = film.m = { S: S, x: en / 2, y: boy * .42 - 232 * S, sut: [], par: [] }, hedef = [], i;
     m.k = Math.min(boy - 104 * S, Math.max((film.ust || boy * .62) + 78, boy * .74));       // büyük kubbenin tepesi
+    var alt = (boy - m.y) / S + 60;
+    m.ust = m.k - 28 * S; m.camiB = boy - m.ust + 60 * S; m.minB = (alt - 38) * S;
+    m.cami = katman(en, m.camiB, function () { c.translate(m.x, 28 * S); c.scale(S, S); camiCiz(); });
+    m.minare = katman(34 * S, m.minB, function () { c.scale(S, S); c.translate(17, -38); minareCiz(alt); });
     if (!ISI) { ISI = [isima('#DDF5EB'), isima('#F0AE4B')]; var d = window.IKON['star-crescent'].match(/^(M[^M]+Z)\s*(M[^M]+)$/); AYY = [new Path2D(d[1]), new Path2D(d[2])]; }
     ['HOŞ GELDİN', mahyaAdi(film.ad)].forEach(function (yazi, n) {
       var l = lambalar(yazi), b = n ? Math.max(3.3, Math.min(6.2, 238 / l.en)) : 4.25, s = {};
@@ -183,10 +187,31 @@
     c.beginPath(); c.arc(x, y, r, -.72, 3.86); c.arc(x, y - r * .34, r * .80, 3.52, -.38, true); c.closePath(); boya('#F0AE4B');
   }
   function pencere(x, y, w, h, a) { c.globalAlpha = a; c.beginPath(); c.moveTo(x - w / 2, y + h); c.lineTo(x - w / 2, y + w / 2); c.arc(x, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w / 2, y + h); c.closePath(); c.fillStyle = '#F0AE4B'; c.fill(); }
+  var SEREFE = [[-10, 233], [-3.4, 233], [3.4, 233], [10, 233], [-7.5, 153], [0, 153], [7.5, 153]];       // şerefe kandilleri
+  function katman(w, h, f) {                // f'nin çizdiğini ayrı tuvale alır; yaklaşınca bulanmasın diye biraz büyük
+    var t = document.createElement('canvas'), eski = c, k = dpr * 1.2; t.width = Math.ceil(w * k); t.height = Math.ceil(h * k);
+    c = t.getContext('2d'); c.scale(t.width / w, t.height / h); f(); c = eski; return t;
+  }
+  function camiCiz() {                      // orta: 0, büyük kubbenin tepesi: 0
+    var i, a;
+    c.beginPath(); c.moveTo(-600, 400); c.lineTo(-600, 40); c.bezierCurveTo(-330, 66, -260, 6, -150, 34); c.bezierCurveTo(-60, 58, 40, 60, 130, 30); c.bezierCurveTo(230, -2, 330, 58, 600, 34); c.lineTo(600, 400); c.closePath(); boya('#05201A');
+    for (i = 0; i < 26; i++) { a = ((i * 137) % 400) - 200; if (Math.abs(a) > 92) { c.globalAlpha = .3 + (i % 4) * .1; c.fillStyle = '#F0AE4B'; c.fillRect(a, 58 + (i * 53) % 34, 1.3, 1.3); } }
+    [-1, 1].forEach(function (y) { c.beginPath(); c.arc(y * 76, 86, 29, Math.PI, 0); c.lineTo(y * 76 + 29, 104); c.lineTo(y * 76 - 29, 104); c.closePath(); boya('#07261E'); cizgi('#1A6B54', .9, .9); c.beginPath(); c.moveTo(y * 76, 57); c.lineTo(y * 76, 49); cizgi('#F0AE4B', 1, .8); });
+    c.beginPath(); c.ellipse(0, 84, 72, 84, 0, Math.PI, 0); c.closePath(); a = c.createLinearGradient(-60, 0, 60, 84); a.addColorStop(0, '#0D3D30'); a.addColorStop(1, '#05201A'); boya(a); cizgi('#23836A', 1, 1);
+    [-.62, -.25, .25, .62].forEach(function (k) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(k * 82, 22, k * 72, 84); cizgi('#23836A', .6, .3); });
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -13); cizgi('#F0AE4B', 1.3, 1); hilal(0, -18, 4.6);
+    yol([[-600, 400], [-600, 108], [-112, 108], [-112, 100], [-84, 100], [-84, 84], [84, 84], [84, 100], [112, 100], [112, 108], [600, 108], [600, 400]]); c.closePath(); boya('#061D17'); cizgi('#1A6B54', .9, 1);
+  }
+  function minareCiz(alt) {                 // orta: 0; y: 360 birimlik çizimin yüksekliği
+    yol([[-9, alt], [-8, 250], [-15, 243], [-15, 235], [-7, 235], [-6.5, 168], [-12, 162], [-12, 155], [-5.5, 155], [-5.5, 112], [-7.5, 110], [0, 62], [7.5, 110], [5.5, 112], [5.5, 155], [12, 155], [12, 162], [6.5, 168], [7, 235], [15, 235], [15, 243], [8, 250], [9, alt]]); c.closePath();
+    var a = c.createLinearGradient(-9, 0, 9, 0); a.addColorStop(0, '#0F4636'); a.addColorStop(.55, '#08281F'); a.addColorStop(1, '#051A14'); boya(a); cizgi('#23836A', .9, 1);
+    [-2.6, 2.6].forEach(function (x) { c.beginPath(); c.moveTo(x, alt); c.lineTo(x, 252); c.moveTo(x, 233); c.lineTo(x * .9, 170); c.moveTo(x * .8, 153); c.lineTo(x * .8, 114); cizgi('#23836A', .55, .35); });
+    c.beginPath(); c.moveTo(0, 62); c.lineTo(0, 51); cizgi('#F0AE4B', 1.3, 1); hilal(0, 45.5, 4.6);
+  }
   // Gökyüzü, tepeler, cami, minareler, ipler. Şafakta görüntü ada doğru yaklaşır; dönen değer şafağın ilerlemesi.
   function mahyaArka(t) {
     var m = film.m, S = m.S, q = yumusak(oran01(t, MAHYA, MAHYA + 1050)), g = m.g = oran01(t, SAFAK, VARIS - 40), e = g * g * g, yanan = t - YANIS, i, a;
-    var z = (1 + .05 * yumus(oran01(t, MAHYA, SAFAK))) * (1 + 2.2 * e), my = m.y + 262 * S, alt = (boy - m.y) / S + 60;
+    var z = (1 + .05 * yumus(oran01(t, MAHYA, SAFAK))) * (1 + 2.2 * e), my = m.y + 262 * S;
     a = c.createLinearGradient(0, 0, 0, boy); a.addColorStop(0, '#020C09'); a.addColorStop(.5, '#031410'); a.addColorStop(1, '#0B3529');
     c.globalAlpha = oran01(t, MAHYA, MAHYA + 420); c.fillStyle = a; c.fillRect(0, 0, en, boy);
     c.translate(m.x, my); c.scale(z, z); c.translate(-m.x, -my);
@@ -195,29 +220,18 @@
       a = c.createRadialGradient(gx, gy, 0, gx, gy, gr); a.addColorStop(0, 'rgba(255,240,208,1)'); a.addColorStop(.16, 'rgba(250,206,128,.96)'); a.addColorStop(.36, 'rgba(236,160,72,.72)'); a.addColorStop(.62, 'rgba(74,122,84,.42)'); a.addColorStop(1, 'rgba(12,60,46,0)');
       c.globalAlpha = ga; c.fillStyle = a; c.fillRect(m.x - en, my - boy, en * 2, boy * 2);
     }
-    // uzak tepeler
+    // cami ve minareler hazır katmandan basılır; pencere ve şerefe ışıkları üstüne eklenir
+    c.globalAlpha = 1; c.drawImage(m.cami, 0, m.ust + (1 - q) * 90 * S, en, m.camiB);
     c.save(); c.translate(m.x, m.k + (1 - q) * 90 * S); c.scale(S, S);
-    c.beginPath(); c.moveTo(-600, 400); c.lineTo(-600, 40); c.bezierCurveTo(-330, 66, -260, 6, -150, 34); c.bezierCurveTo(-60, 58, 40, 60, 130, 30); c.bezierCurveTo(230, -2, 330, 58, 600, 34); c.lineTo(600, 400); c.closePath(); boya('#05201A');
-    for (i = 0; i < 26; i++) { a = ((i * 137) % 400) - 200; if (Math.abs(a) > 92) { c.globalAlpha = (.25 + .35 * Math.abs(Math.sin(t / 900 + i))) * q; c.fillStyle = '#F0AE4B'; c.fillRect(a, 58 + (i * 53) % 34, 1.3, 1.3); } }
-    // yan kubbeler, büyük kubbe, gövde
-    [-1, 1].forEach(function (y) { c.beginPath(); c.arc(y * 76, 86, 29, Math.PI, 0); c.lineTo(y * 76 + 29, 104); c.lineTo(y * 76 - 29, 104); c.closePath(); boya('#07261E'); cizgi('#1A6B54', .9, .9); c.beginPath(); c.moveTo(y * 76, 57); c.lineTo(y * 76, 49); cizgi('#F0AE4B', 1, .8); });
-    c.beginPath(); c.ellipse(0, 84, 72, 84, 0, Math.PI, 0); c.closePath(); a = c.createLinearGradient(-60, 0, 60, 84); a.addColorStop(0, '#0D3D30'); a.addColorStop(1, '#05201A'); boya(a); cizgi('#23836A', 1, 1);
-    [-.62, -.25, .25, .62].forEach(function (k) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(k * 82, 22, k * 72, 84); cizgi('#23836A', .6, .3); });
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -13); cizgi('#F0AE4B', 1.3, 1); hilal(0, -18, 4.6);
-    yol([[-600, 400], [-600, 108], [-112, 108], [-112, 100], [-84, 100], [-84, 84], [84, 84], [84, 100], [112, 100], [112, 108], [600, 108], [600, 400]]); c.closePath(); boya('#061D17'); cizgi('#1A6B54', .9, 1);
     for (i = -5; i <= 5; i++) { a = yanan - Math.abs(i) * 60 - 120; pencere(i * 14, 89, 5, 8, a > 0 ? .85 + .15 * Math.exp(-a / 200) : .13 * q); }
-    for (i = -12; i <= 12; i++) { a = yanan - Math.abs(i) * 60 - 260; pencere(i * 24, 121, 9, 17, a > 0 ? .62 : .07 * q); }
+    for (i = -12; i <= 12; i++) if (Math.abs(i * 24 * S) < en / 2 + 8 && m.k + 121 * S < boy) { a = yanan - Math.abs(i) * 60 - 260; pencere(i * 24, 121, 9, 17, a > 0 ? .62 : .07 * q); }
     c.restore();
-    // minareler
+    var is = yanan > 0 ? 1 : .32, pat = yanan > 0 ? 5 * Math.exp(-yanan / 260) : 0;
     [-1, 1].forEach(function (y) {
-      c.save(); c.translate(m.x + y * 140 * S, m.y + (1 - q) * 300 * S); c.scale(S, S);
-      yol([[-9, alt], [-8, 250], [-15, 243], [-15, 235], [-7, 235], [-6.5, 168], [-12, 162], [-12, 155], [-5.5, 155], [-5.5, 112], [-7.5, 110], [0, 62], [7.5, 110], [5.5, 112], [5.5, 155], [12, 155], [12, 162], [6.5, 168], [7, 235], [15, 235], [15, 243], [8, 250], [9, alt]]); c.closePath();
-      a = c.createLinearGradient(-9, 0, 9, 0); a.addColorStop(0, '#0F4636'); a.addColorStop(.55, '#08281F'); a.addColorStop(1, '#051A14'); boya(a); cizgi('#23836A', .9, 1);
-      [-2.6, 2.6].forEach(function (x) { c.beginPath(); c.moveTo(x, alt); c.lineTo(x, 252); c.moveTo(x, 233); c.lineTo(x * .9, 170); c.moveTo(x * .8, 153); c.lineTo(x * .8, 114); cizgi('#23836A', .55, .35); });
-      c.beginPath(); c.moveTo(0, 62); c.lineTo(0, 51); cizgi('#F0AE4B', 1.3, 1); hilal(0, 45.5, 4.6);
-      var is = yanan > 0 ? 1 : .32;
-      [[-10, 233], [-3.4, 233], [3.4, 233], [10, 233], [-7.5, 153], [0, 153], [7.5, 153]].forEach(function (n) { parla(1, n[0], n[1], 5.5 + 5 * (yanan > 0 ? Math.exp(-yanan / 260) : 0), .8 * is); c.globalAlpha = .35 + .65 * is; c.beginPath(); c.arc(n[0], n[1], 1.15, 0, 6.3); c.fillStyle = '#FFE2AE'; c.fill(); });
-      c.restore();
+      var mx = m.x + y * 140 * S, my2 = m.y + (1 - q) * 300 * S;
+      c.globalAlpha = 1; c.drawImage(m.minare, mx - 17 * S, my2 + 38 * S, 34 * S, m.minB);
+      SEREFE.forEach(function (n) { parla(1, mx + n[0] * S, my2 + n[1] * S, (5.5 + pat) * S, .8 * is); });
+      c.globalAlpha = .35 + .65 * is; c.fillStyle = '#FFE2AE'; c.beginPath(); SEREFE.forEach(function (n) { c.moveTo(mx + (n[0] + 1.15) * S, my2 + n[1] * S); c.arc(mx + n[0] * S, my2 + n[1] * S, 1.15 * S, 0, 6.3); }); c.fill();
     });
     // ipler ve lamba telleri
     a = yumus(oran01(t, MAHYA + 260, MAHYA + 860)); c.save(); c.translate(m.x, m.y); c.scale(S, S); c.translate(-180, 0);
@@ -231,7 +245,7 @@
     x = m.x; y = m.y + 92 * S; q = yumus(oran01(t, MAHYA + 650, MAHYA + 1400));
     parla(0, x - 4 * S, y, 64 * S, .17 * q); if (yanan > 0) parla(1, x + 9 * S, y, (20 + 30 * Math.exp(-yanan / 300)) * S, .55);
     c.save(); c.translate(x, y); q = (54 + (yanan > 0 ? 5 * vur : 0)) * S / 24; c.scale(q, q); c.translate(-12, -12); c.globalAlpha = .95 * yumus(oran01(t, MAHYA + 650, MAHYA + 1400)); c.fillStyle = RENK[0]; c.fill(AYY[0]); c.fillStyle = yanan > 0 ? RENK[1] : RENK[0]; c.fill(AYY[1]); c.restore();
-    if (yanan > 0) parla(1, m.x, m.y + 272 * S, 210 * S, (.13 + .10 * vur) * Math.min(1, yanan / 400));
+    if (yanan > 0) parla(1, m.x, m.y + 272 * S, 160 * S, (.15 + .11 * vur) * Math.min(1, yanan / 400));
     m.par.forEach(function (o) {
       var h = o.m; if (!h.geldi) return;
       var ge = t - h.an, f = ge > 0 ? Math.exp(-ge / 200) : 0, r;
@@ -261,6 +275,8 @@
     if (!tuval || !tuval.isConnected || document.hidden) { once = 0; return; }
     var dt = Math.min(.033, once ? (t - once) / 1000 : .016), hareket = 0, i, o;
     if (once && !dalga && !sars && !savrul && !dokunus && son < t && t - once < 30) { iste(); return; }
+    // telefon filme yetişemiyorsa tuval bir kez inceltilir: akıcılık keskinlikten önce gelir
+    if (film && once && t - once < 200) { yavas += (t - once - yavas) * .08; if (yavas > 27 && dpr > 1.3) { dpr = 1.25; yavas = 16; tuval.width = en * dpr; tuval.height = boy * dpr; } }
     once = t;
     var ht = film ? film.saat() : 0, mahya = film && ht >= MAHYA, safak = 0;
     if (mahya && !film.m) mahyaKur();
@@ -385,7 +401,7 @@
     },
     // Ay-yıldız çözülür, ses dalgası olur, dalganın ışıkları mahyaya dizilir.
     // f: { saat(): müziğin süresi (ms), ad: yoldaşın adı, ust: terminal yazısının üstü, imlec(): ışığın çıkacağı yer }
-    film: function (f) { film = f; filmKur(); oran = 1; iste(); return S; },
+    film: function (f) { film = f; yavas = 16; filmKur(); oran = 1; iste(); return S; },
     // Tuval artık uygulamanın üstünde durur; şafakta kendini siler, altındaki kabuk yaklaşır.
     safak: function (oranla) { if (film) film.oranla = oranla; return S; },
     // Dikey akan noktalar tam 700. milisaniyede kilitlenir (ses vuruşuyla aynı an).
