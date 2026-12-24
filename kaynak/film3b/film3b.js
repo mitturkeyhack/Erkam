@@ -73,8 +73,11 @@ export async function kur(tuval, sec = {}) {
     const h = new WebGLRenderTarget(w, w, { format: RGBAFormat, type: UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, wrapS: RepeatWrapping, wrapT: RepeatWrapping, anisotropy: Math.min(8, R.capabilities.getMaxAnisotropy()), colorSpace: NoColorSpace });
     const m = govde(GURULTU + 'uniform int kip;' + frag, { kip: { value: kip } }); ciz(m, h); m.dispose(); return h.texture;
   };
-  const D = {}; for (const [k, f, n] of [['metal', 'metal', 0], ['ahsap', 'ahsap', 0], ['ahsapN', 'ahsap', 1], ['tas', 'tas', 0], ['tasN', 'tas', 1]]) { const t0 = performance.now(); D[k] = doku(DOKU[f], n, k === 'metal' ? 1024 : kalite.doku);
-    if (k === 'metal') { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (!sec.zorla && performance.now() - t0 > 340) { R.dispose(); R.forceContextLoss(); throw new Error('ekran kartı yavaş'); } }   // yavaş cihaz en başta anlaşılır
+  if (!sec.zorla) {                                       // yavaş ekran kartı en başta, küçük bir parçayla anlaşılır
+    const son = new Uint8Array(4), olc = () => { const t0 = performance.now(), d = doku(DOKU.metal, 0, 256); R.setRenderTarget(null); gl.finish(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, son); d.dispose(); return performance.now() - t0; };
+    olc(); await nefes(); const ms = Math.min(olc(), olc()); if (ms > 45) { R.dispose(); R.forceContextLoss(); throw new Error('ekran kartı yavaş: ' + ms); } await nefes();
+  }
+  const D = {}; for (const [k, f, n] of [['metal', 'metal', 0], ['ahsap', 'ahsap', 0], ['ahsapN', 'ahsap', 1], ['tas', 'tas', 0], ['tasN', 'tas', 1]]) { D[k] = doku(DOKU[f], n, k === 'metal' ? 1024 : kalite.doku);
     await nefes(); }
   const G = await coz(); await nefes();
 
