@@ -187,17 +187,17 @@
     if (m[0].tur === 'video') {
       var v = m[0];
       var oran = v.g && v.y ? Math.max(0.56, Math.min(1.25, v.y / v.g)) : 0.56;
-      return '<div class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="padding-top:' + (oran * 100).toFixed(1) + '%">' +
+      return '<erkam-video class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="padding-top:' + (oran * 100).toFixed(1) + '%">' +
         '<video muted loop playsinline preload="none" data-src="' + esc(E.gorselUrl(v.yol)) + '"' +
         (v.kapak ? ' poster="' + esc(E.gorselUrl(v.kapak)) + '"' : '') + '></video>' +
         '<span class="km-isaret"></span>' +
         '<span class="km-kalan">' + E.sureYaz(v.sure) + '</span>' +
         '<button class="km-ses" data-is="video-ses" aria-label="Ses">' + ikon(E.vSes ? 'volume-high' : 'volume-off') + '</button>' +
         '<button class="km-tam" data-is="video-tam" aria-label="Tam ekran">' + ikon('fullscreen') + '</button>' +
-        '<span class="km-cizgi"><i></i></span></div>';
+        '<span class="km-cizgi"><i></i></span></erkam-video>';
     }
     return '<div class="km km' + Math.min(m.length, 4) + '">' + m.map(function (x, i) {
-      return '<div class="km-k" data-is="medya-ac" data-km="' + k.id + '" data-i="' + i + '"><img src="' + esc(E.gorselUrl(x.kucuk || x.yol)) + '" alt="" loading="lazy"></div>';
+      return '<div class="km-k" style="--oran:' + (x.g && x.y ? +x.g / +x.y : 4/3) + '" data-is="medya-ac" data-km="' + k.id + '" data-i="' + i + '"><img decoding="async" src="' + esc(E.gorselUrl(x.kucuk || x.yol)) + '" alt="" loading="lazy"></div>';
     }).join('') + '</div>';
   };
 
@@ -251,15 +251,26 @@
     v.addEventListener('pause', function () { kap.classList.remove('oynuyor'); });
     if (io) io.observe(v);
   }
-  new MutationObserver(function () {
-    var l = document.querySelectorAll('.km-v video');
-    for (var i = 0; i < l.length; i++) bagla(l[i]);
-  }).observe(document.documentElement, { childList: true, subtree: true });
+  if (window.customElements && !customElements.get('erkam-video')) {
+    customElements.define('erkam-video',class extends HTMLElement {
+      connectedCallback() {
+        var v=this.querySelector('video');
+        if (v) { bagla(v); if (io) io.observe(v); }
+      }
+      disconnectedCallback() {
+        var v=this.querySelector('video');
+        if (v) { if (io) io.unobserve(v); gorunur.delete(v); v.pause(); if (aktif===v) aktif=null; }
+      }
+    });
+  }
+  document.addEventListener('load',function (o) {
+    if (o.target instanceof HTMLImageElement) o.target.classList.add('hazir');
+  },true);
   // sayfa/katman açılınca ya da kaydırınca yeniden seç (üstü örtülen video durur)
   var bekle = 0;
   function sonra() { clearTimeout(bekle); bekle = setTimeout(sec, 120); }
   document.addEventListener('scroll', sonra, true);
-  setInterval(function () { if (gorunur.size) sec(); }, 800);
+
   document.addEventListener('visibilitychange', function () { if (document.hidden && aktif) aktif.pause(); else sonra(); });
 
   function sesSimge(v) {
@@ -369,26 +380,14 @@
     var i = +el.getAttribute('data-i') || 0, x = m[i];
     var ic = x.tur === 'video'
       ? '<video src="' + esc(E.gorselUrl(x.yol)) + '"' + (x.kapak ? ' poster="' + esc(E.gorselUrl(x.kapak)) + '"' : '') + ' controls autoplay playsinline></video>'
-      : '<img src="' + esc(E.gorselUrl(x.yol)) + '" alt="">';
+      : '<img decoding="async" src="' + esc(E.gorselUrl(x.yol)) + '" alt="">';
     var p = E.katmanAc('<button class="izle-x" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button>' + ic +
       (m.length > 1 ? '<div class="izle-sayi">' + (i + 1) + ' / ' + m.length + '</div>' : ''), 'izle');
-    if (m.length > 1 && x.tur !== 'video') {
-      var bas = null;
-      function git(yon) {
-        i = (i + yon + m.length) % m.length;
-        E.$('img', p).src = E.gorselUrl(m[i].yol);
-        E.$('.izle-sayi', p).textContent = (i + 1) + ' / ' + m.length;
-      }
-      p.addEventListener('touchstart', function (o) { bas = o.touches[0].clientX; }, { passive: true });
-      p.addEventListener('touchend', function (o) {
-        if (bas == null) return;
-        var d = o.changedTouches[0].clientX - bas; bas = null;
-        if (Math.abs(d) > 40) git(d < 0 ? 1 : -1);
-      });
-      p.addEventListener('click', function (o) {
-        if (o.target.closest('.izle-x')) return;
-        git(o.clientX > p.clientWidth / 2 ? 1 : -1);
-      });
-    }
+    if (x.tur !== 'video') E.fotograf(p,el,function (yon) {
+      if (m.length<2) return;
+      i=(i+yon+m.length)%m.length;
+      E.$('img',p).src=E.gorselUrl(m[i].yol);
+      E.$('.izle-sayi',p).textContent=(i+1)+' / '+m.length;
+    });
   };
 })();
