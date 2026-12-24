@@ -22,6 +22,11 @@ create index if not exists bildirimler_oda_idx on public.bildirimler (oda) where
 alter table public.bildirimler drop constraint if exists bildirimler_tur_check;
 alter table public.bildirimler add constraint bildirimler_tur_check check (tur = any (array['hosgeldin','tasdik','cevap','etiket','yoldas','istek','kabul','duyuru','uyari','nakil','iktibas','oda_davet']));
 
+-- Canlıda vardı, depodaki göçlerde yoktu: aynı bildirimin iki kez gitmemesi için tutulan kısa kayıt
+create table if not exists public.ulak_gidenler (tur text not null, id bigint not null, zaman timestamptz not null default now(), primary key (tur, id));
+alter table public.ulak_gidenler enable row level security;
+revoke all on public.ulak_gidenler from anon, authenticated;
+
 -- Tek kişiyi odaya kat: 'uye' (doğrudan girdi), 'davet' (soruldu) ya da null (eklenemez)
 create or replace function public.oda_kat(p_oda uuid, p_kisi uuid, p_ben uuid)
 returns text language plpgsql security definer set search_path = '' as $$

@@ -463,7 +463,9 @@
           b.appendChild(document.createElement('small')); b._m = m; satir.set(m.id, b); mesajlar.push(m); durum(m); return b;
         }
         function duzenle() {
-          mesajlar.sort(function (a, b) { return Date.parse(a.olusturma) - Date.parse(b.olusturma) || (a.no || a.id) - (b.no || b.id); });
+          // Yolda olan mesaj hep sondadır: telefonun saati geriyse ya da öndeki yeni onaylandıysa araya girmesin
+          function an(m) { return m.bekle && typeof m.id !== 'number' ? 9e15 : Date.parse(m.olusturma); }
+          mesajlar.sort(function (a, b) { return an(a) - an(b) || (a.no || a.id) - (b.no || b.id); });
           var l = [], gun = '', on = null;
           mesajlar.forEach(function (m, i) {
             var b = satir.get(m.id), g = E.gunAdi(m.olusturma), s2 = mesajlar[i + 1], yakin = function (x, y) { return x && y && x.benden === y.benden && Math.abs(Date.parse(y.olusturma) - Date.parse(x.olusturma)) < 180000 && E.gunAdi(x.olusturma) === E.gunAdi(y.olusturma); };
