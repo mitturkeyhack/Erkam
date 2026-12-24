@@ -336,7 +336,7 @@
       muhurZ = setTimeout(function () {
         muhurZ = null;
         if (!kapandi && kok.isConnected && E.oturum && E.ben && E.ben.id === b.id) { kapat(); tamam(); }
-      }, 900);
+      }, genc ? 2800 : 1600);
     }
     function kucukEkrani() {
       kok.classList.add('bitti');
