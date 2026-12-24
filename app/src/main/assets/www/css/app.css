@@ -320,7 +320,7 @@ html[data-tema="acik"] .anahtar.acik { background: var(--vurgu); border-color: v
 /* ---------- Adap / Gayemiz ---------- */
 .anayasa { text-align: center; padding: 16px 30px 34px; }
 .anayasa svg { width: 46px; height: 46px; color: var(--vurgu); margin: 0 auto; }
-.anayasa h3 { margin: 18px 0 12px; color: var(--vurgu); font-size: 27px; font-weight: 900; letter-spacing: 2.5px; }
+.anayasa h3 { margin: 18px 0 12px; color: var(--vurgu); font-size: 27px; font-weight: 800; letter-spacing: -0.4px; }
 .anayasa p { margin: 0; color: var(--soluk); font-size: 16px; line-height: 1.55; }
 .madde { display: flex; gap: 16px; }
 .madde .ic b { display: block; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
@@ -330,7 +330,7 @@ html[data-tema="acik"] .anahtar.acik { background: var(--vurgu); border-color: v
 .gaye { padding: 26px 26px 28px; }
 .gaye svg { width: 40px; height: 40px; color: var(--vurgu); }
 .gaye h3 { margin: 18px 0 14px; color: var(--vurgu); font-size: 22px; font-weight: 800; }
-.gaye p { margin: 0; color: var(--yazi2); font-size: 16px; line-height: 1.7; text-align: justify; }
+.gaye p { margin: 0; color: var(--yazi2); font-size: 16px; line-height: 1.6; }
 
 /* ---------- Tam ekran sayfalar ---------- */
 .sayfa { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--zemin); z-index: 10;

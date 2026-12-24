@@ -141,3 +141,7 @@ html[data-tema] .giris .hata { color:var(--hata) }
 @keyframes bakis { to { background:rgba(240,174,75,.34) } }
 .giris .kod-kutu.oldu span { background:#0F5A45; border-color:#2BC493; color:#fff }
 @media (prefers-reduced-motion:reduce) { .giris .kod-kutu span { animation:none!important } }
+/* Düğme yazısı yeşilin üstünde koyu; pasifken soluk değil, sakin */
+html body .giris .dugme:not(.cizgili,.misafir-dugme) { color:#04231B }
+html body .giris .dugme:not(.cizgili,.misafir-dugme):disabled { opacity:1; background:#154C3E; color:#A9C9BE }
+@media (max-height:620px) { .g-form.karsila { justify-content:flex-start; padding-top:calc(27vh + min(75px,20vw) + 14px) } .k-ad { position:static; margin-bottom:14px } .k-alt { margin-top:auto } }

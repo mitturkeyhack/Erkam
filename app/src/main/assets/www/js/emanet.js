@@ -369,12 +369,12 @@
         '<div class="emh-kahraman">' + '<div class="emh-yazi"><b>Verilerin sana emanettir</b><span>Satılmaz · reklama verilmez · istediğinde silinir</span>' +
           (tarih ? '<em>' + E.rozet() + 'Ahdin ' + esc(tarih) + ' tarihinde mühürlendi · Sürüm ' + (b.emanet_surum || 0) + '</em>' : '') + '</div></div>' +
         satir('book-open-variant','Tanıtımı yeniden izle','',['tanitim-izle'])+
-        '<div class="bolum">METİNLER</div><div class="grup">' +
+        '<div class="bolum">Metinler</div><div class="grup">' +
           satir('script-text-outline', 'KVKK Aydınlatma Metni', 'Veri sorumlusu, amaçlar, hukuki sebepler', ['hukuk-metin', 'aydinlatma']) +
           satir('lock-outline', 'Gizlilik Politikası', 'Kim neyi görür, nasıl korunur', ['hukuk-metin', 'gizlilik']) +
           satir('scale-balance', 'Kullanım Şartları', 'Meclisin hukuku', ['hukuk-metin', 'sartlar']) +
           satir('musafaha', 'Topluluk Nizamı', 'Edep ve kurallar', ['hukuk-metin', 'nizam']) + '</div>' +
-        '<div class="bolum">HAKLARIN</div><div class="grup">' +
+        '<div class="bolum">Hakların</div><div class="grup">' +
           satir('download-outline', 'Verilerimi İndir', 'Tüm verilerin tek dosyada', ['verilerim-indir']) +
           satir('gavel', 'KVKK Başvurusu', 'Bilgi, düzeltme, silme, itiraz', ['kvkk-basvuru']) +
           satir('file-document-edit-outline', 'Başvurularım', 'Durum ve cevaplar', ['kvkk-basvurularim']) +

@@ -42,7 +42,8 @@
     var g = E.$('#giris');
     if (g.hidden || !E.sahne.burada(g)) return;
     var w = g.clientWidth, h = E.sahne.boy(), k = girisModu === 'karsilama';
-    if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
+    if (k && h < 620) E.sahne.yer(w / 2, h * .27, Math.min(150, w * .4));     // kısa ekranda düğmelere yer kalsın
+    else if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
     else E.sahne.yer(w / 2, 66, 66);
     E.sahne.oran(girisModu === 'kod' ? kodPay() : girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
   }

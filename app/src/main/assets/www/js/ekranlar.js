@@ -687,7 +687,7 @@
       ['handshake', '4. Yoldaşlık Hukuku', 'Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.']
     ];
     g.innerHTML = '<div class="baslik cizgili">' + ikon('scale-balance') + '<h2>Adap ve Usul</h2></div>' +
-      '<div class="anayasa">' + ikon('star-crescent') + '<h3>ERKAM ANAYASASI</h3><p>Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p></div>' +
+      '<div class="anayasa">' + ikon('star-crescent') + '<h3>Erkam anayasası</h3><p>Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p></div>' +
       m.map(function (x) {
         return '<div class="kart madde"><span class="ikon-kutu">' + ikon(x[0]) + '</span><div class="ic"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></div></div>';
       }).join('') +
@@ -714,10 +714,10 @@
     var surum = '0.1';
     try { if (window.Android && Android.surum) surum = Android.surum(); } catch (e) { /* köprü yok */ }
     g.innerHTML = '<div class="baslik">' + ikon('cog') + '<h2>Nizam</h2></div>' +
-      '<div class="bolum">GÜVENLİK VE GİZLİLİK</div><div class="grup">' +
+      '<div class="bolum">Güvenlik ve gizlilik</div><div class="grup">' +
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
       '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button></div>' +
-      '<div class="bolum">SİSTEM TERCİHLERİ</div><div class="grup">' +
+      '<div class="bolum">Sistem tercihleri</div><div class="grup">' +
       '<button class="satir" data-is="ayar-fecr"><span class="ikon-kutu">' + ikon('theme-light-dark') + '</span><span class="orta"><b>Fecr Modu (Açık Tema)</b><span>Meclis arayüzünü aydınlatır</span></span>' + anahtar(E.tercih('fecr') !== '0') + '</button>' +
       '<div class="satir renkler"><b>Meclis Rengi</b>' +
       [['zumrut','Zümrüt'],['cini','Çini'],['murdum','Mürdüm']].map(function (r) {
@@ -726,11 +726,11 @@
       }).join('') + '</div>' +
       (E.acilisSesi ? '<button class="satir" data-is="ayar-acilis-ses"><span class="ikon-kutu">' + ikon('volume-high') + '</span><span class="orta"><b>Açılış Sesi</b><span>Uygulama açılırken çalar</span></span>' + anahtar(E.tercih('acilis-ses') !== 'kapali') + '</button>' : '') +
       '<button class="satir" data-is="bildirim-ayar-ac" ><span class="ikon-kutu">' + ikon('bell-ring') + '</span><span class="orta"><b>Bildirim Ayarları</b><span>' + (E.tercih('bildirim') !== '0' ? 'Hangi bildirimlerin telefonuna geleceğini seç' : 'Telefon bildirimleri kapalı') + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">MECLİS HUZURU</div><div class="grup">' +
+      '<div class="bolum">Meclis huzuru</div><div class="grup">' +
       '<button class="satir duz" data-is="engeller-ac">' + ikon('account-cancel-outline') + '<span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">EMANET VE HUKUK</div><div class="grup">' +
+      '<div class="bolum">Emanet ve hukuk</div><div class="grup">' +
       '<button class="satir duz" data-is="emanet-ac">' + ikon('shield-check-outline') + '<span class="orta"><b>Emanet ve Hukuk</b><span>KVKK, gizlilik, şartlar, verilerimi indir</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">HESAP YÖNETİMİ</div><div class="grup">' +
+      '<div class="bolum">Hesap yönetimi</div><div class="grup">' +
       '<button class="satir duz" data-is="cekmece-git" data-ekran="kunye">' + ikon('at') + '<span class="orta"><b>Künye (Kullanıcı Adı) Değiştir</b></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz" data-is="eposta-degistir">' + ikon('email-edit-outline') + '<span class="orta"><b>E-posta Adresi</b><span>' + esc((E.oturum && E.oturum.user && E.oturum.user.email) || '') + '</span></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz" data-is="sifre-guncelle">' + ikon('key-chain') + '<span class="orta"><b>Şifre Güncelle</b></span>' + ikon('chevron-right', 'ok') + '</button>' +

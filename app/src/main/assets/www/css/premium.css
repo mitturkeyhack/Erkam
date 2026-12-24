@@ -6,7 +6,7 @@
 /* Kandil • Fecr ve Gece */
 html:root {
   --zemin:#EDF3F1; --kart:#FFFFFF; --kutu:#E3ECE8; --yazi:#0B1F1A; --yazi2:#3F5650;
-  --soluk:#6A7F79; --cizgi:#D5E1DC; --vurgu:#0A7A5A; --vurgu-koyu:#075C44;
+  --soluk:#536D64; --cizgi:#D5E1DC; --vurgu:#0A7A5A; --vurgu-koyu:#075C44;
   --kandil:#E9A23B; --nar:#C73650; --beyaz:#FFF; --murekkep:#071513;
   --kontra:var(--beyaz); --tehlike:var(--nar); --hata:#AC233F;
   --hizli:140ms; --orta:260ms; --uzun:420ms; --yay:cubic-bezier(.2,.9,.25,1.12); --cikis:cubic-bezier(.2,.8,.2,1);
@@ -407,7 +407,7 @@ erkam-video { display:block }
 .cm-bas b { margin-top:14px; font:700 19px/1.25 var(--baslik); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .cm-kn { color:#A9CFC1; opacity:1 }
 .cm-ic { padding:6px 0 12px }
-.cm-gb { padding:16px 24px 6px; font-size:13px; font-weight:600; letter-spacing:0; color:var(--soluk) }
+.cm-gb { padding:16px 24px 6px; font-size:14px; font-weight:700; letter-spacing:0; color:var(--yazi2) }
 .cm-it,.cm-cik { width:calc(100% - 20px); margin:0 10px 2px; padding:7px 12px 7px 8px; gap:14px; border-radius:18px; font-size:16px; font-weight:600; transition:background var(--hizli) }
 .cm-it>i,.cm-cik>i { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:var(--kutu) }
 .cm-it>i svg,.cm-cik>i svg { width:22px; height:22px }
@@ -427,7 +427,7 @@ html body .cm-it.on>i svg { color:var(--kontra) }
 .sb-ic .balon.ben.ard { border-top-right-radius:7px }
 .sb-ic .balon.onlar.ard { border-top-left-radius:7px }
 .balon a { color:inherit; text-decoration:underline; text-underline-offset:2px; font-weight:600 }
-.sb-ic .balon small { margin-top:1px; display:flex; justify-content:flex-end; align-items:center; font-size:11.5px; line-height:16px }
+.sb-ic .balon small { margin-top:1px; display:flex; justify-content:flex-end; align-items:center; font-size:12.5px; line-height:16px; opacity:1 }
 .balon .tik { display:inline-flex }
 .balon .tik svg { width:16px; height:16px; margin-left:4px }
 .balon .tik.ok { color:#8FF0CB }
@@ -472,7 +472,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .pn-ic { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; animation:belir var(--hizli) }
 .pn-ic.emoji { display:flex; flex-direction:column; overflow:hidden }
 .em-ust { flex:none; display:flex; padding:2px 8px }
-.em-ust button { flex:1; height:42px; display:grid; place-items:center; color:var(--yazi2) }
+.em-ust button { flex:1; height:48px; display:grid; place-items:center; color:var(--yazi2) }
 .em-ust svg { width:22px; height:22px }
 .em-l { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 8px 8px }
 .em-l h4 { margin:0; padding:8px 6px 4px; font-size:13px; font-weight:600; color:var(--soluk) }
@@ -488,7 +488,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .pn-ic.gif p { grid-column:1/-1; margin:8px 6px; text-align:center }
 .gf .ek { aspect-ratio:1!important; border-radius:14px }
 .pn-alt { flex:none; display:flex; justify-content:center; gap:4px; padding:4px 8px calc(4px + var(--guven,0px)); border-top:1px solid var(--cizgi); position:relative }
-.pn-alt button { width:64px; height:40px; display:grid; place-items:center; border-radius:20px; color:var(--yazi2) }
+.pn-alt button { width:64px; height:48px; display:grid; place-items:center; border-radius:24px; color:var(--yazi2) }
 .pn-alt button.acik { background:var(--vurgu-zemin); color:var(--vurgu) }
 .pn-alt .pn-sil { position:absolute; right:8px; width:52px }
 .ms-sec { padding:6px 10px 12px }
@@ -496,3 +496,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .ms-sec button:active { background:var(--kutu) }
 .ms-sec svg { width:23px; height:23px; color:var(--yazi2) }
 @media (prefers-reduced-motion:reduce) { .cm-mahya circle,.yk-tur::after,.iz-isik,.ust .marka .yanik { animation:none } }
+
+/* Codex incelemesi: okunurluk ve eski kalan başlıklar */
+.alt button { font-size:13px; font-weight:700 }
+body :is(.bolum,.ara-bolum,.bl-bol) { letter-spacing:0; font-size:14px; font-weight:700; color:var(--yazi2); text-transform:none }

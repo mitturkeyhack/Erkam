@@ -18,7 +18,7 @@
         function ciz() {
           var bekleyen=E.$$('.bekleyen',ic);
           ic.innerHTML=E.kelamKart(veri.kelam,{acik:true})+
-            (veri.cevaplar.length ? '<div class="ara-bolum">CEVAPLAR</div>' : '')+'<div class="yanitlar"></div>';
+            (veri.cevaplar.length ? '<div class="ara-bolum">Cevaplar</div>' : '')+'<div class="yanitlar"></div>';
           var liste=E.$('.yanitlar',ic);
           E.satirlariCiz(liste,veri.cevaplar,function (c) {
             return E.kelamKart(c,{cevap:true,zamanUstte:true});
@@ -359,17 +359,17 @@
             d = d || {};
             var h = '';
             if (d.yoldaslar && d.yoldaslar.length) {
-              h += '<div class="ara-bolum">YOLDAŞLAR</div>' + d.yoldaslar.map(function (k) {
+              h += '<div class="ara-bolum">Yoldaşlar</div>' + d.yoldaslar.map(function (k) {
                 return '<button class="kisi-satir" data-is="yoldas" data-kunye="' + esc(k.kunye) + '">' + E.avatar(k) + '<span><b>' + esc(k.isim) + E.rozetVar(k) + '</b><span>@' + esc(k.kunye) + '</span></span></button>';
               }).join('');
             }
             if (d.muhurler && d.muhurler.length) {
-              h += '<div class="ara-bolum">MÜHÜRLER</div><div class="muhur-liste">' + d.muhurler.map(function (m) {
+              h += '<div class="ara-bolum">Mühürler</div><div class="muhur-liste">' + d.muhurler.map(function (m) {
                 return '<button class="muhur" data-is="muhur-ac" data-muhur="' + esc(m.muhur) + '">' + ikon('pound') + esc(m.muhur) + ' · ' + m.sayi + '</button>';
               }).join('') + '</div>';
             }
             if (d.kelamlar && d.kelamlar.length) {
-              h += '<div class="ara-bolum">KELAMLAR</div>' + d.kelamlar.map(function (k) { return E.kelamKart(k, { muhurlu: true }); }).join('');
+              h += '<div class="ara-bolum">Kelamlar</div>' + d.kelamlar.map(function (k) { return E.kelamKart(k, { muhurlu: true }); }).join('');
             }
             ic.innerHTML = h || '<div class="bos-not">' + ikon('magnify') + 'Aradığın kelam mecliste bulunamadı.</div>';
             E.ilkListe(ic, 'ara');
@@ -474,7 +474,7 @@
         kap.innerHTML = '<div class="bos-not">' + ikon('bell-outline') + (tum.length ? 'Bu türde bildirimin yok.' : 'Henüz bir bildirimin yok.') + '</div>';
         return;
       }
-      var adlar = { yeni: 'YENİ', hafta: 'BU HAFTA', once: 'DAHA ÖNCE' }, h = '';
+      var adlar = { yeni: 'Yeni', hafta: 'Bu hafta', once: 'Daha önce' }, h = '';
       ['yeni', 'hafta', 'once'].forEach(function (bl) {
         var o = g.filter(function (b) { return bolumu(b) === bl; });
         if (!o.length) return;
