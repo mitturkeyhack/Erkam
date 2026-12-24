@@ -318,18 +318,34 @@
     E.$('#acilis').hidden = false;
     E.$('#giris').hidden = true;
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
+    E.yerelAc(girenKimlik);
+    var kayit=E.yerel('ben');
+    if (kayit && E.tercih('biyometrik') !== '1') {
+      E.ben=kayit;
+      if (!E.emanetGerekli()) {
+        E.veri.hizli=true; E.$('#acilis').hidden=true; meclisiAc();
+      } else E.ben=null;
+    }
     profiliBekle(0);
   }
   function profiliBekle(deneme) {
     var hesap = E.veri;
-    E.rpc('ben').then(function (b) {
+    E.rpcTek('ben').then(function (b) {
       if (hesap !== E.veri) return;
       if (!b) {
+        if (hesap.hizli) { E.bellekTemizle(); E.cikisYap(); return; }
         // profil tetikleyicisi birkaç yüz ms gecikebilir
         if (deneme < 4) return setTimeout(function () { if (hesap === E.veri) profiliBekle(deneme + 1); }, 700);
         throw new Error('Künyen bulunamadı.');
       }
       E.ben = b;
+      if (b.uzak || b.uzlet || E.emanetGerekli()) {
+        canliDurdur(); E.bellekTemizle(); E.ben=b;
+        if (!b.uzak) E.yerelAc(b.id);
+      } else {
+        E.yerel('ben',b);
+        if (hesap.hizli) { E.rozetCiz(); return; }
+      }
       E.$('#acilis').hidden = true;
       if (b.uzak) { uzakEkrani(); return; }
       var ilerle = function () { if (E.emanetGerekli && E.emanetGerekli()) { E.emanetSihirbaz(meclisiAc); return; } meclisiAc(); };
@@ -338,7 +354,8 @@
     }).catch(function (h) {
       if (hesap !== E.veri) return;
       E.$('#acilis').hidden = true;
-      if (/giris_gerekli|JWT|token|401/i.test(String(h && h.message))) { E.cikisYap(); return; }
+      if (/giris_gerekli|JWT|token|401/i.test(String(h && h.message))) { E.bellekTemizle(); E.cikisYap(); return; }
+      if (hesap.hizli) return;
       var a = E.$('#acilis');
       a.hidden = false;
       a.innerHTML = ikon('wifi-off') + '<span>' + esc(E.hataMetni(h)) + '</span><button class="tekrar" id="a-tekrar">Tekrar dene</button><button class="tekrar" id="a-cik" style="margin-top:0">Çıkış yap</button>';
@@ -361,6 +378,7 @@
   }
   // meclisten uzaklaştırılan yoldaş
   function uzakEkrani() {
+    E.bellekTemizle();
     canliDurdur();
     var a = E.$('#acilis');
     a.hidden = false;
@@ -381,6 +399,7 @@
     girisCiz();
   }
   E.cikisYap = function () {
+    E.yerelSil();
     var once = E._fcm ? E.rpc('cihaz_sil', { p_token: E._fcm }).catch(function () {}) : Promise.resolve();
     E._fcm = null;
     try { if (window.Android && Android.bildirimDurdur) Android.bildirimDurdur(); } catch (e) { /* yok */ }
@@ -388,27 +407,70 @@
   };
 
   // ---------- Canlı bağlantı + nabız ----------
-  function bildir(metin) {
-    if (E.tercih('bildirim') === '0') return;
-    E.tost(metin, 'iyi');
-    try { if (window.Android && Android.titret) Android.titret(30); } catch (e) { /* köprü yok */ }
+  var isik, kontrol, gecikme;
+  E.isikGonder = function () {
+    try { if (isik && isik.send) Promise.resolve(isik.send({type:'broadcast',event:'yeni',payload:{}})).catch(function () {}); } catch (_) {}
+  };
+  E.yeniKelamKontrol = function () {
+    if (document.hidden || !E._suraListe || E.$('.muhurlu')) return;
+    var kalan=5000-(Date.now()-(E.veri.kontrol||0));
+    clearTimeout(gecikme); gecikme=null;
+    if (kalan>0) { gecikme=setTimeout(E.yeniKelamKontrol,kalan); return; }
+    E._suraListe.kontrol();
+  };
+  function isikBaslat() {
+    kontrol=setInterval(E.yeniKelamKontrol,20000);
+    try {
+      isik=E.sb.channel('sura-isik');
+      isik.on('broadcast',{event:'yeni'},function () {
+        if (!gecikme) gecikme=setTimeout(E.yeniKelamKontrol,Math.random()*2000);
+      }).subscribe();
+    } catch (_) { isik=null; }
+  }
+  E.misafirIsik=isikBaslat;
+  E.isikDurdur=function () {
+    clearTimeout(gecikme); clearInterval(kontrol); gecikme=null;
+    try { if (isik) E.sb.removeChannel(isik); } catch (_) {}
+    isik=null;
+  };
+  function haber(o,mesaj) {
+    if (E.tercih('bildirim')==='0') return;
+    var h=E.veri, r=o && o.new || {};
+    var ad=mesaj?'sohbet_listesi':'bildirim_listesi';
+    E.rpcTek(ad,mesaj?undefined:{p_limit:60}).then(function (l) {
+      if (h!==E.veri || !l || !l.length) return;
+      if (mesaj) {
+        var id=r.gonderen||r.gonderici||r.kimden;
+        var s=id?l.find(x=>x.kisi && x.kisi.id===id):l.find(x=>x.okunmamis && !x.benden);
+        var t=E.yigin[E.yigin.length-1];
+        if (s && (!t || t.kisiId!==s.kisi.id)) E.fener.haber('mesaj',s.kisi,'',r.icerik||s.son);
+      } else {
+        var b=r.id?l.find(x=>String(x.id)===String(r.id)):l[0];
+        if (b) E.bildirimFener(b);
+      }
+    }).catch(function () {});
   }
   function canliBaslat() {
     canliDurdur();
-    var kimlik = E.ben.id;
+    isikBaslat();
+    var hesap=E.veri, kimlik = E.ben.id;
     try {
       kanal = E.sb.channel('yoldas-' + kimlik)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mesajlar', filter: 'alici=eq.' + kimlik }, function () {
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mesajlar', filter: 'alici=eq.' + kimlik }, function (o) {
+          if (hesap!==E.veri) return;
           var ust = E.yigin[E.yigin.length - 1];
           if (ust && ust.ad === 'sohbet' && ust.yenile) ust.yenile();
-          else bildir('Yeni bir mesajın var yoldaş.');
+          haber(o,true);
           E.beniYenile();
           if (E.ekran === 'mesajlar') E.sohbetleriYukle();
         })
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'bildirimler', filter: 'alici=eq.' + kimlik }, function () {
-          E.beniYenile();
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'bildirimler', filter: 'alici=eq.' + kimlik }, function (o) {
+          if (hesap!==E.veri) return;
+          haber(o,false); E.beniYenile();
         })
-        .subscribe();
+        .subscribe(function (durum) { if (hesap!==E.veri) return;
+          E.canli=durum==='SUBSCRIBED';
+          E.yigin.forEach(t=>{ if (t.yokla) t.yokla(); }); });
     } catch (e) { kanal = null; }
     // canlı bağlantı kopsa bile sayaçlar güncel kalsın
     nabiz = setInterval(function () {
@@ -420,10 +482,12 @@
     }, 30000);
   }
   function canliDurdur() {
+    E.isikDurdur(); E.canli=false;
     clearInterval(nabiz); nabiz = null;
     if (kanal) { try { E.sb.removeChannel(kanal); } catch (e) { /* kapalı */ } kanal = null; }
   }
   document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) E.yeniKelamKontrol();
     if (!document.hidden && E.oturum && E.ben) {
       E.beniYenile();
       var ust = E.yigin[E.yigin.length - 1];
@@ -455,7 +519,7 @@
       '<button id="m-ac">Mührü Bas</button><button class="ince" id="m-cik">Şifre Kullan (çıkış yap)</button>';
     E.$('#uyg').appendChild(el);
     function dene() {
-      E.biyometrikSor(function (tamam) { if (tamam && el.parentNode) el.parentNode.removeChild(el); });
+      E.biyometrikSor(function (tamam) { if (tamam && el.parentNode) { el.parentNode.removeChild(el); E.fener.guncelle(); } });
     }
     E.$('#m-ac', el).onclick = dene;
     E.$('#m-cik', el).onclick = function () { E.cikisYap(); };

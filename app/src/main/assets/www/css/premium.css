@@ -77,7 +77,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .alt .orta i,.yuzen { box-shadow:0 0 0 4px var(--kart),var(--golge) }
 .alt .orta i { top:-10px }
 .alt .orta { padding-bottom:10px }
-#govde:has(#sura-liste),.sayfa:has(.okuma) { background:var(--kart) }
+.sayfa:has(.okuma) { background:var(--kart) }
 #sura-liste { padding:0; margin:0 }
 .kart { border-radius:18px }
 .kart.kelam,.kart.sohbet-satir,.kart.ders {
@@ -124,9 +124,9 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .kart.ders { padding:20px 18px }
 .ders .ad b { font-size:16px; font-weight:650; line-height:1.45 }
 .ders .ad small { font-size:13px; margin-bottom:4px }
-.ders p { margin:8px 0 0 62px; color:var(--yazi2) }
+.ders p { margin:8px 0 0 58px; color:var(--yazi2) }
 .ders .cubuk { display:none }
-.ders .durum { margin-left:62px; text-align:left; font-size:11px; font-weight:600 }
+.ders .durum { margin-left:58px; text-align:left; font-size:11px; font-weight:600 }
 .okuma h3 { color:var(--yazi); font-size:18px }
 .okuma p { font-size:17px; line-height:1.7 }
 .okundu>.cubuk i,.okundu .son::before { background:var(--kandil) }
@@ -284,7 +284,7 @@ html body .giris .dugme:active { color:var(--beyaz) }
 }
 
 /* Sabit gezinme alanı */
-html:root { --guven:env(safe-area-inset-bottom,0px); --derin:#075C44; --gece:#071513;
+html:root { --guven:env(safe-area-inset-bottom,0px); --derin:var(--vurgu-koyu); --gece:var(--zemin);
   --zemrut:#0A7A5A; --cini:#0B6C86; --murdum:#6A3F8F; --isik:rgba(255,255,255,.24) }
 html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
 #kabuk::after { content:""; position:absolute; inset:auto 0 0; height:calc(112px + var(--guven)); z-index:1;
@@ -346,3 +346,42 @@ html[data-tema=koyu] #acilis.bekliyor { background:transparent }
 }
 #acilis:empty { background:var(--derin) }
 html[data-tema=koyu] #acilis:empty { background:var(--gece) }
+
+/* Fener */
+.yk-hap { position:absolute; z-index:19; top:70px; left:0; right:0; margin:auto; width:max-content; max-width:calc(100% - 32px);
+  display:flex; align-items:center; gap:10px; padding:8px 17px 8px 11px; min-height:44px; background:var(--vurgu-koyu); color:var(--beyaz);
+  border-radius:28px; box-shadow:var(--golge); touch-action:none; text-align:left; overflow:hidden }
+.yk-hap>span { display:flex; flex:none }
+.yk-hap .avatar { width:30px; height:30px; border:2px solid var(--vurgu-koyu); background:var(--kutu); color:var(--yazi) }
+.yk-hap .avatar+.avatar { margin-left:-10px }
+.yk-hap b,.yk-hap small { display:block; font-size:14px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.yk-hap small { font-weight:450; max-width:65vw }
+.ust .marka .yanik { color:var(--kandil) }
+.alt button.haber::after { content:""; position:absolute; top:10px; left:63%; width:8px; height:8px; border-radius:50%; background:var(--nar) }
+.kart.kelam,.sohbet-satir,.kart.ders,.rv-satir { content-visibility:auto; contain-intrinsic-block-size:auto 175px }
+.sohbet-satir,.rv-satir { contain-intrinsic-block-size:auto 86px }
+.daha.esik-yukle { display:block; width:100%; height:2px; margin:0; padding:0; visibility:hidden; border:0 }
+.balon small svg { display:inline-block; vertical-align:middle; width:14px; height:14px; margin-left:5px }
+.balon.bekleyen { opacity:.68 }
+.balon.basarisiz { background:var(--kart); color:var(--yazi); border:1px solid var(--nar) }
+.balon.basarisiz small,.balon.basarisiz:not(:has(small)) { color:var(--hata); opacity:1; font-size:14px }
+.yeni-mesaj { position:absolute; bottom:90px; left:0; right:0; margin:auto; width:max-content; border-radius:24px; padding:12px 18px; color:var(--kontra); background:var(--vurgu) }
+.evre i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--vurgu); margin:0 1px; animation:evre 900ms alternate infinite }
+.evre i:nth-child(2) { animation-delay:150ms }
+.evre i:nth-child(3) { animation-delay:300ms }
+@keyframes evre { from { opacity:.3; clip-path:inset(0 65% 0 0) } to { opacity:1; clip-path:inset(0) } }
+.kelam.heybede .bas-menu { color:var(--vurgu); background:var(--vurgu-zemin) }
+.km1 .km-k { aspect-ratio:var(--oran,4/3) }
+.km1 .km-k img { height:100% }
+.izle img { touch-action:none }
+.km-k img.hazir,.avatar img.hazir { animation:belir var(--hizli) }
+.ust.daral { box-shadow:none }
+.alt { box-shadow:0 3px 10px var(--perde) }
+erkam-video { display:block }
+#govde[data-ekran=sura],.sakli-akis { position:absolute; inset:62px 0 0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(122px + var(--guven)); overflow-anchor:none; background:var(--kart) }
+.sakli-akis { z-index:auto }
+#govde:not([data-ekran=sura]) { position:absolute; inset:62px 0 0; background:var(--zemin) }
+.kart.ders:nth-child(-n+6),.sohbet-satir:nth-child(-n+6),.rv-satir:nth-child(-n+6) { content-visibility:visible }
+.sakli-akis { z-index:-1 }
+#govde { z-index:0 }
+.sakli-akis[data-ekran=suffe] { background:var(--zemin) }

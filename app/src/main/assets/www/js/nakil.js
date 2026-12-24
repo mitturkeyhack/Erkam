@@ -48,13 +48,15 @@
       if (!b || b.disabled) return;
       if (b.getAttribute('data-n') === 'iktibas') { E.katmanKapat(); E.iktibasEt(k); return; }
       b.disabled = true;
+      var eski={nakledildi:!!k.nakledildi,nakil_sayisi:k.nakil_sayisi||0};
+      E.katmanKapat();
+      nakilGuncelle(id,{nakledildi:!eski.nakledildi,nakil_sayisi:Math.max(0,eski.nakil_sayisi+(eski.nakledildi?-1:1))});
       E.rpc('kelam_nakil', { p_id: id }).then(function (r) {
-        E.katmanKapat();
         nakilGuncelle(id, r);
         try { if (window.Android && Android.titret) Android.titret(15); } catch (e) { /* yok */ }
         E.tost(r.nakledildi ? 'Kelam yoldaşlarına nakledildi.' : 'Nakil geri alındı.', 'iyi');
         if (E.ekran === 'sura' && E._suraListe && !E.yigin.length) E._suraListe.yenile();
-      }).catch(function (h) { b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
+      }).catch(function (h) { nakilGuncelle(id,eski); b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
     };
   };
   E.iktibasEt = function (k) {
@@ -134,7 +136,7 @@
   }
   E.gorulmeIzle = function (kap) {
     if (!gozcu || !kap) return;
-    E.$$('[data-kelam]', kap).forEach(function (k) {
+    (kap.matches && kap.matches('[data-kelam]') ? [kap] : E.$$('[data-kelam]', kap)).forEach(function (k) {
       var id = k.getAttribute('data-kelam');
       var v = E._kelamVeri[id];
       if (gonderildi[id] || (v && v.yazar && E.ben && v.yazar.id === E.ben.id)) return;
@@ -160,6 +162,7 @@
     el.disabled = true; el.innerHTML = '<span class="cark kucuk"></span>';
     try { if (window.Android && Android.bildirimDurdur) Android.bildirimDurdur(); } catch (e) { /* yok */ }
     return E.rpc('uzlete_cekil').then(function () {
+      E.yerelSil();
       E.katmanKapat();
       E.tost('Uzlete çekildin. Hayırlı bir uzlet dileriz yoldaş.', 'iyi');
       setTimeout(function () { E.cikisYap(); }, 700);

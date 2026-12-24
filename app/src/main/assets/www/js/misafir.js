@@ -35,8 +35,8 @@
 
   // ---------- misafir modu ----------
   E.misafirAc = function () {
-    E.bellekTemizle();
-    E.misafir = true;
+    E.bellekTemizle(true);
+    E.misafir = true; E.yerelAc('misafir'); E.misafirIsik();
     E.ben = null;
     E.veri.sura = null; E.veri.suffe = null;
     E.$('#giris').hidden = true;
@@ -46,7 +46,7 @@
     E.git('sura');
   };
   E.misafirKapat = function () {
-    E.misafir = false;
+    E.misafir = false; if (E.isikDurdur) E.isikDurdur();
     E.bellekTemizle();
   };
 
