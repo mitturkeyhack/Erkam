@@ -1,6 +1,7 @@
-// ERKAM — Suffe Kütüphanesi ve ders okuma ekranı önerisi
+// ERKAM — Suffe Kütüphanesi ve ders okuma ekranı önerisi (Antigravity). E.suffeYeni açılmadıkça kullanılmaz.
 (function (E) {
   'use strict';
+  if (window.SUFFE_YENI) E.suffeYeni = true;
 
   var KAT_AD = {
     siber: 'Siber Güvenlik',

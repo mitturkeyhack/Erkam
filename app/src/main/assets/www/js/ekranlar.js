@@ -420,8 +420,7 @@
       (EKRAN[ekran] || EKRAN.sura)(g);
       g.scrollTop = 0;
     }
-    g._ust=null;
-    E.ustGuncelle(g);
+    if (g) { g._ust=null; E.ustGuncelle(g); }
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (E.videoSec) E.videoSec(); }); });
   };
   E.geriTazele = function () {
