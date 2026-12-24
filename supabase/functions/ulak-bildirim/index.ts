@@ -81,9 +81,10 @@ Deno.serve(async (req) => {
     const avatar = v.avatar ? URL_ + "/storage/v1/object/public/gorseller/" + String(v.avatar).split("/").map(encodeURIComponent).join("/") : "";
     const tok = await erisimAl(h);
     const proje = h.project_id;
-    let gitti = 0;
-    for (const t of v.tokenler as string[]) {
-      const r = await fetch(`https://fcm.googleapis.com/v1/projects/${proje}/messages:send`, {
+    const tokenler = [...new Set<string>(v.tokenler)];
+    let gitti = 0, gecici = 0;
+    async function gonder(t: string) {
+      const istek = () => fetch(`https://fcm.googleapis.com/v1/projects/${proje}/messages:send`, {
         method: "POST",
         headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -106,13 +107,38 @@ Deno.serve(async (req) => {
           },
         }),
       });
-      if (r.ok) gitti++;
-      else {
+      for (let deneme = 0; deneme < 2; deneme++) {
+        if (deneme) await new Promise(resolve => setTimeout(resolve, 750));
+        let r: Response;
+        try { r = await istek(); }
+        catch (e) {
+          if (!deneme) continue;
+          console.log("fcm ağ hatası", String(e));
+          gecici++;
+          return;
+        }
+        if (r.ok) { gitti++; return; }
         const j = await r.json().catch(() => ({}));
         const kod = j?.error?.details?.[0]?.errorCode || j?.error?.status;
-        if (r.status === 404 || kod === "UNREGISTERED") await db.rpc("cihaz_dusur", { p_token: t });
+        if (r.status === 404 || kod === "UNREGISTERED") {
+          await db.rpc("cihaz_dusur", { p_token: t });
+        } else if (r.status === 429 || r.status >= 500) {
+          if (!deneme) continue;
+          gecici++;
+        }
         console.log("fcm hata", r.status, JSON.stringify(j).slice(0, 300));
+        return;
       }
+    }
+    for (let i = 0; i < tokenler.length; i += 8) {
+      await Promise.all(tokenler.slice(i, i + 8).map(t =>
+        gonder(t).catch(e => console.log("cihaz hatası", String(e)))
+      ));
+    }
+    // Tek bir başarı veya kalıcı hata bile varsa aynı kaydı yeniden açma.
+    if (gecici === tokenler.length) {
+      const { error } = await db.from("ulak_gidenler").delete().eq("tur", tur).eq("id", id);
+      if (error) console.log("ulak işareti kaldı", error.message);
     }
     return new Response(JSON.stringify({ gitti }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {

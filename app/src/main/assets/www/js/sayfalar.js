@@ -250,6 +250,7 @@
 
   // ---------- Ders ----------
   E.dersSayfa = function (id) {
+    if (E.suffeYeni) return E.dersOneri(id);
     var sonGonderilen, gonderiliyor=false;
     E.sayfaAc({
       ad: 'ders',

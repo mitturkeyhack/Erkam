@@ -18,11 +18,21 @@
       html: E.sayfaBasligi('<div class="ad">Bildirim Ayarları</div>') + '<div class="ic ba"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
         var ic = E.$('.ic', el);
+        function izinGuncelle() {
+          var uyari = E.$('[data-ba="izin"]', ic);
+          if (uyari) uyari.hidden = Android.bildirimAcikMi() !== false;
+        }
+        var kopru = window.Android && Android.bildirimAcikMi && Android.bildirimAyariAc;
+        if (kopru) {
+          document.addEventListener('visibilitychange', izinGuncelle);
+          tanim.kapaninca = function () { document.removeEventListener('visibilitychange', izinGuncelle); };
+        }
         function ciz() {
           var tel = telefonAcik();
           ic.innerHTML = '<div class="bolum">Genel</div><div class="grup">' +
             '<button class="satir ba-s" data-ba="telefon"><span class="ba-ik koyu">' + ikon('bell-ring-outline') + '</span>' +
             '<span class="orta"><b>Telefon bildirimleri</b><span>Hepsini birden aç / kapat</span></span>' + E.$anahtar(tel) + '</button></div>' +
+            (kopru ? '<button class="satir ba-s" data-ba="izin"><span class="orta"><b>Sistem bildirim izni kapalı</b><span>Telefon ayarlarını aç</span></span></button>' : '') +
             '<div class="bolum">NE ZAMAN HABER VERELİM?</div><div class="grup' + (tel ? '' : ' ba-kapali') + '">' +
             TURLER.map(function (t) {
               var acik = tercih[t[0]] !== false;
@@ -32,11 +42,13 @@
             '<div class="ba-not">' + ikon('information-outline') + '<span>' + (tel
               ? 'Kapattığın türler uygulamanın içindeki Bildirimler listesinde yine görünür; sadece telefonuna haber gelmez.'
               : 'Telefon bildirimleri kapalı. Türleri seçmek için önce yukarıdan aç.') + '</span></div>';
+          izinGuncelle();
         }
         ic.onclick = function (o) {
           var s = o.target.closest('[data-ba]');
           if (!s || s.disabled) return;
           var tur = s.getAttribute('data-ba');
+          if (tur === 'izin') { Android.bildirimAyariAc(); return; }
           if (tur === 'telefon') { E.is['ayar-bildirim'](); ciz(); return; }
           var yeni = tercih[tur] === false;
           tercih[tur] = yeni; ciz();

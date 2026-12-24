@@ -576,6 +576,25 @@ public class MainActivity extends Activity {
             return checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED ? "var" : "yok";
         }
 
+        /** Telefon ayarlarından kapatılmış bildirimleri de görür. */
+        @JavascriptInterface
+        public boolean bildirimAcikMi() {
+            return androidx.core.app.NotificationManagerCompat.from(MainActivity.this).areNotificationsEnabled();
+        }
+
+        @JavascriptInterface
+        public void bildirimAyariAc() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                } catch (ActivityNotFoundException e) {
+                    startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+                }
+            });
+        }
+
         @JavascriptInterface
         public String bekleyenHedef() {
             String h = bekleyenHedef;

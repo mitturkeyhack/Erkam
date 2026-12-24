@@ -737,16 +737,63 @@
 (function () {
   var E = window.E;
   E.bildirimAcik = function () { return E.tercih('bildirim') !== '0'; };
+  var bekleyen, zamanlayici, etkinHesap;
+  var araliklar = [5000, 30000, 120000, 600000];
+  var anahtar = 'erkam.bekleyenJeton';
+  function iptal() {
+    clearTimeout(zamanlayici);
+    bekleyen = null;
+    try { localStorage.removeItem(anahtar); } catch (_) {}
+  }
+  function kaydet() {
+    var b = bekleyen;
+    if (!b || b.suruyor) return;
+    if (!E.ben || E.ben.id !== b.id || E._fcm !== b.t || !E.bildirimAcik()) return iptal();
+    if (navigator.onLine === false) return;
+    clearTimeout(zamanlayici);
+    var kalan = b.vakit - Date.now();
+    if (kalan > 0) { zamanlayici = setTimeout(kaydet, kalan); return; }
+    b.suruyor = true;
+    E.rpc('cihaz_kaydet', { p_token: b.t }).then(function () {
+      if (bekleyen === b) iptal();
+    }, function () {
+      if (bekleyen !== b) return;
+      b.suruyor = false;
+      var sure = araliklar[Math.min(b.adim++, araliklar.length - 1)];
+      b.vakit = Date.now() + sure;
+      zamanlayici = setTimeout(kaydet, sure);
+    });
+  }
+  window.addEventListener('online', kaydet);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kaydet(); });
+
+  // Çıkış sırasında Firebase'den geç gelen jetonu da yok say.
+  var cikis = E.cikisYap;
+  E.cikisYap = function () {
+    etkinHesap = null;
+    iptal();
+    return cikis();
+  };
   E.bildirimKur = function () {
     if (!window.Android || !Android.bildirimBaslat || !E.bildirimAcik() || !E.ben) return;
+    etkinHesap = E.ben.id;
+    try {
+      var eski = JSON.parse(localStorage.getItem(anahtar));
+      if (eski && eski.id === etkinHesap) window.E_bildirimToken(eski.t);
+      else if (eski) iptal();
+    } catch (_) {}
     E.rpc('firebase_ayar').then(function (a) {
-      if (a && a.apiKey) Android.bildirimBaslat(JSON.stringify(a));
+      if (a && a.apiKey && E.ben && E.ben.id === etkinHesap && E.bildirimAcik()) Android.bildirimBaslat(JSON.stringify(a));
     }, function () { /* sunucu ayarı yok */ });
   };
   window.E_bildirimToken = function (t) {
-    if (!t || !E.ben || !E.bildirimAcik()) return;
+    if (!t || !E.ben || E.ben.id !== etkinHesap || !E.bildirimAcik()) return;
     E._fcm = t;
-    E.rpc('cihaz_kaydet', { p_token: t }).catch(function () {});
+    if (bekleyen && bekleyen.t === t && bekleyen.id === etkinHesap) return;
+    iptal();
+    bekleyen = { id: etkinHesap, t: t, adim: 0, vakit: 0 };
+    try { localStorage.setItem(anahtar, JSON.stringify(bekleyen)); } catch (_) {}
+    kaydet();
   };
   // bildirime dokununca ilgili yere git
   window.E_bildirimAc = function () {

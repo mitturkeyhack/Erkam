@@ -80,7 +80,8 @@
     c.isim=$('.ust-isim',m);
     var ad=c.ortu ? c.ad : c.baslik;
     c.gecis=!!ad;
-    var simge=c.baslik && ($('svg',c.baslik.closest('.baslik')) || $('#alt [data-ekran="'+c.ekran+'"] svg'));
+    var satir=c.baslik && c.baslik.closest('.baslik');
+    var simge=c.baslik && (satir && $('svg',satir) || $('#alt [data-ekran="'+c.ekran+'"] svg'));
     c.isim.replaceChildren();
     if (simge) c.isim.append(simge.cloneNode(true));
     if (ad) c.isim.append(ad.textContent);
@@ -93,7 +94,7 @@
       var profil=g.parentNode.dataset.sayfa==='yoldas';
       c=g._ust={ilk:g.firstElementChild,ekran:g.dataset.ekran,ust:baslik,
         marka:$(profil?'.ad':'.marka',baslik), ortu:$('.ortu',g),
-        ad:$('.profil-bas h3',g), baslik:$('.baslik h2',g)};
+        ad:$('.profil-bas h3',g), baslik:$('.baslik h2,.sf-ust-baslik',g)};
       ustKatmanlari(c);
     }
     var ust=c.ust, marka=c.marka;

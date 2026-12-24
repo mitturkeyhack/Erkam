@@ -507,8 +507,10 @@
     E.kaydir(g); EKRAN.suffe(g);
   };
   // ---------- Suffe ----------
+  // E.suffeYeni açıksa Antigravity'nin önerdiği kütüphane (js/suffe.js) çizer; kapalıyken bugünkü liste
   EKRAN.suffe = function (g) {
-    g.innerHTML = '<div class="baslik">' + ikon('book-open-page-variant') + '<h2>Suffe Kütüphanesi</h2></div>' +
+    if (E.suffeYeni) E.suffeOneri(g);
+    else g.innerHTML = '<div class="baslik">' + ikon('book-open-page-variant') + '<h2>Suffe Kütüphanesi</h2></div>' +
       '<div id="devam"></div><div class="cipler" id="suffe-cip"></div><div id="suffe-liste"><div class="yukleniyor"><div class="cark"></div></div></div>';
     function ciz() {
       var c = E.veri.suffeCip;
@@ -531,7 +533,7 @@
       }, '<div class="bos-not">Bu rafta henüz ders yok.</div>');
       E.ilkListe(E.$("#suffe-liste"), "suffe");
     }
-    E._suffeCiz = ciz;
+    if (E.suffeYeni) ciz = E._suffeCiz; else E._suffeCiz = ciz;
     E.veri.suffe=E.veri.suffe||E.yerel('suffe');
     if (E.veri.suffe) ciz();
     E.suffeYukle = function () {
