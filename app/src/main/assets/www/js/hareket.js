@@ -805,11 +805,22 @@
       pencere+='<g class="aydin" style="--i:'+i+'" transform="translate('+(80+i*64)+' 96)"><rect width="49" height="106" rx="4" fill="var(--tas)"/><path fill="var(--kandil)" d="M7 10H42V94H7Z"/><path stroke="var(--tas)" stroke-width="4" d="M24 0V100M0 42H48"/></g>';
       satir+='<path class="aydin" style="--i:'+i+'" stroke="var(--kandil)" stroke-linecap="round" stroke-width="5" d="M104 '+(111+i*20)+'h66m60 0h66"/>';
     }
-    for(let i=0;i<8;i++) motif+='<path transform="rotate('+45*i+' 200 150)" d="M200 49L228 94L200 150L172 94Z" fill="var(--tas)" stroke="var(--kenar)" stroke-width="2"/>';
+    // Selçuklu yıldızı: iç içe iki kare, sekiz ucunda sırayla yanan ışık
+    var kare='M-1 -1H1V1H-1Z';
+    function yildiz(r,dolgu,cizgi,kalin) {
+      return [0,45].map(function (a) { return '<path transform="rotate('+a+') scale('+r+')" d="'+kare+'" fill="'+dolgu+'"/>'; }).join('')+
+        [0,45].map(function (a) { return '<path transform="rotate('+a+') scale('+r+')" d="'+kare+'" fill="none" stroke="'+cizgi+'" stroke-width="'+(kalin/r)+'"/>'; }).join('');
+    }
+    motif='<g transform="translate(200 150)"><circle r="122" fill="none" stroke="var(--tas)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+      yildiz(74,'var(--tas)','var(--kenar)',3)+yildiz(50,'var(--duvar)','var(--gol)',3);
+    var uclar='';
+    for(let i=0;i<8;i++) uclar+='<path class="aydin" style="--i:'+(i*.7)+'" transform="rotate('+45*i+') translate(0 -88)" d="M0 -7L6 0L0 7L-6 0Z" fill="var(--kandil)"/>';
     var odalar=[ev,
       '<path fill="var(--gol)" stroke="var(--tas)" stroke-width="7" d="M118 237V117a82 82 0 0 1 164 0V237Z"/><path fill="var(--duvar)" d="M132 216V145Q132 121 156 121H244Q268 121 268 145V216Z"/><path stroke="var(--gol)" stroke-width="7" d="M132 157H268M158 121V216M242 121V216"/><rect x="186" y="142" width="28" height="34" rx="6" fill="var(--kenar)"/>',
       '<path fill="var(--duvar)" stroke="var(--kenar)" stroke-width="3" d="M76 80Q136 62 200 89Q264 62 324 80V223Q260 208 200 233Q140 208 76 223Z"/><path stroke="var(--gol)" stroke-width="5" d="M200 89V233M104 193H160M230 193H295"/>'+satir,
-      pencere,motif,motif+'<circle cx="200" cy="150" r="68" fill="var(--duvar)" stroke="var(--kandil)" stroke-width="4"/><path stroke="currentColor" stroke-width="11" stroke-linecap="round" fill="none" d="M168 150L190 172L232 128"/>'];
+      '<path fill="var(--gol)" d="M52 70H348V232H52Z"/><path fill="none" stroke="var(--tas)" stroke-width="6" stroke-linecap="round" d="M44 70H356M44 232H356"/>'+pencere,
+      motif+yildiz(24,'var(--gol)','var(--kenar)',2.5)+uclar+'</g>',
+      motif+uclar+'<circle r="46" fill="var(--gol)" stroke="var(--kandil)" stroke-width="4"/><path stroke="var(--kandil)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-20 1L-6 15L21 -14"/></g>'];
     return svg+gok+odalar.map((x,i)=>'<g class="oda o'+i+'">'+x+'</g>').join('')+'<g class="gezgin"><circle r="60" opacity=".09"/><circle r="24" opacity=".2"/><circle r="6"/></g></svg>';
   };
   E.titrek=function(){

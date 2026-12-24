@@ -457,3 +457,26 @@ erkam-video { display:block }
 .yaz textarea,.yaz:has(textarea)::before {grid-area:1/1; width:100%; font:16px/22px Figtree; padding:13px 16px; overflow-wrap:anywhere; max-height:130px}
 .yaz:has(textarea)::before {content:attr(data-yazi) ' ';visibility:hidden;white-space:pre-wrap; border:1px solid transparent; overflow:hidden}
 .yaz textarea {height:100%;align-self:stretch}
+
+/* Eşik ayarları: küçük ekran, sahne payı, hoş geldin ışığı */
+.giris:focus-within .ev { transform:translateY(-10px) scale(1.05); border-radius:0 }
+.g-form { min-height:62% }
+.g-bas span { text-shadow:0 0 10px var(--gol),0 0 4px var(--gol) }
+@media(max-height:730px) { .g-bas span { display:none } .g-bas .ev { transform:translateY(16px) } .giris:focus-within .ev { transform:translateY(6px) scale(1.03) } }
+.emn>.ev { height:38% }
+@media(max-height:730px) { .emn>.ev { height:30% } }
+.emn .emn-geri[style*="hidden"] { display:none }
+.emn.bitti { background:var(--derin); color:var(--beyaz) }
+.emn.bitti::before,.emn.bitti::after { content:""; position:absolute; left:50%; top:42%; width:150vmax; height:150vmax; margin:-75vmax; border-radius:50%; pointer-events:none }
+.emn.bitti::before { background:radial-gradient(circle,rgba(233,162,59,.62),rgba(233,162,59,.16) 24%,transparent 46%); animation:dogus 900ms var(--cikis) both }
+.emn.bitti::after { width:180px; height:180px; margin:-90px; border:2px solid var(--kandil); animation:halelen 800ms 120ms both }
+@keyframes dogus { from { transform:scale(.08); opacity:0 } }
+.emn.bitti .emn-sahne { position:relative; z-index:1 }
+.emn.bitti .emn-tamam :is(h2,p) { color:var(--beyaz) }
+.emn.bitti .emn-tamam h2 { font-size:27px; animation:yukselis 420ms 220ms var(--cikis) both }
+.emn.bitti .emn-tamam p { animation:yukselis 420ms 300ms var(--cikis) both }
+@keyframes yukselis { from { opacity:0; transform:translateY(14px) } }
+.emn.bitti .emn-muhur svg.onayr { width:104px; height:104px }
+.emn.bitti .emn-muhur svg.onayr path:first-child { fill:var(--kandil) }
+.emn.bitti .emn-muhur svg.onayr path:last-child { stroke:var(--derin) }
+@media(prefers-reduced-motion:reduce) { .emn.bitti::before,.emn.bitti::after,.emn.bitti .emn-tamam * { animation-duration:1ms; animation-delay:0ms } }

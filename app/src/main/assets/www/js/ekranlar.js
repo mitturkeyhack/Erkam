@@ -711,15 +711,15 @@
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
       '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button></div>' +
       '<div class="bolum">SİSTEM TERCİHLERİ</div><div class="grup">' +
-      '<div class="sesler"><b>Açılış Sesi</b><div>'+['kandil','ney','muhur','kapali'].map(function (ad,i) {
-        return '<button data-is="ayar-acilis-ses" data-ses="'+ad+'" aria-pressed="'+((E.tercih('acilis-ses')||'kandil')===ad)+'">'+['Kandil','Ney','Mühür','Kapalı'][i]+'</button>';
-      }).join('')+'</div></div>'+
       '<button class="satir" data-is="ayar-fecr"><span class="ikon-kutu">' + ikon('theme-light-dark') + '</span><span class="orta"><b>Fecr Modu (Açık Tema)</b><span>Meclis arayüzünü aydınlatır</span></span>' + anahtar(E.tercih('fecr') !== '0') + '</button>' +
       '<div class="satir renkler"><b>Meclis Rengi</b>' +
       [['zumrut','Zümrüt'],['cini','Çini'],['murdum','Mürdüm']].map(function (r) {
         return '<button data-is="ayar-renk" data-renk="' + r[0] + '" aria-pressed="' +
           (document.documentElement.dataset.renk === r[0]) + '"><i></i>' + r[1] + '</button>';
       }).join('') + '</div>' +
+      '<div class="sesler"><b>Açılış Sesi</b><div>'+['kandil','ney','muhur','kapali'].map(function (ad,i) {
+        return '<button data-is="ayar-acilis-ses" data-ses="'+ad+'" aria-pressed="'+((E.tercih('acilis-ses')||'kandil')===ad)+'">'+['Kandil','Ney','Mühür','Kapalı'][i]+'</button>';
+      }).join('')+'</div></div>'+
       '<button class="satir" data-is="bildirim-ayar-ac" ><span class="ikon-kutu">' + ikon('bell-ring') + '</span><span class="orta"><b>Bildirim Ayarları</b><span>' + (E.tercih('bildirim') !== '0' ? 'Hangi bildirimlerin telefonuna geleceğini seç' : 'Telefon bildirimleri kapalı') + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="bolum">MECLİS HUZURU</div><div class="grup">' +
       '<button class="satir duz" data-is="engeller-ac">' + ikon('account-cancel-outline') + '<span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
