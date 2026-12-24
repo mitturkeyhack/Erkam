@@ -105,6 +105,19 @@ async function dokunSurukle(cdp, x1, y1, x2, y2, adim = 14, aralikMs = 15) {
       { width: 411, height: 891, deviceScaleFactor: 1, hasTouch: true, isMobile: true },
       gorunum || {}
     ));
+    // canlı örnek olaylar denemeyi bölmesin; dokunmadan önce öğenin yerine oturmasını bekle
+    await sayfa.evaluateOnNewDocument(() => { window.ORNEK_CANLI = false; });
+    const asilTikla = sayfa.click.bind(sayfa);
+    sayfa.click = async (secici) => {
+      await sayfa.waitForFunction((x) => {
+        const e = document.querySelector(x);
+        if (!e || e.closest('[inert]')) return false;
+        const r = e.getBoundingClientRect(), y = [r.left, r.top, r.width].map(Math.round).join();
+        const ayni = window.__yer === x + y; window.__yer = x + y;
+        return ayni && r.width > 0;
+      }, { timeout: 5000, polling: 80 }, secici);
+      return asilTikla(secici);
+    };
     const hatalar = [];
     sayfa.on('pageerror', (e) => hatalar.push('[pageerror] ' + String((e && e.stack) || e).slice(0, 400)));
     sayfa.on('console', (m) => {

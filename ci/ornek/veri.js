@@ -109,7 +109,12 @@
     ders_ilerlet: function () { return true; },
     sohbet_listesi: function () { return LISTE; },
     sohbet_getir: function (p) { var k = LISTE.filter(function (s) { return s.kisi.id === p.p_kisi; })[0]; if (k) k.okunmamis = 0; return { kisi: k && k.kisi, mesajlar: (SOH[p.p_kisi] = SOH[p.p_kisi] || [m(1, false, k ? k.son : 'Selam', 3 * sa)]).slice() }; },
-    mesaj_gonder: function (p) { var y = m(++sayac, true, p.p_icerik, 0, false); SOH[p.p_alici].push(y); return y; },
+    mesaj_gonder: function (p) { var y = m(++sayac, true, p.p_icerik, 0, false); (SOH[p.p_alici] = SOH[p.p_alici] || []).push(y);
+      var k = LISTE.filter(function (l) { return l.kisi.id === p.p_alici; })[0];
+      if (k) { k.son = p.p_icerik; k.benden = true; k.zaman = once(0);
+        setTimeout(function () { SOH[p.p_alici].forEach(function (x) { x.okundu = true; }); if (E.yaziyor) E.yaziyor(k.kisi.id, true); }, 1500);
+        setTimeout(function () { if (E.yaziyor) E.yaziyor(k.kisi.id, false); yeniMesaj(k.kisi, CEVAP[sayac % 3]); }, 4200); }
+      return y; },
     odalarim: function () { return ODA; },
     oda_getir: function () { return null; },
     bildirim_listesi: function () { return BIL; },
@@ -125,11 +130,43 @@
     kunye_musait: function () { return true; }, izole_ayarla: function (p) { ben.izole = !ben.izole; return ben; }
   };
   E.rpc = function (ad, p) {
-    return new Promise(function (coz) {
+    return new Promise(function (coz, red) {
+      if (window.ORNEK_HATA && window.ORNEK_HATA === ad) { setTimeout(function () { red(new Error('Bağlantı yok')); }, 200); return; }
       var gec = /goruldu|kaydet|okundu|ilerlet|^ben$/.test(ad) ? 40 : 420;   // yükleniyor hâli de görünsün
       setTimeout(function () { var v = R[ad] ? R[ad](p || {}) : null; coz(v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v); }, gec);
     });
   };
+  // ---- canlı olaylar: gezerken kendiliğinden gelir ----
+  var KANAL = [];
+  function yay(tur, suz, yuk) {
+    KANAL.forEach(function (k) { k.d.forEach(function (d) {
+      if (d.tur !== tur) return;
+      if (suz.table && d.suz.table !== suz.table) return;
+      if (suz.event && d.suz.event && d.suz.event !== '*' && d.suz.event !== suz.event) return;
+      try { d.f(yuk || {}); } catch (e) { console.error(e); }
+    }); });
+  }
+  function yeniKelam(y, metin, m) { K.unshift(kelam('c' + (++sayac), y, metin, m, 0)); yay('broadcast', { event: 'yeni' }, { payload: {} }); }
+  function yeniMesaj(y, metin) {
+    var x = m(++sayac, false, metin, 0); (SOH[y.id] = SOH[y.id] || []).push(x);
+    var s = LISTE.filter(function (l) { return l.kisi.id === y.id; })[0];
+    s.son = metin; s.zaman = once(0); s.benden = false; s.okunmamis = (s.okunmamis || 0) + 1; ben.okunmamis_mesaj++;
+    LISTE.sort(function (a, b) { return new Date(b.zaman) - new Date(a.zaman); });
+    yay('postgres_changes', { table: 'mesajlar', event: 'INSERT' }, { eventType: 'INSERT', new: { id: x.id, gonderen: y.id, alici: 'ben', icerik: metin, olusturma: x.olusturma } });
+  }
+  function yeniBildirim(tur, y, metin, kid) {
+    var b = { id: ++sayac, tur: tur, kimden: y, metin: metin, kelam_id: kid, olusturma: once(0), okundu: false };
+    BIL.unshift(b); ben.okunmamis_bildirim++;
+    yay('postgres_changes', { table: 'bildirimler', event: 'INSERT' }, { eventType: 'INSERT', new: { id: b.id, alici: 'ben', tur: tur, kimden: y.id, kelam_id: kid, metin: metin } });
+  }
+  window.ORNEK = { kelam: function () { yeniKelam(P.mert, 'Bugün modemin yönetim sayfasını telefondan kapattım. Üç dakika sürdü.', ['agguvenligi']); }, mesaj: function () { yeniMesaj(P.zeynep, 'Bu akşam dersi birlikte bitirelim mi?'); }, tasdik: function () { yeniBildirim('tasdik', P.elif, benK[0].icerik.slice(0, 60), 'b1'); } };
+  var sen = [[11000, ORNEK.kelam], [21000, ORNEK.mesaj], [32000, ORNEK.tasdik],
+    [44000, function () { yeniKelam(P.elif, 'Suffe\'deki yeni ders tam ihtiyacım olan yerden başlıyor.', ['suffe']); }],
+    [47000, function () { yeniKelam(P.yusuf, 'Dinlemek de bir cevaptır.', ['adap']); }],
+    [60000, function () { yeniBildirim('cevap', P.yusuf, 'Hayırlı olsun yoldaş.', 'b1'); }]];
+  if (window.ORNEK_CANLI !== false) sen.forEach(function (x) { setTimeout(x[1], x[0]); });
+  window.ERKAM_AYAR.yaziyor = true;
+  var CEVAP = ['Eline sağlık yoldaş.', 'Tamamdır, akşam bakarım.', 'Güzel fikir, Şûra\'ya da yaz bence.'];
   var dinleyen = null, oturum = { user: { id: 'ben' } }, giris = /[?#&]giris/.test(location.href);
   window.supabase = { createClient: function () { return {}; } };
   E.baglan = function () {
@@ -140,7 +177,14 @@
         onAuthStateChange: function (f) { dinleyen = f; }, getSession: function () { return new Promise(function (c) { setTimeout(function () { c({ data: { session: giris ? null : oturum } }); }, window.ORNEK_BEKLE == null ? 1500 : window.ORNEK_BEKLE); }); },
         signInWithPassword: gir, signUp: gir, signOut: function () { setTimeout(function () { dinleyen('SIGNED_OUT', null); }, 50); return Promise.resolve({}); }
       },
-      channel: function () { var k = { on: function () { return k; }, subscribe: function () { return k; } }; return k; }, removeChannel: function () {}
+      channel: function (ad) {
+        var k = { ad: ad, d: [], on: function (tur, suz, f) { k.d.push({ tur: tur, suz: suz || {}, f: f }); return k; },
+          subscribe: function (f) { KANAL.push(k); if (f) setTimeout(function () { f('SUBSCRIBED'); }, 60); return k; },
+          send: function () { return Promise.resolve('ok'); }, track: function () { return Promise.resolve('ok'); },
+          unsubscribe: function () { KANAL = KANAL.filter(function (x) { return x !== k; }); return Promise.resolve('ok'); } };
+        return k;
+      },
+      removeChannel: function (k) { KANAL = KANAL.filter(function (x) { return x !== k; }); return Promise.resolve('ok'); }
     };
     return E.sb;
   };

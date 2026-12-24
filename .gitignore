@@ -9,3 +9,4 @@ node_modules/
 app/src/main/assets/www/vendor/supabase.js
 ci/rapor/
 app/imza.jks
+ci/rapor-arayuz/
