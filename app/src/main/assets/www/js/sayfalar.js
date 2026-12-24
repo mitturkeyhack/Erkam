@@ -28,6 +28,7 @@
         function yukle() {
           return E.rpcTek('kelam_detay', { p_id: id }).then(function (d) {
             if (!ic.isConnected || ic.closest('[inert]')) return;
+            if (d && d.kelam && veri && veri.gecici) veri.cevaplar.forEach(function (c) { if (!d.cevaplar.some(x => x.id === c.id)) d.cevaplar.push(c); });
             E.yerel('detay/'+id,d);
             if (!d || !d.kelam) { delete E._kelamVeri[id]; if (E._suraListe) E._suraListe.cikar(id); ic.innerHTML = '<div class="bos-not">' + ikon('alert-circle-outline') + 'Aradığın kelam mecliste bulunamadı.</div>'; E.$('.yaz-kap', el).hidden = true; return; }
             var degisti=!veri || JSON.stringify(veri)!==JSON.stringify(d);
@@ -43,8 +44,9 @@
               E.yerel('detay/'+id,null); veri=null; delete E._kelamVeri[id];
               if (E._suraListe) E._suraListe.cikar(id);
             }
-            if (veri) return;
-            ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
+            if (veri && !veri.gecici) return;
+            var beklet = E.$$('.bekleyen,.basarisiz', ic);
+            ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; ic.append(...beklet); });
         }
         if (veri) { tanim.veri=veri; ciz(); }
         tanim.yukle = yukle;
@@ -54,6 +56,8 @@
         };
         dgm.onclick = function () {
           var m = alan.value.trim();
+          // Kelam henüz yükleniyorsa akıştan bildiğimizle gönder; liste gelince birleşir.
+          if (!veri && bilinen) veri = { kelam: bilinen, cevaplar: [], gecici: true };
           if (!m || !veri) return;
           dgm.disabled = true;
           alan.value=''; alan.parentNode.dataset.yazi=''; alan.focus({preventScroll:true});
@@ -71,7 +75,7 @@
               var sayi=E.$('[data-is="cevap-odak"] span',ic);
               if (sayi) sayi.textContent=veri.kelam.cevap_sayisi;
               balon.outerHTML=E.kelamKart(c,{cevap:true,zamanUstte:true});
-              E.yerel('detay/'+id,veri);
+              if (!veri.gecici) E.yerel('detay/'+id,veri);
             }).catch(function (h) {
               if (!ic.isConnected) return;
               E.tost(E.hataMetni(h), 'kotu');
