@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   var E = window.E, esc = E.esc, ikon = E.ikon;
-  var kanal = null, nabiz = null, girisModu = 'giris', girenKimlik = null;
+  var kanal = null, nabiz = null, girisModu = 'karsilama', girenKimlik = null;
 
   // ---------- Giriş / Kayıt / Kod / Şifre sıfırlama ----------
-  var KOD_BOY = 6, kodBilgi = null, sifreYenile = false, sayacZ = null;
+  var KOD_BOY = 6, kodBilgi = null, sifreYenile = false, sayacZ = null, formNo = 0;
 
   function sifreAlani(id, ph, oto) {
     return '<label class="sifre-kap"><input class="alan" id="' + id + '" type="password" placeholder="' + ph + '" autocomplete="' + oto + '">' +
@@ -24,77 +24,187 @@
     return (mesaj ? '<div class="' + (tur || 'hata') + '">' + esc(mesaj) + '</div>' : '');
   }
 
-  var posta='';
-  function yeniForm() {
-    var g=E.$('#giris'), e=E.$('#g-eposta');
-    if (e && !g.hidden) posta=e.value;
-    if (!g.firstElementChild || !g.firstElementChild.matches('.g-bas')) {
-      g.innerHTML='<div class="g-bas">'+E.ev()+'<div class="logo">'+ikon('star-crescent')+'</div><h1>ERKAM</h1><span>İlim paylaşıldıkça çoğalır.</span></div>';
-    }
-    var eski=E.$('.g-form',g);
-    if (eski) eski.remove();
-    var form=document.createElement('div');
-    form.className='g-form'; g.appendChild(form); return form;
+  var posta = '', kayitAdim = 0;
+  // Form noktalı simgenin altında kayar; simge ekran değişse de aynı tuvalde kalır.
+  function yeniForm(sinif) {
+    formNo++;
+    var g = E.$('#giris'), e = E.$('#g-eposta');
+    if (e && !g.hidden) posta = e.value;
+    var form = document.createElement('div');
+    form.className = 'g-form' + (sinif ? ' ' + sinif : '');
+    // Düğmeye basınca yazı alanı odağını, klavye de yerini korur
+    form.addEventListener('mousedown', function (o) { if (o.target.closest('.dugme,.goz,.g-geri')) o.preventDefault(); });
+    var eski = E.$('.g-form', g);
+    if (eski) eski.replaceWith(form); else g.appendChild(form);
+    return form;
   }
-  function girisGoster(form) {
-    var g=form.parentNode,e=E.$('#g-eposta');
-    if (e) e.value=posta;
-    g.hidden=false; g.scrollTop=0;
-    E.belir(form);
-    if (E.$('.hata',form)) E.titrek();
+  function sahneYerles() {
+    var g = E.$('#giris');
+    if (g.hidden || !E.sahne.burada(g)) return;
+    var w = g.clientWidth, h = E.sahne.boy(), k = girisModu === 'karsilama';
+    if (k && h < 620) E.sahne.yer(w / 2, h * .27, Math.min(150, w * .4));     // kısa ekranda düğmelere yer kalsın
+    else if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
+    else E.sahne.yer(w / 2, 66, 66);
+    E.sahne.oran(girisModu === 'kod' ? kodPay() : girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
+  }
+  // Zarf, her hanede biraz daha yanar; kod tamamlanınca bütün noktalar ışır.
+  function kodPay() { var k = E.$('#k-kod'); return .16 + .84 * (k ? k.value.length : 0) / KOD_BOY; }
+  // Üstteki noktalar yazdığın şeye bürünür: adın harf harf belirir, künye boştaysa tik olur, kilit şifre güçlendikçe dolar.
+  function simgeSec() {
+    if (girisModu === 'kod') return 'email-check-outline';
+    if (girisModu === 'unuttum') return 'lock-question';
+    if (girisModu === 'yeniSifre') return 'shield-key-outline';
+    if (girisModu !== 'kayit' || !E.$('#g-isim')) return 'star-crescent';
+    if (kayitAdim === 0) {
+      var ad = E.$('#g-isim').value.trim().split(/\s+/)[0];
+      return ad && ad.length <= 11 ? { yazi: ad.toLocaleUpperCase('tr'), en: E.$('#giris').clientWidth - 140, boy: 46 } : 'star-crescent';
+    }
+    if (kayitAdim === 1) return E.$('#g-kunye-not').classList.contains('iyi') ? 'check-decagram' : 'at';
+    if (kayitAdim === 2) return /^\S+@\S+\.\S+$/.test(E.$('#g-eposta').value.trim()) ? 'email-check-outline' : 'email-outline';
+    return 'lock';
+  }
+  function girisGoster(form, sessiz) {
+    var g = form.parentNode, e = E.$('#g-eposta');
+    if (e) e.value = posta;
+    g.hidden = false; form.scrollTop = 0; E.sahne.kay(0);
+    form.onscroll = function () { E.sahne.kay(form.scrollTop); };
+    E.sahneIste(function () {
+      if (g.hidden) return;
+      if (!E.sahne.burada(g)) E.sahne.tasi(g);
+      sahneYerles();
+    });
+    if (E.$('.hata', form)) E.sahne.sars();
+    else if (!sessiz) E.belir(form);
+  }
+  addEventListener('resize', function () { sahneYerles(); });
+  function geriTusu() { return '<button class="g-geri" id="g-geri" aria-label="Geri">' + ikon('arrow-left') + '</button>'; }
+  // Android geri tuşu ve ekrandaki ok aynı yolu izler
+  E.girisGeri = function () {
+    if (girisModu === 'karsilama' || girisModu === 'yeniSifre') return false;
+    if (girisModu === 'kod') { E.$('#k-geri').click(); return true; }
+    if (girisModu === 'kayit' && kayitAdim) { kayitGit(kayitAdim - 1); return true; }
+    girisModu = girisModu === 'unuttum' ? 'giris' : 'karsilama'; girisCiz();
+    return true;
+  };
+  function karsilamaCiz() {
+    var f = yeniForm('karsila'), ilk = !E.$('#giris').dataset.goruldu;
+    E.$('#giris').dataset.goruldu = '1';
+    f.innerHTML = '<div class="k-ad"><h1>ERKAM</h1><p>İlim paylaşıldıkça çoğalır.</p></div>' +
+      '<div class="k-alt"><button class="dugme" id="g-katil">Meclise katıl</button>' +
+      '<button class="dugme cizgili" id="g-gir">Giriş yap</button>' +
+      '<button class="gecis" id="g-misafir">Kayıt olmadan gez</button></div>';
+    girisGoster(f, ilk);
+    E.$('#g-katil').onclick = function () { girisModu = 'kayit'; kayitAdim = 0; girisCiz(); E.$('#g-isim').focus({ preventScroll: true }); };
+    E.$('#g-gir').onclick = function () { girisModu = 'giris'; girisCiz(); E.$('#g-eposta').focus({ preventScroll: true }); };
+    E.$('#g-misafir').onclick = function () { if (E.misafirAc) E.misafirAc(); };
+  }
+  var KAYIT = [
+    ['Adın ne?', 'Yoldaşların seni bu isimle görecek.'],
+    ['Künyeni seç', 'Kullanıcı adın. İstediğin zaman değiştirebilirsin.'],
+    ['E-posta adresin', 'Tasdik kodunu buraya göndereceğiz.'],
+    ['Bir şifre belirle', '']
+  ];
+  function kayitCiz(mesaj, tur) {
+    var g = yeniForm('kayit');
+    function adim(i, ic) { return '<section class="k-adim" data-a="' + i + '"><h2>' + KAYIT[i][0] + '</h2>' + (KAYIT[i][1] ? '<p>' + KAYIT[i][1] + '</p>' : '') + ic + '</section>'; }
+    g.innerHTML = geriTusu() + '<div class="k-cizgi" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+      adim(0, '<input class="alan" id="g-isim" placeholder="İsim Soyisim" maxlength="40" autocomplete="name" enterkeyhint="next">') +
+      adim(1, '<label class="et-kap"><span>@</span><input class="alan" id="g-kunye" aria-label="Künye" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="next"></label>' +
+        '<div class="not" id="g-kunye-not">Küçük harf, rakam ve alt çizgi; 3-20 karakter.</div>') +
+      adim(2, '<input class="alan" id="g-eposta" type="email" placeholder="ornek@eposta.com" autocapitalize="none" autocomplete="email" spellcheck="false" enterkeyhint="next">') +
+      adim(3, sifreAlani('g-sifre', 'Şifre', 'new-password') + '<div class="guc"><i></i><span>En az 8 karakter; harf ve rakam karıştır.</span></div>' +
+        '<div class="g-hukuk">Katılarak verilerinin <a data-hk="aydinlatma">KVKK Aydınlatma Metni</a> uyarınca işleneceğini öğrenmiş olursun. <a data-hk="sartlar">Kullanım Şartları</a>\'nı ilk girişte onaylayacaksın.</div>') +
+      ust(mesaj, tur) + '<button class="dugme" id="g-dugme">Devam</button>';
+    girisGoster(g);
+    gozBagla(g);
+    E.$('#g-geri').onclick = E.girisGeri;
+    E.$('#g-dugme').onclick = kayitIleri;
+    [].forEach.call(g.querySelectorAll('[data-hk]'), function (a) { a.onclick = function () { E.hukukMetni(a.getAttribute('data-hk'), true); }; });
+    [].forEach.call(g.querySelectorAll('.alan'), function (a) {
+      a.onkeydown = function (o) { if (o.key === 'Enter') { o.preventDefault(); E.$('#g-dugme').click(); } };
+      a.addEventListener('input', function () { hataSil(); sahneYerles(); });
+    });
+    E.$('#g-sifre').oninput = function () { gucCiz(E.$('#g-sifre').value, E.$('.guc', g)); };
+    var bekle = null, sayac = 0;
+    E.$('#g-kunye').oninput = function () {
+      var el = E.$('#g-kunye'), not = E.$('#g-kunye-not');
+      var v = el.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '');
+      if (v !== el.value) el.value = v;
+      clearTimeout(bekle); var s = ++sayac;
+      not.className = 'not';
+      if (v.length < 3) { not.textContent = 'Küçük harf, rakam ve alt çizgi; 3-20 karakter.'; return; }
+      not.textContent = 'Künye sorgulanıyor...';
+      bekle = setTimeout(function () {
+        E.rpc('kunye_musait', { p_kunye: v }).then(function (bos) {
+          if (s !== sayac || !E.$('#g-kunye-not')) return;
+          not.className = 'not ' + (bos ? 'iyi' : 'kotu');
+          not.textContent = bos ? '@' + v + ' müsait.' : 'Bu künye başka bir yoldaşa ait.';
+          sahneYerles(); if (kayitAdim === 1) { if (bos) { E.sahne.vur(); E.dokun('hafif'); } else E.sahne.sars(); }
+        }).catch(function () { if (s === sayac && E.$('#g-kunye-not')) not.textContent = 'Künye şu an sorgulanamadı.'; });
+      }, 350);
+    };
+    kayitGit(kayitAdim, true);
+  }
+  function hataSil() { var h = E.$('.g-form>.hata'); if (h) h.remove(); }
+  function hataYaz(m) {
+    hataSil();
+    E.$('#g-dugme').insertAdjacentHTML('beforebegin', ust(m));
+    E.sahne.sars();
+  }
+  function kayitGit(n, ilk) {
+    var g = E.$('.g-form'), geri = n < kayitAdim;
+    kayitAdim = n; if (!ilk) hataSil();
+    [].forEach.call(g.querySelectorAll('.k-adim'), function (a, i) { a.hidden = i !== n; });
+    [].forEach.call(g.querySelectorAll('.k-cizgi i'), function (c, i) { c.className = i <= n ? 'dolu' : ''; });
+    var a = g.querySelectorAll('.k-adim')[n], alan = E.$('.alan', a);
+    var d = E.$('#g-dugme'); d.textContent = n === 3 ? 'Meclise katıl' : 'Devam'; d._ilk = d.textContent;
+    if (!ilk) {
+      alan.focus({ preventScroll: true }); E.dokun('hafif');
+      if (a.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        a.animate([{ opacity: 0, transform: 'translateX(' + (geri ? -44 : 44) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    sahneYerles();
+  }
+  // Bir alandaki yanlışı o alanın ekranında söyler
+  function kayitDenetle(n) {
+    if (n === 0 && E.$('#g-isim').value.trim().length < 2) return 'İsim soyisim en az 2 karakter olmalı.';
+    if (n === 1 && !/^[a-z0-9_]{3,20}$/.test(E.$('#g-kunye').value.trim())) return 'Künye 3-20 karakter olmalı; yalnızca küçük harf, rakam ve alt çizgi.';
+    if (n === 1 && E.$('#g-kunye-not').classList.contains('kotu')) return 'Bu künye alınmış, başka bir künye dene.';
+    if (n === 2 && !/^\S+@\S+\.\S+$/.test(E.$('#g-eposta').value.trim())) return 'Geçerli bir e-posta adresi yaz.';
+    if (n === 3 && E.$('#g-sifre').value.length < 6) return 'Şifre en az 6 karakter olmalı.';
+  }
+  function kayitIleri() {
+    var h = kayitDenetle(kayitAdim);
+    if (h) return hataYaz(h);
+    if (kayitAdim < 3) kayitGit(kayitAdim + 1); else kayitOl();
   }
   function girisCiz(mesaj, tur) {
-    if (girisModu === 'kod') return kodCiz(mesaj, tur);
+    if (girisModu === 'kod') {
+      if (kodBilgi) return kodCiz(mesaj, tur);
+      girisModu = 'giris';
+    }
     if (girisModu === 'unuttum') return unuttumCiz(mesaj, tur);
     if (girisModu === 'yeniSifre') return yeniSifreCiz(mesaj, tur);
+    if (girisModu === 'kayit') return kayitCiz(mesaj, tur);
+    if (girisModu === 'karsilama') return karsilamaCiz();
     var g = yeniForm();
-    var kayit = girisModu === 'kayit';
-    g.innerHTML = ust(mesaj, tur) +
-      (kayit ? '<input class="alan" id="g-isim" placeholder="İsim Soyisim" maxlength="40" autocomplete="name">' +
-        '<input class="alan" id="g-kunye" placeholder="Künye (kullanıcı adı)" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false">' +
-        '<div class="not" id="g-kunye-not">Küçük harf, rakam ve alt çizgi; 3-20 karakter.</div>' : '') +
-      '<input class="alan" id="g-eposta" type="email" placeholder="E-posta" autocapitalize="none" autocomplete="email" spellcheck="false">' +
-      sifreAlani('g-sifre', 'Şifre', kayit ? 'new-password' : 'current-password') +
-      (kayit ? '<div class="guc"><i></i><span>En az 8 karakter; harf ve rakam karıştır.</span></div>'
-        : '<button class="unuttum" id="g-unuttum">Şifreni mi unuttun?</button>') +
-      '<button class="dugme" id="g-dugme">' + (kayit ? 'Meclise Katıl' : 'Meclise Gir') + '</button>' +
-      (kayit ? '<div class="g-hukuk">Katılarak verilerinin <a data-hk="aydinlatma">KVKK Aydınlatma Metni</a> uyarınca işleneceğini öğrenmiş olursun. <a data-hk="sartlar">Kullanım Şartları</a>\'nı ilk girişte onaylayacaksın.</div>' : '') +
-      (kayit ? '' : '<div class="g-ayrac"><span></span>ya da<span></span></div>' +
-        '<button class="dugme misafir-dugme" id="g-misafir">' + ikon('compass-outline') + 'Misafir olarak gez</button>' +
-        '<div class="not g-misafir-not">Kayıt olmadan Şûra\'yı ve Suffe\'yi oku.</div>') +
-      '<button class="gecis" id="g-gecis">' + (kayit ? 'Zaten yoldaş mısın? <b>Meclise Gir</b>' : 'Henüz yoldaş değil misin? <b>Meclise Katıl</b>') + '</button>';
+    g.innerHTML = geriTusu() + '<h2>Tekrar hoş geldin</h2>' +
+      '<input class="alan" id="g-eposta" type="email" placeholder="E-posta" autocapitalize="none" autocomplete="email" spellcheck="false" enterkeyhint="next">' +
+      sifreAlani('g-sifre', 'Şifre', 'current-password') +
+      '<button class="unuttum" id="g-unuttum">Şifreni mi unuttun?</button>' + ust(mesaj, tur) +
+      '<button class="dugme" id="g-dugme">Meclise gir</button>' +
+      '<button class="gecis" id="g-gecis">Henüz yoldaş değil misin? <b>Meclise katıl</b></button>';
     girisGoster(g);
-    if (!kayit && E.misafirAc) E.$('#g-misafir').onclick = function () { E.misafirAc(); };
     gozBagla(g);
-    E.$('#g-gecis').onclick = function () { girisModu = kayit ? 'giris' : 'kayit'; girisCiz(); };
-    E.$('#g-dugme').onclick = kayit ? kayitOl : girisYap;
-    [].forEach.call(g.querySelectorAll('[data-hk]'), function (a) { a.onclick = function () { E.hukukMetni(a.getAttribute('data-hk'), true); }; });
+    E.$('#g-geri').onclick = E.girisGeri;
+    E.$('#g-gecis').onclick = function () { girisModu = 'kayit'; kayitAdim = 0; girisCiz(); E.$('#g-isim').focus({ preventScroll: true }); };
+    E.$('#g-dugme').onclick = girisYap;
+    E.$('#g-eposta').onkeydown = function (o) { if (o.key === 'Enter') { o.preventDefault(); E.$('#g-sifre').focus(); } };
     E.$('#g-sifre').onkeydown = function (o) { if (o.key === 'Enter') E.$('#g-dugme').click(); };
-    if (!kayit) E.$('#g-unuttum').onclick = function () {
+    E.$('#g-unuttum').onclick = function () {
       var e = E.$('#g-eposta').value.trim();
       girisModu = 'unuttum'; girisCiz(); if (e) E.$('#g-eposta').value = e;
     };
-    if (kayit) {
-      E.$('#g-sifre').oninput = function () { gucCiz(E.$('#g-sifre').value, E.$('.guc', g)); };
-      var bekle = null, sayac = 0;
-      E.$('#g-kunye').oninput = function () {
-        var el = E.$('#g-kunye'), not = E.$('#g-kunye-not');
-        var v = el.value.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_]/g, '');
-        if (v !== el.value) el.value = v;
-        clearTimeout(bekle);
-        not.className = 'not';
-        if (v.length < 3) { not.textContent = 'Küçük harf, rakam ve alt çizgi; 3-20 karakter.'; return; }
-        not.textContent = 'Künye sorgulanıyor...';
-        bekle = setTimeout(function () {
-          var s = ++sayac;
-          E.rpc('kunye_musait', { p_kunye: v }).then(function (bos) {
-            if (s !== sayac || !E.$('#g-kunye-not')) return;
-            not.className = 'not ' + (bos ? 'iyi' : 'kotu');
-            not.textContent = bos ? '@' + v + ' müsait.' : 'Bu künye başka bir yoldaşa ait.';
-          }).catch(function () { if (s === sayac && E.$('#g-kunye-not')) not.textContent = 'Künye şu an sorgulanamadı.'; });
-        }, 350);
-      };
-    }
   }
 
   // şifre gücü çubuğu
@@ -123,19 +233,27 @@
   }
   function girisYap() {
     var eposta = E.$('#g-eposta').value.trim(), sifre = E.$('#g-sifre').value;
-    if (!eposta || !sifre) { girisCiz('E-posta ve şifreni yaz.'); return; }
+    if (!eposta || !sifre) { hataYaz('E-posta ve şifreni yaz.'); return; }
+    var no = formNo;
     mesgul(true, 'Meclise giriliyor...');
     E.sb.auth.signInWithPassword({ email: eposta, password: sifre }).then(function (r) {
+      if (no !== formNo || E.$('#giris').hidden) return;
       if (r.error) throw r.error;
       // devamı oturum dinleyicisinde
     }).catch(function (h) {
+      if (no !== formNo || E.$('#giris').hidden) return;
       if (/Email not confirmed/i.test(String(h && h.message))) {
         // tasdik edilmemiş: yeni kod gönder ve kod ekranına geç
-        kodBilgi = { eposta: eposta, tur: 'signup' };
-        girisModu = 'kod';
         return E.sb.auth.resend({ type: 'signup', email: eposta }).then(function (r) {
-          girisCiz(r.error ? E.hataMetni(r.error) : 'E-postan henüz tasdik edilmemiş. Yeni bir kod gönderdik.', r.error ? 'hata' : 'bilgi');
-          if (!r.error) sayacBaslat();
+          if (no !== formNo || E.$('#giris').hidden) return;
+          kodBilgi = { eposta: eposta, tur: 'signup' };
+          girisModu = 'kod';
+          girisCiz(r && r.error ? E.hataMetni(r.error) : 'E-postan henüz tasdik edilmemiş. Yeni bir kod gönderdik.', r && r.error ? 'hata' : 'bilgi');
+          if (!r || !r.error) sayacBaslat();
+        }).catch(function (h2) {
+          if (no !== formNo || E.$('#giris').hidden) return;
+          girisCiz(E.hataMetni(h2));
+          var g = E.$('#g-eposta'); if (g) g.value = eposta;
         });
       }
       girisCiz(E.hataMetni(h));
@@ -145,20 +263,19 @@
   function kayitOl() {
     var isim = E.$('#g-isim').value.trim(), kunye = E.$('#g-kunye').value.trim().toLowerCase();
     var eposta = E.$('#g-eposta').value.trim(), sifre = E.$('#g-sifre').value;
-    function geri(m) {
-      if (girisModu!=='kayit') return;
-      girisCiz(m); E.$('#g-sifre').value=sifre; E.$('#g-sifre').oninput();
-      E.$('#g-isim').value = isim; E.$('#g-kunye').value = kunye; E.$('#g-eposta').value = eposta;
+    var no = formNo;
+    function geri(m, n) {
+      if (no !== formNo || girisModu !== 'kayit' || E.$('#giris').hidden) return;
+      mesgul(false); kayitGit(n); hataYaz(m);
     }
-    if (isim.length < 2) return geri('İsim soyisim en az 2 karakter olmalı.');
-    if (!/^[a-z0-9_]{3,20}$/.test(kunye)) return geri('Künye 3-20 karakter olmalı; yalnızca küçük harf, rakam ve alt çizgi.');
-    if (!/^\S+@\S+\.\S+$/.test(eposta)) return geri('Geçerli bir e-posta adresi yaz.');
-    if (sifre.length < 6) return geri('Şifre en az 6 karakter olmalı.');
+    for (var i = 0; i < 4; i++) { var h = kayitDenetle(i); if (h) return geri(h, i); }
     mesgul(true, 'Künyen nakşediliyor...');
     E.rpc('kunye_musait', { p_kunye: kunye }).then(function (bos) {
+      if (no !== formNo || E.$('#giris').hidden) return;
       if (!bos) throw new Error('kunye_dolu');
       return E.sb.auth.signUp({ email: eposta, password: sifre, options: { data: { isim: isim, kunye: kunye } } });
     }).then(function (r) {
+      if (!r || no !== formNo || E.$('#giris').hidden) return;
       if (r.error) throw r.error;
       var u = r.data && r.data.user;
       if (u && u.identities && u.identities.length === 0) throw new Error('already registered');
@@ -169,7 +286,7 @@
         sayacBaslat();
       }
       // oturum geldiyse devamı dinleyicide
-    }).catch(function (h) { geri(E.hataMetni(h)); });
+    }).catch(function (h) { var m = String(h && h.message); geri(E.hataMetni(h), /kunye_dolu/.test(m) ? 1 : /already registered|email/i.test(m) ? 2 : 3); });
   }
 
   // ---- kod ekranı ----
@@ -188,26 +305,27 @@
     if (!kalan) clearInterval(sayacZ);
   }
   function kodCiz(mesaj, tur) {
-    var g = yeniForm(), kayit = kodBilgi.tur === 'signup';
+    if (!kodBilgi) { girisModu = 'giris'; return girisCiz(mesaj, tur); }
+    var g = yeniForm(), no = formNo, kayit = kodBilgi.tur === 'signup';
     var kutular = '';
     for (var i = 0; i < KOD_BOY; i++) kutular += '<span></span>';
-    g.innerHTML = '<div class="kod-simge">' + ikon(kayit ? 'email-check-outline' : 'lock-reset') + '</div>' +
-      '<h2>' + (kayit ? 'E-postanı tasdik et' : 'Şifreni sıfırla') + '</h2>' +
+    g.innerHTML = '<h2>' + (kayit ? 'E-postanı tasdik et' : 'Şifreni sıfırla') + '</h2>' +
       '<p class="kod-acik"><b>' + esc(kodBilgi.eposta) + '</b> adresine ' + KOD_BOY + ' haneli bir kod gönderdik. Gelen kutunu ve gereksiz klasörünü kontrol et.</p>' +
       ust(mesaj, tur) +
       '<label class="kod-kap"><input id="k-kod" inputmode="numeric" autocomplete="one-time-code" maxlength="' + KOD_BOY + '" aria-label="Kod">' +
       '<div class="kod-kutu">' + kutular + '</div></label>' +
-      '<button class="dugme" id="g-dugme" disabled>' + (kayit ? 'Tasdik Et ve Meclise Gir' : 'Devam Et') + '</button>' +
+      '<button class="dugme" id="g-dugme" disabled>' + (kayit ? 'Tasdik et ve gir' : 'Devam') + '</button>' +
       '<button class="gecis" id="k-tekrar"></button>' +
       '<button class="gecis ince" id="k-geri">' + ikon('arrow-left') + (kayit ? 'Farklı bir e-posta kullan' : 'Girişe dön') + '</button>';
     girisGoster(g);
-    var inp = E.$('#k-kod'), kutu = E.$('.kod-kutu', g), dgm = E.$('#g-dugme');
+    var inp = E.$('#k-kod'), kutu = E.$('.kod-kutu', g), dgm = E.$('#g-dugme'), onceki = 0;
     function ciz() {
       var v = inp.value;
       [].forEach.call(kutu.children, function (k, i) {
         k.textContent = v[i] || '';
         k.className = (i === v.length && document.activeElement === inp ? 'imlec' : '') + (v[i] ? ' dolu' : '');
       });
+      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { if (v.length === KOD_BOY) E.sahne.vur(); E.dokun('hafif'); } onceki = v.length; }
       dgm.disabled = v.length !== KOD_BOY;
     }
     inp.oninput = function () {
@@ -221,25 +339,29 @@
     E.$('#k-tekrar').onclick = tekrarGonder;
     E.$('#k-geri').onclick = function () {
       clearInterval(sayacZ);
-      var e = kodBilgi.eposta;
-      girisModu = kayit ? 'kayit' : 'giris'; kodBilgi = null; girisCiz();
+      sifreYenile = false;
+      var e = kodBilgi ? kodBilgi.eposta : '';
+      girisModu = kayit ? 'kayit' : 'giris'; if (kayit) kayitAdim = 2; kodBilgi = null; girisCiz();
       var x = E.$('#g-eposta'); if (x) x.value = e;
     };
     sayacCiz(); ciz();
-    setTimeout(function () { inp.focus(); }, 200);
+    setTimeout(function () { if (no === formNo && inp.isConnected) inp.focus(); }, 200);
   }
   function dogrula() {
     var inp = E.$('#k-kod'), kod = inp ? inp.value : '';
     if (!kodBilgi || kod.length !== KOD_BOY) return;
-    var kayit = kodBilgi.tur === 'signup';
+    var kayit = kodBilgi.tur === 'signup', no = formNo;
     mesgul(true, 'Kod tasdik ediliyor...');
-    inp.disabled = true;
+    inp.disabled = true; E.$('.kod-kutu').classList.add('bakiliyor');
     if (!kayit) sifreYenile = true;
     E.sb.auth.verifyOtp({ email: kodBilgi.eposta, token: kod, type: kayit ? 'signup' : 'recovery' }).then(function (r) {
+      if (no !== formNo || E.$('#giris').hidden) return;
       if (r.error) throw r.error;
-      if (kayit) { clearInterval(sayacZ); kodBilgi = null; }   // oturum geldi: dinleyici meclise alır
+      E.$('.kod-kutu').className = 'kod-kutu oldu'; E.sahne.oran(1).bicim('check-decagram'); E.sahne.vur();
+      if (kayit) { clearInterval(sayacZ); kodBilgi = null; girisModu = 'giris'; }   // oturum geldi: dinleyici meclise alır
       else { girisModu = 'yeniSifre'; girisCiz(); }
     }).catch(function (h) {
+      if (no !== formNo || E.$('#giris').hidden) return;
       sifreYenile = false;
       girisCiz(E.hataMetni(h));
       var k = E.$('.kod-kutu'); if (k) { k.classList.add('salla'); setTimeout(function () { k.classList.remove('salla'); }, 500); }
@@ -251,22 +373,22 @@
     var is = kodBilgi.tur === 'signup'
       ? E.sb.auth.resend({ type: 'signup', email: kodBilgi.eposta })
       : E.sb.auth.resetPasswordForEmail(kodBilgi.eposta);
-    var istek=kodBilgi;
+    var istek=kodBilgi, no=formNo;
     is.then(function (r) {
-      if (istek!==kodBilgi || girisModu!=='kod') return;
+      if (no!==formNo || istek!==kodBilgi || girisModu!=='kod' || E.$('#giris').hidden) return;
       if (r && r.error) throw r.error;
       girisCiz('Yeni kod gönderildi.', 'bilgi');
       sayacBaslat();
-    }).catch(function (h) { if (istek===kodBilgi && girisModu==='kod') girisCiz(E.hataMetni(h)); });
+    }).catch(function (h) { if (no===formNo && istek===kodBilgi && girisModu==='kod' && !E.$('#giris').hidden) girisCiz(E.hataMetni(h)); });
   }
 
   // ---- şifremi unuttum ----
   function unuttumCiz(mesaj, tur) {
-    var g = yeniForm();
-    g.innerHTML = '<div class="kod-simge">' + ikon('lock-question') + '</div><h2>Şifreni mi unuttun?</h2>' +
+    var g = yeniForm(), no = formNo;
+    g.innerHTML = '<h2>Şifreni mi unuttun?</h2>' +
       '<p class="kod-acik">Kayıtlı e-posta adresini yaz, sana şifreni sıfırlaman için bir kod gönderelim.</p>' + ust(mesaj, tur) +
       '<input class="alan" id="g-eposta" type="email" placeholder="E-posta" autocapitalize="none" autocomplete="email" spellcheck="false">' +
-      '<button class="dugme" id="g-dugme">Kod Gönder</button>' +
+      '<button class="dugme" id="g-dugme">Kod gönder</button>' +
       '<button class="gecis ince" id="k-geri">' + ikon('arrow-left') + 'Girişe dön</button>';
     girisGoster(g);
     E.$('#k-geri').onclick = function () { var e = E.$('#g-eposta').value; girisModu = 'giris'; girisCiz(); E.$('#g-eposta').value = e; };
@@ -274,25 +396,30 @@
     E.$('#g-dugme').onclick = function () {
       var eposta = E.$('#g-eposta').value.trim();
       if (!/^\S+@\S+\.\S+$/.test(eposta)) { unuttumCiz('Geçerli bir e-posta adresi yaz.'); E.$('#g-eposta').value = eposta; return; }
+      var istekNo = formNo;
       mesgul(true, 'Kod gönderiliyor...');
       E.sb.auth.resetPasswordForEmail(eposta).then(function (r) {
+        if (istekNo !== formNo || E.$('#giris').hidden) return;
         if (r.error) throw r.error;
         kodBilgi = { eposta: eposta, tur: 'recovery' };
         girisModu = 'kod'; girisCiz(); sayacBaslat();
-      }).catch(function (h) { unuttumCiz(E.hataMetni(h)); E.$('#g-eposta').value = eposta; });
+      }).catch(function (h) {
+        if (istekNo !== formNo || E.$('#giris').hidden) return;
+        unuttumCiz(E.hataMetni(h)); E.$('#g-eposta').value = eposta;
+      });
     };
-    setTimeout(function () { var e = E.$('#g-eposta'); if (e && !e.value) e.focus(); }, 200);
+    setTimeout(function () { var e = E.$('#g-eposta'); if (no === formNo && e && !e.value) e.focus(); }, 200);
   }
 
   // ---- yeni şifre ----
   function yeniSifreCiz(mesaj, tur) {
     var g = yeniForm();
-    g.innerHTML = '<div class="kod-simge">' + ikon('shield-key-outline') + '</div><h2>Yeni şifreni belirle</h2>' +
+    g.innerHTML = '<h2>Yeni şifreni belirle</h2>' +
       '<p class="kod-acik">Kimliğin tasdik edildi. Artık yeni bir şifre seçebilirsin.</p>' + ust(mesaj, tur) +
       sifreAlani('y-sifre', 'Yeni şifre', 'new-password') +
       '<div class="guc"><i></i><span>En az 8 karakter; harf ve rakam karıştır.</span></div>' +
       sifreAlani('y-sifre2', 'Yeni şifre (tekrar)', 'new-password') +
-      '<button class="dugme" id="g-dugme">Şifreyi Kaydet ve Gir</button>';
+      '<button class="dugme" id="g-dugme">Şifreyi kaydet ve gir</button>';
     girisGoster(g);
     gozBagla(g);
     E.$('#y-sifre').oninput = function () { gucCiz(E.$('#y-sifre').value, E.$('.guc', g)); };
@@ -300,23 +427,29 @@
       var s1 = E.$('#y-sifre').value, s2 = E.$('#y-sifre2').value;
       if (s1.length < 6) return yeniSifreCiz('Şifre en az 6 karakter olmalı.');
       if (s1 !== s2) return yeniSifreCiz('İki şifre birbirini tutmuyor.');
+      var no = formNo;
       mesgul(true, 'Şifre mühürleniyor...');
       E.sb.auth.updateUser({ password: s1 }).then(function (r) {
+        if (no !== formNo || E.$('#giris').hidden) return;
         if (r.error) throw r.error;
         sifreYenile = false; kodBilgi = null; girisModu = 'giris';
         return E.sb.auth.getSession().then(function (x) {
+          if (no !== formNo || E.$('#giris').hidden) return;
           var o = x && x.data && x.data.session;
           if (o) { iceriAl(o); }
           else girisCiz('Şifren yenilendi. Yeni şifrenle meclise gir.', 'bilgi');
         });
-      }).catch(function (h) { yeniSifreCiz(E.hataMetni(h)); });
+      }).catch(function (h) {
+        if (no !== formNo || E.$('#giris').hidden) return;
+        yeniSifreCiz(E.hataMetni(h));
+      });
     };
   }
 
   // ---------- Oturum ----------
   // misafir modundan giriş/kayıt ekranına dönüş
   E.girisGoster = function (mod) {
-    girisModu = mod === 'kayit' ? 'kayit' : 'giris';
+    girisModu = mod === 'kayit' ? 'kayit' : 'giris'; kayitAdim = 0;
     E.$('#acilis').hidden = true;
     girisCiz();
   };
@@ -327,8 +460,8 @@
     girenKimlik = oturum.user ? oturum.user.id : null;
     E.oturum = oturum;
     E.$('#acilis').hidden = false;
-    if (!E.$('#giris').hidden) E.kapiAc();
-    posta=''; E.$('#giris').hidden = true; E.$('#giris').replaceChildren();
+    if (!E.$('#giris').hidden) { document.activeElement.blur(); E.gecisPerdesi(false); }
+    posta=''; formNo++; E.$('#giris').hidden = true; E.$('#giris').replaceChildren();
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     E.yerelAc(girenKimlik);
     var kayit=E.yerel('ben');
@@ -381,10 +514,15 @@
       E.kabukCiz();
       E.git('sura');
       canliBaslat();
+      E.kuyruk.ac();
       if (E.tercih('biyometrik') === '1') kilitle();
-      E.bildirimKur();
-      setTimeout(window.E_bildirimAc, 300);
-      setTimeout(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }, 2500);
+      // Giriş filmi oynuyorsa izin ve güncelleme pencereleri filmin bitmesini bekler
+      var sonra = function () {
+        E.bildirimKur();
+        setTimeout(window.E_bildirimAc, 300);
+        setTimeout(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }, 2500);
+      };
+      if (E.filmde) E.filmSonu = sonra; else sonra();
       setTimeout(function () { if (E.oturumKaydet) E.oturumKaydet(); }, 1500);
     })();
   }
@@ -403,11 +541,13 @@
   function disariAl() {
     canliDurdur();
     E.oturum = null; E.ben = null; girenKimlik = null;
+    E.filmSonu = null; if (E.gecisBitir) E.gecisBitir();
     if (E._emanetKapat) E._emanetKapat();
     E.bellekTemizle();
     var kl = E.$('.muhurlu'); if (kl) kl.parentNode.removeChild(kl);
     var a = E.$('#acilis'); a.hidden = true; a.innerHTML = ikon('star-crescent') + '<span>Meclise bağlanılıyor...</span>';
-    girisModu = 'giris';
+    sifreYenile = false; kodBilgi = null; clearInterval(sayacZ);
+    girisModu = 'karsilama';
     girisCiz();
   }
   E.cikisYap = function () {
@@ -415,7 +555,7 @@
     var once = E._fcm ? E.rpc('cihaz_sil', { p_token: E._fcm }).catch(function () {}) : Promise.resolve();
     E._fcm = null;
     try { if (window.Android && Android.bildirimDurdur) Android.bildirimDurdur(); } catch (e) { /* yok */ }
-    return once.then(function () { return E.sb.auth.signOut(); }).catch(function () { /* yine de yerelde kapat */ }).then(function () { if (E.oturum || !E.$('#g-dugme')) disariAl(); });
+    return once.then(function () { return E.sb.auth.signOut(); }).catch(function () { /* yine de yerelde kapat */ }).then(function () { if (E.oturum || !E.$('.g-form')) disariAl(); });
   };
 
   // ---------- Canlı bağlantı + nabız ----------
@@ -555,7 +695,8 @@
     E.sb.auth.onAuthStateChange(function (olay, oturum) {
       // dinleyici içinde doğrudan sunucu çağrısı yapma: bir sonraki tura bırak
       setTimeout(function () {
-        if (olay === 'SIGNED_OUT' || !oturum) { if (E.oturum || E.$('#acilis') && !E.$('#acilis').hidden && !E.$('#g-dugme')) disariAl(); return; }
+        if (olay === 'INITIAL_SESSION') { if (oturum) iceriAl(oturum); return; }
+        if (olay === 'SIGNED_OUT' || !oturum) { if (E.oturum || E.$('#acilis') && !E.$('#acilis').hidden && !E.$('.g-form')) disariAl(); return; }
         if (olay === 'TOKEN_REFRESHED' || olay === 'USER_UPDATED') { E.oturum = oturum; return; }
         if (sifreYenile || olay === 'PASSWORD_RECOVERY') { E.oturum = oturum; return; }   // önce yeni şifre seçilsin
         iceriAl(oturum);
@@ -564,8 +705,15 @@
     E.sb.auth.getSession().then(function (r) {
       var o = r && r.data && r.data.session;
       if (o) iceriAl(o);
-      else { E.$('#acilis').hidden = true; girisCiz(); if (E.acilisKaydet) E.acilisKaydet(); }
-    }).catch(function () { E.$('#acilis').hidden = true; girisCiz(); });
+      else {
+        E.$('#acilis').hidden = true;
+        if (!E.misafir && (E.$('#giris').hidden || !E.$('.g-form'))) girisCiz();
+        if (E.acilisKaydet) E.acilisKaydet();
+      }
+    }).catch(function () {
+      E.$('#acilis').hidden = true;
+      if (!E.misafir && (E.$('#giris').hidden || !E.$('.g-form'))) girisCiz();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat);

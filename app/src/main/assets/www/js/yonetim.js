@@ -122,7 +122,7 @@
               '<i class="c2" style="height:' + Math.round(x.yoldas / enc * 100) + '%"></i></div><small>' + GUN[d.getDay()] + '</small></div>';
           }).join('') + '</div></div>' +
         '<div class="ym-bolum">SUNUCU KOTASI · ÜCRETSİZ PLAN</div><div class="ym-kart ym-kota"><div class="cark"></div></div>' +
-        '<div class="ym-bolum">HIZLI İŞLEMLER</div><div class="ym-hizli">' +
+        '<div class="ym-bolum">Hızlı işlemler</div><div class="ym-hizli">' +
           '<button data-h="duyuru">' + ikon('bullhorn-outline') + '<span>Duyuru gönder</span></button>' +
           '<button data-h="sikayet">' + ikon('flag-outline') + '<span>Şikâyetler</span></button>' +
           '<button data-h="suffe">' + ikon('book-plus-outline') + '<span>Ders ekle</span></button>' +
@@ -183,7 +183,7 @@
               return '<div class="ym-gun"><div class="ym-cubuk"><i class="c1" style="height:' + Math.round(x.acilis / enc * 100) + '%"><span>' + (x.acilis || '') + '</span></i>' +
                 '<i class="c2" style="height:' + Math.round(x.misafir / enc * 100) + '%"></i></div><small>' + GUN[d.getDay()] + '</small></div>';
             }).join('') + '</div></div>' +
-          '<div class="ym-bolum">SON AÇILIŞLAR</div>' +
+          '<div class="ym-bolum">Son açılışlar</div>' +
           ((o.son || []).length ? '<div class="ym-kart ym-acilis-liste">' + o.son.map(function (a) {
             var cihaz = [E.modelAdi ? E.modelAdi(a.marka, a.model) : a.model, a.android ? 'Android ' + a.android : '', a.surum ? 'v' + a.surum : ''].filter(Boolean).join(' · ');
             var kim = a.kunye ? '@' + esc(a.kunye) : 'Misafir · #' + esc(a.kod);
@@ -407,7 +407,7 @@
       '<textarea maxlength="600" rows="4" placeholder="Meclise duyurmak istediğin şeyi yaz..."></textarea>' +
       '<div class="ym-dyalt"><small><i>0</i>/600</small><button class="ym-gonder" disabled>' + ikon('send') + 'Gönder</button></div>' +
       '<div class="ym-onb"><span>Önizleme</span><div class="ym-bild"><span class="ym-bik">' + ikon('star-crescent') + '</span><div><b>ERKAM Duyurusu</b><p>Duyurun burada görünecek.</p></div></div></div></div>' +
-      '<div class="ym-bolum">SON DUYURULAR</div><div class="ym-gecmis">' + cark() + '</div>';
+      '<div class="ym-bolum">Son duyurular</div><div class="ym-gecmis">' + cark() + '</div>';
     var a = E.$('textarea', ic), g = E.$('.ym-gonder', ic), sy = E.$('.ym-dyalt i', ic), on = E.$('.ym-bild p', ic);
     a.oninput = function () {
       var v = a.value.trim();

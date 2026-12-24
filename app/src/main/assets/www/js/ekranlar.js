@@ -366,7 +366,8 @@
   };
   var sekmeler = {};
   E.bellekTemizle = function (misafirBasliyor) {
-    E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat();
+    E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat(true);
+    if (E.kuyruk) E.kuyruk.temizle();
     if (!misafirBasliyor) E.yerelSil();
     E.fener.temizle(); E._medya={};
     sekmeler = {};
@@ -444,27 +445,27 @@
   };
 
   // ---------- çekmece ----------
-  E.is.cekmece = function () {
+  E.cekmeceCiz = function () {
     E.fener.guncelle();
-    var b = E.ben || {};
+    var b = E.ben || {}, bekleyen = (b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0);
     function it(x) {
-      return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '">' + ikon(x[1]) + x[2] + '</button>';
+      return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '"><i>' + ikon(x[1]) + '</i>' + x[2] + '</button>';
     }
     E.$('#cekmece-kok').innerHTML = '<div class="perde" data-is="cekmece-kapat"></div><div class="cekmece">' +
       '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' +
       '<span class="cm-lg">' + ikon('star-crescent') + 'ERKAM</span>' + E.avatar(b, 'cm-av') +
       '<b>' + esc(b.isim || '') + '</b><span class="cm-kn">@' + esc(b.kunye || '') + '</span></button>' +
-      '<div class="cm-ic"><div class="cm-gb">MECLİS</div>' +
+      '<div class="cm-ic"><div class="cm-gb">Meclis</div>' +
       [['profil', 'account-circle', 'Profil'], ['kunye', 'account-edit', 'Künye'], ['heybe', 'bag-personal', 'Heybe']].map(it).join('') +
-      '<div class="cm-gb">ERKAM</div>' +
+      '<div class="cm-gb">Erkam</div>' +
       [['adap', 'scale-balance', 'Adap ve Usul'], ['gayemiz', 'compass-rose', 'Gayemiz'], ['nizam', 'cog', 'Nizam']].map(it).join('') +
-      (b.rol === 'yonetim' ? '<div class="cm-gb">YÖNETİM</div><button class="cm-it cm-yon" data-is="yonetim-ac">' + ikon('shield-crown-outline') + 'Yönetim Merkezi' +
-        ((b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0) ? '<span class="cm-rozet">' + ((b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0)) + '</span>' : '') + '</button>' : '') +
-      '</div><button class="cm-cik" data-is="cekmece-cikis">' + ikon('logout') + 'Meclisten Ayrıl</button></div>';
+      (b.rol === 'yonetim' ? '<div class="cm-gb">Yönetim</div><button class="cm-it cm-yon" data-is="yonetim-ac"><i>' + ikon('shield-crown-outline') + '</i>Yönetim Merkezi' +
+        (bekleyen ? '<span class="cm-rozet">' + bekleyen + '</span>' : '') + '</button>' : '') +
+      '</div><button class="cm-cik" data-is="cekmece-cikis"><i>' + ikon('logout') + '</i>Meclisten Ayrıl</button></div>';
   };
   E.is['cekmece-cikis'] = function () { E.cekmeceKapat(); return E.is.cikis(); };
-  E.cekmeceKapat = function () { E.fener.guncelle(); E.$('#cekmece-kok').innerHTML = ''; };
-  E.is['cekmece-kapat'] = E.cekmeceKapat;
+  E.is.cekmece = function () { E.cekmeceAc(); };
+  E.is['cekmece-kapat'] = function () { E.cekmeceKapat(); };
   E.is['cekmece-git'] = function (el) { E.cekmeceKapat(); E.git(el.getAttribute('data-ekran')); };
 
   // Yeni filtre veya hesap seçilirse eski çizimin kalan karelerini bırak.
@@ -517,10 +518,10 @@
       E.$('#devam').innerHTML = devam ? '<button data-is="ders-ac" data-id="' + esc(devam.id) + '">' +
         E.nakis("suffe") + E.halka(devam) + '<span>Kaldığın yerden<b>' + esc(devam.baslik) + '</b></span>' + ikon('chevron-right') + '</button>' : '';
       E.satirlariCiz(liste,d,function (x) {
-        var durum = x.yuzde >= 100 ? 'Tamamlandı' : x.yuzde > 0 ? '' : 'Başlamadı';
+        var durum = !x.sure_dk ? 'Hazırlanıyor' : x.yuzde >= 100 ? 'Tamamlandı' : x.yuzde > 0 ? '' : 'Başlamadı';
         return '<div class="kart ders" data-is="ders-ac" data-id="' + x.id + '"><div class="ust-satir">' + E.halka(x) +
           '<div class="ad"><small>' + esc(SUFFE_KAT[x.kategori] || '') + '</small><b>' + esc(x.baslik) + '</b></div>' +
-          '<span class="sure">' + ikon('clock-outline') + x.sure_dk + ' dk</span></div>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '<p class="yakinda">İçerik yakında eklenecek.</p>') +
+          (x.sure_dk ? '<span class="sure">' + ikon('clock-outline') + x.sure_dk + ' dk</span>' : '') + '</div>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '<p class="yakinda">İçerik yakında eklenecek.</p>') +
           '<div class="cubuk"><i style="width:' + Math.max(0, Math.min(100, x.yuzde)) + '%"></i></div><div class="durum">' + durum + '</div></div>';
       }, '<div class="bos-not">Bu rafta henüz ders yok.</div>');
       E.ilkListe(E.$("#suffe-liste"), "suffe");
@@ -680,7 +681,7 @@
       ['handshake', '4. Yoldaşlık Hukuku', 'Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.']
     ];
     g.innerHTML = '<div class="baslik cizgili">' + ikon('scale-balance') + '<h2>Adap ve Usul</h2></div>' +
-      '<div class="anayasa">' + ikon('star-crescent') + '<h3>ERKAM ANAYASASI</h3><p>Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p></div>' +
+      '<div class="anayasa">' + ikon('star-crescent') + '<h3>Erkam anayasası</h3><p>Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p></div>' +
       m.map(function (x) {
         return '<div class="kart madde"><span class="ikon-kutu">' + ikon(x[0]) + '</span><div class="ic"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></div></div>';
       }).join('') +
@@ -707,25 +708,23 @@
     var surum = '0.1';
     try { if (window.Android && Android.surum) surum = Android.surum(); } catch (e) { /* köprü yok */ }
     g.innerHTML = '<div class="baslik">' + ikon('cog') + '<h2>Nizam</h2></div>' +
-      '<div class="bolum">GÜVENLİK VE GİZLİLİK</div><div class="grup">' +
+      '<div class="bolum">Güvenlik ve gizlilik</div><div class="grup">' +
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
       '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button></div>' +
-      '<div class="bolum">SİSTEM TERCİHLERİ</div><div class="grup">' +
-      '<div class="sesler"><b>Açılış Sesi</b><div>'+['kandil','ney','muhur','kapali'].map(function (ad,i) {
-        return '<button data-is="ayar-acilis-ses" data-ses="'+ad+'" aria-pressed="'+((E.tercih('acilis-ses')||'kandil')===ad)+'">'+['Kandil','Ney','Mühür','Kapalı'][i]+'</button>';
-      }).join('')+'</div></div>'+
+      '<div class="bolum">Sistem tercihleri</div><div class="grup">' +
       '<button class="satir" data-is="ayar-fecr"><span class="ikon-kutu">' + ikon('theme-light-dark') + '</span><span class="orta"><b>Fecr Modu (Açık Tema)</b><span>Meclis arayüzünü aydınlatır</span></span>' + anahtar(E.tercih('fecr') !== '0') + '</button>' +
       '<div class="satir renkler"><b>Meclis Rengi</b>' +
       [['zumrut','Zümrüt'],['cini','Çini'],['murdum','Mürdüm']].map(function (r) {
         return '<button data-is="ayar-renk" data-renk="' + r[0] + '" aria-pressed="' +
           (document.documentElement.dataset.renk === r[0]) + '"><i></i>' + r[1] + '</button>';
       }).join('') + '</div>' +
+      (E.acilisSesi ? '<button class="satir" data-is="ayar-acilis-ses"><span class="ikon-kutu">' + ikon('volume-high') + '</span><span class="orta"><b>Açılış Sesi</b><span>Uygulama açılırken çalar</span></span>' + anahtar(E.tercih('acilis-ses') !== 'kapali') + '</button>' : '') +
       '<button class="satir" data-is="bildirim-ayar-ac" ><span class="ikon-kutu">' + ikon('bell-ring') + '</span><span class="orta"><b>Bildirim Ayarları</b><span>' + (E.tercih('bildirim') !== '0' ? 'Hangi bildirimlerin telefonuna geleceğini seç' : 'Telefon bildirimleri kapalı') + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">MECLİS HUZURU</div><div class="grup">' +
+      '<div class="bolum">Meclis huzuru</div><div class="grup">' +
       '<button class="satir duz" data-is="engeller-ac">' + ikon('account-cancel-outline') + '<span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">EMANET VE HUKUK</div><div class="grup">' +
+      '<div class="bolum">Emanet ve hukuk</div><div class="grup">' +
       '<button class="satir duz" data-is="emanet-ac">' + ikon('shield-check-outline') + '<span class="orta"><b>Emanet ve Hukuk</b><span>KVKK, gizlilik, şartlar, verilerimi indir</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
-      '<div class="bolum">HESAP YÖNETİMİ</div><div class="grup">' +
+      '<div class="bolum">Hesap yönetimi</div><div class="grup">' +
       '<button class="satir duz" data-is="cekmece-git" data-ekran="kunye">' + ikon('at') + '<span class="orta"><b>Künye (Kullanıcı Adı) Değiştir</b></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz" data-is="eposta-degistir">' + ikon('email-edit-outline') + '<span class="orta"><b>E-posta Adresi</b><span>' + esc((E.oturum && E.oturum.user && E.oturum.user.email) || '') + '</span></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz" data-is="sifre-guncelle">' + ikon('key-chain') + '<span class="orta"><b>Şifre Güncelle</b></span>' + ikon('chevron-right', 'ok') + '</button>' +
@@ -735,6 +734,11 @@
       '<div class="grup"><button class="satir duz kirmizi" data-is="hesap-sil">' + ikon('account-remove') + '<span class="orta"><b>Hesabımı Kalıcı Olarak Sil</b></span></button></div>' +
       (E.playSurumu && E.playSurumu() ? '' : '<div class="grup"><button class="satir duz" data-is="guncelleme-denetle">' + ikon('cellphone-arrow-down') + '<span class="orta"><b>Güncellemeleri Denetle</b><span>Şu an: ERKAM v' + esc(surum) + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>') +
       '<div class="surum">ERKAM v' + esc(surum) + '</div>';
+  };
+  E.is['ayar-acilis-ses'] = function (el) {
+    var acik = E.tercih('acilis-ses') === 'kapali';
+    E.tercih('acilis-ses', acik ? '1' : 'kapali');
+    E.$('.anahtar', el).classList.toggle('acik', acik);
   };
   E.is['ayar-renk'] = function (el) {
     var renk = el.dataset.renk;

@@ -20,7 +20,7 @@
         var ic = E.$('.ic', el);
         function ciz() {
           var tel = telefonAcik();
-          ic.innerHTML = '<div class="bolum">GENEL</div><div class="grup">' +
+          ic.innerHTML = '<div class="bolum">Genel</div><div class="grup">' +
             '<button class="satir ba-s" data-ba="telefon"><span class="ba-ik koyu">' + ikon('bell-ring-outline') + '</span>' +
             '<span class="orta"><b>Telefon bildirimleri</b><span>Hepsini birden aç / kapat</span></span>' + E.$anahtar(tel) + '</button></div>' +
             '<div class="bolum">NE ZAMAN HABER VERELİM?</div><div class="grup' + (tel ? '' : ' ba-kapali') + '">' +

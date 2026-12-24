@@ -85,8 +85,8 @@
       }
       ic.innerHTML =
         '<div class="oc-kahraman">' + ikon('shield-account') + '<div><b>' + l.length + ' cihazda oturum açık</b><span>Tanımadığın bir cihaz görürsen oturumunu kapat ve şifreni değiştir.</span></div></div>' +
-        (bu ? '<div class="bolum">BU CİHAZ</div>' + kart(bu) : '') +
-        (digerleri.length ? '<div class="bolum">DİĞER CİHAZLAR</div>' + digerleri.map(kart).join('') +
+        (bu ? '<div class="bolum">Bu cihaz</div>' + kart(bu) : '') +
+        (digerleri.length ? '<div class="bolum">Diğer cihazlar</div>' + digerleri.map(kart).join('') +
           '<button class="oc-hepsi" data-k="hepsi">' + ikon('logout-variant') + 'Diğer tüm cihazlardan çıkış yap</button>' :
           '<div class="oc-tek">' + ikon('check-decagram-outline') + 'Hesabın yalnızca bu cihazda açık.</div>') +
         '<p class="oc-not">Oturumu kapatılan cihaz en geç bir saat içinde meclisten çıkar ve oraya bildirim gitmez.</p>';

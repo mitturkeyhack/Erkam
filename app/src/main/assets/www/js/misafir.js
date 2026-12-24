@@ -39,7 +39,7 @@
     E.misafir = true; E.yerelAc('misafir'); E.misafirIsik();
     E.ben = null;
     E.veri.sura = null; E.veri.suffe = null;
-    E.$('#giris').hidden = true;
+    E.$('#giris').hidden = true; E.$('#giris').replaceChildren(); if (E.sahne) E.sahne.birak();
     E.$('#acilis').hidden = true;
     E.ekran = 'sura';
     E.kabukCiz();
