@@ -361,6 +361,7 @@
     if (k === 'taslak') return typeof v.metin === 'string' && v.metin.length <= 600 &&
       Array.isArray(v.muhurler) && v.muhurler.length <= 5 && v.muhurler.every(m=>typeof m==='string' && m.length<=30);
     if (k.startsWith('taslak/')) return typeof v === 'string' && v.length <= 2000;
+    if (k === 'bekleyen') return Array.isArray(v) && v.length > 0 && v.length <= 60 && v.every(x => x && typeof x.hedef === 'string' && typeof x.icerik === 'string' && typeof x.an === 'string');
     if (k === 'gifler') return Array.isArray(v) && v.length <= 40 && v.every(x => x && /^(gif|sesgif)$/.test(x.t) && typeof x.y === 'string');
     if (k.startsWith('meclis/')) return v.oda && Array.isArray(v.uyeler) && Array.isArray(v.mesajlar) && v.mesajlar.every(m => m && m.id != null && typeof m.icerik === 'string');
     if (k === 'ben') return v.id === (E.oturum && E.oturum.user.id) && typeof v.kunye === 'string' && !v.rol && !v.uzak && !v.uzlet;
@@ -375,7 +376,7 @@
     try {
       if (arguments.length === 1) {
         var kayit = JSON.parse(localStorage.getItem(ad),dogrula);
-        if (kayit && uygun(k,kayit.v) && (/^(taslak|gifler)/.test(k) || Date.now()-kayit.t < 86400000)) return kayit.v;
+        if (kayit && uygun(k,kayit.v) && (/^(taslak|gifler|bekleyen)/.test(k) || Date.now()-kayit.t < 86400000)) return kayit.v;
         localStorage.removeItem(ad); return;
       }
       if (k === 'ben' && v) {
@@ -391,7 +392,7 @@
         if (a === ad || !a.startsWith(anahtar)) return;
         var d = localStorage.getItem(a);
         boy += d.length;
-        if (a.startsWith(anahtar+'taslak') || a===anahtar+'gifler') return;
+        if (a.startsWith(anahtar+'taslak') || a===anahtar+'gifler' || a===anahtar+'bekleyen') return;
         eski.push({a:a,n:d.length,t:Number(d.slice(6,19))||0});
       });
       eski.sort((a,b)=>a.t-b.t);

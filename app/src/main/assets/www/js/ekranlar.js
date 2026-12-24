@@ -367,6 +367,7 @@
   var sekmeler = {};
   E.bellekTemizle = function (misafirBasliyor) {
     E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat(true);
+    if (E.kuyruk) E.kuyruk.temizle();
     if (!misafirBasliyor) E.yerelSil();
     E.fener.temizle(); E._medya={};
     sekmeler = {};

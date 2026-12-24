@@ -513,6 +513,7 @@
       E.kabukCiz();
       E.git('sura');
       canliBaslat();
+      E.kuyruk.ac();
       if (E.tercih('biyometrik') === '1') kilitle();
       // Giriş filmi oynuyorsa izin ve güncelleme pencereleri filmin bitmesini bekler
       var sonra = function () {

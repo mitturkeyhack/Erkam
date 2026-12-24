@@ -61,7 +61,9 @@ declare
   v jsonb;
 begin
   if v_ben is null then raise exception 'giris_gerekli'; end if;
-  update public.mesajlar set okundu = true where alici = v_ben and gonderen = p_kisi and not okundu;
+  if p_once is null then   -- eski sayfa istenirken yeni gelen mesaj okunmuş sayılmasın
+    update public.mesajlar set okundu = true where alici = v_ben and gonderen = p_kisi and not okundu;
+  end if;
   select jsonb_build_object(
     'kisi', (select public.profil_json(p) from public.profiller p where p.id = p_kisi),
     'mesajlar', coalesce((
@@ -75,6 +77,16 @@ begin
     into v;
   return v;
 end $$;
+
+-- Uzletteki yoldaşa mesaj yazılamaz kuralı yalnız işlevdeydi; tabloya doğrudan yazılınca aşılıyordu
+create or replace function public.uzlet_mesaj() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (select 1 from public.profiller where id = new.alici and uzlet) then raise exception 'uzlette'; end if;
+  return new;
+end $$;
+revoke execute on function public.uzlet_mesaj() from public, anon, authenticated;
+drop trigger if exists uzlet_mesaj on public.mesajlar;
+create trigger uzlet_mesaj before insert on public.mesajlar for each row execute function public.uzlet_mesaj();
 
 -- ---------- meclis odaları ----------
 create or replace function public.oda_mesaj_json(m public.oda_mesajlari)

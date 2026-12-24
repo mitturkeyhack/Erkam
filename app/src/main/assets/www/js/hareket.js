@@ -489,7 +489,7 @@
     var sura=E.ekran==='sura' && !E.yigin.length;
     var sekme=$('#alt button');
     if (sekme) sekme.classList.toggle('haber',!!yeni.length && !sura);
-    if (hap && hap._cevap && !document.hidden && !E.katmanlar.length) return;
+    if (hap && hap._cevap && !E.katmanlar.length) return;     // yarım cevap, uygulama arkaya alınsa da durur
     if (engel) {
       if (hap) hap.remove();
       dokun=null;
@@ -581,7 +581,8 @@
       var m=alan.value.trim();
       if(!m || f.hidden) return;
       f.hidden=true; $('b',el).textContent=m;
-      E.rpc('mesaj_gonder',{p_alici:h.kisiler[0].id,p_icerik:m}).then(function(){
+      if (el._yazi!==m) { el._yazi=m; el._an=E.anahtar(); }     // yanıt kaybolursa aynı söz iki kez gitmesin
+      E.rpc('mesaj_gonder',{p_alici:h.kisiler[0].id,p_icerik:m,p_anahtar:el._an}).then(function(){
         if(hesap!==E.veri || hap!==el) return;
         $('b',el).textContent='Gönderildi'; saat=setTimeout(()=>bitir(false),900);
       }).catch(function(){
