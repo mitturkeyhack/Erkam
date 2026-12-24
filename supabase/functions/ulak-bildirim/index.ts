@@ -61,6 +61,7 @@ function metinler(v: any): { baslik: string; govde: string; hedef: string; grup:
     case "nakil": return { baslik: kim + " kelamını nakletti", govde: km || "Kelamın yoldaşlara nakledildi.", hedef: "kelam:" + v.kelam, grup: "kelam-" + v.kelam };
     case "iktibas": return { baslik: kim + " kelamını iktibas etti", govde: km || "Kelamın iktibas edildi.", hedef: "kelam:" + v.kelam, grup: "kelam-" + v.kelam };
     case "oda": return { baslik: v.oda_ad || "Meclis odası", govde: (v.isim ? v.isim + ": " : "") + (v.metin || "Yeni mesaj"), hedef: "oda:" + v.oda, grup: "oda-" + v.oda };
+    case "oda_davet": return { baslik: "Oda daveti", govde: kim + " seni “" + (v.metin || "meclis odası") + "” odasına eklemek istiyor.", hedef: "davet:" + v.oda, grup: "oda-davet-" + v.oda };
     case "duyuru": return { baslik: "📣 ERKAM Duyurusu", govde: v.metin || "Meclisten yeni bir duyuru var.", hedef: "", grup: "duyuru" };
     case "uyari": return { baslik: "Yönetimden bildirim", govde: v.metin || "Hesabınla ilgili bir gelişme var.", hedef: "", grup: "uyari" };
     default: return { baslik: "ERKAM", govde: "Mecliste yeni bir gelişme var.", hedef: "", grup: "genel" };

@@ -805,6 +805,7 @@
     if (tur === 'kelam') E.kelamSayfa(d);
     else if (tur === 'profil') E.yoldasSayfa(d);
     else if (tur === 'oda') E.odaSayfa(d);
+    else if (tur === 'davet') E.is.bildirimler();
     else if (tur === 'sohbet') {
       E.rpc('profil_getir', { p_kunye: d }).then(function (p) {
         if (p) E.sohbetSayfa(p.profil || p);
