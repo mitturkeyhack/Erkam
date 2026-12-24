@@ -117,6 +117,7 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .tn .ter p.altin { color:var(--kandil) }
 .tn .ter p.eski { opacity:.42; transition:opacity .3s }
 .ter i { display:inline-block; width:.58em; height:1.12em; margin-left:2px; vertical-align:-.2em; background:var(--vurgu); animation:imlecTer .9s steps(1) infinite }
+.ter i.kehribar { background:#F0AE4B; animation:none }
 .ter .eski i { display:none }
 .dar .ter { min-width:min(246px,70vw) }          /* mahyada yazı iki minarenin arasında durur */
 @keyframes imlecTer { 50% { opacity:0 } }
@@ -132,6 +133,8 @@ html[data-tema] .giris .hata { color:var(--hata) }
 /* Kod haneleri kandil gibi tek tek yanar */
 .giris .kod-kutu span { transition:border-color .2s,background .2s; font-variant-numeric:tabular-nums }
 .giris .kod-kutu span.dolu { background:rgba(240,174,75,.13); border-color:#F0AE4B; color:#FFE3B3; animation:hane .3s cubic-bezier(.2,.9,.3,1.3) }
+.giris .kod-kutu span.dolu:where(:nth-child(-n+5)) { animation:haneGir 180ms cubic-bezier(.2,.8,.2,1) }
+@keyframes haneGir { from { transform:scale(.94) } to { transform:scale(1) } }
 @keyframes hane { from { transform:translateY(7px) scale(.86) } }
 .giris .kod-kutu.bakiliyor span { animation:bakis 1s ease-in-out infinite alternate }
 .giris .kod-kutu.bakiliyor span:nth-child(2) { animation-delay:.1s } .giris .kod-kutu.bakiliyor span:nth-child(3) { animation-delay:.2s } .giris .kod-kutu.bakiliyor span:nth-child(4) { animation-delay:.3s } .giris .kod-kutu.bakiliyor span:nth-child(5) { animation-delay:.4s } .giris .kod-kutu.bakiliyor span:nth-child(6) { animation-delay:.5s }

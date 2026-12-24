@@ -267,7 +267,7 @@
         [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
         [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
         [1550, function () { E.sahne.vur(); }],
-        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).film({ saat: saat, ad: ad, ust: ust, imlec: function () { var i = E.$('.ter p:last-child i', yazi); return i && i.getBoundingClientRect(); } }).vur(); ter.yaz(FILM[0]); }],
+        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).film({ saat: saat, ad: ad, ust: ust, imlec: function () { return E.$('.ter p:last-child i', yazi); } }).vur(); ter.yaz(FILM[0]); }],
         [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
         [OLCU * 2, function () { ter.yaz(FILM[2]); }],
         [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],

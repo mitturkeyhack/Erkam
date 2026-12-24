@@ -324,7 +324,7 @@
         k.textContent = v[i] || '';
         k.className = (i === v.length && document.activeElement === inp ? 'imlec' : '') + (v[i] ? ' dolu' : '');
       });
-      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { E.sahne.vur(); E.dokun('hafif'); } onceki = v.length; }
+      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { if (v.length === KOD_BOY) E.sahne.vur(); E.dokun('hafif'); } onceki = v.length; }
       dgm.disabled = v.length !== KOD_BOY;
     }
     inp.oninput = function () {
