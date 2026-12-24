@@ -1,0 +1,1885 @@
+<style>
+/* ==========================================================================
+   ANAYASA 1: Tek belge (.a1)
+   Kâğıt belge yüzeyi, geniş kenar boşlukları, Romen rakamları, altta mühür
+   ========================================================================== */
+.a1, .a1 * { box-sizing: border-box; }
+.a1 {
+  min-height: 720px;
+  padding: 18px 16px 26px;
+  background: #EDE6D8;
+  color: #1F2421;
+  font-family: Georgia, 'Noto Serif', serif;
+  line-height: 1.65;
+}
+.a1-kagit {
+  position: relative;
+  background: #F7F2E8;
+  border: 1px solid #C8BC9F;
+  padding: 28px 22px 30px;
+}
+.a1-cerceve {
+  border: 1px solid #D8CEB8;
+  padding: 24px 18px 26px;
+  position: relative;
+}
+.a1-kose {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #9C7228;
+  border-style: solid;
+  pointer-events: none;
+}
+.a1-kose-1 { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.a1-kose-2 { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.a1-kose-3 { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.a1-kose-4 { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.a1-ust {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #D4C8AE;
+}
+.a1-nisan {
+  display: block;
+  margin: 0 auto 10px;
+  color: #165B49;
+}
+.a1-baslik {
+  margin: 0 0 12px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #18201C;
+}
+.a1-cizgi-cift {
+  width: 68px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-top: 1px solid #9C7228;
+  border-bottom: 1px solid #9C7228;
+}
+.a1-giris {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #3F4742;
+  line-height: 1.65;
+}
+.a1-liste {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 0;
+}
+.a1-madde {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid #E2D9C6;
+}
+.a1-madde:last-child {
+  border-bottom: none;
+}
+.a1-romen {
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #8A5E14;
+  line-height: 1.35;
+  text-align: right;
+  padding-top: 1px;
+}
+.a1-madde-ad {
+  margin: 0 0 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #18201C;
+  line-height: 1.35;
+}
+.a1-madde-metin {
+  margin: 0;
+  font-size: 14px;
+  color: #2E3531;
+  line-height: 1.68;
+}
+.a1-kapanis {
+  margin: 10px 0 0;
+  padding: 18px 6px 20px;
+  border-top: 1px solid #D4C8AE;
+  border-bottom: 1px solid #D4C8AE;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: #165B49;
+  line-height: 1.6;
+}
+.a1-muhur-alan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+}
+.a1-muhur-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  min-width: 96px;
+  min-height: 96px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #165B49;
+  transform: scale(1) rotate(-3deg);
+  opacity: 0.94;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.a1-muhur-btn:active {
+  transform: scale(0.94) rotate(-3deg);
+}
+.a1-muhur-btn.a1-basildi {
+  animation: a1-muhur-bas 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes a1-muhur-bas {
+  0% { transform: scale(1.22) rotate(-8deg); opacity: 0.25; }
+  60% { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 0.96; }
+}
+
+/* ==========================================================================
+   ANAYASA 2: Dört ilke (.a2)
+   Üstte 2x2 dört büyük kavram, seçilenin hükmü aşağıda sakinçe açılır
+   ========================================================================== */
+.a2, .a2 * { box-sizing: border-box; }
+.a2 {
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 26px;
+}
+.a2-ust {
+  padding-bottom: 18px;
+}
+.a2-baslik {
+  margin: 0 0 8px;
+  font-family: var(--baslik);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yazi);
+}
+.a2-giris {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--yazi2);
+}
+.a2-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--cizgi);
+  border-left: 1px solid var(--cizgi);
+}
+.a2-ilke {
+  appearance: none;
+  background: var(--kart);
+  color: var(--yazi);
+  border: none;
+  border-right: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+  padding: 16px 14px 18px;
+  min-height: 112px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  position: relative;
+}
+.a2-ilke-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--vurgu);
+}
+.a2-ilke-no {
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soluk);
+}
+.a2-ilke-ad {
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.a2-ilke[aria-selected="true"] {
+  background: var(--vurgu);
+  color: var(--kontra);
+}
+.a2-ilke[aria-selected="true"] .a2-ilke-ust {
+  color: var(--kontra);
+}
+.a2-ilke[aria-selected="true"] .a2-ilke-no {
+  color: var(--kontra);
+  opacity: 0.78;
+}
+.a2-ilke[aria-selected="true"] .a2-ilke-ad {
+  color: var(--kontra);
+}
+.a2-ilke-isaret {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--kandil);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+.a2-ilke[aria-selected="true"] .a2-ilke-isaret {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.a2-hukum-alan {
+  flex: 1;
+  padding: 24px 2px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.a2-panel {
+  display: none;
+}
+.a2-panel.a2-aktif {
+  display: block;
+  animation: a2-ac 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes a2-ac {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.a2-panel-ust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--vurgu);
+}
+.a2-panel-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yazi);
+  line-height: 1.25;
+}
+.a2-panel-metin {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--yazi2);
+}
+.a2-kapanis {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--cizgi);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vurgu);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   ANAYASA 3: Sayfa sayfa (.a3)
+   Her madde bir ekran, yatay kaydırılır, büyük soluk rakam, altta ilerleme
+   ========================================================================== */
+.a3, .a3 * { box-sizing: border-box; }
+.a3 {
+  height: 720px;
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.a3-ust {
+  padding: 22px 22px 14px;
+  border-bottom: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+.a3-baslik {
+  margin: 0 0 6px;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yazi);
+  line-height: 1.2;
+}
+.a3-giris {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--yazi2);
+}
+.a3-ray {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.a3-ray::-webkit-scrollbar { display: none; }
+.a3-sayfa {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  padding: 28px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.a3-rakam {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-family: var(--baslik);
+  font-size: 184px;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--cizgi);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(10px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.a3-sayfa.a3-gorunur .a3-rakam {
+  transform: translateY(0);
+  opacity: 0.72;
+}
+.a3-icerik {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 12px;
+}
+.a3-cizgi-vurgu {
+  width: 36px;
+  height: 3px;
+  background: var(--vurgu);
+  margin-bottom: 16px;
+}
+.a3-madde-ad {
+  margin: 0 0 14px;
+  font-family: var(--baslik);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yazi);
+}
+.a3-madde-metin {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--yazi2);
+}
+.a3-alt {
+  flex-shrink: 0;
+  padding: 14px 22px 20px;
+  border-top: 1px solid var(--cizgi);
+  background: var(--kart);
+}
+.a3-kapanis {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--yazi2);
+  line-height: 1.45;
+}
+.a3-ilerleme-iz {
+  width: 100%;
+  height: 3px;
+  background: var(--cizgi);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.a3-ilerleme-dolgu {
+  width: 100%;
+  height: 100%;
+  background: var(--vurgu);
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  transition: transform 0.25s ease;
+}
+.a3-kontrol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.a3-noktalar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.a3-nokta-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.a3-nokta-ic {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--soluk);
+  opacity: 0.45;
+  transform: scale(1);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.a3-nokta-btn[aria-current="true"] .a3-nokta-ic {
+  background: var(--vurgu);
+  opacity: 1;
+  transform: scale(1.45);
+}
+.a3-oklar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.a3-ok-btn {
+  appearance: none;
+  background: var(--kutu);
+  color: var(--yazi);
+  border: 1px solid var(--cizgi);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.a3-ok-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.a3-ok-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   ANAYASA 4: Kenar notları (.a4)
+   Solda ince zümrüt sütun ve simgeler, kaydırdıkça aktif madde kehribar
+   ========================================================================== */
+.a4, .a4 * { box-sizing: border-box; }
+.a4 {
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+}
+.a4-sutun {
+  background: var(--vurgu-koyu);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.a4-isaretci {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 44px;
+  background: var(--kandil);
+  transform: translateY(54px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.a4-sutun-ic {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.a4-sutun-simge {
+  appearance: none;
+  background: transparent;
+  border: none;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kontra);
+  opacity: 0.5;
+  cursor: pointer;
+  position: relative;
+  transform: scale(1);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.a4-sutun-simge.a4-secili {
+  color: var(--kandil);
+  opacity: 1;
+  transform: scale(1.14);
+}
+.a4-sutun-nokta {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kontra);
+  opacity: 0.3;
+  margin-bottom: 14px;
+}
+.a4-govde {
+  padding: 28px 20px 88px 20px;
+}
+.a4-ust {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--cizgi);
+  margin-bottom: 12px;
+}
+.a4-baslik {
+  margin: 0 0 10px;
+  font-family: var(--baslik);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yazi);
+}
+.a4-giris {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--yazi2);
+}
+.a4-madde {
+  padding: 36px 0 38px 14px;
+  border-bottom: 1px solid var(--cizgi);
+  position: relative;
+  opacity: 0.62;
+  transition: opacity 0.32s ease;
+}
+.a4-madde::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 38px;
+  bottom: 38px;
+  width: 3px;
+  background: var(--kandil);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transform-origin: top;
+  transition: transform 0.35s ease, opacity 0.32s ease;
+}
+.a4-madde.a4-secili {
+  opacity: 1;
+}
+.a4-madde.a4-secili::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.a4-madde-no {
+  display: inline-block;
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vurgu);
+  margin-bottom: 6px;
+}
+.a4-madde.a4-secili .a4-madde-no {
+  color: var(--kandil);
+}
+.a4-madde-ad {
+  margin: 0 0 10px;
+  font-family: var(--baslik);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--yazi);
+}
+.a4-madde-metin {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--yazi2);
+}
+.a4-kapanis {
+  margin: 34px 0 0;
+  padding: 18px 0 0 14px;
+  border-left: 3px solid var(--vurgu);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--yazi);
+}
+
+/* ==========================================================================
+   GAYE 1: Pencereler (.g1)
+   Her başlığın üstünde farklı bir mekânın ince çizimi
+   ========================================================================== */
+.g1, .g1 * { box-sizing: border-box; }
+.g1 {
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  padding: 26px 22px 36px;
+}
+.g1-ust {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.g1-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yazi);
+}
+.g1-sahne {
+  margin-bottom: 34px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.g1-sahne:last-child {
+  margin-bottom: 0;
+}
+.g1-sahne.g1-bekler {
+  opacity: 0.15;
+  transform: translateY(14px);
+}
+.g1-pencere {
+  border: 1px solid var(--cizgi);
+  background: var(--kart);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.g1-pencere-kemer {
+  border-radius: 156px 156px 0 0;
+  padding-top: 6px;
+}
+.g1-pencere-oda {
+  border-radius: 0;
+}
+.g1-pencere-ufuk {
+  border-radius: 4px;
+}
+.g1-cizim {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g1-bolum-ad {
+  margin: 0 0 8px;
+  font-family: var(--baslik);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.g1-bolum-metin {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--yazi2);
+}
+
+/* ==========================================================================
+   GAYE 2: Dünden bugüne (.g2)
+   Dikey zaman çizgisi, kaydırdıkça çizgi ilerler
+   ========================================================================== */
+.g2, .g2 * { box-sizing: border-box; }
+.g2 {
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  padding: 28px 22px 48px;
+}
+.g2-ust {
+  margin-bottom: 42px;
+}
+.g2-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--yazi);
+}
+.g2-yol {
+  position: relative;
+  padding-left: 40px;
+}
+.g2-hat-iz {
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  bottom: 92px;
+  width: 2px;
+  background: var(--cizgi);
+}
+.g2-hat-canli {
+  position: absolute;
+  left: 13px;
+  top: 12px;
+  bottom: 92px;
+  width: 2px;
+  background: var(--vurgu);
+  transform-origin: top center;
+  transform: scaleY(0.28);
+  transition: transform 0.18s linear;
+}
+.g2-durak {
+  position: relative;
+  padding-bottom: 112px;
+}
+.g2-durak:last-child {
+  padding-bottom: 92px;
+}
+.g2-dugum {
+  position: absolute;
+  left: -40px;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--cizgi);
+  background: var(--zemin);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--soluk);
+  transform: scale(0.9);
+  transition: transform 0.32s ease, opacity 0.32s ease;
+}
+.g2-dugum-ic {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--soluk);
+  opacity: 0.45;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.g2-durak.g2-ulasti .g2-dugum {
+  border-color: var(--vurgu);
+  transform: scale(1);
+}
+.g2-durak.g2-ulasti .g2-dugum-ic {
+  background: var(--kandil);
+  opacity: 1;
+  transform: scale(1.2);
+}
+.g2-durak-icerik {
+  opacity: 0.56;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.g2-durak.g2-ulasti .g2-durak-icerik {
+  opacity: 1;
+  transform: translateY(0);
+}
+.g2-durak-simge {
+  display: inline-flex;
+  color: var(--vurgu);
+  margin-bottom: 8px;
+}
+.g2-durak-ad {
+  margin: 0 0 10px;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.g2-durak-metin {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--yazi2);
+}
+
+/* ==========================================================================
+   GAYE 3: Mektup (.g3)
+   Tek metin akışı, geniş satır arası, sonunda ERKAM mührü
+   ========================================================================== */
+.g3, .g3 * { box-sizing: border-box; }
+.g3 {
+  min-height: 720px;
+  background: var(--kart);
+  color: var(--yazi);
+  padding: 36px 28px 42px;
+  font-family: Georgia, 'Noto Serif', serif;
+}
+.g3-ust {
+  margin-bottom: 26px;
+}
+.g3-ince-cizgi {
+  width: 34px;
+  height: 2px;
+  background: var(--kandil);
+  margin-bottom: 16px;
+}
+.g3-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--yazi);
+}
+.g3-fasil {
+  margin-bottom: 26px;
+}
+.g3-fasil-ad {
+  margin: 0 0 8px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--vurgu);
+  line-height: 1.4;
+}
+.g3-metin {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.88;
+  color: var(--yazi);
+}
+.g3-ilk::first-letter {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 0.92;
+  float: left;
+  padding: 4px 8px 0 0;
+  color: var(--vurgu);
+}
+.g3-son {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  justify-content: flex-end;
+}
+.g3-muhur-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  min-width: 76px;
+  min-height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--vurgu);
+  transform: scale(1);
+  opacity: 0.92;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.g3-muhur-btn.g3-damga {
+  animation: g3-damga-at 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes g3-damga-at {
+  0% { transform: scale(1.16); opacity: 0.25; }
+  65% { transform: scale(0.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+/* ==========================================================================
+   GAYE 4: Soru ve cevap (.g4)
+   Büyük sorular alt alta, dokunulan genişler
+   ========================================================================== */
+.g4, .g4 * { box-sizing: border-box; }
+.g4 {
+  min-height: 720px;
+  background: var(--zemin);
+  color: var(--yazi);
+  padding: 28px 22px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.g4-ust {
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--yazi);
+}
+.g4-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--yazi);
+}
+.g4-liste {
+  flex: 1;
+}
+.g4-oge {
+  border-bottom: 1px solid var(--cizgi);
+}
+.g4-tetik {
+  appearance: none;
+  background: transparent;
+  border: none;
+  width: 100%;
+  min-height: 76px;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--yazi);
+}
+.g4-soru {
+  font-family: var(--baslik);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.g4-tetik[aria-expanded="true"] .g4-soru {
+  color: var(--vurgu);
+}
+.g4-arti {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--soluk);
+  transform: rotate(0deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.g4-tetik[aria-expanded="true"] .g4-arti {
+  color: var(--kandil);
+  transform: rotate(45deg);
+}
+.g4-cevap {
+  display: none;
+  padding: 0 0 24px;
+}
+.g4-cevap.g4-acik {
+  display: block;
+}
+.g4-cevap-ic {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--yazi2);
+  padding-left: 14px;
+  border-left: 2px solid var(--vurgu);
+  animation: g4-goster 0.28s ease both;
+}
+@keyframes g4-goster {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.g4-alt {
+  padding-top: 20px;
+  font-size: 13px;
+  color: var(--soluk);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Hareket azaltma tercihi
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .a1-muhur-btn, .a1-muhur-btn.a1-basildi,
+  .a2-ilke-isaret, .a2-panel.a2-aktif,
+  .a3-rakam, .a3-ilerleme-dolgu, .a3-nokta-ic, .a3-ok-btn,
+  .a4-isaretci, .a4-sutun-simge, .a4-madde, .a4-madde::before,
+  .g1-sahne,
+  .g2-hat-canli, .g2-dugum, .g2-dugum-ic, .g2-durak-icerik,
+  .g3-muhur-btn, .g3-muhur-btn.g3-damga,
+  .g4-arti, .g4-cevap-ic {
+    transition: none;
+    animation: none;
+  }
+  .g1-sahne.g1-bekler {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+<!-- ==================== KONU 1: ANAYASA ==================== -->
+
+<article class="sc" data-konu="anayasa" data-no="1" data-ad="Tek belge">
+  <div class="tel">
+    <div class="a1">
+      <div class="a1-kagit">
+        <div class="a1-cerceve">
+          <span class="a1-kose a1-kose-1" aria-hidden="true"></span>
+          <span class="a1-kose a1-kose-2" aria-hidden="true"></span>
+          <span class="a1-kose a1-kose-3" aria-hidden="true"></span>
+          <span class="a1-kose a1-kose-4" aria-hidden="true"></span>
+
+          <header class="a1-ust">
+            <svg class="a1-nisan" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="16" height="16" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="14" cy="14" r="2.2" fill="#9C7228"/>
+            </svg>
+            <h1 class="a1-baslik">Erkam Anayasası</h1>
+            <div class="a1-cizgi-cift" aria-hidden="true"></div>
+            <p class="a1-giris">Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p>
+          </header>
+
+          <ol class="a1-liste">
+            <li class="a1-madde">
+              <span class="a1-romen" aria-hidden="true">I</span>
+              <div>
+                <h2 class="a1-madde-ad">Sırrın Muhafazası</h2>
+                <p class="a1-madde-metin">Mecliste paylaşılan sıfırıncı gün (0-day) açıkları, özel kodlar ve yoldaş kimlikleri dışarıya aktarılamaz. Mahremiyet en büyük onurumuzdur.</p>
+              </div>
+            </li>
+            <li class="a1-madde">
+              <span class="a1-romen" aria-hidden="true">II</span>
+              <div>
+                <h2 class="a1-madde-ad">İlmin İnfakı</h2>
+                <p class="a1-madde-metin">Edinilen bilgi saklanmaz. Suffe meclisinde öğrenilen her siber güvenlik taktiği, bir diğer yoldaşa aktarılmak zorundadır.</p>
+              </div>
+            </li>
+            <li class="a1-madde">
+              <span class="a1-romen" aria-hidden="true">III</span>
+              <div>
+                <h2 class="a1-madde-ad">Savunma Önceliği</h2>
+                <p class="a1-madde-metin">Öğrenilen sızma testi ve zafiyet analiz yöntemleri, yalnızca sistemleri korumak ve açık kapatmak amacıyla kullanılır. Yıkıcı olmak yasaktır.</p>
+              </div>
+            </li>
+            <li class="a1-madde">
+              <span class="a1-romen" aria-hidden="true">IV</span>
+              <div>
+                <h2 class="a1-madde-ad">Yoldaşlık Hukuku</h2>
+                <p class="a1-madde-metin">Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="a1-kapanis">İlim, paylaşıldıkça çoğalır; ahlak, yaşatıldıkça yücelir.</p>
+
+          <div class="a1-muhur-alan">
+            <button type="button" class="a1-muhur-btn" aria-label="ERKAM mührü">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <circle cx="44" cy="44" r="40" stroke="#165B49" stroke-width="1.8"/>
+                <circle cx="44" cy="44" r="35" stroke="#165B49" stroke-width="1" stroke-dasharray="3 2.5"/>
+                <rect x="20" y="20" width="48" height="48" stroke="#9C7228" stroke-width="1.2"/>
+                <rect x="20" y="20" width="48" height="48" transform="rotate(45 44 44)" stroke="#9C7228" stroke-width="1.2"/>
+                <circle cx="44" cy="44" r="21" fill="#F7F2E8" stroke="#165B49" stroke-width="1.2"/>
+                <text x="44" y="47.5" text-anchor="middle" fill="#165B49" font-family="Georgia, 'Noto Serif', serif" font-size="11" font-weight="700">ERKAM</text>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="anayasa" data-no="2" data-ad="Dört ilke">
+  <div class="tel">
+    <div class="a2">
+      <header class="a2-ust">
+        <h1 class="a2-baslik">Erkam Anayasası</h1>
+        <p class="a2-giris">Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p>
+      </header>
+
+      <div class="a2-izgara" role="tablist" aria-label="Anayasa ilkeleri">
+        <button type="button" class="a2-ilke" role="tab" aria-selected="true" data-a2-sec="1">
+          <span class="a2-ilke-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="1.5"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+              <circle cx="12" cy="15.5" r="1.2"/>
+            </svg>
+            <span class="a2-ilke-no">1</span>
+          </span>
+          <span class="a2-ilke-ad">Sırrın Muhafazası</span>
+          <span class="a2-ilke-isaret" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a2-ilke" role="tab" aria-selected="false" data-a2-sec="2">
+          <span class="a2-ilke-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6.5C4 5.7 4.7 5 5.5 5H11a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-9Z"/>
+              <path d="M20 6.5c0-.8-.7-1.5-1.5-1.5H13a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-9Z"/>
+            </svg>
+            <span class="a2-ilke-no">2</span>
+          </span>
+          <span class="a2-ilke-ad">İlmin İnfakı</span>
+          <span class="a2-ilke-isaret" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a2-ilke" role="tab" aria-selected="false" data-a2-sec="3">
+          <span class="a2-ilke-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 5 6v5.5c0 4.6 3 8.1 7 9.5 4-1.4 7-4.9 7-9.5V6l-7-3Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span class="a2-ilke-no">3</span>
+          </span>
+          <span class="a2-ilke-ad">Savunma Önceliği</span>
+          <span class="a2-ilke-isaret" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a2-ilke" role="tab" aria-selected="false" data-a2-sec="4">
+          <span class="a2-ilke-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v16"/>
+              <path d="M6 8h12"/>
+              <path d="M6 8 3.5 14h5L6 8Z"/>
+              <path d="M18 8 15.5 14h5L18 8Z"/>
+              <path d="M9 20h6"/>
+            </svg>
+            <span class="a2-ilke-no">4</span>
+          </span>
+          <span class="a2-ilke-ad">Yoldaşlık Hukuku</span>
+          <span class="a2-ilke-isaret" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="a2-hukum-alan">
+        <section class="a2-panel a2-aktif" role="tabpanel" data-a2-panel="1">
+          <div class="a2-panel-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="1.5"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+              <circle cx="12" cy="15.5" r="1.2"/>
+            </svg>
+            <h2 class="a2-panel-baslik">Sırrın Muhafazası</h2>
+          </div>
+          <p class="a2-panel-metin">Mecliste paylaşılan sıfırıncı gün (0-day) açıkları, özel kodlar ve yoldaş kimlikleri dışarıya aktarılamaz. Mahremiyet en büyük onurumuzdur.</p>
+        </section>
+
+        <section class="a2-panel" role="tabpanel" data-a2-panel="2">
+          <div class="a2-panel-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6.5C4 5.7 4.7 5 5.5 5H11a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-9Z"/>
+              <path d="M20 6.5c0-.8-.7-1.5-1.5-1.5H13a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-9Z"/>
+            </svg>
+            <h2 class="a2-panel-baslik">İlmin İnfakı</h2>
+          </div>
+          <p class="a2-panel-metin">Edinilen bilgi saklanmaz. Suffe meclisinde öğrenilen her siber güvenlik taktiği, bir diğer yoldaşa aktarılmak zorundadır.</p>
+        </section>
+
+        <section class="a2-panel" role="tabpanel" data-a2-panel="3">
+          <div class="a2-panel-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 5 6v5.5c0 4.6 3 8.1 7 9.5 4-1.4 7-4.9 7-9.5V6l-7-3Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <h2 class="a2-panel-baslik">Savunma Önceliği</h2>
+          </div>
+          <p class="a2-panel-metin">Öğrenilen sızma testi ve zafiyet analiz yöntemleri, yalnızca sistemleri korumak ve açık kapatmak amacıyla kullanılır. Yıkıcı olmak yasaktır.</p>
+        </section>
+
+        <section class="a2-panel" role="tabpanel" data-a2-panel="4">
+          <div class="a2-panel-ust">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v16"/>
+              <path d="M6 8h12"/>
+              <path d="M6 8 3.5 14h5L6 8Z"/>
+              <path d="M18 8 15.5 14h5L18 8Z"/>
+              <path d="M9 20h6"/>
+            </svg>
+            <h2 class="a2-panel-baslik">Yoldaşlık Hukuku</h2>
+          </div>
+          <p class="a2-panel-metin">Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.</p>
+        </section>
+      </div>
+
+      <p class="a2-kapanis">İlim, paylaşıldıkça çoğalır; ahlak, yaşatıldıkça yücelir.</p>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="anayasa" data-no="3" data-ad="Sayfa sayfa">
+  <div class="tel">
+    <div class="a3">
+      <header class="a3-ust">
+        <h1 class="a3-baslik">Erkam Anayasası</h1>
+        <p class="a3-giris">Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p>
+      </header>
+
+      <div class="a3-ray" aria-label="Anayasa maddeleri">
+        <section class="a3-sayfa a3-gorunur" data-a3-sira="0">
+          <span class="a3-rakam" aria-hidden="true">1</span>
+          <div class="a3-icerik">
+            <div class="a3-cizgi-vurgu" aria-hidden="true"></div>
+            <h2 class="a3-madde-ad">Sırrın Muhafazası</h2>
+            <p class="a3-madde-metin">Mecliste paylaşılan sıfırıncı gün (0-day) açıkları, özel kodlar ve yoldaş kimlikleri dışarıya aktarılamaz. Mahremiyet en büyük onurumuzdur.</p>
+          </div>
+        </section>
+
+        <section class="a3-sayfa" data-a3-sira="1">
+          <span class="a3-rakam" aria-hidden="true">2</span>
+          <div class="a3-icerik">
+            <div class="a3-cizgi-vurgu" aria-hidden="true"></div>
+            <h2 class="a3-madde-ad">İlmin İnfakı</h2>
+            <p class="a3-madde-metin">Edinilen bilgi saklanmaz. Suffe meclisinde öğrenilen her siber güvenlik taktiği, bir diğer yoldaşa aktarılmak zorundadır.</p>
+          </div>
+        </section>
+
+        <section class="a3-sayfa" data-a3-sira="2">
+          <span class="a3-rakam" aria-hidden="true">3</span>
+          <div class="a3-icerik">
+            <div class="a3-cizgi-vurgu" aria-hidden="true"></div>
+            <h2 class="a3-madde-ad">Savunma Önceliği</h2>
+            <p class="a3-madde-metin">Öğrenilen sızma testi ve zafiyet analiz yöntemleri, yalnızca sistemleri korumak ve açık kapatmak amacıyla kullanılır. Yıkıcı olmak yasaktır.</p>
+          </div>
+        </section>
+
+        <section class="a3-sayfa" data-a3-sira="3">
+          <span class="a3-rakam" aria-hidden="true">4</span>
+          <div class="a3-icerik">
+            <div class="a3-cizgi-vurgu" aria-hidden="true"></div>
+            <h2 class="a3-madde-ad">Yoldaşlık Hukuku</h2>
+            <p class="a3-madde-metin">Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="a3-alt">
+        <p class="a3-kapanis">İlim, paylaşıldıkça çoğalır; ahlak, yaşatıldıkça yücelir.</p>
+        <div class="a3-ilerleme-iz" aria-hidden="true">
+          <div class="a3-ilerleme-dolgu"></div>
+        </div>
+        <div class="a3-kontrol">
+          <div class="a3-noktalar" role="navigation" aria-label="Madde seçimi">
+            <button type="button" class="a3-nokta-btn" data-a3-git="0" aria-current="true" aria-label="Birinci madde"><span class="a3-nokta-ic"></span></button>
+            <button type="button" class="a3-nokta-btn" data-a3-git="1" aria-current="false" aria-label="İkinci madde"><span class="a3-nokta-ic"></span></button>
+            <button type="button" class="a3-nokta-btn" data-a3-git="2" aria-current="false" aria-label="Üçüncü madde"><span class="a3-nokta-ic"></span></button>
+            <button type="button" class="a3-nokta-btn" data-a3-git="3" aria-current="false" aria-label="Dördüncü madde"><span class="a3-nokta-ic"></span></button>
+          </div>
+          <div class="a3-oklar">
+            <button type="button" class="a3-ok-btn" data-a3-yon="-1" disabled aria-label="Önceki madde">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 6 9 12l6 6"/>
+              </svg>
+            </button>
+            <button type="button" class="a3-ok-btn" data-a3-yon="1" aria-label="Sonraki madde">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="anayasa" data-no="4" data-ad="Kenar notları">
+  <div class="tel">
+    <div class="a4">
+      <aside class="a4-sutun" aria-label="Madde kısayolları">
+        <div class="a4-sutun-ic">
+          <span class="a4-sutun-nokta" aria-hidden="true"></span>
+          <span class="a4-isaretci" aria-hidden="true"></span>
+          <button type="button" class="a4-sutun-simge a4-secili" data-a4-hedef="0" aria-label="Sırrın Muhafazası">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="1.5"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+              <circle cx="12" cy="15.5" r="1.2"/>
+            </svg>
+          </button>
+          <button type="button" class="a4-sutun-simge" data-a4-hedef="1" aria-label="İlmin İnfakı">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6.5C4 5.7 4.7 5 5.5 5H11a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5v-9Z"/>
+              <path d="M20 6.5c0-.8-.7-1.5-1.5-1.5H13a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5v-9Z"/>
+            </svg>
+          </button>
+          <button type="button" class="a4-sutun-simge" data-a4-hedef="2" aria-label="Savunma Önceliği">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 5 6v5.5c0 4.6 3 8.1 7 9.5 4-1.4 7-4.9 7-9.5V6l-7-3Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </button>
+          <button type="button" class="a4-sutun-simge" data-a4-hedef="3" aria-label="Yoldaşlık Hukuku">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v16"/>
+              <path d="M6 8h12"/>
+              <path d="M6 8 3.5 14h5L6 8Z"/>
+              <path d="M18 8 15.5 14h5L18 8Z"/>
+              <path d="M9 20h6"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="a4-govde">
+        <header class="a4-ust">
+          <h1 class="a4-baslik">Erkam Anayasası</h1>
+          <p class="a4-giris">Bu meclise adım atan her yoldaş, aşağıdaki düsturlara riayet etmekle mükelleftir.</p>
+        </header>
+
+        <section class="a4-madde a4-secili" data-a4-madde="0">
+          <span class="a4-madde-no">1</span>
+          <h2 class="a4-madde-ad">Sırrın Muhafazası</h2>
+          <p class="a4-madde-metin">Mecliste paylaşılan sıfırıncı gün (0-day) açıkları, özel kodlar ve yoldaş kimlikleri dışarıya aktarılamaz. Mahremiyet en büyük onurumuzdur.</p>
+        </section>
+
+        <section class="a4-madde" data-a4-madde="1">
+          <span class="a4-madde-no">2</span>
+          <h2 class="a4-madde-ad">İlmin İnfakı</h2>
+          <p class="a4-madde-metin">Edinilen bilgi saklanmaz. Suffe meclisinde öğrenilen her siber güvenlik taktiği, bir diğer yoldaşa aktarılmak zorundadır.</p>
+        </section>
+
+        <section class="a4-madde" data-a4-madde="2">
+          <span class="a4-madde-no">3</span>
+          <h2 class="a4-madde-ad">Savunma Önceliği</h2>
+          <p class="a4-madde-metin">Öğrenilen sızma testi ve zafiyet analiz yöntemleri, yalnızca sistemleri korumak ve açık kapatmak amacıyla kullanılır. Yıkıcı olmak yasaktır.</p>
+        </section>
+
+        <section class="a4-madde" data-a4-madde="3">
+          <span class="a4-madde-no">4</span>
+          <h2 class="a4-madde-ad">Yoldaşlık Hukuku</h2>
+          <p class="a4-madde-metin">Şûra meclisinde hiçbir yoldaşın bilgisi hor görülmez. Üslup, bir ERKAM mensubunun kimliğidir.</p>
+        </section>
+
+        <p class="a4-kapanis">İlim, paylaşıldıkça çoğalır; ahlak, yaşatıldıkça yücelir.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ==================== KONU 2: GAYEMİZ ==================== -->
+
+<article class="sc" data-konu="gaye" data-no="1" data-ad="Pencereler">
+  <div class="tel">
+    <div class="g1">
+      <header class="g1-ust">
+        <h1 class="g1-baslik">Gayemiz</h1>
+      </header>
+
+      <section class="g1-sahne">
+        <div class="g1-pencere g1-pencere-kemer" aria-hidden="true">
+          <svg class="g1-cizim" viewBox="0 0 314 146" fill="none">
+            <path d="M18 118 Q72 86 126 106 T238 92 Q278 86 298 102" stroke="var(--cizgi)" stroke-width="1.3"/>
+            <path d="M236 30a11 11 0 1 0 11 14 9 9 0 1 1-11-14Z" stroke="var(--kandil)" stroke-width="1.4"/>
+            <circle cx="88" cy="34" r="1.4" fill="var(--soluk)"/>
+            <circle cx="198" cy="24" r="1.2" fill="var(--soluk)"/>
+            <rect x="76" y="70" width="162" height="60" stroke="var(--yazi)" stroke-width="1.5"/>
+            <line x1="68" y1="70" x2="246" y2="70" stroke="var(--yazi)" stroke-width="1.5"/>
+            <path d="M138 130V96a19 19 0 0 1 38 0v34" stroke="var(--vurgu)" stroke-width="1.6"/>
+            <line x1="157" y1="77" x2="157" y2="130" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <rect x="96" y="88" width="22" height="22" stroke="var(--yazi)" stroke-width="1.3"/>
+            <circle cx="107" cy="100" r="4" fill="var(--kandil)"/>
+            <rect x="196" y="88" width="22" height="22" stroke="var(--yazi)" stroke-width="1.3"/>
+            <line x1="207" y1="88" x2="207" y2="110" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="196" y1="99" x2="218" y2="99" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="26" y1="130" x2="288" y2="130" stroke="var(--yazi)" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <h2 class="g1-bolum-ad">Neden ERKAM?</h2>
+        <p class="g1-bolum-metin">İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi'l-Erkam'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.</p>
+      </section>
+
+      <section class="g1-sahne g1-bekler">
+        <div class="g1-pencere g1-pencere-oda" aria-hidden="true">
+          <svg class="g1-cizim" viewBox="0 0 314 146" fill="none">
+            <rect x="176" y="18" width="96" height="64" stroke="var(--cizgi)" stroke-width="1.3"/>
+            <line x1="224" y1="18" x2="224" y2="82" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="176" y1="50" x2="272" y2="50" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <circle cx="200" cy="33" r="1.4" fill="var(--soluk)"/>
+            <circle cx="248" cy="30" r="1.2" fill="var(--soluk)"/>
+            <line x1="24" y1="108" x2="290" y2="108" stroke="var(--yazi)" stroke-width="1.5"/>
+            <line x1="48" y1="108" x2="48" y2="134" stroke="var(--yazi)" stroke-width="1.4"/>
+            <line x1="266" y1="108" x2="266" y2="134" stroke="var(--yazi)" stroke-width="1.4"/>
+            <rect x="108" y="64" width="84" height="40" rx="2" stroke="var(--yazi)" stroke-width="1.5"/>
+            <line x1="98" y1="104" x2="202" y2="104" stroke="var(--yazi)" stroke-width="1.6"/>
+            <line x1="120" y1="76" x2="152" y2="76" stroke="var(--vurgu)" stroke-width="1.5"/>
+            <line x1="120" y1="84" x2="174" y2="84" stroke="var(--cizgi)" stroke-width="1.3"/>
+            <line x1="120" y1="92" x2="146" y2="92" stroke="var(--kandil)" stroke-width="1.5"/>
+            <path d="M58 108V74l16-14" stroke="var(--yazi)" stroke-width="1.4"/>
+            <path d="M68 58h18l-4 10H64l4-10Z" stroke="var(--kandil)" stroke-width="1.4"/>
+            <line x1="74" y1="74" x2="68" y2="88" stroke="var(--kandil)" stroke-width="1" stroke-dasharray="2 3"/>
+            <line x1="80" y1="74" x2="86" y2="88" stroke="var(--kandil)" stroke-width="1" stroke-dasharray="2 3"/>
+            <rect x="218" y="96" width="38" height="12" stroke="var(--yazi)" stroke-width="1.3"/>
+            <rect x="224" y="88" width="30" height="8" stroke="var(--vurgu)" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <h2 class="g1-bolum-ad">Dijital Ahlak</h2>
+        <p class="g1-bolum-metin">Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır.</p>
+      </section>
+
+      <section class="g1-sahne g1-bekler">
+        <div class="g1-pencere g1-pencere-ufuk" aria-hidden="true">
+          <svg class="g1-cizim" viewBox="0 0 314 146" fill="none">
+            <path d="M119 88a38 38 0 0 1 76 0" stroke="var(--kandil)" stroke-width="1.5"/>
+            <path d="M97 88a60 60 0 0 1 120 0" stroke="var(--kandil)" stroke-width="1.1" stroke-dasharray="3 4"/>
+            <path d="M16 92 Q78 62 146 84 T298 76" stroke="var(--yazi)" stroke-width="1.4"/>
+            <path d="M16 100 Q112 78 194 94 T298 90" stroke="var(--vurgu)" stroke-width="1.4"/>
+            <line x1="16" y1="102" x2="298" y2="102" stroke="var(--yazi)" stroke-width="1.4"/>
+            <line x1="157" y1="102" x2="157" y2="136" stroke="var(--vurgu)" stroke-width="1.2"/>
+            <line x1="157" y1="102" x2="86" y2="136" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="157" y1="102" x2="228" y2="136" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="157" y1="102" x2="26" y2="136" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="157" y1="102" x2="288" y2="136" stroke="var(--cizgi)" stroke-width="1.1"/>
+            <line x1="48" y1="116" x2="266" y2="116" stroke="var(--cizgi)" stroke-width="1"/>
+            <line x1="28" y1="128" x2="286" y2="128" stroke="var(--cizgi)" stroke-width="1"/>
+          </svg>
+        </div>
+        <h2 class="g1-bolum-ad">Vizyonumuz</h2>
+        <p class="g1-bolum-metin">Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak.</p>
+      </section>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="gaye" data-no="2" data-ad="Dünden bugüne">
+  <div class="tel">
+    <div class="g2">
+      <header class="g2-ust">
+        <h1 class="g2-baslik">Gayemiz</h1>
+      </header>
+
+      <div class="g2-yol">
+        <div class="g2-hat-iz" aria-hidden="true"></div>
+        <div class="g2-hat-canli" aria-hidden="true"></div>
+
+        <section class="g2-durak g2-ulasti" data-g2-durak="0">
+          <span class="g2-dugum" aria-hidden="true"><span class="g2-dugum-ic"></span></span>
+          <div class="g2-durak-icerik">
+            <span class="g2-durak-simge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11 12 4l8 7"/>
+                <path d="M6 10v10h12V10"/>
+                <path d="M10 20v-5a2 2 0 0 1 4 0v5"/>
+              </svg>
+            </span>
+            <h2 class="g2-durak-ad">Neden ERKAM?</h2>
+            <p class="g2-durak-metin">İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi'l-Erkam'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.</p>
+          </div>
+        </section>
+
+        <section class="g2-durak" data-g2-durak="1">
+          <span class="g2-dugum" aria-hidden="true"><span class="g2-dugum-ic"></span></span>
+          <div class="g2-durak-icerik">
+            <span class="g2-durak-simge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.5"/>
+                <polygon points="15.2,8.8 13.4,13.4 8.8,15.2 10.6,10.6"/>
+              </svg>
+            </span>
+            <h2 class="g2-durak-ad">Dijital Ahlak</h2>
+            <p class="g2-durak-metin">Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır.</p>
+          </div>
+        </section>
+
+        <section class="g2-durak" data-g2-durak="2">
+          <span class="g2-dugum" aria-hidden="true"><span class="g2-dugum-ic"></span></span>
+          <div class="g2-durak-icerik">
+            <span class="g2-durak-simge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17h18"/>
+                <path d="M7 17a5 5 0 0 1 10 0"/>
+                <path d="M12 6v3"/>
+                <path d="m6.5 9.5 2 2"/>
+                <path d="m17.5 9.5-2 2"/>
+              </svg>
+            </span>
+            <h2 class="g2-durak-ad">Vizyonumuz</h2>
+            <p class="g2-durak-metin">Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="gaye" data-no="3" data-ad="Mektup">
+  <div class="tel">
+    <div class="g3">
+      <header class="g3-ust">
+        <div class="g3-ince-cizgi" aria-hidden="true"></div>
+        <h1 class="g3-baslik">Gayemiz</h1>
+      </header>
+
+      <section class="g3-fasil">
+        <h2 class="g3-fasil-ad">Neden ERKAM?</h2>
+        <p class="g3-metin g3-ilk">İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi'l-Erkam'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.</p>
+      </section>
+
+      <section class="g3-fasil">
+        <h2 class="g3-fasil-ad">Dijital Ahlak</h2>
+        <p class="g3-metin">Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır.</p>
+      </section>
+
+      <section class="g3-fasil">
+        <h2 class="g3-fasil-ad">Vizyonumuz</h2>
+        <p class="g3-metin">Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak.</p>
+      </section>
+
+      <footer class="g3-son">
+        <button type="button" class="g3-muhur-btn" aria-label="ERKAM mührü">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <rect x="5" y="5" width="62" height="62" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="10" y="10" width="52" height="52" stroke="currentColor" stroke-width="1"/>
+            <path d="M5 18h13V5M54 5v13h13M5 54h13v13M54 67V54h13" stroke="var(--kandil)" stroke-width="1.2"/>
+            <text x="36" y="40" text-anchor="middle" fill="currentColor" font-family="Georgia, 'Noto Serif', serif" font-size="11.5" font-weight="700">ERKAM</text>
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-konu="gaye" data-no="4" data-ad="Soru ve cevap">
+  <div class="tel">
+    <div class="g4">
+      <header class="g4-ust">
+        <h1 class="g4-baslik">Gayemiz</h1>
+      </header>
+
+      <div class="g4-liste">
+        <section class="g4-oge">
+          <button type="button" class="g4-tetik" aria-expanded="true" data-g4-btn="0">
+            <span class="g4-soru">Neden ERKAM?</span>
+            <span class="g4-arti" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="g4-cevap g4-acik" data-g4-cevap="0">
+            <p class="g4-cevap-ic">İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi'l-Erkam'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.</p>
+          </div>
+        </section>
+
+        <section class="g4-oge">
+          <button type="button" class="g4-tetik" aria-expanded="false" data-g4-btn="1">
+            <span class="g4-soru">Dijital Ahlak</span>
+            <span class="g4-arti" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="g4-cevap" data-g4-cevap="1">
+            <p class="g4-cevap-ic">Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır.</p>
+          </div>
+        </section>
+
+        <section class="g4-oge">
+          <button type="button" class="g4-tetik" aria-expanded="false" data-g4-btn="2">
+            <span class="g4-soru">Vizyonumuz</span>
+            <span class="g4-arti" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="g4-cevap" data-g4-cevap="2">
+            <p class="g4-cevap-ic">Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="g4-alt">Bir başlığa dokunarak içeriğini açabilirsiniz.</footer>
+    </div>
+  </div>
+</article>
+
+<script>
+(function () {
+  'use strict';
+
+  var azHareket = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tetikle(el, sinif) {
+    if (!el || azHareket) return;
+    el.classList.remove(sinif);
+    void el.offsetWidth;
+    el.classList.add(sinif);
+  }
+
+  /* ANAYASA 1: Mühür basımı */
+  document.querySelectorAll('.a1').forEach(function (kok) {
+    var btn = kok.querySelector('.a1-muhur-btn');
+    var tel = kok.closest('.tel');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      tetikle(btn, 'a1-basildi');
+    });
+    if (!azHareket && 'IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (kayitlar) {
+        kayitlar.forEach(function (k) {
+          if (k.isIntersecting) {
+            tetikle(btn, 'a1-basildi');
+            obs.disconnect();
+          }
+        });
+      }, { root: tel || null, threshold: 0.5 });
+      obs.observe(btn);
+    }
+  });
+
+  /* ANAYASA 2: Dört ilke seçimi */
+  document.querySelectorAll('.a2').forEach(function (kok) {
+    var dugmeler = kok.querySelectorAll('[data-a2-sec]');
+    var paneller = kok.querySelectorAll('[data-a2-panel]');
+    dugmeler.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var hedef = btn.getAttribute('data-a2-sec');
+        dugmeler.forEach(function (d) {
+          d.setAttribute('aria-selected', d === btn ? 'true' : 'false');
+        });
+        paneller.forEach(function (p) {
+          if (p.getAttribute('data-a2-panel') === hedef) {
+            p.classList.remove('a2-aktif');
+            void p.offsetWidth;
+            p.classList.add('a2-aktif');
+          } else {
+            p.classList.remove('a2-aktif');
+          }
+        });
+      });
+    });
+  });
+
+  /* ANAYASA 3: Yatay sayfa sayfa ilerleme */
+  document.querySelectorAll('.a3').forEach(function (kok) {
+    var ray = kok.querySelector('.a3-ray');
+    var sayfalar = kok.querySelectorAll('.a3-sayfa');
+    var dolgu = kok.querySelector('.a3-ilerleme-dolgu');
+    var noktalar = kok.querySelectorAll('[data-a3-git]');
+    var onceki = kok.querySelector('[data-a3-yon="-1"]');
+    var sonraki = kok.querySelector('[data-a3-yon="1"]');
+    var toplam = sayfalar.length;
+    var aktif = 0;
+
+    function guncelle(oran, indeks) {
+      aktif = indeks;
+      var olcek = (1 + oran * (toplam - 1)) / toplam;
+      if (dolgu) dolgu.style.transform = 'scaleX(' + Math.max(1 / toplam, Math.min(1, olcek)) + ')';
+      sayfalar.forEach(function (s, i) {
+        s.classList.toggle('a3-gorunur', i === indeks);
+      });
+      noktalar.forEach(function (n, i) {
+        n.setAttribute('aria-current', i === indeks ? 'true' : 'false');
+      });
+      if (onceki) onceki.disabled = indeks <= 0;
+      if (sonraki) sonraki.disabled = indeks >= toplam - 1;
+    }
+
+    function git(indeks) {
+      var hedef = Math.max(0, Math.min(toplam - 1, indeks));
+      if (!ray) return;
+      ray.scrollTo({
+        left: hedef * ray.clientWidth,
+        behavior: azHareket ? 'auto' : 'smooth'
+      });
+      guncelle(hedef / (toplam - 1), hedef);
+    }
+
+    if (ray) {
+      ray.addEventListener('scroll', function () {
+        var max = ray.scrollWidth - ray.clientWidth;
+        var oran = max > 0 ? ray.scrollLeft / max : 0;
+        var indeks = Math.round(oran * (toplam - 1));
+        guncelle(oran, indeks);
+      }, { passive: true });
+    }
+
+    noktalar.forEach(function (n) {
+      n.addEventListener('click', function () {
+        git(parseInt(n.getAttribute('data-a3-git'), 10));
+      });
+    });
+
+    if (onceki) onceki.addEventListener('click', function () { git(aktif - 1); });
+    if (sonraki) sonraki.addEventListener('click', function () { git(aktif + 1); });
+
+    guncelle(0, 0);
+  });
+
+  /* ANAYASA 4: Kenar notları kaydırma takibi */
+  document.querySelectorAll('.a4').forEach(function (kok) {
+    var tel = kok.closest('.tel');
+    var simgeler = kok.querySelectorAll('[data-a4-hedef]');
+    var maddeler = kok.querySelectorAll('[data-a4-madde]');
+    var isaretci = kok.querySelector('.a4-isaretci');
+
+    function sec(indeks) {
+      simgeler.forEach(function (s, i) {
+        s.classList.toggle('a4-secili', i === indeks);
+      });
+      maddeler.forEach(function (m, i) {
+        m.classList.toggle('a4-secili', i === indeks);
+      });
+      if (isaretci && simgeler[indeks]) {
+        var y = simgeler[indeks].offsetTop + (simgeler[indeks].offsetHeight - isaretci.offsetHeight) / 2;
+        isaretci.style.transform = 'translateY(' + y + 'px)';
+      }
+    }
+
+    function olc() {
+      if (!tel || !maddeler.length) return;
+      var telKutu = tel.getBoundingClientRect();
+      var odak = telKutu.top + telKutu.height * 0.38;
+      var enYakin = 0;
+      var enKucuk = Infinity;
+      maddeler.forEach(function (m, i) {
+        var k = m.getBoundingClientRect();
+        var orta = k.top + k.height * 0.35;
+        var fark = Math.abs(orta - odak);
+        if (fark < enKucuk) {
+          enKucuk = fark;
+          enYakin = i;
+        }
+      });
+      if (tel.scrollTop + tel.clientHeight >= tel.scrollHeight - 16) {
+        enYakin = maddeler.length - 1;
+      }
+      sec(enYakin);
+    }
+
+    simgeler.forEach(function (s) {
+      s.addEventListener('click', function () {
+        var i = parseInt(s.getAttribute('data-a4-hedef'), 10);
+        sec(i);
+        if (tel && maddeler[i]) {
+          tel.scrollTo({
+            top: Math.max(0, maddeler[i].offsetTop - 24),
+            behavior: azHareket ? 'auto' : 'smooth'
+          });
+        }
+      });
+    });
+
+    if (tel) {
+      tel.addEventListener('scroll', olc, { passive: true });
+    }
+    sec(0);
+  });
+
+  /* GAYE 1: Pencereler görünür olunca sakin belirme */
+  document.querySelectorAll('.g1').forEach(function (kok) {
+    var tel = kok.closest('.tel');
+    var sahneler = kok.querySelectorAll('.g1-sahne.g1-bekler');
+    if (azHareket || !('IntersectionObserver' in window)) {
+      sahneler.forEach(function (s) { s.classList.remove('g1-bekler'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (kayitlar) {
+      kayitlar.forEach(function (k) {
+        if (k.isIntersecting) {
+          k.target.classList.remove('g1-bekler');
+          obs.unobserve(k.target);
+        }
+      });
+    }, { root: tel || null, threshold: 0.08 });
+    sahneler.forEach(function (s) { obs.observe(s); });
+  });
+
+  /* GAYE 2: Dikey zaman çizgisi ilerlemesi */
+  document.querySelectorAll('.g2').forEach(function (kok) {
+    var tel = kok.closest('.tel');
+    var hat = kok.querySelector('.g2-hat-canli');
+    var duraklar = kok.querySelectorAll('[data-g2-durak]');
+
+    function guncelle() {
+      if (!tel || !hat) return;
+      var max = tel.scrollHeight - tel.clientHeight;
+      var oran = max > 0 ? Math.max(0, Math.min(1, tel.scrollTop / max)) : 1;
+      var doluluk = 0.28 + oran * 0.72;
+      hat.style.transform = 'scaleY(' + doluluk + ')';
+
+      var telKutu = tel.getBoundingClientRect();
+      var esik = telKutu.top + telKutu.height * 0.68;
+      duraklar.forEach(function (d, i) {
+        var ust = d.getBoundingClientRect().top;
+        var ulasti = i === 0 || ust <= esik || oran > 0.92;
+        d.classList.toggle('g2-ulasti', ulasti);
+      });
+    }
+
+    if (tel) {
+      tel.addEventListener('scroll', guncelle, { passive: true });
+    }
+    guncelle();
+  });
+
+  /* GAYE 3: Mektup sonu mühür */
+  document.querySelectorAll('.g3').forEach(function (kok) {
+    var btn = kok.querySelector('.g3-muhur-btn');
+    var tel = kok.closest('.tel');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      tetikle(btn, 'g3-damga');
+    });
+    if (!azHareket && 'IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (kayitlar) {
+        kayitlar.forEach(function (k) {
+          if (k.isIntersecting) {
+            tetikle(btn, 'g3-damga');
+            obs.disconnect();
+          }
+        });
+      }, { root: tel || null, threshold: 0.6 });
+      obs.observe(btn);
+    }
+  });
+
+  /* GAYE 4: Soru ve cevap akordeonu */
+  document.querySelectorAll('.g4').forEach(function (kok) {
+    var dugmeler = kok.querySelectorAll('[data-g4-btn]');
+    var cevaplar = kok.querySelectorAll('[data-g4-cevap]');
+    dugmeler.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var hedef = btn.getAttribute('data-g4-btn');
+        var acikMi = btn.getAttribute('aria-expanded') === 'true';
+        dugmeler.forEach(function (d) {
+          d.setAttribute('aria-expanded', 'false');
+        });
+        cevaplar.forEach(function (c) {
+          c.classList.remove('g4-acik');
+        });
+        if (!acikMi) {
+          btn.setAttribute('aria-expanded', 'true');
+          var secilen = kok.querySelector('[data-g4-cevap="' + hedef + '"]');
+          if (secilen) secilen.classList.add('g4-acik');
+        }
+      });
+    });
+  });
+})();
+</script>
