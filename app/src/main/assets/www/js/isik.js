@@ -64,8 +64,9 @@
     o.tx = Math.random() * en; o.ty = Math.random() * boy;
   }
   function hedefle() {
+    if (halka) return;                      // halkada her kare yeniden hesaplanır
     p.forEach(function (o) {
-      if (o.toz) return;
+      if (o.toz || !o.n) return;
       var b = nokta.px ? 1 : merkez.b;
       o.tx = merkez.x + o.n.u * b; o.ty = merkez.y + o.n.v * b;
       o.r = nokta.aralik * b * .37;
