@@ -394,28 +394,26 @@ erkam-video { display:block }
 .ust .marka .yanik { animation:logoIsik .62s cubic-bezier(.2,.8,.3,1) }
 @keyframes logoIsik { 35% { transform:scale(1.28) rotate(-10deg); filter:drop-shadow(0 0 9px var(--kandil)) } }
 
-/* Sol menü: film ile aynı gece */
-.cm-bas { padding:26px 22px 20px; background:linear-gradient(168deg,#05201A 20%,#0B3E31); color:#fff }
-.cm-bas>:not(.cm-mahya) { position:relative }
-.cm-mahya { position:absolute; inset:0; width:100%; height:100% }
-.cm-mahya path { fill:#0C4A3A }
-.cm-mahya circle { fill:#F0AE4B; animation:kandil 3.4s ease-in-out infinite alternate }
-@keyframes kandil { 0%,55% { opacity:1 } 100% { opacity:.45 } }
+/* Sol menü */
+.cm-bas { padding:20px 22px 16px; background:linear-gradient(168deg,#05201A 20%,#0B3E31); color:#fff }
+.cm-bas>:not(.cm-dev) { position:relative }
+.cm-dev { position:absolute; right:-26px; top:50%; width:168px; height:168px; margin-top:-84px; color:#fff; opacity:.11 }
+.cm-dev svg { width:100%; height:100% }
 .cm-lg { font-size:19px; font-weight:800; letter-spacing:.2px }
 .cm-lg svg { width:23px; height:23px; color:#F0AE4B }
-.cm-bas .cm-av { width:60px; height:60px; margin-top:26px; background:#0F4A3B; border:0; box-shadow:0 0 0 3px #05201A,0 0 0 5px #2BC493 }
-.cm-bas b { margin-top:14px; font:700 19px/1.25 var(--baslik); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.cm-bas .cm-av { width:56px; height:56px; margin-top:16px; background:#0F4A3B; border:0; box-shadow:0 0 0 3px #05201A,0 0 0 5px #2BC493 }
+.cm-bas b { margin-top:10px; font:700 19px/1.25 var(--baslik); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .cm-kn { color:#A9CFC1; opacity:1 }
-.cm-ic { padding:6px 0 12px }
-.cm-gb { padding:16px 24px 6px; font-size:14px; font-weight:700; letter-spacing:0; color:var(--yazi2) }
-.cm-it,.cm-cik { width:calc(100% - 20px); margin:0 10px 2px; padding:7px 12px 7px 8px; gap:14px; border-radius:18px; font-size:16px; font-weight:600; transition:background var(--hizli) }
-.cm-it>i,.cm-cik>i { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:var(--kutu) }
+.cm-ic { padding:0 0 6px; overscroll-behavior:contain }
+.cm-gb { padding:10px 24px 3px; font-size:14px; font-weight:700; letter-spacing:0; color:var(--yazi2) }
+.cm-it,.cm-cik { width:calc(100% - 20px); margin:0 10px 1px; padding:4px 12px 4px 8px; gap:14px; border-radius:16px; font-size:16px; font-weight:600; transition:background var(--hizli) }
+.cm-it>i,.cm-cik>i { flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--kutu) }
 .cm-it>i svg,.cm-cik>i svg { width:22px; height:22px }
 .cm-it:active,.cm-cik:active { background:var(--kutu) }
 .cm-it.on { background:var(--vurgu-zemin); color:var(--yazi) }
 .cm-it.on>i { background:var(--vurgu); color:var(--kontra) }
 html body .cm-it.on>i svg { color:var(--kontra) }
-.cm-cik { border:0; margin:6px 10px calc(12px + var(--guven,0px)) }
+.cm-cik { border:0; margin:4px 10px calc(8px + var(--guven,0px)) }
 .cm-cik>i { background:var(--tehlike-zemin) }
 .cm-rozet { margin-left:auto }
 
@@ -495,7 +493,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .ms-sec button { display:flex; align-items:center; gap:14px; width:100%; padding:14px 12px; border-radius:14px; font-size:16px; font-weight:600; text-align:left }
 .ms-sec button:active { background:var(--kutu) }
 .ms-sec svg { width:23px; height:23px; color:var(--yazi2) }
-@media (prefers-reduced-motion:reduce) { .cm-mahya circle,.yk-tur::after,.iz-isik,.ust .marka .yanik { animation:none } }
+@media (prefers-reduced-motion:reduce) { .yk-tur::after,.iz-isik,.ust .marka .yanik { animation:none } }
 
 /* Codex incelemesi: okunurluk ve eski kalan başlıklar */
 .alt button { font-size:13px; font-weight:700 }

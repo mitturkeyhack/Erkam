@@ -281,7 +281,7 @@
           if (yuzde >= 100) el.classList.add('okundu', 'eski-ders');
           cubuk.style.width = '100%';
           cubuk.style.transform = 'scaleX(' + yuzde / 100 + ')';
-          var h = '<div class="baslik" style="padding-bottom:6px"><span class="ikon-kutu">' + ikon(d.ikon) + '</span><div><h2 style="font-size:24px">' + esc(d.baslik) + '</h2><p>' + d.sure_dk + ' dk okuma</p></div></div><div class="okuma">';
+          var h = '<div class="baslik" style="padding-bottom:6px"><span class="ikon-kutu">' + ikon(d.ikon) + '</span><div><h2 style="font-size:24px">' + esc(d.baslik) + '</h2><p>' + (d.sure_dk ? d.sure_dk + ' dk okuma' : 'Hazırlanıyor') + '</p></div></div><div class="okuma">';
           if (!String(d.icerik || '').trim()) {
             ic.innerHTML = h + '<div class="bos-not">' + ikon('book-open-variant') + 'Bu dersin içeriği yakında eklenecek yoldaş.</div></div>';
             return;

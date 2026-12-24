@@ -445,12 +445,6 @@
   };
 
   // ---------- çekmece ----------
-  // Başlıktaki gece: girişteki filmin mahyası, iki minare arasında yanan kandiller
-  var MAHYA = (function () {
-    var k = '', i, q;
-    for (i = 0; i < 17; i++) { q = (i + .5) / 17; k += '<circle cx="' + (180 + q * 116).toFixed(1) + '" cy="' + (62 + 60 * q * (1 - q)).toFixed(1) + '" r="1.8" style="animation-delay:' + i * 140 + 'ms"/>'; }
-    return '<svg class="cm-mahya" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 200V178H196V172H204A34 40 0 0 1 272 172H280V178H320V200ZM174 60 178 38 182 60V84H185V89H183V200H173V89H171V84H174ZM294 60 298 38 302 60V84H305V89H303V200H293V89H291V84H294ZM237 116H239V132H237Z"/><g>' + k + '</g></svg>';
-  })();
   E.cekmeceCiz = function () {
     E.fener.guncelle();
     var b = E.ben || {}, bekleyen = (b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0);
@@ -458,7 +452,7 @@
       return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '"><i>' + ikon(x[1]) + '</i>' + x[2] + '</button>';
     }
     E.$('#cekmece-kok').innerHTML = '<div class="perde" data-is="cekmece-kapat"></div><div class="cekmece">' +
-      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil">' + MAHYA +
+      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' +
       '<span class="cm-lg">' + ikon('star-crescent') + 'ERKAM</span>' + E.avatar(b, 'cm-av') +
       '<b>' + esc(b.isim || '') + '</b><span class="cm-kn">@' + esc(b.kunye || '') + '</span></button>' +
       '<div class="cm-ic"><div class="cm-gb">Meclis</div>' +
@@ -524,10 +518,10 @@
       E.$('#devam').innerHTML = devam ? '<button data-is="ders-ac" data-id="' + esc(devam.id) + '">' +
         E.nakis("suffe") + E.halka(devam) + '<span>Kaldığın yerden<b>' + esc(devam.baslik) + '</b></span>' + ikon('chevron-right') + '</button>' : '';
       E.satirlariCiz(liste,d,function (x) {
-        var durum = x.yuzde >= 100 ? 'Tamamlandı' : x.yuzde > 0 ? '' : 'Başlamadı';
+        var durum = !x.sure_dk ? 'Hazırlanıyor' : x.yuzde >= 100 ? 'Tamamlandı' : x.yuzde > 0 ? '' : 'Başlamadı';
         return '<div class="kart ders" data-is="ders-ac" data-id="' + x.id + '"><div class="ust-satir">' + E.halka(x) +
           '<div class="ad"><small>' + esc(SUFFE_KAT[x.kategori] || '') + '</small><b>' + esc(x.baslik) + '</b></div>' +
-          '<span class="sure">' + ikon('clock-outline') + x.sure_dk + ' dk</span></div>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '<p class="yakinda">İçerik yakında eklenecek.</p>') +
+          (x.sure_dk ? '<span class="sure">' + ikon('clock-outline') + x.sure_dk + ' dk</span>' : '') + '</div>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '<p class="yakinda">İçerik yakında eklenecek.</p>') +
           '<div class="cubuk"><i style="width:' + Math.max(0, Math.min(100, x.yuzde)) + '%"></i></div><div class="durum">' + durum + '</div></div>';
       }, '<div class="bos-not">Bu rafta henüz ders yok.</div>');
       E.ilkListe(E.$("#suffe-liste"), "suffe");
