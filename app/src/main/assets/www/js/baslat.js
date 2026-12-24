@@ -510,9 +510,13 @@
       E.git('sura');
       canliBaslat();
       if (E.tercih('biyometrik') === '1') kilitle();
-      E.bildirimKur();
-      setTimeout(window.E_bildirimAc, 300);
-      setTimeout(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }, 2500);
+      // Giriş filmi oynuyorsa izin ve güncelleme pencereleri filmin bitmesini bekler
+      var sonra = function () {
+        E.bildirimKur();
+        setTimeout(window.E_bildirimAc, 300);
+        setTimeout(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }, 2500);
+      };
+      if (E.filmde) E.filmSonu = sonra; else sonra();
       setTimeout(function () { if (E.oturumKaydet) E.oturumKaydet(); }, 1500);
     })();
   }
@@ -531,6 +535,7 @@
   function disariAl() {
     canliDurdur();
     E.oturum = null; E.ben = null; girenKimlik = null;
+    E.filmSonu = null; if (E.gecisBitir) E.gecisBitir();
     if (E._emanetKapat) E._emanetKapat();
     E.bellekTemizle();
     var kl = E.$('.muhurlu'); if (kl) kl.parentNode.removeChild(kl);

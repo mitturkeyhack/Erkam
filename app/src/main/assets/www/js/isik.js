@@ -88,6 +88,19 @@
   // ---------- giriş filmi: ses dalgası -> kıvrılan şeritler -> halka ----------
   // 103 vuruş/dk; bir ölçü 2330 ms. Zamanlar ses/giris.mp3 ile aynıdır.
   var OLCU = 2330.1, DALGA = OLCU, KIVRIL = OLCU * 3, KILIT = OLCU * 2, YOL = KIVRIL + 520, OTUR = OLCU * 4, SIRA = 11, BOSLUK = 8;
+  // KAPI: halka gerilir, ayağa kalkar, yoldaşın ışığı ortada yarık olur, yarık açılır, içinden geçilir.
+  var DIK = OLCU * 5, YARIK = DIK + 760, ACIL = DIK + 1170, DAL = DIK + 1600, VARIS = OLCU * 6;
+  function oran01(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function yumusak(q) { return 1 - Math.pow(1 - q, 4); }                       // hızlı çıkar, ağır oturur
+  function dalis(q) { return q < .5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2; }
+  function kapiHal(t) {
+    if (!halka || !halka.kapi || t < DIK - 200) return null;
+    var dik = yumusak(oran01(t, DIK, DIK + 780)), gir = dalis(oran01(t, DAL, VARIS)), ac = yumusak(oran01(t, ACIL, DAL));
+    var k = t < DIK ? 1 - .06 * oran01(t, DIK - 200, DIK) : .94 + .06 * dik;
+    k *= (1 + .16 * ac) * Math.pow(5.6, gir);
+    var ro = merkez.b * .76 * k, y = oran01(t, YARIK, ACIL);
+    return { dik: dik, ac: ac, gir: gir, k: k, rx: t < YARIK ? 0 : (1 + 6 * y) * (1 - ac) + ro * ac, ry: ro * yumusak(oran01(t, YARIK, YARIK + 330)), yan: y };
+  }
   var KICK = [0, 3, 6, 10, 16, 18, 23, 26, 27].map(function (n) { return DALGA + n * OLCU / 16; });
   function halkaKur() {
     var toplam = 0, yer = [], i, k;
@@ -126,6 +139,12 @@
       dalgaY = zarf * boy * (.028 + .062 * Math.min(1.2, vurus)) * (.3 + h.s * .085) * Math.min(1, Math.max(0, son)) *
         (Math.sin(v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(v * 17 - g * 2.9 + h.s * .62));
     }
+    var kp = m === 1 && kapiHal(t);
+    if (kp) {                                // ayağa kalkar: ön yay öne, arka yay arkaya; iç sıralar kasaya çekilir
+      var e0 = egim(t), e1 = e0 + (1 - e0) * kp.dik, der = 1 + z * (.07 + .34 * Math.sin(kp.dik * 3.1416)) * (1 - kp.dik * .5);
+      var rr = h.r + (.82 + .18 * h.s / 10 - h.r) * kp.ac, olc2 = rr / h.r * kp.k * Math.pow(kp.k, kp.gir * .16 * h.s / 10) * (kp.dik < 1 ? der : 1);
+      return { x: merkez.x + hx * olc2, y: merkez.y + hy * e1 * olc2, z: z * (1 - kp.dik) + .35 * kp.dik, m: 1 };
+    }
     return { x: merkez.x + hx * (1 + z * .07), y: merkez.y + hy * (1 - m + m * egim(t)) * (1 + z * .07) + dalgaY * (1 - m), z: z, m: m };
   }
   function senYeri(t) {
@@ -143,6 +162,12 @@
     function yol(q) {                       // aşağıdan kavis çizerek gelir
       var e = q * q * (3 - 2 * q), u = 1 - e, bx = en / 2, by = boy + 30, kx = en * .98, ky = son.y + (boy - son.y) * .42;
       return { x: u * u * bx + 2 * u * e * kx + e * e * son.x, y: u * u * by + 2 * u * e * ky + e * e * son.y };
+    }
+    var kp = kapiHal(t);
+    if (kp) {
+      var g = oran01(t, DIK + 180, YARIK - 40), gy = g * g * (3 - 2 * g), e0 = egim(t);
+      son = { x: son.x + (merkez.x - son.x) * gy, y: merkez.y + (son.y - merkez.y) * (1 + ((e0 + (1 - e0) * kp.dik) / e0 - 1)) * (1 - gy) };
+      if (t >= YARIK) return;
     }
     var n = q < 1 ? yol(q) : son;
     if (q < 1) for (i = 1; i < 16; i++) {
@@ -163,7 +188,7 @@
     var dt = Math.min(.033, once ? (t - once) / 1000 : .016), hareket = 0, i, o;
     if (once && !dalga && !sars && !savrul && !dokunus && son < t && t - once < 30) { iste(); return; }
     once = t;
-    var ht = halka ? (halka.saat ? halka.saat() : t - halka.bas) : 0;
+    var ht = halka ? (halka.saat ? halka.saat() : t - halka.bas) : 0, hal = kapiHal(ht);
     for (i = 0; i < p.length; i++) {
       o = p[i]; o.ox = o.x; o.oy = o.y;
       if (o.bas) {                                   // yağış: süreye bağlı, vuruşa tam yetişir
@@ -187,11 +212,16 @@
         } else if (o.e && ht > KIVRIL) {
           o.tx = merkez.x + o.e.u * merkez.b * .36; o.ty = merkez.y + o.e.v * merkez.b * .36 - merkez.b * .02;
           o.k = ht < OTUR ? 3 : o.e.k; o.r = merkez.b * .0085;
+          if (hal && ht > DIK + 420) {
+            var ka = i * 2.399, kr = merkez.b * (.8 + .22 * ((i * 7) % 10) / 10) * hal.k;
+            o.tx = merkez.x + Math.cos(ka) * kr; o.ty = merkez.y + Math.sin(ka) * kr; o.k = i % 3 ? 0 : 1;
+          }
         }
         if (ht >= OTUR && !halka.oturdu) { halka.oturdu = true; solgun = false; dalga = t; E.dokun('orta'); }
         hareket = 1;
       }
-      if (savrul) { o.vx *= .985; o.vy *= .985; }
+      if (hal && ht > ACIL && (o.h || o.e)) { var sk = hal.gir > 0 ? 1 : .35; o.vx = o.vy = 0; o.x += (o.tx - o.x) * sk; o.y += (o.ty - o.y) * sk; }
+      else if (savrul) { o.vx *= .985; o.vy *= .985; }
       else if (az.matches) { o.x = o.ox = o.tx; o.y = o.oy = o.ty; o.vx = o.vy = 0; }
       else {
         var hx = o.tx, hy = o.ty;
@@ -207,6 +237,21 @@
     }
     if (hareket) son = t + 200;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, en, boy);
+    if (halka && halka.kapi) {
+      c.globalAlpha = 1; c.fillStyle = '#020C09'; c.fillRect(0, 0, en, boy);
+      if (hal && hal.rx > 0 && hal.ry > 0) {
+        c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.ellipse(merkez.x, merkez.y, hal.rx, hal.ry, 0, 0, 6.3); c.fill();
+        c.globalCompositeOperation = 'source-over';
+        var kor = 1 - oran01(ht, ACIL, ACIL + 330);          // yarığın akkor çekirdeği
+        if (kor > 0) { c.globalAlpha = kor; c.fillStyle = '#FFF4D2'; c.fill(); }
+        c.strokeStyle = '#E8BE68';
+        for (var hh = 1; hh <= 8; hh++) {      // yumuşak altın hâle
+          c.globalAlpha = .13 * (1 - hal.gir * .7); c.lineWidth = hh * hh * .68 + 1;
+          c.beginPath(); c.ellipse(merkez.x, merkez.y, hal.rx + 1, hal.ry + 1, 0, 0, 6.3); c.stroke();
+        }
+        if (halka.oranla) halka.oranla(.93 + .07 * hal.gir);
+      }
+    }
     if (sars) { var gecen = t - sars; if (gecen > 420) sars = 0; else c.translate(Math.sin(gecen / 26) * 9 * (1 - gecen / 420), 0); }
     isik = Math.max(0, isik - dt * 2.2);
     if (dalga) {
@@ -285,6 +330,8 @@
       halka = { bas: performance.now() - DALGA, saat: saat };
       iste(); return S;
     },
+    // Tuval artık uygulamanın üstünde durur; karanlığı kendisi boyar, kapıyı kendisi deler.
+    kapi: function (oranla) { if (halka) { halka.kapi = true; halka.oranla = oranla; } return S; },
     // Dikey akan noktalar tam 700. milisaniyede kilitlenir (ses vuruşuyla aynı an).
     yagdir: function () {
       dagit(sekil);
