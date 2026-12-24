@@ -15,6 +15,17 @@
     ['car-outline', 'Eşya ve yolculuk', '💻 🖥️ 📱 ⌨️ 🖱️ 💾 🔌 🔋 📡 🛰️ 🔒 🔓 🔑 🛡️ 🕵️ 🐛 📚 📖 📝 ✏️ 📌 📎 📅 ⏰ ⌛ 🎧 🎤 🎵 📷 🎥 🎁 🏆 🥇 ⚽ 🏀 🎯 🎮 🚗 🚌 🚜 🚲 🏍️ ✈️ 🚀 🏠 🏫 🏥 🧭 💡 🔧 💰 🧪 🩺 💊 🇹🇷 🇦🇿 🇵🇸 🇧🇦 🇰🇿 🇺🇿 🇹🇲 🇰🇬']
   ];
   function parcala(m) { return window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter('tr', { granularity: 'grapheme' }).segment(m), function (x) { return x.segment; }) : Array.from(m); }
+  // Eski Android'de olmayan emojiler kutu ya da iki ayrı resim görünür; onları listeye koyma
+  var olc;
+  function destek(e) {
+    if (!/[🫡🤌🫶🫖🧃🧄🧅🧎🥱🤎🤍]|❤️‍🔥/u.test(e)) return true;
+    olc = olc || document.createElement('canvas').getContext('2d', { willReadFrequently: true }); if (e === '🤍') e = '🤎';
+    olc.canvas.width = 60; olc.canvas.height = 44; olc.font = '28px sans-serif'; olc.textBaseline = 'top';
+    if (olc.measureText(e).width > olc.measureText('😀').width * 1.4) return false;
+    olc.fillText(e, 0, 5); var d = olc.getImageData(0, 0, 60, 44).data;
+    for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 30) return true;
+    return false;
+  }
   function yalnizEmoji(m) { return m.length < 40 && /^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(m) && !/[0-9#*]/.test(m) && parcala(m.replace(/\s/g, '')).length <= 3; }
   function yerel(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('erkam_' + k) || 'null'); localStorage.setItem('erkam_' + k, JSON.stringify(v)); } catch (e) { /* depo kapalı */ } return null; }
 
@@ -80,7 +91,7 @@
   var oynayan = new Set(), donuyor = false;
   function kare(o, t) {
     var c = o.c.getContext('2d'), w = Math.round((o.c.clientWidth || 150) * Math.min(2, devicePixelRatio || 1)); if (o.c.width !== w) o.c.width = o.c.height = w;
-    c.setTransform(w / 200, 0, 0, w / 200, 0, 0); c.clearRect(0, 0, 200, 200); c.globalAlpha = 1; c.save(); c.beginPath(); c.roundRect(3, 3, 194, 194, 40); c.fillStyle = KOYU; c.fill(); c.clip(); CIK[o.k].ciz(c, t); c.restore();
+    c.setTransform(w / 200, 0, 0, w / 200, 0, 0); c.clearRect(0, 0, 200, 200); c.globalAlpha = 1; c.save(); c.beginPath(); if (c.roundRect) c.roundRect(3, 3, 194, 194, 40); else c.rect(3, 3, 194, 194); c.fillStyle = KOYU; c.fill(); c.clip(); CIK[o.k].ciz(c, t); c.restore();
   }
   function dondur(z) {
     donuyor = false;
@@ -255,7 +266,7 @@
         var son = yerel('son_emoji') || [];
         ic.innerHTML = '<div class="em-ust">' + EMOJI.map(function (k, i) { return '<button data-k="' + i + '" aria-label="' + k[1] + '">' + ikon(k[0]) + '</button>'; }).join('') + '</div><div class="em-l">' +
           (son.length ? '<h4>Son kullandıkların</h4><div>' + son.map(function (e) { return '<button>' + e + '</button>'; }).join('') + '</div>' : '') +
-          EMOJI.map(function (k, i) { return '<h4 data-b="' + i + '">' + k[1] + '</h4><div>' + k[2].split(' ').map(function (e) { return '<button>' + e + '</button>'; }).join('') + '</div>'; }).join('') + '</div>';
+          EMOJI.map(function (k, i) { return '<h4 data-b="' + i + '">' + k[1] + '</h4><div>' + k[2].split(' ').filter(destek).map(function (e) { return '<button>' + e + '</button>'; }).join('') + '</div>'; }).join('') + '</div>';
         ic.onclick = function (o) {
           var b = o.target.closest('button'); if (!b) return;
           if (b.dataset.k) { var l = E.$('.em-l', ic), h = E.$('[data-b="' + b.dataset.k + '"]', ic); l.scrollTo({ top: h.offsetTop - l.offsetTop, behavior: az.matches ? 'auto' : 'smooth' }); return; }
