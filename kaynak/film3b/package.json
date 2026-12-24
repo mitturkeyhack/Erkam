@@ -1,3 +1,0 @@
-{ "private": true, "description": "ERKAM 3B giriş filmi: geo.py (geometri) -> pisir.py (gölge pişirme, film-veri.js) ; bant.py (müzik bantları) ; esbuild (film3b.js)",
-  "scripts": { "derle": "esbuild film3b.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=m/film3b.min.js" },
-  "dependencies": { "three": "0.188.0" }, "devDependencies": { "esbuild": "*" } }

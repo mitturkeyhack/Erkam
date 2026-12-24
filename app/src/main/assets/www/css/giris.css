@@ -5,7 +5,7 @@
   --vurgu-zemin:rgba(43,196,147,.14); --vurgu-cizgi:rgba(43,196,147,.5);
   background:#05201A; color:var(--yazi);
 }
-.isik,.film3b { position:absolute; inset:0 auto auto 0; pointer-events:none; z-index:0 }
+.isik { position:absolute; inset:0 auto auto 0; pointer-events:none; z-index:0 }
 
 .acilis-isik { position:absolute; inset:0; z-index:61; overflow:hidden; transition:background-color .42s var(--cikis) }
 .acilis-isik strong,.acilis-isik small { position:absolute; left:0; right:0; top:var(--alt,60%); text-align:center; transition:opacity .16s }
@@ -118,11 +118,6 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .tn .ter p.eski { opacity:.42; transition:opacity .3s }
 .ter i { display:inline-block; width:.58em; height:1.12em; margin-left:2px; vertical-align:-.2em; background:var(--vurgu); animation:imlecTer .9s steps(1) infinite }
 .ter .eski i { display:none }
-/* 3B filmde yazı görüntünün üstünde durur */
-:is(.tn-sahne,.kapi).uc3 .ter p.komut { color:#8EF3D1 }
-:is(.tn-sahne,.kapi).uc3 .ter p { font-weight:600; text-shadow:0 0 2px #010705,0 1px 10px rgba(1,7,5,.95),0 0 26px rgba(1,7,5,.9) }
-:is(.tn-sahne,.kapi).uc3 .ter p.eski { opacity:.66 }
-.film3b~.tn-gec { color:#DDF5EB; text-shadow:0 1px 8px rgba(1,7,5,.95) }
 @keyframes imlecTer { 50% { opacity:0 } }
 .tn-gec { transition:opacity .22s; position:absolute; z-index:3; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); min-width:64px; min-height:48px; font-size:15px; font-weight:600; color:var(--yazi2) }
 @keyframes sabirY { from { opacity:0; transform:translateY(14px) } }
