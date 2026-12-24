@@ -480,3 +480,16 @@ erkam-video { display:block }
 .emn.bitti .emn-muhur svg.onayr path:first-child { fill:var(--kandil) }
 .emn.bitti .emn-muhur svg.onayr path:last-child { stroke:var(--derin) }
 @media(prefers-reduced-motion:reduce) { .emn.bitti::before,.emn.bitti::after,.emn.bitti .emn-tamam * { animation-duration:1ms; animation-delay:0ms } }
+
+/* Çekmece: kart gibi kayan ana ekran */
+#uyg.cekmeceli { background:var(--kart); overflow:hidden }
+#uyg.cekmeceli #kabuk { z-index:22; overflow:hidden; border-radius:30px; background:var(--zemin); box-shadow:0 0 44px rgba(7,21,19,.26); will-change:transform }
+#cekmece-kok .perde { z-index:23; border-radius:30px; animation:none; will-change:transform,opacity }
+.cekmece { animation:none; width:82%; max-width:340px; will-change:transform }
+#uyg.cekmeceli [data-is="cekmece"] svg { transition:none }
+.cm-bas { isolation:isolate; padding:34px 24px 26px }
+.cm-bas .nakis { position:absolute; inset:0; opacity:.15; z-index:-1 }
+.cm-it { width:calc(100% - 20px); margin:0 10px; padding:14px 16px; border-radius:16px }
+.cm-it.on::before { display:none }
+.cm-it:active { background:var(--kutu) }
+.cm-gb { padding:18px 26px 8px }

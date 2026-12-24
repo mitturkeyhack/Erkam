@@ -366,7 +366,7 @@
   };
   var sekmeler = {};
   E.bellekTemizle = function (misafirBasliyor) {
-    E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat();
+    E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat(true);
     if (!misafirBasliyor) E.yerelSil();
     E.fener.temizle(); E._medya={};
     sekmeler = {};
@@ -444,14 +444,14 @@
   };
 
   // ---------- çekmece ----------
-  E.is.cekmece = function () {
+  E.cekmeceCiz = function () {
     E.fener.guncelle();
     var b = E.ben || {};
     function it(x) {
       return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '">' + ikon(x[1]) + x[2] + '</button>';
     }
     E.$('#cekmece-kok').innerHTML = '<div class="perde" data-is="cekmece-kapat"></div><div class="cekmece">' +
-      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' +
+      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' + E.nakis(b.kunye || 'erkam') +
       '<span class="cm-lg">' + ikon('star-crescent') + 'ERKAM</span>' + E.avatar(b, 'cm-av') +
       '<b>' + esc(b.isim || '') + '</b><span class="cm-kn">@' + esc(b.kunye || '') + '</span></button>' +
       '<div class="cm-ic"><div class="cm-gb">MECLİS</div>' +
@@ -463,8 +463,8 @@
       '</div><button class="cm-cik" data-is="cekmece-cikis">' + ikon('logout') + 'Meclisten Ayrıl</button></div>';
   };
   E.is['cekmece-cikis'] = function () { E.cekmeceKapat(); return E.is.cikis(); };
-  E.cekmeceKapat = function () { E.fener.guncelle(); E.$('#cekmece-kok').innerHTML = ''; };
-  E.is['cekmece-kapat'] = E.cekmeceKapat;
+  E.is.cekmece = function () { E.cekmeceAc(); };
+  E.is['cekmece-kapat'] = function () { E.cekmeceKapat(); };
   E.is['cekmece-git'] = function (el) { E.cekmeceKapat(); E.git(el.getAttribute('data-ekran')); };
 
   // Yeni filtre veya hesap seçilirse eski çizimin kalan karelerini bırak.
