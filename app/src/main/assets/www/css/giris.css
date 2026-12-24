@@ -129,3 +129,12 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .acilis-isik.kapi.solar { opacity:0 }
 .kapi-yazi { position:absolute; z-index:2; left:0; right:0; text-align:center; transition:opacity .22s }
 :is(.kapi-yazi,.tn-gec).sonsun { pointer-events:none; opacity:0 }
+/* Kod haneleri kandil gibi tek tek yanar */
+.giris .kod-kutu span { transition:border-color .2s,background .2s; font-variant-numeric:tabular-nums }
+.giris .kod-kutu span.dolu { background:rgba(240,174,75,.13); border-color:#F0AE4B; color:#FFE3B3; animation:hane .3s cubic-bezier(.2,.9,.3,1.3) }
+@keyframes hane { from { transform:translateY(7px) scale(.86) } }
+.giris .kod-kutu.bakiliyor span { animation:bakis 1s ease-in-out infinite alternate }
+.giris .kod-kutu.bakiliyor span:nth-child(2) { animation-delay:.1s } .giris .kod-kutu.bakiliyor span:nth-child(3) { animation-delay:.2s } .giris .kod-kutu.bakiliyor span:nth-child(4) { animation-delay:.3s } .giris .kod-kutu.bakiliyor span:nth-child(5) { animation-delay:.4s } .giris .kod-kutu.bakiliyor span:nth-child(6) { animation-delay:.5s }
+@keyframes bakis { to { background:rgba(240,174,75,.34) } }
+.giris .kod-kutu.oldu span { background:#0F5A45; border-color:#2BC493; color:#fff }
+@media (prefers-reduced-motion:reduce) { .giris .kod-kutu span { animation:none!important } }

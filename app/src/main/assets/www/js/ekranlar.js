@@ -444,23 +444,29 @@
   };
 
   // ---------- çekmece ----------
+  // Başlıktaki gece: girişteki filmin mahyası, iki minare arasında yanan kandiller
+  var MAHYA = (function () {
+    var k = '', i, q;
+    for (i = 0; i < 17; i++) { q = (i + .5) / 17; k += '<circle cx="' + (180 + q * 116).toFixed(1) + '" cy="' + (62 + 60 * q * (1 - q)).toFixed(1) + '" r="1.8" style="animation-delay:' + i * 140 + 'ms"/>'; }
+    return '<svg class="cm-mahya" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 200V178H196V172H204A34 40 0 0 1 272 172H280V178H320V200ZM174 60 178 38 182 60V84H185V89H183V200H173V89H171V84H174ZM294 60 298 38 302 60V84H305V89H303V200H293V89H291V84H294ZM237 116H239V132H237Z"/><g>' + k + '</g></svg>';
+  })();
   E.cekmeceCiz = function () {
     E.fener.guncelle();
-    var b = E.ben || {};
+    var b = E.ben || {}, bekleyen = (b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0);
     function it(x) {
-      return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '">' + ikon(x[1]) + x[2] + '</button>';
+      return '<button class="cm-it' + (E.ekran === x[0] ? ' on' : '') + '" data-is="cekmece-git" data-ekran="' + x[0] + '"><i>' + ikon(x[1]) + '</i>' + x[2] + '</button>';
     }
     E.$('#cekmece-kok').innerHTML = '<div class="perde" data-is="cekmece-kapat"></div><div class="cekmece">' +
-      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil"><span class="cm-dev">' + ikon('star-crescent') + '</span>' +
+      '<button class="cm-bas" data-is="cekmece-git" data-ekran="profil">' + MAHYA +
       '<span class="cm-lg">' + ikon('star-crescent') + 'ERKAM</span>' + E.avatar(b, 'cm-av') +
       '<b>' + esc(b.isim || '') + '</b><span class="cm-kn">@' + esc(b.kunye || '') + '</span></button>' +
-      '<div class="cm-ic"><div class="cm-gb">MECLİS</div>' +
+      '<div class="cm-ic"><div class="cm-gb">Meclis</div>' +
       [['profil', 'account-circle', 'Profil'], ['kunye', 'account-edit', 'Künye'], ['heybe', 'bag-personal', 'Heybe']].map(it).join('') +
-      '<div class="cm-gb">ERKAM</div>' +
+      '<div class="cm-gb">Erkam</div>' +
       [['adap', 'scale-balance', 'Adap ve Usul'], ['gayemiz', 'compass-rose', 'Gayemiz'], ['nizam', 'cog', 'Nizam']].map(it).join('') +
-      (b.rol === 'yonetim' ? '<div class="cm-gb">YÖNETİM</div><button class="cm-it cm-yon" data-is="yonetim-ac">' + ikon('shield-crown-outline') + 'Yönetim Merkezi' +
-        ((b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0) ? '<span class="cm-rozet">' + ((b.bekleyen_sikayet || 0) + (b.bekleyen_basvuru || 0)) + '</span>' : '') + '</button>' : '') +
-      '</div><button class="cm-cik" data-is="cekmece-cikis">' + ikon('logout') + 'Meclisten Ayrıl</button></div>';
+      (b.rol === 'yonetim' ? '<div class="cm-gb">Yönetim</div><button class="cm-it cm-yon" data-is="yonetim-ac"><i>' + ikon('shield-crown-outline') + '</i>Yönetim Merkezi' +
+        (bekleyen ? '<span class="cm-rozet">' + bekleyen + '</span>' : '') + '</button>' : '') +
+      '</div><button class="cm-cik" data-is="cekmece-cikis"><i>' + ikon('logout') + '</i>Meclisten Ayrıl</button></div>';
   };
   E.is['cekmece-cikis'] = function () { E.cekmeceKapat(); return E.is.cikis(); };
   E.is.cekmece = function () { E.cekmeceAc(); };

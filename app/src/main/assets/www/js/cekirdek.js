@@ -299,6 +299,7 @@
     if (E.$('.muhurlu')) return true;
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.gecisBitir) return E.gecisBitir();
+    if (E.panelKapat && E.panelKapat()) return true;
     var em=E.$('.emn'); if(em && em._geri){ em._geri(); return true; }
     if (!E.$('#giris').hidden && E.girisGeri) return E.girisGeri();
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild && !E.cekmeceKapaniyor()) { E.cekmeceKapat(); return true; }
@@ -359,6 +360,9 @@
     if (!v) return false;
     if (k === 'taslak') return typeof v.metin === 'string' && v.metin.length <= 600 &&
       Array.isArray(v.muhurler) && v.muhurler.length <= 5 && v.muhurler.every(m=>typeof m==='string' && m.length<=30);
+    if (k.startsWith('taslak/')) return typeof v === 'string' && v.length <= 2000;
+    if (k === 'gifler') return Array.isArray(v) && v.length <= 40 && v.every(x => x && /^(gif|sesgif)$/.test(x.t) && typeof x.y === 'string');
+    if (k.startsWith('meclis/')) return v.oda && Array.isArray(v.uyeler) && Array.isArray(v.mesajlar) && v.mesajlar.every(m => m && m.id != null && typeof m.icerik === 'string');
     if (k === 'ben') return v.id === (E.oturum && E.oturum.user.id) && typeof v.kunye === 'string' && !v.rol && !v.uzak && !v.uzlet;
     if (k.startsWith('detay/')) return v.kelam && String(v.kelam.id) === k.slice(6) && Array.isArray(v.cevaplar) && v.cevaplar.every(c=>c && c.id!=null);
     if (k.startsWith('oda/')) return Array.isArray(v) && v.every(m => m && m.id != null && typeof m.icerik === 'string');
@@ -371,7 +375,7 @@
     try {
       if (arguments.length === 1) {
         var kayit = JSON.parse(localStorage.getItem(ad),dogrula);
-        if (kayit && uygun(k,kayit.v) && (k==='taslak' || Date.now()-kayit.t < 86400000)) return kayit.v;
+        if (kayit && uygun(k,kayit.v) && (/^(taslak|gifler)/.test(k) || Date.now()-kayit.t < 86400000)) return kayit.v;
         localStorage.removeItem(ad); return;
       }
       if (k === 'ben' && v) {
@@ -387,7 +391,7 @@
         if (a === ad || !a.startsWith(anahtar)) return;
         var d = localStorage.getItem(a);
         boy += d.length;
-        if (a===anahtar+'taslak') return;
+        if (a.startsWith(anahtar+'taslak') || a===anahtar+'gifler') return;
         eski.push({a:a,n:d.length,t:Number(d.slice(6,19))||0});
       });
       eski.sort((a,b)=>a.t-b.t);

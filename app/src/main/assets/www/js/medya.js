@@ -62,13 +62,13 @@
   };
 
   // ---------- ilerlemeli yükleme ----------
-  E.yukle = function (blob, yol, tur, ilerle) {
+  E.yukle = function (blob, yol, tur, ilerle, kova) {
     var x = new XMLHttpRequest();
     var p = E.sb.auth.getSession().then(function (r) {
       var t = r && r.data && r.data.session && r.data.session.access_token;
       if (!t) throw new Error('giris_gerekli');
       return new Promise(function (coz, red) {
-        x.open('POST', E.ayar.url + '/storage/v1/object/gorseller/' + yol.split('/').map(encodeURIComponent).join('/'));
+        x.open('POST', E.ayar.url + '/storage/v1/object/' + (kova || 'gorseller') + '/' + yol.split('/').map(encodeURIComponent).join('/'));
         x.setRequestHeader('Authorization', 'Bearer ' + t);
         x.setRequestHeader('apikey', E.ayar.anahtar);
         x.setRequestHeader('Content-Type', tur);

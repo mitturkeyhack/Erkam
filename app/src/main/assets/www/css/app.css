@@ -357,8 +357,6 @@ html[data-tema="acik"] .anahtar.acik { background: var(--vurgu); border-color: v
 @keyframes kay { from { transform: translateX(-100%); } to { transform: none; } }
 .cm-bas { position: relative; overflow: hidden; display: block; width: 100%; text-align: left; padding: 30px 24px 24px; color: #fff;
   background: linear-gradient(140deg, #047857, #10b981 70%, #34d399); }
-.cm-dev { position: absolute; right: -34px; top: 6px; opacity: 0.13; }
-.cm-dev svg { width: 180px; height: 180px; }
 .cm-lg { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 900; letter-spacing: 0.5px; }
 .cm-lg svg { width: 25px; height: 25px; }
 .cm-bas .cm-av { width: 62px; height: 62px; margin-top: 22px; background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.6); color: #fff; }
@@ -370,7 +368,6 @@ html[data-tema="acik"] .anahtar.acik { background: var(--vurgu); border-color: v
   color: var(--yazi); text-align: left; }
 .cm-it svg { color: var(--vurgu); width: 25px; height: 25px; }
 .cm-it.on { color: var(--vurgu); background: var(--vurgu-zemin); }
-.cm-it.on::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--vurgu); }
 .cm-cik { flex: none; display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 26px 22px; border-top: 1px solid var(--cizgi);
   color: var(--tehlike); font-weight: 700; font-size: 16px; text-align: left; }
 .cm-cik svg { width: 24px; height: 24px; }

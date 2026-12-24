@@ -44,8 +44,10 @@
     var w = g.clientWidth, h = E.sahne.boy(), k = girisModu === 'karsilama';
     if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
     else E.sahne.yer(w / 2, 66, 66);
-    E.sahne.oran(girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
+    E.sahne.oran(girisModu === 'kod' ? kodPay() : girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
   }
+  // Zarf, her hanede biraz daha yanar; kod tamamlanınca bütün noktalar ışır.
+  function kodPay() { var k = E.$('#k-kod'); return .16 + .84 * (k ? k.value.length : 0) / KOD_BOY; }
   // Üstteki noktalar yazdığın şeye bürünür: adın harf harf belirir, künye boştaysa tik olur, kilit şifre güçlendikçe dolar.
   function simgeSec() {
     if (girisModu === 'kod') return 'email-check-outline';
@@ -315,13 +317,14 @@
       '<button class="gecis" id="k-tekrar"></button>' +
       '<button class="gecis ince" id="k-geri">' + ikon('arrow-left') + (kayit ? 'Farklı bir e-posta kullan' : 'Girişe dön') + '</button>';
     girisGoster(g);
-    var inp = E.$('#k-kod'), kutu = E.$('.kod-kutu', g), dgm = E.$('#g-dugme');
+    var inp = E.$('#k-kod'), kutu = E.$('.kod-kutu', g), dgm = E.$('#g-dugme'), onceki = 0;
     function ciz() {
       var v = inp.value;
       [].forEach.call(kutu.children, function (k, i) {
         k.textContent = v[i] || '';
         k.className = (i === v.length && document.activeElement === inp ? 'imlec' : '') + (v[i] ? ' dolu' : '');
       });
+      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { E.sahne.vur(); E.dokun('hafif'); } onceki = v.length; }
       dgm.disabled = v.length !== KOD_BOY;
     }
     inp.oninput = function () {
@@ -348,11 +351,12 @@
     if (!kodBilgi || kod.length !== KOD_BOY) return;
     var kayit = kodBilgi.tur === 'signup', no = formNo;
     mesgul(true, 'Kod tasdik ediliyor...');
-    inp.disabled = true;
+    inp.disabled = true; E.$('.kod-kutu').classList.add('bakiliyor');
     if (!kayit) sifreYenile = true;
     E.sb.auth.verifyOtp({ email: kodBilgi.eposta, token: kod, type: kayit ? 'signup' : 'recovery' }).then(function (r) {
       if (no !== formNo || E.$('#giris').hidden) return;
       if (r.error) throw r.error;
+      E.$('.kod-kutu').className = 'kod-kutu oldu'; E.sahne.oran(1).bicim('check-decagram'); E.sahne.vur();
       if (kayit) { clearInterval(sayacZ); kodBilgi = null; girisModu = 'giris'; }   // oturum geldi: dinleyici meclise alır
       else { girisModu = 'yeniSifre'; girisCiz(); }
     }).catch(function (h) {
