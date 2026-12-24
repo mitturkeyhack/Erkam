@@ -53,6 +53,9 @@
       '<div id="em-uyari" role="alert" hidden>Geçersiz tarih; günü veya ayı kontrol et.</div>' };
   var AHID = { sekil: 'muhur', baslik: 'Son adım, ahdin.', son: true };
 
+  // Giriş filminin terminal satırları (en çok 34 karakter)
+  var FILM = ['[açık]  şûra, suffe, mesajlar', '[suffe] ağ, python, termux', '[durum] reklam: 0, takip: 0', '[kural] verin satılmaz'];
+
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   function ahidHtml(guncelleme) {
     return (guncelleme ? '<p>Emanet metinlerimiz güncellendi. Devam etmeden önce yeni hâllerini onaylaman gerekiyor.</p>' : '') +
@@ -205,15 +208,16 @@
       if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
-    // Ahit verilince: noktalar bir ışığa toplanır, dönen halkayı kurar; halkadaki boş yere yoldaşın ışığı oturur,
-    // bütün halka yanar, noktalar onun adını yazar ve meclis açılır. Vuruşlar müzikle aynı andadır.
+    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve terminal, ses dalgası,
+    // halka ve halkadaki boş yere oturan ışık, yoldaşın adı. Bütün anlar müzikle aynı saattedir.
     function muhurle(genc) {
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
       var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false;
       kok.classList.add('bitti'); ahitZ.forEach(clearTimeout); ahitZ = [];
       sahne.innerHTML = '<div class="tn-hazir" role="status"></div>';
       var yazi = sahne.firstChild;
-      function yaz(html) { yazi.innerHTML = html; }
+      function yaz(html) { ter.bitir(); yazi.innerHTML = html; }
+      var ter = E.terminal(yazi), OLCU = 2330.1;
       function son() {
         if (bitti || kapandi || !kok.isConnected || !E.oturum || !E.ben || E.ben.id !== b.id) return;
         bitti = true; ahitZ.forEach(clearTimeout); E.sesKis(muzik, 1500);
@@ -226,10 +230,11 @@
         yaz('<h2>Hazırsın' + (kisa ? '' : ', ' + esc(ad)) + '.</h2>' + (genc ? '<p>Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.</p>' : ''));
       }
       if (az) { adYaz(); ahitZ.push(setTimeout(son, genc ? 4200 : 2200)); return; }
-      var muzik = E.sesCal(E.ahitSesi, .8), bas = performance.now();
+      var muzik = E.sesCal(E.ahitSesi, .85, E.ahitBas), bas = performance.now();
       // Müzik çalıyorsa saat odur; gecikir ya da çalmazsa kendi saatimiz sürer.
-      function saat() { return muzik && muzik._calan && !muzik.paused ? muzik.currentTime * 1000 : performance.now() - bas; }
-      E.sahne.yer(w / 2, h * .4, Math.min(w * .47, h * .3)).halka(saat);
+      function saat() { return muzik && muzik._calan && !muzik.paused ? (muzik.currentTime - E.ahitBas) * 1000 : performance.now() - bas; }
+      kok.insertAdjacentHTML('beforeend', '<button class="tn-gec">Geç</button>');
+      E.sahne.yer(w / 2, h * .38, Math.min(170, w * .42)).solgun().bicim('star-crescent');
       function sirala(l) {
         ahitZ.push(setTimeout(function bak() {
           if (bitti || kapandi || !l.length) return;
@@ -238,10 +243,17 @@
         }, 16));
       }
       sirala([
-        [900, function () { yaz('<p class="tn-dize">Halkada bir yer boş.</p>'); }],
-        [2400, function () { yaz('<p class="tn-dize">Artık senin.</p>'); }],
-        [3560, adYaz],
-        [genc ? 7600 : 5400, son]
+        [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
+        [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
+        [1550, function () { E.sahne.vur(); }],
+        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).halka(saat).vur(); ter.yaz(FILM[0]); }],
+        [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
+        [OLCU * 2, function () { ter.yaz(FILM[2]); }],
+        [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],
+        [OLCU * 3 + 120, function () { ter.sil(); ter.yaz('Halkada bir yer boş.'); }],
+        [OLCU * 4, function () { ter.yaz('Artık senin.', 'altin'); }],
+        [OLCU * 5, adYaz],
+        [OLCU * (genc ? 7 : 6), son]
       ]);
       kok.addEventListener('click', function () { if (performance.now() - bas > 700) son(); });      // dokunan bekletilmez
     }

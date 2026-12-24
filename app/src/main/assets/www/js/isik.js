@@ -6,7 +6,7 @@
   var ADET = 1250, KAFES = 38;
   var tuval, c, ev, en = 0, boy = 0, dpr = 1, kare = 0, once = 0, p = [];
   var merkez = { x: 0, y: 0, b: 190 }, sekil = 'star-crescent', nokta = [], bellek = {};
-  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, halka = null;
+  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, halka = null, solgun = false;
 
   // ---------- şekiller ----------
   var YILDIZ = 'M19.78 19.78 4.22 19.78 4.22 4.22 19.78 4.22ZM12 23 1 12 12 1 23 12Z';
@@ -78,44 +78,69 @@
     p.sort(function (a, b) { return a.x - b.x; });
     var adim = p.length / sirali.length, i = 0, j = 0;
     p.forEach(function (o, s) {
+      if (o.e) { o.e = null; toz(o); }
       if (j < sirali.length && s >= Math.floor(i)) { o.n = sirali[j++]; o.toz = false; o.k = o.n.k; i += adim; }
       else if (!o.toz) toz(o);
     });
     hedefle();
   }
 
-  // ---------- halka: iç içe dönen sıralar, birinde boş bir yer ----------
-  // Zamanlar ses/ahit.mp3 vuruşlarıyla aynıdır: 0,6 kurulur; 2,4 yoldaş yerine oturur.
-  var KUR = 600, OTUR = 2400, SIRA = 11, BOSLUK = 8;
+  // ---------- giriş filmi: ses dalgası -> kıvrılan şeritler -> halka ----------
+  // 103 vuruş/dk; bir ölçü 2330 ms. Zamanlar ses/giris.mp3 ile aynıdır.
+  var OLCU = 2330.1, DALGA = OLCU, KIVRIL = OLCU * 3, KILIT = OLCU * 2, YOL = KIVRIL + 520, OTUR = OLCU * 4, SIRA = 11, BOSLUK = 8;
+  var KICK = [0, 3, 6, 10, 16, 18, 23, 26, 27].map(function (n) { return DALGA + n * OLCU / 16; });
   function halkaKur() {
     var toplam = 0, yer = [], i, k;
     for (i = 0; i < SIRA; i++) toplam += i + 4;
     for (i = 0; i < SIRA; i++) {
-      var adet = Math.round((ADET - 210) * (i + 4) / toplam);
+      var adet = Math.round((ADET - 275) * (i + 4) / toplam);
       for (k = 0; k < adet; k++) {
         var a = k / adet * 6.2832;
         if (i === BOSLUK && Math.min(a, 6.2832 - a) < .17) continue;      // senin yerin
         yer.push({ s: i, a: a, r: (i + 4) / (SIRA + 3) });
       }
     }
-    for (i = yer.length - 1; i > 0; i--) { k = Math.random() * (i + 1) | 0; var g = yer[i]; yer[i] = yer[k]; yer[k] = g; }
-    p.forEach(function (o, n) { o.h = yer[n] || null; if (o.h) { o.toz = false; o.k = 3; } else toz(o); });
+    // Halkanın ortasında küçük bir ay-yıldız kalır
+    var sec = topla(cizim('star-crescent'), 240, 240, 240 / 18);
+    sec.forEach(function (n) { n.u = n.u / 240 - .5; n.v = n.v / 240 - .5; });
+    p.sort(function (a, b) { return a.x - b.x; });
+    var sirali = yer.slice().sort(function (a, b) { return a.a - b.a; });
+    p.forEach(function (o, n) { o.h = sirali[n] || null; o.e = null; if (o.h) { o.toz = false; o.k = 0; } else toz(o); });
+    var kilit = topla(cizim('lock'), 240, 240, 240 / 20);
+    kilit.forEach(function (n) { n.u = n.u / 240 - .5; n.v = n.v / 240 - .5; });
+    p.filter(function (o) { return o.toz; }).slice(0, Math.max(sec.length, kilit.length)).forEach(function (o, i) { o.e = sec[i] || sec[i % sec.length]; o.l = kilit[i] || null; });
   }
-  function halkaYer(sira, aci, r, t) {
-    // Boş yer 2,4. saniyede tam önde olacak biçimde döner
-    var don = (t - OTUR) / 1000 * .42 * (sira === BOSLUK ? 1 : (sira % 2 ? -1 : 1) * (1.15 - sira * .05)) + 1.5708, a = aci + don;
-    var egim = .46 + .5 * Math.exp(-Math.max(0, t - KUR) / 620), z = Math.sin(a), b = merkez.b * (1 + z * .07);
-    return { x: merkez.x + Math.cos(a) * r * b, y: merkez.y + z * r * b * egim, z: z };
+  function egim(t) { return .46 + .5 * Math.exp(-Math.max(0, t - KIVRIL - 700) / 700); }
+  function donus(sira, t) {                 // boş yer, ışık oturduğu anda tam önde olur
+    return (t - OTUR) / 1000 * .42 * (sira === BOSLUK ? 1 : (sira % 2 ? -1 : 1) * (1.15 - sira * .05));
+  }
+  // Düz şerit, eğriliği artarak çembere kapanır (m: 0 dalga, 1 halka)
+  function seritYer(h, t) {
+    var v = h.a / 6.2832 - .5, m = Math.max(0, Math.min(1, (t - KIVRIL - (SIRA - h.s) * 45) / 950)); m = m * m * (3 - 2 * m);
+    var R = h.r * merkez.b, f = Math.max(.001, m * 6.2832), L = (en + 60) * (1 - m) + 6.2832 * R * m;
+    var x = L * Math.sin(f * v) / f, y = m * (L * (1 - Math.cos(f * v)) / f - L / f), don = donus(h.s, t) * m;
+    var c1 = Math.cos(don), s1 = Math.sin(don), hx = x * c1 - y * s1, hy = x * s1 + y * c1, z = m * hy / Math.max(1, R), dalgaY = 0;
+    if (m < 1) {
+      var vurus = 0; for (var i = 0; i < KICK.length; i++) if (t >= KICK[i]) vurus += Math.exp(-(t - KICK[i]) / 210);
+      var zarf = Math.pow(Math.cos(v * 3.1416), 1.4), g = t / 1000, son = Math.max(0, 1 - (t - KIVRIL) / 500);
+      dalgaY = zarf * boy * (.028 + .062 * Math.min(1.2, vurus)) * (.3 + h.s * .085) * Math.min(1, Math.max(0, son)) *
+        (Math.sin(v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(v * 17 - g * 2.9 + h.s * .62));
+    }
+    return { x: merkez.x + hx * (1 + z * .07), y: merkez.y + hy * (1 - m + m * egim(t)) * (1 + z * .07) + dalgaY * (1 - m), z: z, m: m };
+  }
+  function senYeri(t) {
+    var a = 1.5708 + donus(BOSLUK, t), r = (BOSLUK + 4) / (SIRA + 3), z = Math.sin(a), b = merkez.b * (1 + z * .07);
+    return { x: merkez.x + Math.cos(a) * r * b, y: merkez.y + z * r * b * egim(t) };
   }
   function senCiz(t) {
-    var g = halka.sen, r = (BOSLUK + 4) / (SIRA + 3), son = halkaYer(BOSLUK, 0, r, t), q = Math.max(0, Math.min(1, (t - 1250) / (OTUR - 1250))), i;
-    if (t > 850 && t < OTUR) {               // boş yerin nabzı
-      var n0 = (t - 850) / 520 % 1; c.lineWidth = 1.4; c.strokeStyle = RENK[1];
-      c.globalAlpha = Math.min(1, (t - 850) / 250) * .95; c.beginPath(); c.arc(son.x, son.y, 6, 0, 6.3); c.stroke();
+    var son = senYeri(t), q = Math.max(0, Math.min(1, (t - YOL) / (OTUR - YOL))), i;
+    if (t > KIVRIL + 900 && t < OTUR) {               // boş yerin nabzı
+      var n0 = (t - KIVRIL) / 582 % 1; c.lineWidth = 1.4; c.strokeStyle = RENK[1];
+      c.globalAlpha = Math.min(1, (t - KIVRIL - 900) / 250) * .95; c.beginPath(); c.arc(son.x, son.y, 6, 0, 6.3); c.stroke();
       c.globalAlpha = .7 * (1 - n0); c.beginPath(); c.arc(son.x, son.y, 6 + n0 * 13, 0, 6.3); c.stroke();
     }
-    if (t < 1250) return;
-    function yol(q) {                       // aşağıdaki düğmeden kavis çizerek gelir
+    if (t < YOL) return;
+    function yol(q) {                       // aşağıdan kavis çizerek gelir
       var e = q * q * (3 - 2 * q), u = 1 - e, bx = en / 2, by = boy + 30, kx = en * .98, ky = son.y + (boy - son.y) * .42;
       return { x: u * u * bx + 2 * u * e * kx + e * e * son.x, y: u * u * by + 2 * u * e * ky + e * e * son.y };
     }
@@ -128,7 +153,6 @@
     isima.addColorStop(0, 'rgba(240,174,75,.75)'); isima.addColorStop(1, 'rgba(240,174,75,0)');
     c.globalAlpha = 1; c.fillStyle = isima; c.beginPath(); c.arc(n.x, n.y, buyuk, 0, 6.3); c.fill();
     c.fillStyle = '#FFE3B3'; c.beginPath(); c.arc(n.x, n.y, 5.5, 0, 6.3); c.fill();
-    if (g) g(n);
   }
 
   // ---------- çizim ----------
@@ -150,21 +174,28 @@
         hareket = 1; continue;
       }
       if (halka) {
-        if (o.h && ht < KUR) { o.tx = merkez.x; o.ty = merkez.y; }
-        else if (o.h) {
-          var hy3 = halkaYer(o.h.s, o.h.a, o.h.r, ht), gec = ht - OTUR - Math.abs(((o.h.a + 3.1416) % 6.2832) - 3.1416) * 210 - Math.abs(o.h.s - BOSLUK) * 26;
-          o.tx = hy3.x; o.ty = hy3.y; o.r = merkez.b * .0088 * (.78 + .34 * hy3.z);
-          o.k = gec < 0 ? 3 : gec < 230 ? 1 : 0; if (gec > 0) o.r *= 1 + .7 * Math.exp(-gec / 160);
+        if (o.h) {
+          var yer = seritYer(o.h, ht); o.tx = yer.x; o.ty = yer.y;
+          if (ht < KIVRIL) { o.k = ht > KILIT || o.h.s % 3 === 1 ? 3 : 0; o.r = .75 + o.h.s * .085; }
+          else {
+            var gec = ht - OTUR - Math.abs(((o.h.a + 3.1416) % 6.2832) - 3.1416) * 210 - Math.abs(o.h.s - BOSLUK) * 26;
+            o.r = merkez.b * .0088 * (.78 + .34 * yer.z); o.k = gec < 0 ? 3 : gec < 230 ? 1 : 0;
+            if (gec > 0) o.r *= 1 + .7 * Math.exp(-gec / 160);
+          }
+        } else if (o.l && ht > KILIT && ht < KIVRIL) {      // ikinci bölümde dalga sönükleşir, ortada kilit belirir
+          o.tx = merkez.x + o.l.u * merkez.b * .72; o.ty = merkez.y + o.l.v * merkez.b * .72; o.k = 0; o.r = merkez.b * .0125;
+        } else if (o.e && ht > KIVRIL) {
+          o.tx = merkez.x + o.e.u * merkez.b * .36; o.ty = merkez.y + o.e.v * merkez.b * .36 - merkez.b * .02;
+          o.k = ht < OTUR ? 3 : o.e.k; o.r = merkez.b * .0085;
         }
-        if (ht >= KUR && !halka.vurdu) { halka.vurdu = true; S.vur(); }
-        if (ht >= OTUR && !halka.oturdu) { halka.oturdu = true; dalga = t; E.dokun('orta'); if (halka.oturunca) halka.oturunca(); }
+        if (ht >= OTUR && !halka.oturdu) { halka.oturdu = true; solgun = false; dalga = t; E.dokun('orta'); }
         hareket = 1;
       }
       if (savrul) { o.vx *= .985; o.vy *= .985; }
       else if (az.matches) { o.x = o.ox = o.tx; o.y = o.oy = o.ty; o.vx = o.vy = 0; }
       else {
         var hx = o.tx, hy = o.ty;
-        if (o.toz) { hx += Math.sin(t / 3100 + o.f) * 9; hy += Math.cos(t / 2700 + o.f * 2) * 9; }
+        if (o.toz && !(halka && o.e && ht > KILIT)) { hx += Math.sin(t / 3100 + o.f) * 9; hy += Math.cos(t / 2700 + o.f * 2) * 9; }
         o.vx += ((hx - o.x) * o.s - o.vx * o.d) * dt; o.vy += ((hy - o.y) * o.s - o.vy * o.d) * dt;
         if (dokunus) {
           var ax = o.x - dokunus.x, ay = o.y - dokunus.y, m = ax * ax + ay * ay;
@@ -189,8 +220,8 @@
       for (i = 0; i < p.length; i++) {
         o = p[i];
         if (o.bas && t < o.bas) continue;
-        var sonuk = !halka && !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
-        if ((sonuk ? 2 : o.k) !== kat) continue;
+        var kk = o.k === 1 && solgun ? 0 : o.k, sonuk = !halka && !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
+        if ((sonuk ? 2 : kk) !== kat) continue;
         var r = o.r;
         if (!o.toz && !halka) r *= sonuk ? .62 : .9 + .16 * Math.sin((o.n.u * 5 - o.n.v * 3) * (nokta.px ? .008 : 1) - faz) + (o.k === 1 ? isik * .35 : 0);
         var hx2 = o.x - o.ox, hy2 = o.y - o.oy;
@@ -248,10 +279,10 @@
       if (JSON.stringify(ad) === JSON.stringify(sekil) && nokta.length) return S;
       dagit(ad); son = performance.now() + 900; iste(); return S;
     },
-    // Noktalar önce bir ışığa toplanır, sonra halkayı kurar. saat: çalan müziğin süresi (ms) ya da boş.
-    halka: function (saat, oturunca) {
+    // Ay-yıldız çözülür, ses dalgası olur, şeritler kıvrılıp halkayı kurar. saat: müziğin süresi (ms).
+    halka: function (saat) {
       halkaKur(); oran = 1;
-      halka = { bas: performance.now(), saat: saat, oturunca: oturunca };
+      halka = { bas: performance.now() - DALGA, saat: saat };
       iste(); return S;
     },
     // Dikey akan noktalar tam 700. milisaniyede kilitlenir (ses vuruşuyla aynı an).
@@ -275,6 +306,8 @@
       });
       iste(); return S;
     },
+    // Sarı ışık yalnız yoldaş halkaya oturunca yanar
+    solgun: function () { solgun = true; return S; },
     sars: function () { if (!az.matches) sars = performance.now(); iste(); },
     kay: function (y) { if (tuval) tuval.style.transform = y ? 'translateY(' + -y + 'px)' : ''; },
     // Noktalar ekrandan dışarı saçılır, arkadaki akış görünür.
@@ -286,7 +319,7 @@
       });
       iste();
     },
-    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; halka = null; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
+    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; halka = null; solgun = false; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
   };
   addEventListener('resize', function () { olc(false); });
   document.addEventListener('visibilitychange', iste);
@@ -315,20 +348,38 @@
     }, 42);
   };
 
+  // ---------- terminal: harf harf yazılan satırlar ----------
+  E.terminal = function (kap) {
+    kap.innerHTML = '<div class="ter" aria-live="polite"></div>';
+    var el = kap.firstChild, z = null;
+    return {
+      yaz: function (metin, ek, on) {
+        clearInterval(z);
+        [].forEach.call(el.children, function (x) { x.classList.add('eski'); if (x._tam) x.firstChild.textContent = x._tam; });
+        var l = document.createElement('p'), i = 0; l.className = ek || ''; on = on || ''; l._tam = on + metin; l.setAttribute('aria-label', on + metin);
+        l.innerHTML = '<span aria-hidden="true">' + on + '</span><i></i>'; el.appendChild(l);
+        z = setInterval(function () { l.firstChild.textContent = on + metin.slice(0, ++i); if (i >= metin.length || !l.isConnected) clearInterval(z); }, ek === 'komut' ? 85 : 26);
+      },
+      sil: function () { clearInterval(z); el.replaceChildren(); },
+      bitir: function () { clearInterval(z); }
+    };
+  };
+
   // ---------- açılış ve ekranlar arası geçiş ----------
   // Tek açılış sesi. Dosya eklenince buraya yolu yazılır; boşken açılış sessizdir.
   E.acilisSesi = '';
-  E.ahitSesi = 'ses/ahit.mp3';
+  E.ahitSesi = 'ses/giris.mp3';
+  E.ahitBas = 0;                             // müziğin başlangıç saniyesi
   var calindi = false, hazirSes = {};
   E.sesHazirla = function (yol) {
     if (!hazirSes[yol]) { var a = new Audio(); a.preload = 'auto'; a.src = yol; hazirSes[yol] = a; }
     return hazirSes[yol];
   };
-  E.sesCal = function (yol, guc) {
+  E.sesCal = function (yol, guc, bas) {
     if (!yol || E.tercih('acilis-ses') === 'kapali') return null;
     try {
       if (window.Android && Android.sesAcik && !Android.sesAcik()) return null;
-      var a = E.sesHazirla(yol); clearInterval(a._kis); a.currentTime = 0; a.volume = guc; a._calan = false;
+      var a = E.sesHazirla(yol); clearInterval(a._kis); a.currentTime = bas || 0; a.volume = guc; a._calan = false;
       a.play().then(function () { a._calan = true; }).catch(function () { /* cihaz izin vermedi */ });
       return a;
     } catch (e) { return null; /* ses hiçbir akışı durdurmaz */ }
