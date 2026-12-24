@@ -602,6 +602,7 @@
       }
     }).catch(function () {});
   }
+  var ozelKanal = null;
   function canliBaslat() {
     canliDurdur();
     isikBaslat();
@@ -624,6 +625,17 @@
           E.canli=durum==='SUBSCRIBED';
           E.yigin.forEach(t=>{ if (t.yokla) t.yokla(); }); });
     } catch (e) { kanal = null; }
+    // Yalnız bu hesaba açık kanal: karşı taraf gönderimi geri alınca haber gelir
+    try {
+      var kur = function () {
+        if (hesap !== E.veri) return;
+        ozelKanal = E.sb.channel('kisi:' + kimlik, { config: { private: true } }).on('broadcast', { event: 'sil' }, function (o) {
+          if (hesap !== E.veri || !o || !o.payload) return;
+          E.mesajGitti(o.payload.id); if (E.ekran === 'mesajlar') E.sohbetleriYukle();
+        }).subscribe();
+      }, izin = E.sb.realtime && E.sb.realtime.setAuth ? E.sb.realtime.setAuth() : null;
+      if (izin && izin.then) izin.then(kur, kur); else kur();
+    } catch (e) { ozelKanal = null; }
     // canlı bağlantı kopsa bile sayaçlar güncel kalsın
     nabiz = setInterval(function () {
       if (document.hidden || !E.oturum) return;
@@ -634,6 +646,7 @@
     }, 30000);
   }
   function canliDurdur() {
+    if (ozelKanal) { try { E.sb.removeChannel(ozelKanal); } catch (e) { /* kapanmış */ } ozelKanal = null; }
     E.isikDurdur(); E.canli=false;
     clearInterval(nabiz); nabiz = null;
     if (kanal) { try { E.sb.removeChannel(kanal); } catch (e) { /* kapalı */ } kanal = null; }

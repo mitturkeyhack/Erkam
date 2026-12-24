@@ -108,13 +108,14 @@
       var g = kap.closest('#govde,.ic,.sakli-akis'), eski = new Map(), konum;
       var y = g && g.scrollTop;
       var satirlar = liste.filter(function (k) { return !(o.haric && k.id === o.haric && !k.nakleden); });
-      var canli = new Set(satirlar.map(ad));
+      var canli = new Set(satirlar.map(ad)), kalkacak = [];
       Array.from(kap.children).forEach(function (el) {
         if (el._ad && canli.has(el._ad)) {
           eski.set(el._ad, el);
           if (!konum && y && el.offsetTop + el.offsetHeight > y) konum = { ad:el._ad, ust:el.offsetTop };
-        } else el.remove();
+        } else kalkacak.push(el);
       });
+      kalkacak.forEach(el => el.remove());
       var sirada = kap.firstChild;
       satirlar.forEach(function (k) {
         var key = ad(k), el = eski.get(key), imza = JSON.stringify(k);
@@ -308,7 +309,7 @@
     var k = E.$('#kabuk');
     k.innerHTML =
       '<div class="ust"><button class="ikb yesil" data-is="cekmece" aria-label="Menü">' + ikon('menu') + '</button>' +
-      '<div class="marka">' + ikon('star-crescent') + 'ERKAM</div>' +
+      '<div class="marka katmanli"><span class="ust-logo">' + ikon('star-crescent') + 'ERKAM</span><span class="ust-isim" aria-hidden="true"></span></div>' +
       '<button class="ikb" data-is="ara" aria-label="Ara">' + ikon('magnify') + '</button>' +
       (E.misafir
         ? '<button class="katil-dugme" data-is="misafir-kapi" aria-label="Meclise katıl">Katıl</button></div>'
@@ -411,14 +412,17 @@
       if (ekran === 'suffe' && E.veri.suffe) E._suffeCiz();
       if (ekran === 'mesajlar' && E.veri.sohbetler) E._mesajCiz();
       if (!kayit.govde) g.scrollTop = kayit.y;
-      tazele();
+      if (ekran === 'mesajlar') E.sohbetleriYukle(true);
+      else tazele();
     } else {
       if (['sura','suffe','mesajlar'].includes(ekran))
         sekmeler[ekran] = {ic:document.createDocumentFragment(),dugme:document.createDocumentFragment(),y:0};
       (EKRAN[ekran] || EKRAN.sura)(g);
       g.scrollTop = 0;
     }
-    requestAnimationFrame(function () { requestAnimationFrame(function () { if (g.id==="govde") E.ustGuncelle(g); if (E.videoSec) E.videoSec(); }); });
+    g._ust=null;
+    E.ustGuncelle(g);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (E.videoSec) E.videoSec(); }); });
   };
   E.geriTazele = function () {
     var profil = E.$('#profil-alt');
@@ -437,6 +441,7 @@
     E.$('#yuzen-kok').innerHTML = '';
     (EKRAN[E.ekran] || EKRAN.sura)(g, true);
     if (sessiz && g) g.scrollTop = y;
+    if (g) E.ustGuncelle(g);
   };
   E.is.sekme = function (el) {
     if (E.ekran === el.dataset.ekran) {
@@ -586,14 +591,15 @@
     if (E.veri.sohbetler) ciz();
     E.sohbetleriYukle();
   };
-  E.sohbetleriYukle = function () {
+  E.sohbetleriYukle = function (donus) {
     var hesap = E.veri;
     return E.rpcTek('sohbet_listesi').then(function (d) {
       if (hesap !== E.veri) return;
+      var ayni = donus === true && hesap.sohbetler && JSON.stringify(hesap.sohbetler) === JSON.stringify(d || []);
       var idler=new Set((d||[]).map(s=>s.kisi && s.kisi.id));
       (hesap.sohbetler||[]).forEach(s=>{ if (s.kisi && !idler.has(s.kisi.id)) E.yerel('oda/'+s.kisi.id,null); });
       E.veri.sohbetler = d || []; E.yerel('sohbet',E.veri.sohbetler);
-      if (E.ekran === 'mesajlar' && E._mesajCiz && E.$('#mesaj-liste')) E._mesajCiz();
+      if (!ayni && E.ekran === 'mesajlar' && E._mesajCiz && E.$('#mesaj-liste')) E._mesajCiz();
     }).catch(function (h) {
       if (hesap === E.veri && !E.veri.sohbetler && E.ekran === 'mesajlar' && E.$('#mesaj-liste')) {
         E.$('#mesaj-liste').innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>';

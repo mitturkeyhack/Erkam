@@ -1317,15 +1317,6 @@ body.emn-acik #tost { z-index: 90; }
 
 /* ---------- Meclis odaları ---------- */
 .cip .cip-say { font-style: normal; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: var(--tehlike); color: #fff; font-size: 12px; }
-.oda-av { flex: none; width: 52px; height: 52px; position: relative; }
-.oda-av.tek { display: flex; align-items: center; justify-content: center; border-radius: 18px; background: var(--vurgu-zemin); color: var(--vurgu); }
-.oda-av.tek svg { width: 28px; height: 28px; }
-.oda-av .avatar { position: absolute; width: 34px !important; height: 34px !important; border: 2px solid var(--kart); }
-.oda-av.s1 .avatar { width: 52px !important; height: 52px !important; inset: 0; }
-.oda-av.s2 .avatar:nth-child(1) { left: 0; top: 0; } .oda-av.s2 .avatar:nth-child(2) { right: 0; bottom: 0; }
-.oda-av.s3 .avatar:nth-child(1) { left: 0; top: 0; width: 30px !important; height: 30px !important; }
-.oda-av.s3 .avatar:nth-child(2) { right: 0; top: 4px; width: 26px !important; height: 26px !important; }
-.oda-av.s3 .avatar:nth-child(3) { left: 12px; bottom: 0; width: 28px !important; height: 28px !important; }
 .oda-satir .orta b small { font-size: 12.5px; font-weight: 600; color: var(--soluk2); margin-left: 7px; }
 .oda-satir .orta span i { font-style: italic; }
 .oda-bos { text-align: center; padding: 40px 30px; color: var(--soluk); }
@@ -1335,10 +1326,6 @@ body.emn-acik #tost { z-index: 90; }
 .oda-bos .dolu { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 16px; font-weight: 800; }
 .oda-bos .dolu svg { width: 22px; height: 22px; }
 .ust .oda-bas { display: flex; align-items: center; gap: 10px; }
-.ust .oda-bas .oda-av { width: 40px; height: 40px; }
-.ust .oda-bas .oda-av.s1 .avatar { width: 40px !important; height: 40px !important; }
-.ust .oda-bas .oda-av .avatar { width: 26px !important; height: 26px !important; }
-.ust .oda-bas .oda-av.tek svg { width: 22px; height: 22px; }
 .oda-sis { align-self: center; max-width: 85%; text-align: center; font-size: 12.5px; color: var(--soluk); background: var(--kart); padding: 6px 12px; border-radius: 12px; }
 .oda-m { display: flex; gap: 8px; align-items: flex-end; align-self: flex-start; max-width: 86%; }
 .oda-m .balon { max-width: 100%; }
@@ -1368,9 +1355,6 @@ body.emn-acik #tost { z-index: 90; }
 /* oda bilgisi */
 .obl { padding: 22px 0 calc(env(safe-area-inset-bottom, 0px) + 16px); overflow-y: auto; max-height: 100%; }
 .obl-b { text-align: center; padding: 0 22px; }
-.obl-b .oda-av { width: 72px; height: 72px; margin: 0 auto; }
-.obl-b .oda-av.s1 .avatar { width: 72px !important; height: 72px !important; }
-.obl-b .oda-av .avatar { width: 44px !important; height: 44px !important; }
 .obl-b h3 { margin: 12px 0 4px; font-size: 21px; font-weight: 900; }
 .obl-b small { color: var(--soluk); font-size: 13px; }
 .obl-d { display: flex; gap: 10px; padding: 16px 20px 4px; }
@@ -1383,8 +1367,6 @@ body.emn-acik #tost { z-index: 90; }
 .obl-x svg { width: 21px; height: 21px; }
 .obl-ayril { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px); margin: 16px 20px 0; height: 50px; border-radius: 16px; background: rgba(239,68,68,.08); color: var(--tehlike); font-weight: 800; }
 .obl-ayril svg { width: 20px; height: 20px; }
-.oda-av { display: block; } .oda-av.tek { display: flex; } .oda-av .avatar { box-sizing: border-box; }
-.oda-av .avatar { background: var(--vurgu-zemin) !important; border: 2px solid var(--kart); } .oda-av .avatar svg { width: 70%; height: 70%; }
 
 /* kart başı ⋮ (düzen 4) */
 .kelam .bas .bas-menu { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px -8px -6px -4px; border-radius: 50%; color: var(--soluk2); flex: none; }
@@ -1606,3 +1588,25 @@ html:not([data-tema="acik"]) .ba-ik.koyu { background: #020617; }
 .ym-ac-ad small { display: block; font-size: 12px; color: var(--soluk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ym-ac-zaman { color: var(--soluk); font-weight: 700; font-size: 12px; }
 .ym-ac-not { margin: 12px 4px 0; font-size: 12px; color: var(--soluk); line-height: 1.45; text-align: center; }
+
+/* Oda mührü */
+.oda-av { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: var(--mz); overflow: hidden; }
+.oda-av svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--mc); stroke-width: 0.8; opacity: 0.42; }
+.oda-av circle { fill: var(--mc); stroke: none; }
+.oda-av b { position: relative; font: 700 17px/1 var(--baslik); letter-spacing: -0.02em; color: #fff; }
+.oda-satir:has(.sag.yeni) .oda-av { box-shadow: 0 0 0 2px var(--kart), 0 0 0 4px var(--kandil); }
+.sohbet-satir.oda-satir .orta b { display: flex; align-items: baseline; gap: 7px; }
+.oda-satir .orta b em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oda-satir .orta b small { flex: none; margin: 0; }
+.ust .oda-bas .oda-av { width: 40px; height: 40px; border-radius: 13px; } .ust .oda-bas .oda-av b { font-size: 14px; }
+.obl-b .oda-av { width: 76px; height: 76px; border-radius: 24px; margin: 0 auto; } .obl-b .oda-av b { font-size: 26px; }
+/* Mesaj seçenekleri ve silme */
+.ms-on { margin: 4px 18px 6px; padding: 10px 14px; border-left: 3px solid var(--kandil); border-radius: 4px 14px 14px 4px; background: var(--kutu); }
+.ms-on b { display: block; font-size: 13.5px; } .ms-on span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.4; color: var(--yazi2); }
+html body .ms-sec button { padding: 9px 10px; }
+.ms-sec i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--kutu); }
+.ms-sec small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 500; color: var(--soluk); }
+.ms-sec .nar { color: var(--hata); } .ms-sec .nar i { background: var(--tehlike-zemin); } html body .ms-sec .nar svg { color: var(--hata); }
+.dagil { position: absolute; z-index: 6; pointer-events: none; }
+#tost .tost-is { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 5px 6px 5px 18px; pointer-events: auto; }
+#tost .tost-is button { min-height: 44px; padding: 0 16px; border-radius: 12px; color: #F0AE4B; font-weight: 700; }

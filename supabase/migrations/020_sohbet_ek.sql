@@ -1,4 +1,4 @@
--- ERKAM 020 — sohbette GIF, sesli GIF ve çıkartma; bağlantı koptuğunda aynı mesajın iki kez gitmemesi
+-- ERKAM 020 — sohbette GIF, sesli GIF ve çıkartma; aynı mesajın iki kez gitmemesi; mesaj silme (benden / herkesten)
 -- Eski uygulama sürümleri çalışmaya devam eder: yeni parametreler isteğe bağlı, 'icerik' her zaman okunur bir metin taşır.
 
 -- Ekin biçimi: {"t":"cikartma","k":"selam"} ya da {"t":"gif"|"sesgif","y":"<gönderen>/<hedef>/<ad>.<uzantı>","g":320,"u":240}
@@ -14,8 +14,9 @@ $$;
 revoke execute on function public.ek_gecerli(jsonb, text) from public, anon;
 grant execute on function public.ek_gecerli(jsonb, text) to authenticated;
 
-alter table public.mesajlar add column if not exists ek jsonb, add column if not exists anahtar uuid;
-alter table public.oda_mesajlari add column if not exists ek jsonb, add column if not exists anahtar uuid;
+-- gizli: mesajı yalnız kendi ekranından silenler
+alter table public.mesajlar add column if not exists ek jsonb, add column if not exists anahtar uuid, add column if not exists gizli uuid[] not null default '{}';
+alter table public.oda_mesajlari add column if not exists ek jsonb, add column if not exists anahtar uuid, add column if not exists gizli uuid[] not null default '{}';
 alter table public.mesajlar drop constraint if exists mesajlar_ek_gecerli;
 alter table public.mesajlar add constraint mesajlar_ek_gecerli check (public.ek_gecerli(ek, gonderen::text || '/' || alici::text));
 alter table public.oda_mesajlari drop constraint if exists oda_mesajlari_ek_gecerli;
@@ -72,7 +73,7 @@ begin
                                           'benden', x.gonderen = v_ben, 'okundu', x.okundu) order by x.id)
         from (select * from public.mesajlar
                where ((gonderen = v_ben and alici = p_kisi) or (gonderen = p_kisi and alici = v_ben))
-                 and (p_once is null or id < p_once)
+                 and not (v_ben = any(gizli)) and (p_once is null or id < p_once)
                order by id desc limit least(greatest(coalesce(p_limit, 50), 1), 100)) x), '[]'::jsonb))
     into v;
   return v;
@@ -143,11 +144,99 @@ begin
     'uyeler', (select jsonb_agg(public.profil_json(p) || jsonb_build_object('oda_rol', x.rol) order by (x.rol = 'kurucu') desc, x.katilma)
                  from public.oda_uyeleri x join public.profiller p on p.id = x.kisi where x.oda = p_oda),
     'mesajlar', coalesce((select jsonb_agg(public.oda_mesaj_json(m) order by m.id)
-      from (select * from public.oda_mesajlari where oda = p_oda and (p_once is null or id < p_once)
+      from (select * from public.oda_mesajlari where oda = p_oda and not (v_ben = any(gizli)) and (p_once is null or id < p_once)
              order by id desc limit least(greatest(coalesce(p_limit, 60), 1), 100)) m), '[]'::jsonb))
   into v;
   return v;
 end $$;
+
+create or replace function public.oda_yeni(p_oda uuid, p_sonra bigint)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_ben uuid := (select auth.uid()); v jsonb; v_son bigint;
+begin
+  if not public.oda_uyesi_mi(p_oda) then raise exception 'oda_yok'; end if;
+  select coalesce(jsonb_agg(public.oda_mesaj_json(m) order by m.id), '[]'::jsonb), max(m.id) into v, v_son
+    from (select * from public.oda_mesajlari where oda = p_oda and id > coalesce(p_sonra, 0) and not (v_ben = any(gizli)) order by id limit 100) m;
+  if v_son is not null then
+    update public.oda_uyeleri set son_okunan = v_son where oda = p_oda and kisi = v_ben and son_okunan < v_son;
+  end if;
+  return v;
+end $$;
+
+-- ---------- silme ----------
+-- Herkesten: satır tamamen kalkar, iki tarafa da haber gider. Yalnız gönderen silebilir.
+create or replace function public.mesaj_sil(p_id bigint)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_ben uuid := (select auth.uid()); v public.mesajlar;
+begin
+  if v_ben is null then raise exception 'giris_gerekli'; end if;
+  delete from public.mesajlar where id = p_id and gonderen = v_ben returning * into v;
+  if v.id is null then return false; end if;
+  begin
+    perform realtime.send(jsonb_build_object('id', v.id), 'sil', 'kisi:' || v.alici::text, true);
+    perform realtime.send(jsonb_build_object('id', v.id), 'sil', 'kisi:' || v_ben::text, true);
+  exception when others then null;   -- haber gitmezse açık sohbet yoklamada yenilenir
+  end;
+  return true;
+end $$;
+-- Benden: yalnız isteyenin ekranından kalkar, geri alınabilir. İki taraf da sildiyse satır kalkar.
+create or replace function public.mesaj_gizle(p_id bigint, p_gizle boolean default true)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_ben uuid := (select auth.uid()); n integer;
+begin
+  if v_ben is null then raise exception 'giris_gerekli'; end if;
+  update public.mesajlar set gizli = case when p_gizle then array_append(array_remove(gizli, v_ben), v_ben) else array_remove(gizli, v_ben) end
+    where id = p_id and v_ben in (gonderen, alici);
+  get diagnostics n = row_count;
+  return n > 0;
+end $$;
+create or replace function public.oda_mesaj_sil(p_id bigint)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_ben uuid := (select auth.uid()); v public.oda_mesajlari;
+begin
+  delete from public.oda_mesajlari where id = p_id and gonderen = v_ben and tur = 'mesaj' and public.oda_uyesi_mi(oda) returning * into v;
+  if v.id is null then return false; end if;
+  begin
+    perform realtime.send(jsonb_build_object('id', v.id), 'sil', 'oda:' || v.oda::text, true);
+  exception when others then null;
+  end;
+  return true;
+end $$;
+create or replace function public.oda_mesaj_gizle(p_id bigint, p_gizle boolean default true)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_ben uuid := (select auth.uid()); n integer;
+begin
+  update public.oda_mesajlari set gizli = case when p_gizle then array_append(array_remove(gizli, v_ben), v_ben) else array_remove(gizli, v_ben) end
+    where id = p_id and tur = 'mesaj' and public.oda_uyesi_mi(oda);
+  get diagnostics n = row_count;
+  return n > 0;
+end $$;
+revoke execute on function public.mesaj_sil(bigint), public.mesaj_gizle(bigint, boolean), public.oda_mesaj_sil(bigint), public.oda_mesaj_gizle(bigint, boolean) from public, anon;
+grant execute on function public.mesaj_sil(bigint), public.mesaj_gizle(bigint, boolean), public.oda_mesaj_sil(bigint), public.oda_mesaj_gizle(bigint, boolean) to authenticated;
+
+-- Kişiye özel haber kanalı: yalnız sahibi dinler
+drop policy if exists "kisi kendi kanalini dinler" on realtime.messages;
+create policy "kisi kendi kanalini dinler" on realtime.messages for select to authenticated
+  using (realtime.messages.extension = 'broadcast' and (select realtime.topic()) = 'kisi:' || (select auth.uid())::text);
+
+-- Listelerin son satırı da kendinden silineni göstermesin
+create or replace function public.sohbet_listesi() returns jsonb
+language sql stable set search_path = '' as $$
+  with m as (
+    select id, icerik, olusturma, okundu, gonderen, alici,
+           case when gonderen = (select auth.uid()) then alici else gonderen end as kisi
+      from public.mesajlar
+     where (gonderen = (select auth.uid()) or alici = (select auth.uid())) and not ((select auth.uid()) = any(gizli))),
+  son as (select distinct on (kisi) kisi, id, icerik, olusturma, gonderen from m order by kisi, id desc),
+  say as (select kisi, count(*) filter (where alici = (select auth.uid()) and not okundu) as n
+            from m group by kisi)
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'kisi', (select public.profil_json(p) from public.profiller p where p.id = son.kisi),
+      'son', son.icerik, 'zaman', son.olusturma,
+      'benden', son.gonderen = (select auth.uid()), 'okunmamis', say.n)
+      order by son.id desc), '[]'::jsonb)
+    from son join say using (kisi);
+$$;
 
 -- ---------- dosyalar: herkese kapalı kova, yalnız iki taraf ya da oda üyeleri ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

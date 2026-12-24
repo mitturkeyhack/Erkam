@@ -3,10 +3,16 @@
   'use strict';
   var E = window.E, esc = E.esc, ikon = E.ikon;
 
+  // Oda mührü: odanın kimliğinden üretilen yıldız motifi ve adının baş harfleri. Aynı oda her yerde aynı mührü taşır.
+  var MUHUR = [['#0B5947', '#4FD6AA'], ['#0C4A60', '#6CC3E0'], ['#48305F', '#C3A0E8'], ['#5B3E14', '#F0AE4B']];
   function odaAvatar(o) {
-    var u = (o.uyeler || []).slice(0, 3);
-    if (!u.length) return '<span class="oda-av tek">' + ikon('account-group-outline') + '</span>';
-    return '<span class="oda-av s' + u.length + '">' + u.map(function (k) { return E.avatar(k); }).join('') + '</span>';
+    var ad = String(o.ad || ''), s = 7, yol = '', nokta = '', i, a, P = Math.PI * 2;
+    Array.from(String(o.id || ad)).forEach(function (c) { s = (s * 31 + c.codePointAt(0)) >>> 0; });
+    var r = MUHUR[s % 4], n = [8, 10, 12][(s >>> 4) % 3], adim = n === 8 ? 3 : n === 10 ? 3 : 5, don = (s >>> 7) % 24 / 24 * P / n;
+    for (i = 0; i <= n; i++) { a = don + i * adim * P / n; yol += (i ? 'L' : 'M') + (24 + 19 * Math.cos(a)).toFixed(1) + ' ' + (24 + 19 * Math.sin(a)).toFixed(1); }
+    for (i = 0; i < n; i++) { a = don + i * P / n; nokta += '<circle cx="' + (24 + 19 * Math.cos(a)).toFixed(1) + '" cy="' + (24 + 19 * Math.sin(a)).toFixed(1) + '" r="1.25"/>'; }
+    var harf = ad.trim().split(/\s+/).filter(function (x) { return /[\p{L}\d]/u.test(x); }).slice(0, 2).map(function (x) { return x.match(/[\p{L}\d]/u)[0]; }).join('').toLocaleUpperCase('tr') || 'M';
+    return '<span class="oda-av" style="--mz:' + r[0] + ';--mc:' + r[1] + '"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="' + yol + 'Z"/>' + nokta + '</svg><b>' + esc(harf) + '</b></span>';
   }
 
   // Mesajlar › Meclis Odaları listesi
@@ -19,7 +25,7 @@
         var s = o.son || {};
         var son = s.tur === 'sistem' ? '<i>' + esc(s.icerik) + '</i>' : (s.benden ? 'Sen: ' : (s.isim ? esc(s.isim) + ': ' : '')) + esc(s.icerik || '');
         return '<div class="kart sohbet-satir oda-satir" data-is="oda-ac" data-id="' + esc(o.id) + '">' + odaAvatar(o) +
-          '<div class="orta"><b>' + esc(o.ad) + '<small>' + o.uye_sayisi + ' yoldaş</small></b><span>' + son + '</span></div>' +
+          '<div class="orta"><b><em>' + esc(o.ad) + '</em><small>' + o.uye_sayisi + ' yoldaş</small></b><span>' + son + '</span></div>' +
           '<div class="sag' + (o.okunmamis > 0 ? ' yeni' : '') + '">' + esc(E.kisaZaman(o.son_mesaj)) +
           (o.okunmamis > 0 ? '<span class="sayi">' + o.okunmamis + '</span>' : '') + '</div></div>';
       }).join('') : '<div class="oda-bos">' + ikon('account-group-outline') + '<b>' + (q ? 'Aradığın oda bulunamadı.' : 'Henüz bir meclis odan yok') + '</b>' +
@@ -116,12 +122,12 @@
     var veri = null, zamanlayici = null, kapandi = false, hesap = E.veri, mesajlar = [], kanal = null, canli = false, cekiliyor = false, sonCekim = 0, yazi, ag, birakDinle;
     var tanim = {
       ad: 'oda', odaId: id,
-      html: E.sayfaBasligi('<button class="ad oda-bas" data-is="oda-bilgi">' + odaAvatar(ozet || {}) + '<span>' + esc((ozet && ozet.ad) || 'Meclis Odası') + '<small>Meclis odası</small></span></button>',
+      html: E.sayfaBasligi('<button class="ad oda-bas" data-is="oda-bilgi">' + odaAvatar({ id: id, ad: (ozet && ozet.ad) || 'Meclis Odası' }) + '<span>' + esc((ozet && ozet.ad) || 'Meclis Odası') + '<small>Meclis odası</small></span></button>',
           '<button class="ikb" data-is="oda-bilgi" aria-label="Oda bilgisi">' + ikon('information-outline') + '</button>') +
         '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
         // sonId yalnız sunucudan çekilenlerle ilerler: kendi mesajım araya giren bir yoldaşın mesajını atlatmasın
-        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), sonId = 0, eskiBitti = false, eskiAl = false, kay;
+        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), sonId = 0, eskiBitti = false, eskiAl = false, kay;
         kap.className = 'balonlar';
         yazi = E.yazAlani(el.lastElementChild, { yer: 'Meclise kelamını söyle...', taslak: 'oda-' + id, ekler: '<button class="yaz-ist" aria-label="İstişare aç">' + ikon('poll') + '</button>',
           gonder: yolla });
@@ -143,7 +149,7 @@
         };
         function basCiz() {
           var o = veri.oda, b = E.$('.oda-bas', el);
-          if (b) b.innerHTML = odaAvatar({ uyeler: (veri.uyeler || []).filter(function (k) { return k.id !== E.ben.id; }) }) +
+          if (b) b.innerHTML = odaAvatar({ id: id, ad: o.ad }) +
             '<span>' + esc(o.ad) + '<small>' + (veri.uyeler || []).length + ' yoldaş</small></span>';
         }
         function satirYap(m, yeniKisi) {
@@ -166,6 +172,7 @@
         function ciz(dibe, ustten) {
           if (kapandi) return;
           var dip = kay.dipte(), ilkCizim = !satir.size, l = [], yeniler = [], sonGun = '', sonKisi = null, boy = ic.scrollHeight - ic.scrollTop, duran = new Set();
+          if (silinen.size) mesajlar = mesajlar.filter(function (m) { return !silinen.has(m.id); });
           mesajlar.sort(function (a, b) { return (a.no || a.id) - (b.no || b.id); });
           mesajlar.forEach(function (m) {
             var g = E.gunAdi(m.olusturma), kim = m.tur === 'sistem' ? null : m.benden ? 'ben' : (m.kisi || {}).id || '?', i = m.istisare, imza, s;
@@ -249,13 +256,19 @@
           m.bekle = q.bekle; m.hata = q.hata; if (e) E.balonDurum(e._b, m); if (veri && !ayrildi(veri) && q.kesin) E.tost(E.hataMetni(veri), 'kotu');
         });
         kap.addEventListener('click', function (o) { var b = o.target.closest('.basarisiz'); if (b && b._m.hata) E.kuyruk.gonder(b._m.q); });
-        E.basiliTut(kap, function (b) { if (!b._m.istisare) E.mesajSecenek(b._m, function () { mesajlar = mesajlar.filter(function (x) { return x !== b._m; }); ciz(); }); });
+        function kaldir(m) { var e = satir.get(m.id); if (!e || silinen.has(m.id)) return; E.balonDagit(e._b, function () { silinen.add(m.id); ciz(); sakla(); }); }
+        E.basiliTut(kap, function (b) {
+          E.mesajSecenek(b._m, function (m, herkes) {
+            E.mesajSil(m, herkes, { on: 'oda_', kaldir: kaldir, sur: function (m) { var e = satir.get(m.id); if (e) E.balonDurum(e._b, m); }, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); mesajlar.push(m); ciz(); sakla(); } });
+          }, function (m) { mesajlar = mesajlar.filter(function (x) { return x !== m; }); ciz(); });
+        });
         function abone() {
           if (!E.sb || !E.sb.channel) return;
           var kur = function () {
             if (kapandi) return;
             kanal = E.sb.channel('oda:' + id, { config: { private: true } })
               .on('broadcast', { event: 'mesaj' }, function () { yeniCek(); })
+              .on('broadcast', { event: 'sil' }, function (o) { var m = o && o.payload && mesajlar.filter(function (x) { return x.id === o.payload.id; })[0]; if (m) kaldir(m); })
               .on('broadcast', { event: 'oy' }, function (o) {
                 var ist = o && o.payload && o.payload.istisare;
                 if (!ist) return;
@@ -305,7 +318,7 @@
     var t = E.yigin[E.yigin.length - 1];
     if (!t || t.ad !== 'oda' || !t.veri) return;
     var d = t.veri, o = d.oda, kurucu = o.ben_kurucu;
-    var y = E.katmanAc('<div class="obl"><div class="obl-b">' + odaAvatar({ uyeler: d.uyeler }) + '<h3>' + esc(o.ad) + '</h3><small>' + d.uyeler.length + ' yoldaş · ' +
+    var y = E.katmanAc('<div class="obl"><div class="obl-b">' + odaAvatar(o) + '<h3>' + esc(o.ad) + '</h3><small>' + d.uyeler.length + ' yoldaş · ' +
         esc(new Date(o.olusturma).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })) + ' tarihinde kuruldu</small></div>' +
       (kurucu ? '<div class="obl-d"><button data-o="ekle">' + ikon('account-plus-outline') + 'Yoldaş Ekle</button><button data-o="ad">' + ikon('pencil-outline') + 'Adı Değiştir</button></div>' : '') +
       '<div class="bolum">Üyeler</div><div class="obl-l">' + d.uyeler.map(function (k) {

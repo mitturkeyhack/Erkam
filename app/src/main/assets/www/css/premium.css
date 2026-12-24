@@ -62,11 +62,19 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .ust { transition:transform var(--orta) var(--cikis); height:62px; padding:0 10px; position:relative; z-index:2; background:var(--kart) }
 .ust .marka { font-size:21px; color:var(--yazi); gap:6px; min-width:0 }
 .ust .marka svg { color:var(--vurgu) }
-.ust .marka.isim { font-size:16px; overflow:hidden; white-space:nowrap }
+.ust .marka.katmanli,.sayfa .ust .ad.katmanli { display:grid; grid-template-columns:minmax(0,1fr); --ust-oran:0 }
+.katmanli > span { grid-area:1/1; display:flex; align-items:center; justify-content:center; white-space:nowrap; min-width:0 }
+.katmanli .ust-logo { gap:inherit; opacity:calc(1 - var(--ust-oran)); transform:translateY(calc(-10px * var(--ust-oran))) scale(calc(1 - .04 * var(--ust-oran))) }
+.katmanli .ust-isim { gap:7px; font-size:17px; font-weight:700; overflow:hidden; opacity:var(--ust-oran); transform:translateY(calc(10px - 10px * var(--ust-oran))) scale(calc(.96 + .04 * var(--ust-oran))) }
+.ust .marka .ust-isim svg { width:20px; height:20px; flex:none; color:var(--vurgu) }
+.katmanli > span { transition:opacity .16s ease,transform .28s cubic-bezier(.2,.8,.3,1) }
+.katmanli.ani > span { transition:none }
+.ad.katmanli > span { justify-content:flex-start }
+@media (prefers-reduced-motion:reduce) { .ust .katmanli > span { transform:none } }
 .ust .ikb svg { width:24px; height:24px }
 .ust>* { transition:transform var(--orta) var(--cikis) }
 .ust.daral { box-shadow:var(--golge); transform:translateY(-6px) }
-.ust.daral .marka,.ust.daral .ad { transform:scale(.89) }
+.ust.daral .ad:not(.katmanli) { transform:scale(.89) }
 .ust.daral .ikb svg { transform:scale(.9) }
 .alt { left:12px; right:12px; bottom:12px; height:70px; border-radius:24px; padding:0 }
 .alt::before { content:""; position:absolute; left:0; top:7px; width:20%; height:54px; transform:translateX(calc(var(--yer)*100%)) scaleX(.9);
@@ -383,12 +391,12 @@ erkam-video { display:block }
 .yk-av { position:relative }
 .yk-tur { position:absolute; right:-7px; bottom:-5px; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:var(--kandil); color:#2B1A02; box-shadow:0 0 0 2px var(--vurgu-koyu) }
 .yk-tur svg { width:13px; height:13px }
-.yk-tur::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--kandil); opacity:0; animation:yayil .75s .92s cubic-bezier(.2,.7,.3,1) }
+.yk-tur::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--kandil); opacity:0; animation:yayil .75s .82s cubic-bezier(.2,.7,.3,1) }
 @keyframes yayil { from { opacity:.95; transform:scale(.7) } to { opacity:0; transform:scale(3) } }
 .t-mesaj .yk-tur { background:var(--beyaz); color:var(--vurgu-koyu) }
 .t-mesaj .yk-tur::after { border-color:var(--beyaz) }
 .yk-hap:has(.yk-tur) { gap:15px }
-.iz-isik { position:absolute; inset:-20% auto -20% 0; width:46%; pointer-events:none; opacity:0; background:linear-gradient(100deg,transparent,rgba(255,236,200,.34),transparent); animation:sureIsik .9s .62s cubic-bezier(.4,0,.3,1) }
+.iz-isik { position:absolute; inset:-20% auto -20% 0; width:46%; pointer-events:none; opacity:0; background:linear-gradient(100deg,transparent,rgba(255,236,200,.34),transparent); animation:sureIsik .9s .52s cubic-bezier(.4,0,.3,1) }
 .iz-isik.cabuk { animation-delay:.1s }
 @keyframes sureIsik { from { opacity:1; transform:translateX(-110%) skewX(-14deg) } to { opacity:1; transform:translateX(330%) skewX(-14deg) } }
 .ust .marka .yanik { animation:logoIsik .62s cubic-bezier(.2,.8,.3,1) }

@@ -80,7 +80,7 @@
   };
 
   // ---------- tost ----------
-  E.tost = function (metin, tur) {
+  E.tost = function (metin, tur, dugme) {        // dugme: {ad, is} — ör. Geri al
     var kutu = E.$('#tost');
     if (!kutu) return;
     // aynı uyarı zaten ekrandaysa ikinci kez gösterme
@@ -88,8 +88,9 @@
     var el = document.createElement('div');
     if (tur) el.className = tur;
     el.textContent = metin;
+    if (dugme) { var d = document.createElement('button'); d.textContent = dugme.ad; d.onclick = function () { el.remove(); dugme.is(); }; el.className = 'tost-is'; el.appendChild(d); }
     kutu.appendChild(el);
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dugme ? 5000 : 3200);
   };
 
   // ---------- hata çevirisi ----------

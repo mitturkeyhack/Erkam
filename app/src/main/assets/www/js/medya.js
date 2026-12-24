@@ -233,8 +233,9 @@
   E.videoSec = sec;
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
     l.forEach(function (g) {
-      gorunur.set(g.target, g.isIntersecting ? g.intersectionRatio : 0);
-      if (g.isIntersecting && g.intersectionRatio > 0) kaynakAyarla(g.target);
+      if (!g.isIntersecting || !g.intersectionRatio) { gorunur.delete(g.target); return; }
+      gorunur.set(g.target, g.intersectionRatio);
+      if (!g.target.closest('#sura-liste')) kaynakAyarla(g.target);
     });
     sec();
   }, { threshold: [0, 0.25, 0.55, 0.75, 1] }) : null;
