@@ -402,7 +402,8 @@
     istek: ['account-clock', 'sari', 'yoldaşlık isteği gönderdi.'],
     kabul: ['account-check', 'yesil', 'yoldaşlık isteğini tasdikledi.'],
     nakil: ['repeat', 'yesil', 'kelamını nakletti.'],
-    iktibas: ['format-quote-open', 'mavi', 'kelamını iktibas etti.']
+    iktibas: ['format-quote-open', 'mavi', 'kelamını iktibas etti.'],
+    oda_davet: ['account-group', 'yesil', 'seni meclis odasına eklemek istiyor.']
   };
   // ERKAM'dan gelen bildirimler: [renk, simge, başlık]
   var SISTEM_BIL = {
@@ -411,7 +412,7 @@
     uyari: ['sari', 'shield-alert-outline', 'Yönetimden bildirim']
   };
   var SUZGEC = [['hepsi', 'Tümü'], ['tasdik', 'Tasdik'], ['cevap', 'Cevap'], ['yoldas', 'Yoldaşlık']];
-  var SUZ_TUR = { tasdik: ['tasdik'], cevap: ['cevap', 'etiket', 'iktibas', 'nakil'], yoldas: ['yoldas', 'istek', 'kabul'] };
+  var SUZ_TUR = { tasdik: ['tasdik'], cevap: ['cevap', 'etiket', 'iktibas', 'nakil'], yoldas: ['yoldas', 'istek', 'kabul', 'oda_davet'] };
 
   E.bilSimge=KISI_BIL;     // [simge, renk, metin]
   E.bildirimFener=function (b) {
@@ -438,7 +439,7 @@
         var t = KISI_BIL[b.tur];
         sol = '<button class="bl-av" data-profil="' + esc(k.kunye || '') + '" aria-label="Profil">' + E.avatar(k) +
           '<span class="bl-roz ' + t[1] + '">' + ikon(t[0]) + '</span></button>';
-        metin = '<b><i>' + esc(k.isim || 'Bir yoldaş') + '</i> ' + t[2] + '</b>' + (b.metin ? '<p>“' + esc(b.metin) + '”</p>' : '');
+        metin = '<b><i>' + esc(k.isim || 'Bir yoldaş') + '</i> ' + t[2] + '</b>' + (b.metin ? b.tur === 'oda_davet' ? '<p>' + esc(b.metin) + '</p>' : '<p>“' + esc(b.metin) + '”</p>' : '');
         if (b.kelam_id) {
           var on = b.onizleme || {};
           sag = on.gorsel ? '<span class="bl-kuc"><img src="' + esc(E.gorselUrl(on.gorsel)) + '" alt="" loading="lazy"></span>'
@@ -447,6 +448,7 @@
           sag = '<button class="bl-pr" data-profil="' + esc(k.kunye || '') + '">Profil</button>';
         }
         if (b.tur === 'istek') alt2 = '<div class="ikili"><button class="dolu" data-istek="1" data-kisi="' + esc(k.id) + '">Tasdik Et</button><button class="cerceve" data-istek="0" data-kisi="' + esc(k.id) + '">Reddet</button></div>';
+        if (b.tur === 'oda_davet' && b.oda) alt2 = '<div class="ikili"><button class="dolu" data-davet="1" data-oda="' + esc(b.oda) + '">Katıl</button><button class="cerceve" data-davet="0" data-oda="' + esc(b.oda) + '">Reddet</button></div>';
       } else {
         var s = SISTEM_BIL[b.tur] || SISTEM_BIL.hosgeldin;
         sol = '<span class="bl-yuv ' + s[0] + '">' + ikon(s[1]) + '</span>';
@@ -562,6 +564,12 @@
         E.rpc('istek_cevapla', { p_kisi: ist.getAttribute('data-kisi'), p_kabul: ist.getAttribute('data-istek') === '1' }).then(function () {
           return yukle();
         }).catch(function (h) { ist.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
+        return;
+      }
+      var dv = o.target.closest('[data-davet]');
+      if (dv) {
+        var oid = dv.getAttribute('data-oda'), dad = (liste.filter(function (b) { return b.oda === oid; })[0] || {}).metin; dv.disabled = true;
+        E.odaDavetYanit(oid, dv.getAttribute('data-davet') === '1', dad).then(function (oldu) { if (oldu) { kesinlestir(); E.katmanKapat(); E.odaSayfa(oid, { ad: dad }); } else return yukle(); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); yukle(); });
         return;
       }
       if (acikBolum) { acikBolum = null; ciz(); }

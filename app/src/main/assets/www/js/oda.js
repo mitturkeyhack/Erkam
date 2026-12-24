@@ -15,13 +15,27 @@
     return '<span class="oda-av" style="--mz:' + r[0] + ';--mc:' + r[1] + '"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="' + yol + 'Z"/>' + nokta + '</svg><b>' + esc(harf) + '</b></span>';
   }
 
+  // Bana gelen oda davetleri: listenin üstünde ve bildirimlerde. Karar verilince ikisinden de kalkar.
+  E.odaDavetYanit = function (oda, kabul, ad) {
+    return E.rpc('oda_davet_yanit', { p_oda: oda, p_kabul: kabul }).then(function (oldu) {
+      E.veri.davetler = (E.veri.davetler || []).filter(function (x) { return x.oda !== oda; }); E.veri.odalar = null; E.beniYenile();
+      if (oldu) E.tost((ad || 'Oda') + ' meclisine katıldın.', 'iyi'); return oldu;
+    });
+  };
+  function davetKarti(v) {
+    var k = v.eden || {};
+    return '<div class="kart oda-davet" data-oda="' + esc(v.oda) + '">' + odaAvatar({ id: v.oda, ad: v.ad }) + '<div><b>' + esc(v.ad) + '</b><span>' + esc(k.isim || 'Bir yoldaş') + ' seni eklemek istiyor, ' + v.uye_sayisi + ' yoldaş var</span></div>' +
+      '<div class="ikili"><button class="dolu" data-davet="1">Katıl</button><button class="cerceve" data-davet="0">Reddet</button></div></div>';
+  }
+
   // Mesajlar › Meclis Odaları listesi
   E.odaListesi = function (kap, q) {
     var hesap = E.veri;
     function ciz() {
       var l = (E.veri.odalar || []).filter(function (o) { return !q || o.ad.toLocaleLowerCase('tr').indexOf(q) !== -1; });
       if (!E.veri.odalar) { kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>'; return; }
-      kap.innerHTML = l.length ? l.map(function (o) {
+      var dav = q ? '' : (E.veri.davetler || []).map(davetKarti).join('');
+      kap.innerHTML = dav + (l.length ? l.map(function (o) {
         var s = o.son || {};
         var son = s.tur === 'sistem' ? '<i>' + esc(s.icerik) + '</i>' : (s.benden ? 'Sen: ' : (s.isim ? esc(s.isim) + ': ' : '')) + esc(s.icerik || '');
         return '<div class="kart sohbet-satir oda-satir" data-is="oda-ac" data-id="' + esc(o.id) + '">' + odaAvatar(o) +
@@ -30,9 +44,15 @@
           (o.okunmamis > 0 ? '<span class="sayi">' + o.okunmamis + '</span>' : '') + '</div></div>';
       }).join('') : '<div class="oda-bos">' + ikon('account-group-outline') + '<b>' + (q ? 'Aradığın oda bulunamadı.' : 'Henüz bir meclis odan yok') + '</b>' +
         (q ? '' : '<span>Yoldaşlarınla bir oda kurup birlikte istişare et. Risale okumaları, ders halkaları, aile meclisi...</span>' +
-        '<button class="dolu" data-is="oda-kur">' + ikon('account-multiple-plus-outline') + 'Meclis Odası Kur</button>') + '</div>';
+        '<button class="dolu" data-is="oda-kur">' + ikon('account-multiple-plus-outline') + 'Meclis Odası Kur</button>') + '</div>');
     }
     ciz();
+    kap.onclick = function (o) {
+      var b = o.target.closest('[data-davet]'); if (!b) return; o.stopPropagation();
+      var c = b.closest('.oda-davet'), v = (E.veri.davetler || []).filter(function (x) { return x.oda === c.dataset.oda; })[0]; E.$$('button', c).forEach(function (x) { x.disabled = true; });
+      E.odaDavetYanit(c.dataset.oda, b.dataset.davet === '1', v && v.ad).then(function (oldu) { if (oldu) E.odaSayfa(c.dataset.oda, v); else E.odaListesi(kap, q); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); E.veri.davetler = null; E.odaListesi(kap, q); });
+    };
+    E.rpc('oda_davetlerim').then(function (d) { if (hesap !== E.veri) return; E.veri.davetler = d || []; if (E.veri.odalar && E.$('#mesaj-liste') === kap && E.veri.mesajCip === 'meclis') ciz(); }, function () { /* eski sunucu ya da bağlantı yok */ });
     E.rpc('odalarim').then(function (d) {
       if (hesap !== E.veri) return;
       E.veri.odalar = d || [];
@@ -92,6 +112,13 @@
     b.onclick = function () { bitti(Object.keys(secili), b); };
   }
 
+  function istekHaberi(oda, secilen) {       // doğrudan eklenemeyenlere istek gider
+    return E.rpc('oda_davetlileri', { p_oda: oda }).then(function (l) {
+      var n = (l || []).filter(function (k) { return secilen.indexOf(k.id) !== -1; });
+      if (n.length) E.tost(n.length === 1 ? n[0].isim + ' yoldaşa istek gitti. Kabul edince odaya girer.' : n.length + ' yoldaşa istek gitti. Kabul edince odaya girerler.');
+    }, function () { /* önemsiz */ });
+  }
+
   // ---------- Oda kur ----------
   E.is['oda-kur'] = function () {
     var y = E.katmanAc('<div class="okr"><div class="okr-s">' + ikon('account-group-outline') + '</div><h3>Meclis Odası Kur</h3>' +
@@ -111,7 +138,7 @@
         E.rpc('oda_kur', { p_ad: isim, p_uyeler: uyeler }).then(function (id) {
           E.katmanKapat();
           E.veri.odalar = null;
-          E.odaSayfa(id, { ad: isim });
+          E.odaSayfa(id, { ad: isim }); istekHaberi(id, uyeler);
         }).catch(function (h) { b.disabled = false; E.tost(h && String(h.message).indexOf('oda_cok') !== -1 ? 'En fazla 20 oda kurabilirsin.' : E.hataMetni(h), 'kotu'); });
       });
     };
@@ -159,7 +186,7 @@
           b.className = 'balon ' + (m.benden ? 'ben' : 'onlar') + (m.istisare ? ' anketli' : '') + E.balonSinifi(m, ek);
           if (yeniKisi) b.insertAdjacentHTML('beforeend', '<b class="oda-ki">' + esc(k.isim || 'Ayrılan yoldaş') + '</b>');
           if (m.istisare) b.insertAdjacentHTML('beforeend', '<span class="ist-soru">' + ikon('poll') + '</span>');
-          if (ek) b.appendChild(ek); else E.metinKoy(b, m.icerik);
+          E.balonIci(b, m, ek);
           if (m.istisare) b.insertAdjacentHTML('beforeend', E.istisareHtml(m.istisare));
           b.appendChild(document.createElement('small')); E.balonDurum(b, m);
           if (!m.benden) {
@@ -246,8 +273,8 @@
             if (oldu) { ciz(false); sakla(); }
           }, function (h) { cekiliyor = false; ayrildi(h); });
         }
-        function yolla(metin, ek, dosya, kuc) {
-          var q = E.kuyruk.yeni('oda-' + id, metin, ek, dosya, kuc); mesajlar.push(E.bekleyenBalon(q)); ciz(true); E.kuyruk.gonder(q);
+        function yolla(metin, ek, dosya) {
+          var q = E.kuyruk.yeni('oda-' + id, metin, ek, dosya); mesajlar.push(E.bekleyenBalon(q)); ciz(true); E.kuyruk.gonder(q);
         }
         birakDinle = E.kuyruk.dinle('oda-' + id, function (q, olay, veri) {
           var m = mesajlar.filter(function (x) { return x.q === q; })[0], e = m && satir.get(m.id); if (!m || kapandi) return;
@@ -324,9 +351,17 @@
       '<div class="bolum">Üyeler</div><div class="obl-l">' + d.uyeler.map(function (k) {
         return '<div class="kisi-satir">' + E.avatar(k) + '<span><b>' + esc(k.isim) + E.rozetVar(k) + (k.id === E.ben.id ? ' <em>(sen)</em>' : '') + '</b><span>@' + esc(k.kunye) + '</span></span>' +
           (k.oda_rol === 'kurucu' ? '<i class="obl-r">Kurucu</i>' : kurucu ? '<button class="obl-x" data-cikar="' + esc(k.id) + '" data-ad="' + esc(k.isim) + '" aria-label="Çıkar">' + ikon('account-remove-outline') + '</button>' : '') + '</div>';
-      }).join('') + '</div>' +
+      }).join('') + '</div><div class="obl-bek"></div>' +
       '<button class="obl-ayril" data-o="ayril">' + ikon('logout') + 'Odadan Ayrıl</button></div>', 'yaprak');
+    if (kurucu) E.rpc('oda_davetlileri', { p_oda: o.id }).then(function (l) {
+      if (!l || !l.length || !y.isConnected) return;
+      E.$('.obl-bek', y).innerHTML = '<div class="bolum">Cevap beklenenler</div><div class="obl-l">' + l.map(function (k) {
+        return '<div class="kisi-satir">' + E.avatar(k) + '<span><b>' + esc(k.isim) + '</b><span>İstek gitti</span></span><button class="obl-x" data-iptal="' + esc(k.id) + '" aria-label="İsteği geri al">' + ikon('close') + '</button></div>';
+      }).join('') + '</div>';
+    }, function () { /* önemsiz */ });
     y.onclick = function (ev) {
+      var ip = ev.target.closest('[data-iptal]');
+      if (ip) { ip.disabled = true; E.rpc('oda_davet_iptal', { p_oda: o.id, p_kisi: ip.dataset.iptal }).then(function () { var b = ip.closest('.obl-bek'); ip.closest('.kisi-satir').remove(); if (!E.$('.kisi-satir', b)) b.innerHTML = ''; }).catch(function (h) { ip.disabled = false; E.tost(E.hataMetni(h), 'kotu'); }); return; }
       var c = ev.target.closest('[data-cikar]');
       if (c) {
         var kid = c.getAttribute('data-cikar'), ad = c.getAttribute('data-ad');
@@ -348,7 +383,7 @@
         E.katmanKapat();
         yoldasSecici('Yoldaş ekle', 'Ekle', haric, function (l, bt) {
           bt.disabled = true;
-          E.rpc('oda_uye_ekle', { p_oda: o.id, p_kisiler: l }).then(function () { E.katmanKapat(); t.yenile(); }).catch(function (h) { bt.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
+          E.rpc('oda_uye_ekle', { p_oda: o.id, p_kisiler: l }).then(function () { E.katmanKapat(); t.yenile(); istekHaberi(o.id, l); }).catch(function (h) { bt.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
         });
       } else if (is === 'ad') {
         E.katmanKapat();

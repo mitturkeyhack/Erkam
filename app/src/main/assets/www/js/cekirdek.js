@@ -113,6 +113,8 @@
     duyuru_gecersiz: 'Duyuru 3-600 karakter olmalı.',
     baslik_gecersiz: 'Başlık en az 2 karakter olmalı.',
     islem_gecersiz: 'Bu işlem yapılamadı.',
+    davet_yok: 'Bu davet geri çekilmiş.',
+    oda_dolu: 'Oda dolu. Bir odada en fazla 50 yoldaş olabilir.',
     uzlette: 'Bu yoldaş şu an uzlette; mesaj alamıyor.',
     istisare_bitti: 'Bu istişare sonuçlandı.',
     engelli: 'Bu yoldaşla aranızda engel var.',

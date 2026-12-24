@@ -717,7 +717,8 @@
     g.innerHTML = '<div class="baslik">' + ikon('cog') + '<h2>Nizam</h2></div>' +
       '<div class="bolum">Güvenlik ve gizlilik</div><div class="grup">' +
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
-      '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button></div>' +
+      '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button>' +
+      '<button class="satir" data-is="ayar-oda-izin"><span class="ikon-kutu">' + ikon('account-group-outline') + '</span><span class="orta"><b>Odalara Eklenme İzni</b><span>' + (b.oda_izin === false ? 'Kapalı: seni eklemek isteyen önce istek gönderir' : 'Açık: yoldaş edindiklerin seni odaya doğrudan ekler') + '</span></span>' + anahtar(b.oda_izin !== false) + '</button></div>' +
       '<div class="bolum">Sistem tercihleri</div><div class="grup">' +
       '<button class="satir" data-is="ayar-fecr"><span class="ikon-kutu">' + ikon('theme-light-dark') + '</span><span class="orta"><b>Fecr Modu (Açık Tema)</b><span>Meclis arayüzünü aydınlatır</span></span>' + anahtar(E.tercih('fecr') !== '0') + '</button>' +
       '<div class="satir renkler"><b>Meclis Rengi</b>' +
@@ -779,6 +780,10 @@
       E.ben.izole = !!r;
       E.kabukYenile(true);
     });
+  };
+  E.is['ayar-oda-izin'] = function () {
+    var yeni = E.ben.oda_izin === false; E.ben.oda_izin = yeni; E.kabukYenile(true);
+    return E.rpc('oda_izin_kaydet', { p_acik: yeni }).catch(function (h) { E.ben.oda_izin = !yeni; E.kabukYenile(true); throw h; });
   };
   E.is['ayar-biyometrik'] = function () {
     if (E.tercih('biyometrik') === '1') { E.tercih('biyometrik', '0'); E.kabukYenile(true); return; }

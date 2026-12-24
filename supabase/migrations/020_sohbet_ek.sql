@@ -1,13 +1,17 @@
--- ERKAM 020 — sohbette GIF, sesli GIF ve çıkartma; aynı mesajın iki kez gitmemesi; mesaj silme (benden / herkesten)
+-- ERKAM 020 — sohbette fotoğraf, GIF, sesli GIF ve çıkartma; aynı mesajın iki kez gitmemesi; mesaj silme (benden / herkesten)
 -- Eski uygulama sürümleri çalışmaya devam eder: yeni parametreler isteğe bağlı, 'icerik' her zaman okunur bir metin taşır.
 
--- Ekin biçimi: {"t":"cikartma","k":"selam"} ya da {"t":"gif"|"sesgif","y":"<gönderen>/<hedef>/<ad>.<uzantı>","g":320,"u":240}
+-- Ekin biçimi: {"t":"cikartma","k":"selam"}, {"t":"foto"|"gif","y":"<gönderen>/<hedef>/<ad>.<uzantı>","g":320,"u":240}
+-- ya da aramadan seçilen GIF: {"t":"gif"|"sesgif","y":"https://static.klipy.com/..."}. Başka hiçbir dış adres kabul edilmez:
+-- yoksa biri kendi sunucusunun adresini gönderip karşısındakinin internet adresini öğrenebilirdi. Telefondan video gönderilemez.
 create or replace function public.ek_gecerli(p_ek jsonb, p_yol text)
 returns boolean language sql immutable set search_path = '' as $$
   select p_ek is null or (jsonb_typeof(p_ek) = 'object' and length(p_ek::text) < 600 and case p_ek ->> 't'
     when 'cikartma' then coalesce(p_ek ->> 'k', '') ~ '^[a-z]{2,20}$'
+    when 'foto' then coalesce(p_ek ->> 'y', '') ~ ('^' || p_yol || '/[0-9a-f]{32}\.jpg$')
     when 'gif' then coalesce(p_ek ->> 'y', '') ~ ('^' || p_yol || '/[0-9a-f]{32}\.(gif|webp)$')
-    when 'sesgif' then coalesce(p_ek ->> 'y', '') ~ ('^' || p_yol || '/[0-9a-f]{32}\.(mp4|webm)$')
+                 or coalesce(p_ek ->> 'y', '') ~ '^https://static\.klipy\.com/([A-Za-z0-9_-]+/){1,12}[A-Za-z0-9_-]+\.(gif|webp)$'
+    when 'sesgif' then coalesce(p_ek ->> 'y', '') ~ '^https://static\.klipy\.com/([A-Za-z0-9_-]+/){1,12}[A-Za-z0-9_-]+\.mp4$'
     else false end
     and coalesce(p_ek ->> 'g', '1') ~ '^[0-9]{1,5}$' and coalesce(p_ek ->> 'u', '1') ~ '^[0-9]{1,5}$');
 $$;
@@ -240,21 +244,21 @@ $$;
 
 -- ---------- dosyalar: herkese kapalı kova, yalnız iki taraf ya da oda üyeleri ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('sohbet', 'sohbet', false, 8388608, array['image/gif', 'image/webp', 'video/mp4', 'video/webm'])
+values ('sohbet', 'sohbet', false, 8388608, array['image/jpeg', 'image/gif', 'image/webp'])
 on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
--- Yol: <gönderen>/<alıcı>/<ad> ya da <gönderen>/oda-<oda>/<ad>. Günde en fazla 60 dosya.
+-- Yol: <gönderen>/<alıcı>/<ad> ya da <gönderen>/oda-<oda>/<ad>. Günde en fazla 100 dosya.
 create or replace function public.sohbet_dosyasi(p_ad text, p_yaz boolean)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
 declare v_ben uuid := (select auth.uid()); k text[] := string_to_array(p_ad, '/'); v_hedef uuid;
   c constant text := '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 begin
   if v_ben is null or coalesce(array_length(k, 1), 0) <> 3 or k[1] !~ ('^' || c || '$') or k[2] !~ ('^(oda-)?' || c || '$')
-     or k[3] !~ '^[0-9a-f]{32}\.(gif|webp|mp4|webm)$' then return false; end if;
+     or k[3] !~ '^[0-9a-f]{32}\.(jpg|gif|webp)$' then return false; end if;
   v_hedef := right(k[2], 36)::uuid;
   if p_yaz then
     if k[1] <> v_ben::text then return false; end if;
-    if (select count(*) from storage.objects where bucket_id = 'sohbet' and name like v_ben::text || '/%' and created_at > now() - interval '1 day') >= 60 then return false; end if;
+    if (select count(*) from storage.objects where bucket_id = 'sohbet' and name like v_ben::text || '/%' and created_at > now() - interval '1 day') >= 100 then return false; end if;
     if k[2] like 'oda-%' then return public.oda_uyesi_mi(v_hedef); end if;
     return v_hedef <> v_ben and exists (select 1 from public.profiller where id = v_hedef) and not public.engelli_mi(v_ben, v_hedef);
   end if;
