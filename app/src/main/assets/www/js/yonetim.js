@@ -112,7 +112,7 @@
           kutu('bell-ring', 'Bildirim açık', o.cihaz, 'kayıtlı cihaz', 'y4') +
         '</div>' +
         '<div class="ym-satirlar">' +
-          ufak('handshake-outline', 'Cevap', o.cevap) + ufak('message-text-outline', 'Bugün mesaj', o.mesaj_bugun) +
+          ufak('cevap', 'Cevap', o.cevap) + ufak('message-text-outline', 'Bugün mesaj', o.mesaj_bugun) +
           ufak('volume-off', 'Susturulan', o.susturulan) + ufak('shield-off-outline', 'Uzaklaştırılan', o.uzak) +
         '</div>' +
         '<div class="ym-kart"><div class="ym-kb"><b>Son 7 gün</b><span><i class="n1"></i>Kelam<i class="n2"></i>Yeni yoldaş</span></div>' +

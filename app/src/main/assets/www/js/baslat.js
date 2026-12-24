@@ -24,22 +24,30 @@
     return (mesaj ? '<div class="' + (tur || 'hata') + '">' + esc(mesaj) + '</div>' : '');
   }
 
-  function girisGoster(g) {
-    var form = document.createElement('div');
-    form.className = 'g-form';
-    form.append(...g.childNodes);
-    g.innerHTML = '<div class="g-bas">' + E.nakis('erkam') + '<div class="logo">' +
-      ikon('star-crescent') + '</div><h1>ERKAM</h1><span>İlim paylaşıldıkça çoğalır.</span></div>';
-    g.appendChild(form);
-    g.hidden = false;
-    g.scrollTop = 0;
+  var posta='';
+  function yeniForm() {
+    var g=E.$('#giris'), e=E.$('#g-eposta');
+    if (e && !g.hidden) posta=e.value;
+    if (!g.firstElementChild || !g.firstElementChild.matches('.g-bas')) {
+      g.innerHTML='<div class="g-bas">'+E.ev()+'<div class="logo">'+ikon('star-crescent')+'</div><h1>ERKAM</h1><span>İlim paylaşıldıkça çoğalır.</span></div>';
+    }
+    var eski=E.$('.g-form',g);
+    if (eski) eski.remove();
+    var form=document.createElement('div');
+    form.className='g-form'; g.appendChild(form); return form;
+  }
+  function girisGoster(form) {
+    var g=form.parentNode,e=E.$('#g-eposta');
+    if (e) e.value=posta;
+    g.hidden=false; g.scrollTop=0;
     E.belir(form);
+    if (E.$('.hata',form)) E.titrek();
   }
   function girisCiz(mesaj, tur) {
     if (girisModu === 'kod') return kodCiz(mesaj, tur);
     if (girisModu === 'unuttum') return unuttumCiz(mesaj, tur);
     if (girisModu === 'yeniSifre') return yeniSifreCiz(mesaj, tur);
-    var g = E.$('#giris');
+    var g = yeniForm();
     var kayit = girisModu === 'kayit';
     g.innerHTML = ust(mesaj, tur) +
       (kayit ? '<input class="alan" id="g-isim" placeholder="İsim Soyisim" maxlength="40" autocomplete="name">' +
@@ -138,7 +146,8 @@
     var isim = E.$('#g-isim').value.trim(), kunye = E.$('#g-kunye').value.trim().toLowerCase();
     var eposta = E.$('#g-eposta').value.trim(), sifre = E.$('#g-sifre').value;
     function geri(m) {
-      girisCiz(m);
+      if (girisModu!=='kayit') return;
+      girisCiz(m); E.$('#g-sifre').value=sifre; E.$('#g-sifre').oninput();
       E.$('#g-isim').value = isim; E.$('#g-kunye').value = kunye; E.$('#g-eposta').value = eposta;
     }
     if (isim.length < 2) return geri('İsim soyisim en az 2 karakter olmalı.');
@@ -179,7 +188,7 @@
     if (!kalan) clearInterval(sayacZ);
   }
   function kodCiz(mesaj, tur) {
-    var g = E.$('#giris'), kayit = kodBilgi.tur === 'signup';
+    var g = yeniForm(), kayit = kodBilgi.tur === 'signup';
     var kutular = '';
     for (var i = 0; i < KOD_BOY; i++) kutular += '<span></span>';
     g.innerHTML = '<div class="kod-simge">' + ikon(kayit ? 'email-check-outline' : 'lock-reset') + '</div>' +
@@ -242,16 +251,18 @@
     var is = kodBilgi.tur === 'signup'
       ? E.sb.auth.resend({ type: 'signup', email: kodBilgi.eposta })
       : E.sb.auth.resetPasswordForEmail(kodBilgi.eposta);
+    var istek=kodBilgi;
     is.then(function (r) {
+      if (istek!==kodBilgi || girisModu!=='kod') return;
       if (r && r.error) throw r.error;
       girisCiz('Yeni kod gönderildi.', 'bilgi');
       sayacBaslat();
-    }).catch(function (h) { girisCiz(E.hataMetni(h)); });
+    }).catch(function (h) { if (istek===kodBilgi && girisModu==='kod') girisCiz(E.hataMetni(h)); });
   }
 
   // ---- şifremi unuttum ----
   function unuttumCiz(mesaj, tur) {
-    var g = E.$('#giris');
+    var g = yeniForm();
     g.innerHTML = '<div class="kod-simge">' + ikon('lock-question') + '</div><h2>Şifreni mi unuttun?</h2>' +
       '<p class="kod-acik">Kayıtlı e-posta adresini yaz, sana şifreni sıfırlaman için bir kod gönderelim.</p>' + ust(mesaj, tur) +
       '<input class="alan" id="g-eposta" type="email" placeholder="E-posta" autocapitalize="none" autocomplete="email" spellcheck="false">' +
@@ -275,7 +286,7 @@
 
   // ---- yeni şifre ----
   function yeniSifreCiz(mesaj, tur) {
-    var g = E.$('#giris');
+    var g = yeniForm();
     g.innerHTML = '<div class="kod-simge">' + ikon('shield-key-outline') + '</div><h2>Yeni şifreni belirle</h2>' +
       '<p class="kod-acik">Kimliğin tasdik edildi. Artık yeni bir şifre seçebilirsin.</p>' + ust(mesaj, tur) +
       sifreAlani('y-sifre', 'Yeni şifre', 'new-password') +
@@ -316,7 +327,8 @@
     girenKimlik = oturum.user ? oturum.user.id : null;
     E.oturum = oturum;
     E.$('#acilis').hidden = false;
-    E.$('#giris').hidden = true;
+    if (!E.$('#giris').hidden) E.kapiAc();
+    posta=''; E.$('#giris').hidden = true; E.$('#giris').replaceChildren();
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     E.yerelAc(girenKimlik);
     var kayit=E.yerel('ben');

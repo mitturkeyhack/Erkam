@@ -110,7 +110,7 @@
         '<circle cx="140" cy="90" r="76" fill="url(#eg-hale)"/>' +
         '<g class="don">' + yildiz(140, 90, 58, 'none', ' stroke="#fde68a" stroke-opacity=".55" stroke-width="1"') + '</g>' +
         yildiz(140, 90, 46, 'url(#eg-yes)') + yildiz(140, 90, 46, '#000', ' opacity=".1" transform-origin="140 90"') +
-        ip('handshake-outline', 122, 72, 36, '#fff') + '</svg>';
+        ip('musafaha', 122, 72, 36, '#fff') + '</svg>';
     },
     // ahid: mühür
     muhur: function () {
@@ -137,7 +137,7 @@
       govde: function () {
         return '<p>Mekke\'de, Safa tepesinin eteğinde bir ev vardı. Erkam bin Ebi\'l-Erkam\'ın bu evi; ilk Müslümanların emniyet içinde toplandığı, ilim öğrendiği ve birbirine yoldaş olduğu yerdi.</p>' +
           '<p><b>ERKAM</b>, o evin emniyetini dijital dünyaya taşıma gayretidir. Kapıdan girmeden önce, bu evin sana verdiği sözleri ve senden beklediklerini anlatalım.</p>' +
-          '<div class="emn-uc"><div>' + ikon('shield-check-outline') + '<b>Emniyet</b></div><div>' + ikon('book-open-variant') + '<b>İlim</b></div><div>' + ikon('handshake-outline') + '<b>Yoldaşlık</b></div></div>';
+          '<div class="emn-uc"><div>' + ikon('shield-check-outline') + '<b>Emniyet</b></div><div>' + ikon('book-open-variant') + '<b>İlim</b></div><div>' + ikon('musafaha') + '<b>Yoldaşlık</b></div></div>';
       } },
     { cizim: 'kalkan', ust: 'EMANET', baslik: 'Verin, sana ait bir emanettir',
       govde: function () {
@@ -200,13 +200,16 @@
   }
 
   // Tanıtım + onay. tamam(): meclise giriş devam eder.
-  E.emanetSihirbaz = function (tamam) {
-    var b = E.ben || {}, guncelleme = (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
+  E.is['tanitim-izle']=function(){ E.emanetSihirbaz(function(){},{izle:true}); };
+  E.emanetSihirbaz = function (tamam,ayar) {
+    if (E.$('.emn')) return;
+    var izle=ayar && ayar.izle, kilit=false;
+    var b = E.ben || {}, guncelleme = !izle && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
     var sira = guncelleme ? ADIM.length - 1 : 0, onay = { sartlar: false, aydinlatma: false };
     var kok = document.createElement('div');
     kok.className = 'emn';
     kok.innerHTML = '<div class="emn-ust"><div class="emn-nokta">' + ADIM.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
-      '<div class="emn-sahne"></div>' +
+      E.dunya()+'<div class="emn-sahne"></div>' +
       '<div class="emn-alt"><button class="emn-geri">' + ikon('arrow-left') + '</button><button class="emn-ileri"></button></div>';
     document.getElementById('uyg').appendChild(kok);
     document.body.classList.add('emn-acik');
@@ -214,11 +217,17 @@
 
     function ciz(yon) {
       var a = ADIM[sira];
+      var dunya=E.$('.ev',kok);
+      E.$$('.oda',dunya).forEach((x,i)=>x.classList.toggle('burada',i===sira));
+      E.$('.gezgin',dunya).style.transform='translate('+['201px,201px','200px,156px','200px,111px','200px,143px','200px,150px','200px,210px'][sira]+')';
+      onay={sartlar:false,aydinlatma:false};
       [].forEach.call(E.$('.emn-nokta', kok).children, function (n, i) { n.className = i < sira ? 'gecti' : i === sira ? 'on' : ''; });
-      sahne.innerHTML = '<div class="emn-kart ' + (yon || '') + '"><div class="emn-cizim">' + CIZIM[a.cizim]() + '</div>' +
+      sahne.innerHTML = '<div class="emn-kart ' + (yon || '') + '">' +
         '<div class="emn-yazi"><div class="emn-eb">' + yildizMini() + a.ust + '</div><h2>' + esc(a.baslik) + '</h2>' +
-        (a.son ? ahidHtml(guncelleme, dogumVar) : a.govde()) + '</div></div>';
+        (a.son ? (izle?'':ahidHtml(guncelleme, dogumVar)) : a.govde()) + '</div></div>';
+      E.$$('.emn-yazi h2,.emn-yazi p,.emn-m,.emn-izgara div,.emn-onay',sahne).forEach(E.belir);
       sahne.scrollTop = 0;
+      if(izle){ geri.style.visibility='visible'; ileri.textContent=a.son?'Bitti':'Devam'; return; }
       geri.style.visibility = sira === 0 || guncelleme ? 'hidden' : '';
       if (a.son) {
         ileri.innerHTML = 'Ahdimi Veriyorum';
@@ -247,12 +256,27 @@
       ileri.disabled = !(onay.sartlar && onay.aydinlatma && d !== undefined && d !== false);
     }
     sahne.addEventListener('click', function (o) {
+      if(kilit || izle) return;
       var m = o.target.closest('[data-metin]');
       if (m) { o.preventDefault(); o.stopPropagation(); metinAc(m.getAttribute('data-metin'), true); return; }
       var k = o.target.closest('[data-o]');
       if (k) { var ad = k.getAttribute('data-o'); onay[ad] = !onay[ad]; k.classList.toggle('on', onay[ad]); try { if (window.Android && Android.titret) Android.titret(12); } catch (e) { /* yok */ } denetle(); }
     });
+    var bas;
+    kok.addEventListener('touchstart',o=>{bas=o.touches.length===1 && !o.target.closest('select,button')?o.touches[0]:null;},{passive:true});
+    kok.addEventListener('touchcancel',()=>{bas=null;});
+    kok.addEventListener('touchend',o=>{
+      if (!bas || kilit) return;
+      var t=o.changedTouches[0],dx=t.clientX-bas.clientX,dy=t.clientY-bas.clientY;
+      bas=null;
+      if(Math.abs(dx)<Math.max(65,Math.abs(dy)*1.6)) return;
+      if(dx<0 && !ADIM[sira].son) ileri.click();
+      if(dx>0 && sira && !guncelleme) geri.click();
+    },{passive:true});
+    kok._geri=()=>geri.click();
     geri.onclick = function () {
+      if(kilit) return;
+      if(izle && !sira){ kapat(); tamam(); return; }
       if (ADIM[sira].son && (guncelleme || sira === 0)) {
         E.sor('Ahid vermeden çık', 'Onay vermeden meclise giremezsin. Oturumun kapatılacak; istediğin zaman geri dönebilirsin.', 'Çıkış Yap', true).then(function (e) {
           if (e) { kapat(); E.cikisYap(); }
@@ -262,35 +286,54 @@
       if (sira > 0) { sira--; ciz('geri'); }
     };
     ileri.onclick = function () {
+      if(kilit) return;
       if (!ADIM[sira].son) { sira++; ciz('ileri'); return; }
+      if(izle){ kapat(); tamam(); return; }
       var d = dogum();
+      if (!onay.sartlar || !onay.aydinlatma || d===undefined) return;
       if (d === false) { E.tost('Geçerli bir doğum tarihi seç.', 'kotu'); return; }
+      kilit=geri.disabled=sahne.inert=true;
       ileri.disabled = true; ileri.innerHTML = '<span class="cark kucuk"></span>';
       E.rpc('emanet_onayla', { p_surum: H.surum, p_dogum: d, p_onaylar: { sartlar: true, aydinlatma: true, nizam: true, gizlilik: true, metin_tarihi: H.tarih } }).then(function (r) {
+        if(!kok.isConnected || E.ben.id!==b.id) return;
         E.ben.emanet_surum = H.surum; E.ben.emanet_tarih = new Date().toISOString(); E.ben.dogum_var = true; E.ben.genc = !!(r && r.genc);
         if (r && r.genc) E.ben.izole = true;
         muhurle(r && r.genc);
       }).catch(function (h) {
+        if(!kok.isConnected) return;
         var m = String(h && h.message || '');
         if (m.indexOf('yas_kucuk') !== -1) { kucukEkrani(); return; }
-        ileri.innerHTML = 'Ahdimi Veriyorum'; denetle();
+        kilit=geri.disabled=sahne.inert=false; ileri.innerHTML = 'Ahdimi Veriyorum'; denetle();
         E.tost(m.indexOf('dogum_gecersiz') !== -1 ? 'Geçerli bir doğum tarihi seç.' : E.hataMetni(h), 'kotu');
       });
     };
     function muhurle(genc) {
-      kok.classList.add('bitti');
+      E.dokun('basari'); kok.classList.add('bitti');
       sahne.innerHTML = '<div class="emn-tamam"><div class="emn-muhur">' + E.rozet() + '</div><h2>Meclise hoş geldin, yoldaş</h2>' +
         '<p>' + (genc ? 'Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.' : 'Ahdin mühürlendi. Kapı artık sana açık.') + '</p></div>';
       E.$('.emn-alt', kok).style.display = 'none';
-      setTimeout(function () { kapat(); tamam(); }, genc ? 2600 : 1700);
+      setTimeout(function () { if(kok.isConnected){ kapat(); tamam(); } }, 900);
     }
     function kucukEkrani() {
-      sahne.innerHTML = '<div class="emn-tamam kucuk">' + ikon('account-child-outline') + '<h2>Biraz daha büyümelisin</h2>' +
-        '<p>Kanun gereği 15 yaşını doldurmamış kişiler sosyal ağlara üye olamaz. Hesabın silindi; 15 yaşına girdiğinde seni meclisimizde görmekten mutluluk duyarız.</p></div>';
-      E.$('.emn-alt', kok).innerHTML = '<button class="emn-ileri son" id="em-cik">Tamam</button>';
-      E.dosyalarimiSil().then(function () { return E.rpc('hesabimi_sil'); }).catch(function () {}).then(function () {
-        E.$('#em-cik', kok).onclick = function () { kapat(); E.cikisYap(); };
-      });
+      kok.classList.add('bitti');
+      sahne.innerHTML='<div class="emn-tamam kucuk"><h2>Biraz daha büyümelisin</h2><p></p></div>';
+      var bilgi=E.$('p',sahne);
+      function sil(){
+        ileri.disabled=true; ileri.textContent='…';
+        bilgi.textContent='Kanun gereği 15 yaşını doldurmamış kişiler sosyal ağlara üye olamaz. Hesabın siliniyor.';
+        E.dosyalarimiSil().then(function(){
+          if(kok.isConnected && E.ben.id===b.id) return E.rpc('hesabimi_sil');
+        }).then(function(r){
+          if(!kok.isConnected) return;
+          if(r===false) throw Error();
+          bilgi.textContent='Kanun gereği 15 yaşını doldurmamış kişiler sosyal ağlara üye olamaz. Hesabın silindi; 15 yaşına girdiğinde seni meclisimizde görmekten mutluluk duyarız.';
+          ileri.disabled=false; ileri.textContent='Tamam'; ileri.onclick=()=>{ kapat(); E.cikisYap(); };
+        }).catch(function(){
+          bilgi.textContent='Hesabının silindiğini doğrulayamadık. Tekrar dene veya destek için yaz: '+H.eposta;
+          ileri.disabled=false; ileri.textContent='Tekrar dene'; ileri.onclick=sil;
+        });
+      }
+      geri.hidden=true; sil();
     }
     function kapat() { document.body.classList.remove('emn-acik'); if (kok.parentNode) kok.parentNode.removeChild(kok); }
     E._emanetKapat = kapat;
@@ -345,11 +388,12 @@
       html: E.sayfaBasligi('<div class="ad">Emanet ve Hukuk</div>') + '<div class="ic emh">' +
         '<div class="emh-kahraman">' + CIZIM.kalkan() + '<div class="emh-yazi"><b>Verilerin sana emanettir</b><span>Satılmaz · reklama verilmez · istediğinde silinir</span>' +
           (tarih ? '<em>' + E.rozet() + 'Ahdin ' + esc(tarih) + ' tarihinde mühürlendi · Sürüm ' + (b.emanet_surum || 0) + '</em>' : '') + '</div></div>' +
+        satir('book-open-variant','Tanıtımı yeniden izle','',['tanitim-izle'])+
         '<div class="bolum">METİNLER</div><div class="grup">' +
           satir('script-text-outline', 'KVKK Aydınlatma Metni', 'Veri sorumlusu, amaçlar, hukuki sebepler', ['hukuk-metin', 'aydinlatma']) +
           satir('lock-outline', 'Gizlilik Politikası', 'Kim neyi görür, nasıl korunur', ['hukuk-metin', 'gizlilik']) +
           satir('scale-balance', 'Kullanım Şartları', 'Meclisin hukuku', ['hukuk-metin', 'sartlar']) +
-          satir('handshake-outline', 'Topluluk Nizamı', 'Edep ve kurallar', ['hukuk-metin', 'nizam']) + '</div>' +
+          satir('musafaha', 'Topluluk Nizamı', 'Edep ve kurallar', ['hukuk-metin', 'nizam']) + '</div>' +
         '<div class="bolum">HAKLARIN</div><div class="grup">' +
           satir('download-outline', 'Verilerimi İndir', 'Tüm verilerin tek dosyada', ['verilerim-indir']) +
           satir('gavel', 'KVKK Başvurusu', 'Bilgi, düzeltme, silme, itiraz', ['kvkk-basvuru']) +

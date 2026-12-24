@@ -145,7 +145,7 @@
       // ---------------------------------------------------------------
       nizam: {
         baslik: 'Topluluk Nizamı',
-        ikon: 'handshake-outline',
+        ikon: 'musafaha',
         ozet: 'Meclisin edep kuralları. Her yoldaş bu kurallara riayet etmeyi kabul eder.',
         bolumler: [
           ['1. Edep ve üslup',

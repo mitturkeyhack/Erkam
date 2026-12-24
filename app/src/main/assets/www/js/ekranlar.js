@@ -47,7 +47,7 @@
       '<button data-is="tasdik" data-id="' + k.id + '" class="t' + (k.tasdikledim ? ' acik' : '') + '">' +
       ikon('star-crescent') + '<span>' + (k.tasdik_sayisi || 0) + '</span></button>';
     if (!o.cevap) {
-      h += '<button data-is="' + (o.acik ? 'cevap-odak' : 'kelam-ac') + '" data-id="' + k.id + '">' + ikon('handshake-outline') +
+      h += '<button data-is="' + (o.acik ? 'cevap-odak' : 'kelam-ac') + '" data-id="' + k.id + '">' + ikon('cevap') +
         '<span>' + (k.cevap_sayisi || 0) + '</span></button>';
       h += '<button data-is="nakil" data-id="' + k.id + '" class="n' + (k.nakledildi ? ' acik' : '') + '" aria-label="Nakil">' + ikon('repeat') +
         '<span>' + (k.nakil_sayisi || 0) + '</span></button>';
@@ -293,7 +293,7 @@
     if (E.ben && k === E.ben.kunye) { E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.git('profil'); return; }
     E.yoldasSayfa(k);
   };
-  E.is['kelam-ac'] = function (el) { E.kelamSayfa(el.getAttribute('data-id')); };
+  E.is['kelam-ac'] = function (el) { E.kelamSayfa(el.getAttribute('data-id'),el.matches('button') && !!el.querySelector('svg')); };
   E.is['muhur-ac'] = function (el) { E.muhurSayfa(el.getAttribute('data-muhur')); };
 
   // ---------- kabuk ----------
@@ -335,10 +335,13 @@
         }
         if (s.ad === 'mesajlar') {
           var n = E.ben && E.ben.okunmamis_mesaj, rozet = E.$('.nokta', b);
+          b.setAttribute('aria-label',n>0?'Mesajlar, '+n+' okunmamış':'Mesajlar');
           if (n > 0) {
             if (!rozet) { rozet = document.createElement('span'); rozet.className = 'nokta'; b.appendChild(rozet); }
-            rozet.textContent = Math.min(n, 99);
+            rozet.textContent='';
+            if (n>(b._sayi||0)) E.belir(rozet);
           } else if (rozet) rozet.remove();
+          b._sayi=n;
         }
       });
       return;
@@ -352,12 +355,13 @@
       return '<button data-is="sekme" data-ekran="' + s.ad + '" class="' + (aktif ? 'aktif' : '') + '">' + ikon(aktif ? s.dolu : s.ikon) +
         s.etiket + (s.ad === 'mesajlar' && E.ben && E.ben.okunmamis_mesaj > 0 ? '<span class="nokta">' + Math.min(E.ben.okunmamis_mesaj, 99) + '</span>' : '') + '</button>';
     }).join('');
+    E.altCiz();
   };
   E.rozetCiz = function () {
     var z = E.$('#zil');
     if (!z || !E.ben) { E.altCiz(); return; }
     var n = (E.ben.okunmamis_bildirim || 0);
-    z.innerHTML = ikon('bell-outline') + (n > 0 ? '<span class="rozet">' + Math.min(n, 99) + '</span>' : '');
+    z.innerHTML = ikon('bell-outline') + (n > 0 ? '<span class="rozet">' + (n>9?'9+':n) + '</span>' : '');
     E.altCiz();
   };
   var sekmeler = {};
@@ -707,6 +711,9 @@
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
       '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button></div>' +
       '<div class="bolum">SİSTEM TERCİHLERİ</div><div class="grup">' +
+      '<div class="sesler"><b>Açılış Sesi</b><div>'+['kandil','ney','muhur','kapali'].map(function (ad,i) {
+        return '<button data-is="ayar-acilis-ses" data-ses="'+ad+'" aria-pressed="'+((E.tercih('acilis-ses')||'kandil')===ad)+'">'+['Kandil','Ney','Mühür','Kapalı'][i]+'</button>';
+      }).join('')+'</div></div>'+
       '<button class="satir" data-is="ayar-fecr"><span class="ikon-kutu">' + ikon('theme-light-dark') + '</span><span class="orta"><b>Fecr Modu (Açık Tema)</b><span>Meclis arayüzünü aydınlatır</span></span>' + anahtar(E.tercih('fecr') !== '0') + '</button>' +
       '<div class="satir renkler"><b>Meclis Rengi</b>' +
       [['zumrut','Zümrüt'],['cini','Çini'],['murdum','Mürdüm']].map(function (r) {

@@ -298,6 +298,7 @@
   window.handleBack = function () {
     if (E.$('.muhurlu')) return true;
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
+    var em=E.$('.emn'); if(em && em._geri){ em._geri(); return true; }
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild) { E.cekmeceKapat(); return true; }
     if (E.fener && E.fener.kapat()) return true;
     if (E.yigin.length) { E.sayfaKapat(); return true; }

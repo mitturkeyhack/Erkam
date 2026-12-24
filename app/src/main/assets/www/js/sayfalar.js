@@ -4,15 +4,17 @@
   var E = window.E, esc = E.esc, ikon = E.ikon;
 
   // ---------- Kelam (detay + cevaplar) ----------
-  E.kelamSayfa = function (id) {
+  E.kelamSayfa = function (id,odak) {
     var veri = E.yerel('detay/'+id), bilinen = E._kelamVeri[id];
     var tanim = {
       ad: 'kelam', kelamId: id,
       html: E.sayfaBasligi('<div class="ad">Kelam</div>', '<button class="ikb" data-is="kelam-menu-ust" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') +
         '<div class="ic">' + (bilinen ? E.kelamKart(bilinen, {acik:true}) : '') + '<div class="yukleniyor"><div class="cark"></div></div></div>' +
-        '<div class="yaz-kap"><div class="kime" hidden></div><div class="yaz"><textarea rows="1" maxlength="500" placeholder="Cevabını nakşet..."></textarea><button aria-label="Gönder" disabled>' + ikon('send') + '</button></div></div>',
+        '<div class="yaz-kap"><div class="kime"></div><div class="yaz"><textarea rows="1" maxlength="500" placeholder="Cevabını nakşet..."></textarea><button aria-label="Gönder" disabled>' + ikon('send') + '</button></div></div>',
       kur: function (el) {
         var ic = E.$('.ic', el), alan = E.$('.yaz textarea', el), dgm = E.$('.yaz button', el), kime = E.$('.kime', el);
+        if (odak && !E.misafir) alan.focus({preventScroll:true});
+        dgm.onmousedown=o=>o.preventDefault();
         function ciz() {
           var bekleyen=E.$$('.bekleyen',ic);
           ic.innerHTML=E.kelamKart(veri.kelam,{acik:true})+
@@ -34,7 +36,7 @@
             E.ilkListe(ic, 'kelam-' + id);
             var y = d.kelam.yazar || {};
             kime.hidden = false;
-            kime.innerHTML = ikon('handshake-outline') + (E.ben && y.id === E.ben.id ? 'Kendi kelamına cevap' : '<b>@' + esc(y.kunye || '') + '</b> kelamına cevap');
+            kime.innerHTML = ikon('cevap') + (E.ben && y.id === E.ben.id ? 'Kendi kelamına cevap' : '<b>@' + esc(y.kunye || '') + '</b> kelamına cevap');
           }).catch(function (h) {
             if (!ic.isConnected || ic.closest('[inert]')) return;
             if (/engel|izin|kelam_yok|gizli/.test(h.message||'')) {
@@ -48,16 +50,16 @@
         tanim.yukle = yukle;
         alan.oninput = function () {
           dgm.disabled = !alan.value.trim();
-          alan.style.height = 'auto'; alan.style.height = Math.min(alan.scrollHeight, 130) + 'px';
+
         };
         dgm.onclick = function () {
           var m = alan.value.trim();
           if (!m || !veri) return;
           dgm.disabled = true;
-          alan.value=''; alan.style.height='auto';
+          alan.value=''; alan.parentNode.dataset.yazi=''; alan.focus({preventScroll:true});
           var balon=document.createElement('button');
           balon.className='balon ben bekleyen'; balon.textContent=m;
-          ic.appendChild(balon); ic.scrollTop=ic.scrollHeight;
+          ic.appendChild(balon); balon.scrollIntoView({block:'end',behavior:'smooth'});
           function gonder() {
             balon.disabled=true; balon.classList.remove('basarisiz'); balon.textContent=m;
             E.rpc('kelam_nakset', { p_icerik: m, p_kategori: veri.kelam.kategori, p_muhurler: [], p_gorsel: null, p_ust: id }).then(function (c) {
@@ -77,7 +79,7 @@
           }
           balon.onclick=gonder; gonder();
         };
-        tanim.odak = function () { alan.focus(); };
+        tanim.odak = function () { alan.focus({preventScroll:true}); };
         yukle();
       }
     };
@@ -318,12 +320,12 @@
         tanim.yenile=()=>yukle(false);
         alan.oninput=function () {
           dgm.disabled=!alan.value.trim();
-          alan.style.height='auto'; alan.style.height=Math.min(alan.scrollHeight,130)+'px';
+
           if (yaz) yaz(!dgm.disabled);
         };
         dgm.onclick=function () {
           var metin=alan.value.trim(); if (!metin) return;
-          alan.value=''; alan.oninput();
+          alan.value=''; alan.parentNode.dataset.yazi=''; alan.oninput();
           var m={id:Symbol(),benden:true,icerik:metin,olusturma:new Date().toISOString(),bekle:true};
           var b=ekle(m,true); alt();
           function gonder() {
@@ -546,7 +548,7 @@
   // kişi bildirimleri: [rozet simgesi, rozet rengi, metin]
   var KISI_BIL = {
     tasdik: ['star-crescent', 'yesil', 'kelamını tasdikledi.'],
-    cevap: ['handshake-outline', 'mavi', 'kelamına cevap verdi.'],
+    cevap: ['cevap', 'mavi', 'kelamına cevap verdi.'],
     etiket: ['at', 'mavi', 'seni bir kelamda etiketledi.'],
     yoldas: ['account-plus', 'mor', 'seni yoldaş edindi.'],
     istek: ['account-clock', 'sari', 'yoldaşlık isteği gönderdi.'],
@@ -1144,7 +1146,7 @@
         function satir(k) {
           return '<div class="yl-satir" data-kunye="' + esc(k.kunye) + '">' + E.avatar(k) +
             '<div class="yl-o"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b>' +
-            '<span>@' + esc(k.kunye) + (k.karsilikli && k.iliski !== 'ben' ? '<em>' + ikon('handshake-outline') + 'Karşılıklı</em>' : '') + '</span>' +
+            '<span>@' + esc(k.kunye) + (k.karsilikli && k.iliski !== 'ben' ? '<em>' + ikon('musafaha') + 'Karşılıklı</em>' : '') + '</span>' +
             (k.biyografi ? '<p>' + esc(k.biyografi) + '</p>' : '') + '</div>' + dugme(k) + '</div>';
         }
         function ciz() {
