@@ -1,0 +1,2858 @@
+<style>
+.s1, .s1 *, .s2, .s2 *, .s3, .s3 *, .s4, .s4 * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   SEÇENEK 1: KİTAPÇI (.s1)
+   ========================================================================== */
+.s1 {
+  min-height: 720px;
+  width: 100%;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+.s1 .s1-gizli-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.s1 .s1-gizli {
+  display: none;
+}
+.s1 .s1-ust {
+  padding: 20px 18px 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s1 .s1-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--yazi);
+  letter-spacing: -0.01em;
+}
+.s1 .s1-alt-yazi {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s1 .s1-filtreler {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 18px;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s1 .s1-filtreler::-webkit-scrollbar {
+  display: none;
+}
+.s1 .s1-filtre {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--yazi2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.s1 .s1-filtre:active {
+  transform: scale(0.96);
+}
+.s1 .s1-filtre.s1-aktif {
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+  color: var(--kontra);
+}
+
+/* Okunmakta olan alan */
+.s1 .s1-okunan {
+  padding: 18px 18px 20px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+}
+.s1 .s1-okunan-etiket {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vurgu);
+}
+.s1 .s1-okunan-satir {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.s1 .s1-okunan-kapak-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.18s ease;
+}
+.s1 .s1-okunan-kapak-btn:active {
+  transform: scale(0.97);
+}
+.s1 .s1-okunan-bilgi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.s1 .s1-okunan-raf {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s1 .s1-okunan-ad {
+  margin: 0 0 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.s1 .s1-okunan-ozet {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--yazi2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.s1 .s1-okunan-eylem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.s1 .s1-devam-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.s1 .s1-devam-btn:active {
+  transform: scale(0.97);
+}
+.s1 .s1-sure-not {
+  font-size: 13px;
+  color: var(--soluk);
+  font-weight: 500;
+}
+
+/* Raflar */
+.s1 .s1-raflar {
+  padding: 8px 0 28px;
+}
+.s1 .s1-raf {
+  padding: 16px 0 8px;
+}
+.s1 .s1-raf-ust {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 18px 10px;
+}
+.s1 .s1-raf-ad {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s1 .s1-raf-cizgi {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--cizgi);
+  margin-left: 12px;
+  align-self: center;
+}
+.s1 .s1-kaydir {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 6px 18px 14px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.s1 .s1-kaydir::-webkit-scrollbar {
+  display: none;
+}
+.s1 .s1-kitap-btn {
+  flex: 0 0 136px;
+  scroll-snap-align: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.s1 .s1-kitap-btn:active {
+  transform: scale(0.97);
+}
+.s1 .s1-raf-durum {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--soluk);
+  font-weight: 500;
+}
+.s1 .s1-raf-durum.s1-hazir {
+  color: var(--vurgu);
+  font-weight: 600;
+}
+
+/* Fiziksel Bez Cilt Kitap Kapağı (2:3 oran) */
+.s1 .s1-cilt {
+  position: relative;
+  width: 136px;
+  height: 204px;
+  padding-right: 5px;
+  padding-bottom: 4px;
+}
+.s1 .s1-cilt.s1-cilt-orta {
+  width: 112px;
+  height: 168px;
+}
+.s1 .s1-cilt.s1-cilt-buyuk {
+  width: 174px;
+  height: 261px;
+  padding-right: 7px;
+  padding-bottom: 5px;
+  margin: 0 auto;
+}
+.s1 .s1-kagit-kenar {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  bottom: 0;
+  left: 8px;
+  background: #F4EFE4;
+  border: 1px solid #C8BDA8;
+  border-radius: 2px 3px 3px 2px;
+  box-shadow: inset -2px 0 0 #E4DAC7, inset 0 -2px 0 #DFD4BF;
+}
+.s1 .s1-kapak {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 10px 10px 19px;
+  color: #F7F2E7;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.24), inset -1px 0 0 rgba(255, 255, 255, 0.14);
+}
+.s1 .s1-cilt-buyuk .s1-kapak {
+  padding: 18px 15px 14px 26px;
+}
+.s1 .s1-cilt-orta .s1-kapak {
+  padding: 10px 8px 8px 16px;
+}
+.s1 .s1-sirt-oluk {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 11px;
+  background: rgba(0, 0, 0, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.22);
+}
+.s1 .s1-cilt-buyuk .s1-sirt-oluk {
+  width: 15px;
+}
+.s1 .s1-doku-katman {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.s1 .s1-kapak-cerceve {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  left: 16px;
+  border: 1px solid rgba(247, 242, 231, 0.26);
+  pointer-events: none;
+}
+.s1 .s1-cilt-buyuk .s1-kapak-cerceve {
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  left: 22px;
+}
+.s1 .s1-etiket-plaka {
+  position: relative;
+  z-index: 1;
+  background: #F6F0E4;
+  color: #211C16;
+  padding: 6px 7px;
+  border: 1px solid #C8BFA9;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.s1 .s1-cilt-orta .s1-etiket-plaka {
+  padding: 5px 6px;
+}
+.s1 .s1-cilt-buyuk .s1-etiket-plaka {
+  padding: 9px 10px;
+}
+.s1 .s1-kapak-ad {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #1E1914;
+}
+.s1 .s1-cilt-buyuk .s1-kapak-ad {
+  font-size: 16px;
+}
+.s1 .s1-motif-kutu {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+}
+.s1 .s1-motif-kutu svg {
+  width: 66px;
+  height: 62px;
+  display: block;
+}
+.s1 .s1-cilt-orta .s1-motif-kutu svg {
+  width: 52px;
+  height: 48px;
+}
+.s1 .s1-cilt-buyuk .s1-motif-kutu svg {
+  width: 92px;
+  height: 86px;
+}
+.s1 .s1-yayin-ad {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: #EFE6D5;
+  border-top: 1px solid rgba(247, 242, 231, 0.28);
+  padding-top: 4px;
+}
+
+/* Detay görünümü */
+.s1 .s1-detay {
+  min-height: 720px;
+  background: var(--zemin);
+  padding-bottom: 28px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.s1 .s1-detay-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s1 .s1-geri-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s1 .s1-detay-raf {
+  font-size: 13px;
+  color: var(--soluk);
+  padding-right: 6px;
+}
+.s1 .s1-detay-sahne {
+  padding: 24px 18px 20px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: center;
+}
+.s1 .s1-detay-baslik {
+  margin: 18px 0 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.s1 .s1-detay-kunye {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s1 .s1-detay-govde {
+  padding: 20px 18px;
+}
+.s1 .s1-detay-ozet {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--yazi2);
+}
+.s1 .s1-bolum-baslik {
+  margin: 0 0 10px;
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s1 .s1-bolum-liste {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+}
+.s1 .s1-bolum-madde {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 14px;
+  color: var(--yazi);
+}
+.s1 .s1-bolum-nokta {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vurgu);
+  flex: 0 0 auto;
+}
+.s1 .s1-oku-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.s1 .s1-oku-btn:active {
+  transform: scale(0.98);
+}
+.s1 .s1-okuma-kutusu {
+  margin-top: 16px;
+  padding: 16px;
+  background: #FAF5EA;
+  color: #241E18;
+  border: 1px solid #D8CEBA;
+  border-radius: 4px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.s1 .s1-okuma-kutusu h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #1A1510;
+}
+.s1 .s1-okuma-kutusu p {
+  margin: 0;
+}
+.s1 .s1-hazir-not {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--kutu);
+  border-left: 3px solid var(--kandil);
+  color: var(--yazi2);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   SEÇENEK 2: CİLT SIRALARI (.s2)
+   ========================================================================== */
+.s2 {
+  min-height: 720px;
+  width: 100%;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+.s2 .s2-gizli {
+  display: none;
+}
+.s2 .s2-ust {
+  padding: 16px 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s2 .s2-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s2 .s2-ipucu {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+/* Üst seçili kitap vitrini */
+.s2 .s2-vitrin {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 14px 18px 16px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.s2 .s2-vitrin-kapak-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.s2 .s2-vitrin-kapak-btn:active {
+  transform: scale(0.97);
+}
+.s2 .s2-vitrin-bilgi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.s2 .s2-vitrin-raf {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--vurgu);
+  font-weight: 600;
+}
+.s2 .s2-vitrin-ad {
+  margin: 0 0 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--yazi);
+}
+.s2 .s2-vitrin-ozet {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--yazi2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.s2 .s2-vitrin-alt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.s2 .s2-ac-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.s2 .s2-ac-btn:active {
+  transform: scale(0.97);
+}
+.s2 .s2-vitrin-durum {
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+/* Ahşap duvar rafları ve sırtlar */
+.s2 .s2-dolap {
+  padding: 18px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.s2 .s2-raf-blok {
+  position: relative;
+}
+.s2 .s2-sirt-sirasi {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 174px;
+}
+.s2 .s2-sirt-sirasi::-webkit-scrollbar {
+  display: none;
+}
+.s2 .s2-sirt {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 44px;
+  border: 0;
+  padding: 10px 4px;
+  border-radius: 3px 3px 0 0;
+  color: #F7F1E5;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, 0.12), inset -4px 0 0 rgba(0, 0, 0, 0.24), 2px 0 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.s2 .s2-sirt:active {
+  transform: translateY(-4px);
+}
+.s2 .s2-sirt.s2-secili {
+  transform: translateY(-12px);
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, 0.18), inset -4px 0 0 rgba(0, 0, 0, 0.24), 0 8px 14px rgba(0, 0, 0, 0.32);
+}
+.s2 .s2-sirt-siraze {
+  width: 72%;
+  height: 3px;
+  border-top: 1px solid rgba(247, 241, 229, 0.48);
+  border-bottom: 1px solid rgba(247, 241, 229, 0.25);
+  flex: 0 0 auto;
+}
+.s2 .s2-sirt-yazi {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F7F1E5;
+  max-height: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.s2 .s2-sirt-alt {
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.s2 .s2-sirt-nokta {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 229, 0.6);
+}
+.s2 .s2-sirt.s2-secili .s2-sirt-nokta {
+  background: #E8C574;
+  border-color: #E8C574;
+}
+.s2 .s2-destek {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 76px;
+  margin-left: 4px;
+  background: #8B693D;
+  border-left: 2px solid #A88453;
+  border-radius: 2px 6px 0 0;
+  box-shadow: inset -3px 0 0 #664B29;
+}
+.s2 .s2-tahta {
+  position: relative;
+  height: 30px;
+  background: #735138;
+  border-top: 3px solid #916B4E;
+  border-bottom: 5px solid #4A311F;
+  border-radius: 2px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.s2 .s2-pirinc-etiket {
+  background: #F4EAD5;
+  color: #261C14;
+  border: 1px solid #B59560;
+  padding: 1px 10px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.s2 .s2-tahta-vida {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B8965E;
+  border: 1px solid #594127;
+}
+
+/* Option 2 Kapak (2:3) */
+.s2 .s2-cilt {
+  position: relative;
+  width: 102px;
+  height: 153px;
+  padding-right: 5px;
+  padding-bottom: 3px;
+}
+.s2 .s2-cilt.s2-cilt-buyuk {
+  width: 170px;
+  height: 255px;
+  padding-right: 7px;
+  padding-bottom: 5px;
+  margin: 0 auto;
+}
+.s2 .s2-kagit {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  bottom: 0;
+  left: 7px;
+  background: #F5EFE2;
+  border: 1px solid #C6BAA5;
+  border-radius: 2px 3px 3px 2px;
+  box-shadow: inset -2px 0 0 #E3D8C5;
+}
+.s2 .s2-kapak {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  padding: 10px 8px 8px 16px;
+  color: #F7F1E5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.26);
+}
+.s2 .s2-cilt-buyuk .s2-kapak {
+  padding: 18px 14px 14px 24px;
+}
+.s2 .s2-kapak-sirt {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+.s2 .s2-cilt-buyuk .s2-kapak-sirt {
+  width: 14px;
+}
+.s2 .s2-kapak-ic {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(247, 241, 229, 0.34);
+  height: 100%;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+.s2 .s2-cilt-buyuk .s2-kapak-ic {
+  padding: 12px 10px;
+}
+.s2 .s2-kapak-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FAF5EB;
+}
+.s2 .s2-cilt-buyuk .s2-kapak-baslik {
+  font-size: 16px;
+}
+.s2 .s2-kapak-motif svg {
+  width: 50px;
+  height: 48px;
+  display: block;
+}
+.s2 .s2-cilt-buyuk .s2-kapak-motif svg {
+  width: 90px;
+  height: 84px;
+}
+.s2 .s2-kapak-yayin {
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: #E7DAC2;
+}
+
+/* Option 2 Detay */
+.s2 .s2-detay {
+  min-height: 720px;
+  background: var(--zemin);
+  padding-bottom: 28px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.s2 .s2-detay-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s2 .s2-geri-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s2 .s2-detay-sahne {
+  padding: 24px 18px 20px;
+  background: var(--kutu);
+  border-bottom: 4px solid #6E4E37;
+  text-align: center;
+}
+.s2 .s2-detay-ad {
+  margin: 16px 0 4px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 21px;
+  color: var(--yazi);
+}
+.s2 .s2-detay-alt {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s2 .s2-detay-govde {
+  padding: 20px 18px;
+}
+.s2 .s2-detay-ozet {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--yazi2);
+}
+.s2 .s2-bolum-baslik {
+  margin: 0 0 10px;
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s2 .s2-bolumler {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+}
+.s2 .s2-bolumler li {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 14px;
+  color: var(--yazi);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.s2 .s2-bolum-cizik {
+  width: 10px;
+  height: 2px;
+  background: var(--kandil);
+  flex: 0 0 auto;
+}
+.s2 .s2-oku-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease;
+}
+.s2 .s2-oku-btn:active {
+  transform: scale(0.98);
+}
+.s2 .s2-okuma-alani {
+  margin-top: 16px;
+  padding: 16px;
+  background: #FAF5EA;
+  color: #241E18;
+  border: 1px solid #D5CBB7;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.s2 .s2-okuma-alani h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.s2 .s2-okuma-alani p {
+  margin: 0;
+}
+.s2 .s2-hazir-not {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--kutu);
+  border-left: 3px solid var(--kandil);
+  font-size: 13px;
+  color: var(--yazi2);
+}
+
+/* ==========================================================================
+   SEÇENEK 3: OKUMA SALONU (.s3)
+   ========================================================================== */
+.s3 {
+  min-height: 720px;
+  width: 100%;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+.s3 .s3-gizli {
+  display: none;
+}
+.s3 .s3-ust {
+  padding: 18px 20px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.s3 .s3-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s3 .s3-yer {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+/* Masa üstü açık kitap */
+.s3 .s3-masa {
+  padding: 16px 18px 22px;
+  background: var(--kutu);
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+}
+.s3 .s3-masa-not {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--yazi2);
+  font-weight: 500;
+}
+.s3 .s3-acik-kitap-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.s3 .s3-acik-kitap-btn:active {
+  transform: scale(0.99);
+}
+.s3 .s3-acik-cilt {
+  position: relative;
+  background: #1A2E2B;
+  padding: 6px 7px 8px;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+.s3 .s3-sayfalar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #FAF5EA;
+  color: #211C16;
+  border: 1px solid #D3C8B4;
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 3px 0 #E5DBC8, 0 5px 0 #D6C9B2;
+}
+.s3 .s3-sayfa {
+  padding: 14px 12px 16px;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.s3 .s3-sayfa-sol {
+  border-right: 1px solid #D8CEBA;
+  box-shadow: inset -6px 0 8px rgba(42, 34, 24, 0.08);
+  align-items: center;
+  text-align: center;
+}
+.s3 .s3-sayfa-sag {
+  box-shadow: inset 6px 0 8px rgba(42, 34, 24, 0.06);
+}
+.s3 .s3-sayfa-ust {
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: #6B5E4E;
+}
+.s3 .s3-sayfa-ad {
+  margin: 6px 0 4px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1D1813;
+}
+.s3 .s3-sayfa-cizim svg {
+  width: 54px;
+  height: 50px;
+  display: block;
+}
+.s3 .s3-sayfa-bolum {
+  margin: 0 0 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A2E2B;
+}
+.s3 .s3-sayfa-metin {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #362E25;
+}
+.s3 .s3-kurdele {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  margin-left: -7px;
+  width: 14px;
+  height: 24px;
+  background: var(--vurgu);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+.s3 .s3-masa-eylem {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.s3 .s3-devam-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.s3 .s3-devam-btn:active {
+  transform: scale(0.98);
+}
+.s3 .s3-bilgi-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.s3 .s3-bilgi-btn:active {
+  transform: scale(0.97);
+}
+
+/* Sakin katalog listesi */
+.s3 .s3-katalog {
+  padding: 10px 20px 28px;
+}
+.s3 .s3-bolum {
+  padding-top: 20px;
+}
+.s3 .s3-raf-baslik {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cizgi);
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s3 .s3-satir {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--cizgi);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.s3 .s3-satir:active {
+  transform: translateX(3px);
+}
+.s3 .s3-satir-bilgi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.s3 .s3-satir-ad {
+  margin: 0 0 3px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s3 .s3-satir-ozet {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: var(--yazi2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.s3 .s3-satir-alt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s3 .s3-satir-hazir {
+  color: var(--vurgu);
+  font-weight: 600;
+}
+.s3 .s3-satir-ok {
+  color: var(--soluk);
+  flex: 0 0 auto;
+}
+
+/* Option 3 Yarım Bez Cilt Kapak (2:3) */
+.s3 .s3-cilt {
+  position: relative;
+  width: 54px;
+  height: 81px;
+  padding-right: 3px;
+  padding-bottom: 2px;
+  flex: 0 0 auto;
+}
+.s3 .s3-cilt.s3-cilt-buyuk {
+  width: 168px;
+  height: 252px;
+  padding-right: 7px;
+  padding-bottom: 5px;
+  margin: 0 auto;
+}
+.s3 .s3-kagit-kenar {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  bottom: 0;
+  left: 5px;
+  background: #F4EFE4;
+  border: 1px solid #C8BDA8;
+  border-radius: 2px;
+}
+.s3 .s3-kapak {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #F7F2E8;
+  border: 1px solid #CFC5B2;
+  border-radius: 2px 3px 3px 2px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 1px 3px 6px rgba(0, 0, 0, 0.14);
+}
+.s3 .s3-yarim-sirt {
+  width: 24%;
+  height: 100%;
+  flex: 0 0 auto;
+  border-right: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.18);
+}
+.s3 .s3-kapak-yuz {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: #211C16;
+  text-align: center;
+}
+.s3 .s3-cilt-buyuk .s3-kapak-yuz {
+  justify-content: space-between;
+  padding: 16px 12px;
+}
+.s3 .s3-cilt .s3-kapak-yuz svg {
+  width: 30px;
+  height: 28px;
+  display: block;
+}
+.s3 .s3-cilt-buyuk .s3-kapak-yuz svg {
+  width: 82px;
+  height: 76px;
+}
+.s3 .s3-kapak-ad {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1F1A15;
+}
+.s3 .s3-kapak-yayin {
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: #5D5245;
+  border-top: 1px solid #D4C9B6;
+  padding-top: 5px;
+  width: 84%;
+}
+
+/* Option 3 Detay */
+.s3 .s3-detay {
+  min-height: 720px;
+  background: var(--zemin);
+  padding-bottom: 28px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.s3 .s3-detay-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s3 .s3-geri-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s3 .s3-detay-sahne {
+  padding: 24px 20px 20px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: center;
+}
+.s3 .s3-detay-ad {
+  margin: 16px 0 4px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 21px;
+  color: var(--yazi);
+}
+.s3 .s3-detay-alt {
+  margin: 0;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s3 .s3-detay-govde {
+  padding: 20px;
+}
+.s3 .s3-detay-ozet {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--yazi2);
+}
+.s3 .s3-bolum-baslik {
+  margin: 0 0 8px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s3 .s3-bolumler {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+}
+.s3 .s3-bolumler li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 14px;
+  color: var(--yazi);
+}
+.s3 .s3-oku-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease;
+}
+.s3 .s3-oku-btn:active {
+  transform: scale(0.98);
+}
+.s3 .s3-okuma-sayfasi {
+  margin-top: 18px;
+  padding: 18px 16px;
+  background: #FAF5EA;
+  color: #211C16;
+  border: 1px solid #D4C8B3;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.s3 .s3-okuma-sayfasi h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.s3 .s3-okuma-sayfasi p {
+  margin: 0;
+}
+.s3 .s3-hazir-not {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--kutu);
+  border-left: 3px solid var(--kandil);
+  font-size: 13px;
+  color: var(--yazi2);
+}
+
+/* ==========================================================================
+   SEÇENEK 4: SAHAF (.s4)
+   ========================================================================== */
+.s4 {
+  min-height: 720px;
+  width: 100%;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+}
+.s4 .s4-gizli {
+  display: none;
+}
+.s4 .s4-ust {
+  padding: 18px 16px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s4 .s4-damga {
+  display: inline-block;
+  padding: 6px 22px;
+  border-top: 2px solid var(--yazi);
+  border-bottom: 1px solid var(--yazi);
+}
+.s4 .s4-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s4 .s4-alt {
+  margin: 6px 0 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s4 .s4-sekmeler {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s4 .s4-sekmeler::-webkit-scrollbar {
+  display: none;
+}
+.s4 .s4-sekme {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--cizgi);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--yazi2);
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.s4 .s4-sekme:active {
+  transform: scale(0.97);
+}
+.s4 .s4-sekme.s4-aktif {
+  background: #F4ECD9;
+  color: #241B12;
+  border-color: #9A8463;
+  font-weight: 700;
+}
+
+/* İki sütunlu sahaf vitrini */
+.s4 .s4-vitrin {
+  padding: 12px 16px 28px;
+}
+.s4 .s4-raf-bolum {
+  padding-top: 14px;
+}
+.s4 .s4-raf-ayrac {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.s4 .s4-raf-cizgi {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--cizgi);
+}
+.s4 .s4-raf-ad {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+.s4 .s4-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+  margin-bottom: 8px;
+}
+.s4 .s4-kitap-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.s4 .s4-kitap-btn:active {
+  transform: scale(0.97);
+}
+.s4 .s4-vitrin-durum {
+  margin-top: 7px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: var(--soluk);
+}
+.s4 .s4-vitrin-durum.s4-hazir {
+  color: var(--vurgu);
+  font-weight: 700;
+}
+
+/* Sahaf Gravür Kitap Kapağı (2:3) */
+.s4 .s4-cilt {
+  position: relative;
+  width: 152px;
+  height: 228px;
+  padding-right: 6px;
+  padding-bottom: 5px;
+}
+.s4 .s4-cilt.s4-cilt-buyuk {
+  width: 166px;
+  height: 249px;
+  padding-right: 7px;
+  padding-bottom: 5px;
+  margin: 0 auto;
+}
+.s4 .s4-cilt-buyuk .s4-kapak {
+  padding: 12px 12px 12px 24px;
+}
+.s4 .s4-cilt-buyuk .s4-eski-sirt {
+  width: 15px;
+}
+.s4 .s4-cilt-buyuk .s4-kapak-ad {
+  font-size: 16px;
+}
+.s4 .s4-cilt-buyuk .s4-gravur-kutu {
+  width: 92px;
+  height: 86px;
+}
+.s4 .s4-kagit-blok {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  bottom: 0;
+  left: 8px;
+  background: #E8DEC8;
+  border: 1px solid #B5A486;
+  border-radius: 1px 3px 3px 1px;
+  box-shadow: inset -2px 0 0 #D8CBB0, inset 0 -2px 0 #CFC0A1;
+}
+.s4 .s4-kapak {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #F4ECD9;
+  color: #271E16;
+  border: 1px solid #B8A689;
+  border-radius: 1px 3px 3px 1px;
+  overflow: hidden;
+  padding: 9px 9px 9px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 2px 4px 9px rgba(0, 0, 0, 0.2);
+}
+.s4 .s4-eski-sirt {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 13px;
+  border-right: 1px solid rgba(39, 30, 22, 0.35);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.22);
+}
+.s4 .s4-gravur-cerceve {
+  height: 100%;
+  border: 1px solid #8E7B5E;
+  padding: 7px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.s4 .s4-gravur-ic-cizgi {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(142, 123, 94, 0.35);
+  pointer-events: none;
+}
+.s4 .s4-kapak-ad {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #241B12;
+  position: relative;
+  z-index: 1;
+}
+.s4 .s4-gravur-kutu {
+  position: relative;
+  z-index: 1;
+  width: 82px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s4 .s4-gravur-kutu svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.s4 .s4-kapak-yayin {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #544534;
+  border-top: 1px solid #C0B094;
+  padding-top: 3px;
+  width: 82%;
+}
+
+/* Option 4 Detay: Kütüphane Fişi */
+.s4 .s4-detay {
+  min-height: 720px;
+  background: var(--zemin);
+  padding-bottom: 28px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.s4 .s4-detay-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cizgi);
+}
+.s4 .s4-geri-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.s4 .s4-detay-kapak-alan {
+  padding: 20px 16px 18px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: center;
+}
+.s4 .s4-fis-kap {
+  padding: 18px 16px;
+}
+.s4 .s4-fis {
+  background: #F7F1E2;
+  color: #241C14;
+  border: 1px solid #C2B397;
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  position: relative;
+  padding-bottom: 36px;
+}
+.s4 .s4-fis-ust {
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid #B55447;
+}
+.s4 .s4-fis-baslik-alan {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.s4 .s4-fis-etiket {
+  margin: 0 0 4px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #6B5B47;
+}
+.s4 .s4-fis-ad {
+  margin: 0 0 8px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 19px;
+  line-height: 1.25;
+  color: #1F1710;
+}
+.s4 .s4-fis-yayin {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 13px;
+  color: #4E4031;
+}
+.s4 .s4-fis-satir {
+  padding: 10px 16px;
+  border-bottom: 1px solid #D3C9B7;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #2B2219;
+}
+.s4 .s4-fis-anahtar {
+  font-weight: 700;
+  color: #5A4735;
+  margin-right: 6px;
+}
+.s4 .s4-fis-bolum-baslik {
+  margin: 0;
+  padding: 12px 16px 6px;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5A4735;
+  border-bottom: 1px solid #D3C9B7;
+}
+.s4 .s4-fis-bolumler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.s4 .s4-fis-bolumler li {
+  padding: 10px 16px 10px 28px;
+  border-bottom: 1px solid #D3C9B7;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  color: #241C14;
+  position: relative;
+}
+.s4 .s4-fis-bolumler li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8B6D4B;
+}
+.s4 .s4-fis-eylem {
+  padding: 16px 16px 4px;
+}
+.s4 .s4-oku-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--vurgu-koyu);
+  border-radius: 4px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease;
+}
+.s4 .s4-oku-btn:active {
+  transform: scale(0.98);
+}
+.s4 .s4-okuma-notu {
+  margin: 14px 16px 0;
+  padding: 14px;
+  background: #EFE6D2;
+  border: 1px solid #C8B89C;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #221A12;
+}
+.s4 .s4-okuma-notu h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.s4 .s4-okuma-notu p {
+  margin: 0;
+}
+.s4 .s4-fis-delik {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  margin-left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--zemin);
+  border: 1px solid #B5A486;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s1 *, .s2 *, .s3 *, .s4 * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<article class="sc" data-no="1" data-ad="Kitapçı">
+  <div class="tel">
+    <div class="s1" id="suffe-s1">
+      <svg class="s1-gizli-svg" aria-hidden="true">
+        <defs>
+          <pattern id="s1-bez-dokuma" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 3 H6 M3 0 V6" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.6" />
+          </pattern>
+        </defs>
+      </svg>
+      <div class="s1-liste"></div>
+      <div class="s1-detay s1-gizli"></div>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-no="2" data-ad="Cilt sıraları">
+  <div class="tel">
+    <div class="s2" id="suffe-s2">
+      <div class="s2-liste"></div>
+      <div class="s2-detay s2-gizli"></div>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-no="3" data-ad="Okuma salonu">
+  <div class="tel">
+    <div class="s3" id="suffe-s3">
+      <div class="s3-liste"></div>
+      <div class="s3-detay s3-gizli"></div>
+    </div>
+  </div>
+</article>
+
+<article class="sc" data-no="4" data-ad="Sahaf">
+  <div class="tel">
+    <div class="s4" id="suffe-s4">
+      <div class="s4-liste"></div>
+      <div class="s4-detay s4-gizli"></div>
+    </div>
+  </div>
+</article>
+
+<script>
+(function () {
+  var RAFLAR = [
+    { id: 'ilmihal', ad: 'İlmihal', kisa: 'İlmihal' },
+    { id: 'siyer', ad: 'Siyer', kisa: 'Siyer' },
+    { id: 'adap', ad: 'Adap', kisa: 'Adap' },
+    { id: 'siber', ad: 'Siber Güvenlik', kisa: 'Siber' },
+    { id: 'yazilim', ad: 'Yazılım', kisa: 'Yazılım' }
+  ];
+
+  var KITAPLAR = [
+    {
+      id: 'abdest',
+      raf: 'ilmihal',
+      ad: 'Temizlik ve Abdest',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#1B444A',
+      kagitRenk: '#F3ECE0',
+      sirtGenislik: 48,
+      sirtBoy: 158,
+      ozet: 'Günlük temizlik bilinci, abdestin aşamaları ve temel uygulama başlıklarını yalın bir dille ele alır.',
+      bolumler: ['Temizlik Kavramı', 'Abdestin Aşamaları', 'Teyemmüm Başlığı', 'Günlük Hatırlatmalar']
+    },
+    {
+      id: 'namaz',
+      raf: 'ilmihal',
+      ad: 'Namaz',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#1D4334',
+      kagitRenk: '#F5EFE2',
+      sirtGenislik: 54,
+      sirtBoy: 166,
+      ozet: 'Vakitlerin düzeni, hazırlık adımları ve namazın temel bölümlerini düzenli başlıklar altında sunar.',
+      bolumler: ['Namaza Hazırlık', 'Vakitlerin Düzeni', 'Temel Rükünler', 'Cemaat ve Saf Düzeni']
+    },
+    {
+      id: 'oruc',
+      raf: 'ilmihal',
+      ad: 'Oruç',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#21314F',
+      kagitRenk: '#F1EADB',
+      sirtGenislik: 45,
+      sirtBoy: 148,
+      ozet: 'Ramazan ayı, sahur ve iftar vakitleri ile oruç ibadetinin temel kavramlarını özetler.',
+      bolumler: ['Oruç Kavramı', 'Sahur ve İmsak', 'İftar Vakti', 'Ramazan Günlüğü']
+    },
+    {
+      id: 'zekat',
+      raf: 'ilmihal',
+      ad: 'Zekât',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#5C3D1F',
+      kagitRenk: '#F4EBDA',
+      sirtGenislik: 46,
+      sirtBoy: 154,
+      ozet: 'Paylaşma bilinci, zekât ve sadaka kavramlarına temel çerçeveden bakan bir giriş metni.',
+      bolumler: ['Paylaşma Bilinci', 'Zekât Kavramı', 'Sadaka ve İnfak', 'Toplumsal Dayanışma']
+    },
+    {
+      id: 'mekke',
+      raf: 'siyer',
+      ad: 'Mekke Yılları',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#6B3024',
+      kagitRenk: '#F2E8D6',
+      sirtGenislik: 56,
+      sirtBoy: 168,
+      ozet: 'İslam tarihinin ilk dönemindeki Mekke ortamını, coğrafyasını ve dönüm noktalarını tanıtır.',
+      bolumler: ['Mekke Şehri ve Coğrafyası', 'İlk Yıllar', 'Sabır Dönemi', 'Hicrete Doğru']
+    },
+    {
+      id: 'medine',
+      raf: 'siyer',
+      ad: 'Medine Yılları',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#31472C',
+      kagitRenk: '#F4EDE0',
+      sirtGenislik: 52,
+      sirtBoy: 160,
+      ozet: 'Hicret sonrası Medine şehir düzenini, kardeşlik ortamını ve Suffe geleneğini anlatır.',
+      bolumler: ['Medine\'ye Varış', 'Mescid ve Suffe', 'Kardeşlik Ortamı', 'Şehir ve Eğitim']
+    },
+    {
+      id: 'meclis',
+      raf: 'adap',
+      ad: 'Meclis Adabı',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#4F2D25',
+      kagitRenk: '#F5ECE0',
+      sirtGenislik: 47,
+      sirtBoy: 152,
+      ozet: 'Topluluk içinde oturma, dinleme, selamlaşma ve misafirperverlik inceliklerini bir araya getirir.',
+      bolumler: ['Selamlaşma ve Karşılama', 'Oturma Düzeni', 'Dinleme İnceliği', 'Ayrılma Adabı']
+    },
+    {
+      id: 'soz',
+      raf: 'adap',
+      ad: 'Söz Söyleme Adabı',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#4B273C',
+      kagitRenk: '#F3EADB',
+      sirtGenislik: 50,
+      sirtBoy: 162,
+      ozet: 'Ölçülü konuşma, nezaket, yazışma dili ve dijital ortamlarda üslup duyarlılığı üzerine notlar.',
+      bolumler: ['Ölçülü Konuşma', 'Dinlemenin Değeri', 'Nezaket ve Üslup', 'Dijital Yazışma Adabı']
+    },
+    {
+      id: 'sizma',
+      raf: 'siber',
+      ad: 'Sızma Testi Temelleri',
+      durum: '5 dk',
+      hazir: true,
+      renk: '#22313F',
+      kagitRenk: '#F2ECE1',
+      sirtGenislik: 55,
+      sirtBoy: 166,
+      ozet: 'Yetkili güvenlik testlerinin mantığını, keşif aşamalarını ve etik raporlama ilkelerini açıklar.',
+      bolumler: ['Sızma Testi Nedir', 'Keşif ve Bilgi Toplama', 'Açık Taraması', 'Bulguları Raporlama'],
+      metinBaslik: 'Sızma Testi Nedir',
+      metin: 'Sızma testi, bir sistemdeki güvenlik açıklarını kötü niyetli girişimlerden önce tespit edip kapatmak amacıyla yürütülen izinli bir denetim sürecidir. Çalışma her zaman yazılı kapsam belirlenerek başlar. Ardından keşif adımlarıyla sistemin açık yüzeyleri haritalanır ve her bulgu çözüm önerisiyle birlikte düzenli bir rapora dönüştürülür.'
+    },
+    {
+      id: 'sifre',
+      raf: 'siber',
+      ad: 'Güçlü Şifre Sağlam Kasa',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#2C3F36',
+      kagitRenk: '#F4EDDF',
+      sirtGenislik: 48,
+      sirtBoy: 154,
+      ozet: 'Parola güvenliği, parola yöneticileri ve iki adımlı doğrulama alışkanlıklarını pratik örneklerle ele alır.',
+      bolumler: ['Parola Nasıl Oluşturulur', 'Parola Kasası Kullanımı', 'İki Adımlı Doğrulama', 'Hesap Kurtarma Planı']
+    },
+    {
+      id: 'termux',
+      raf: 'yazilim',
+      ad: 'Termux ve Python',
+      durum: '4 dk',
+      hazir: true,
+      renk: '#1B312E',
+      kagitRenk: '#F3EDE0',
+      sirtGenislik: 52,
+      sirtBoy: 162,
+      ozet: 'Telefon üzerinde Termux uçbirimini kurup ilk Python betiklerini yazmaya başlamak için hızlı rehber.',
+      bolumler: ['Termux Kurulumu', 'Paket Güncelleme', 'Python Kurulumu', 'İlk Betiği Çalıştırma'],
+      metinBaslik: 'İlk Betiği Çalıştırma',
+      metin: 'Termux, telefonunuzda hafif bir Linux komut satırı ortamı sunar. Paket listesini güncelleyip Python paketini kurduğunuzda, bilgisayar başında olmadan da küçük betikler yazıp deneyebilirsiniz. Basit bir metin düzenleyici ile ilk dosyanızı oluşturup komut satırından çalıştırmak, kodlama alışkanlığı kazanmanın en pratik yoludur.'
+    },
+    {
+      id: 'git',
+      raf: 'yazilim',
+      ad: 'Git ile Çalışmak',
+      durum: 'Hazırlanıyor',
+      hazir: false,
+      renk: '#5E3024',
+      kagitRenk: '#F4EBDC',
+      sirtGenislik: 46,
+      sirtBoy: 150,
+      ozet: 'Sürüm kontrol mantığını, dal yapısını ve ekip içinde temiz kayıt tutma yöntemlerini adım adım anlatır.',
+      bolumler: ['Depo ve Kayıt Mantığı', 'Dallarla Çalışmak', 'Değişiklikleri Birleştirme', 'Temiz Geçmiş Tutmak']
+    }
+  ];
+
+  function rafAdBul(rafId) {
+    for (var i = 0; i < RAFLAR.length; i++) {
+      if (RAFLAR[i].id === rafId) return RAFLAR[i].ad;
+    }
+    return '';
+  }
+
+  function kitapBul(id) {
+    for (var i = 0; i < KITAPLAR.length; i++) {
+      if (KITAPLAR[i].id === id) return KITAPLAR[i];
+    }
+    return KITAPLAR[0];
+  }
+
+  function ikonGeri() {
+    return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  }
+
+  function ikonOk() {
+    return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+  }
+
+  function ikonKitap() {
+    return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H11v16H4.5A2.5 2.5 0 0 0 2 22V6.5z"/><path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H13v16h6.5a2.5 2.5 0 0 1 2.5 2V6.5z"/></svg>';
+  }
+
+  /* Konuya özgü elle çizilmiş gibi SVG resimler (yıldız motifi yok) */
+  function motifSvg(id, anaRenk, vurguRenk, gravur) {
+    var tarama = gravur
+      ? '<g stroke="' + anaRenk + '" stroke-opacity="0.16" stroke-width="0.7">' +
+          '<ellipse cx="40" cy="38" rx="33" ry="30" fill="none" stroke-opacity="0.34"/>' +
+          '<path d="M14 54 H66 M18 58 H62 M24 62 H56" />' +
+        '</g>'
+      : '';
+    var cizim = '';
+
+    if (id === 'abdest') {
+      /* İbrik ve su damlaları */
+      cizim =
+        '<path d="M38 14 C38 11 42 11 42 14" />' +
+        '<path d="M35 16 H45 L43 26 C50 31 53 40 50 50 C48 56 44 59 44 63 H36 C36 59 32 56 30 50 C27 40 30 31 37 26 Z" />' +
+        '<path d="M44 27 C55 26 59 35 55 44 C53 48 49 49 49 49" />' +
+        '<path d="M31 44 C24 41 21 33 17 25 C16 23 14 23 13 24" />' +
+        '<path d="M32 63 H48" />' +
+        '<path d="M14 31 C12 35 12 38 14 39 C16 38 16 35 14 31 Z" fill="' + vurguRenk + '" stroke="' + vurguRenk + '" stroke-width="1"/>' +
+        '<path d="M17 44 C15.5 47 15.5 49.5 17 50.5 C18.5 49.5 18.5 47 17 44 Z" fill="' + vurguRenk + '" stroke="' + vurguRenk + '" stroke-width="1"/>' +
+        '<path d="M10 66 Q24 63 38 66 T68 66" stroke-width="1.1" opacity="0.75"/>' +
+        '<path d="M18 70 Q32 68 46 70 T64 70" stroke-width="0.9" opacity="0.55"/>';
+    } else if (id === 'namaz') {
+      /* Kandil ve sade kemer */
+      cizim =
+        '<path d="M16 66 V31 C16 19 28 13 40 9 C52 13 64 19 64 31 V66" stroke-width="1.2" opacity="0.7"/>' +
+        '<path d="M40 9 V23" stroke-width="1.2"/>' +
+        '<path d="M40 23 L31 37 M40 23 L49 37" stroke-width="1"/>' +
+        '<path d="M30 37 H50 L47 49 C46 53 43 56 40 57 C37 56 34 53 33 49 Z" />' +
+        '<path d="M40 57 V63 M36 63 H44" stroke-width="1.2"/>' +
+        '<path d="M40 28 C37.5 31.5 37.5 34.5 40 35.8 C42.5 34.5 42.5 31.5 40 28 Z" fill="' + vurguRenk + '" stroke="' + vurguRenk + '" stroke-width="1"/>' +
+        '<path d="M33 31 L29 29 M47 31 L51 29 M32 35 L27 36 M48 35 L53 36" stroke="' + vurguRenk + '" stroke-width="1" opacity="0.8"/>';
+    } else if (id === 'oruc') {
+      /* Hilal, sakin ufuk ve sade kâse */
+      cizim =
+        '<path d="M49 12 C41 14 37 22 40 30 C43 37 51 39 58 35 C51 35 46 30 45 24 C44 18 46 14 49 12 Z" fill="' + vurguRenk + '" fill-opacity="0.22" stroke="' + vurguRenk + '"/>' +
+        '<path d="M12 48 Q26 42 40 46 T68 45" stroke-width="1.1" opacity="0.65"/>' +
+        '<path d="M24 51 H56 C55 60 49 64 40 64 C31 64 25 60 24 51 Z" />' +
+        '<path d="M32 64 L30 68 H50 L48 64" stroke-width="1.2"/>' +
+        '<path d="M34 48 C34 45 36 44 36 41 M43 48 C43 45 45 44 45 41" stroke-width="1" opacity="0.7"/>';
+    } else if (id === 'zekat') {
+      /* Başak demeti */
+      cizim =
+        '<path d="M40 66 V22" />' +
+        '<path d="M38 66 C34 52 28 38 22 25" />' +
+        '<path d="M42 66 C46 52 52 38 58 25" />' +
+        '<path d="M33 52 Q40 49 47 52 M34 56 Q40 53 46 56" stroke="' + vurguRenk + '" stroke-width="1.4"/>' +
+        '<ellipse cx="37" cy="24" rx="2.5" ry="4.5" transform="rotate(-22 37 24)"/>' +
+        '<ellipse cx="43" cy="24" rx="2.5" ry="4.5" transform="rotate(22 43 24)"/>' +
+        '<ellipse cx="37" cy="33" rx="2.5" ry="4.5" transform="rotate(-22 37 33)"/>' +
+        '<ellipse cx="43" cy="33" rx="2.5" ry="4.5" transform="rotate(22 43 33)"/>' +
+        '<ellipse cx="37" cy="42" rx="2.5" ry="4.5" transform="rotate(-22 37 42)"/>' +
+        '<ellipse cx="43" cy="42" rx="2.5" ry="4.5" transform="rotate(22 43 42)"/>' +
+        '<ellipse cx="23" cy="31" rx="2.2" ry="4" transform="rotate(-38 23 31)"/>' +
+        '<ellipse cx="27" cy="38" rx="2.2" ry="4" transform="rotate(-32 27 38)"/>' +
+        '<ellipse cx="57" cy="31" rx="2.2" ry="4" transform="rotate(38 57 31)"/>' +
+        '<ellipse cx="53" cy="38" rx="2.2" ry="4" transform="rotate(32 53 38)"/>' +
+        '<path d="M40 12 V20 M20 17 L23 24 M60 17 L57 24" stroke-width="1"/>';
+    } else if (id === 'mekke') {
+      /* Dağ silüeti ve kervan yolu */
+      cizim =
+        '<path d="M10 54 L26 28 L37 41 L50 20 L69 54" />' +
+        '<path d="M26 28 L29 38 M50 20 L47 33 M50 20 L55 34" stroke-width="1" opacity="0.65"/>' +
+        '<path d="M10 54 H70" stroke-width="1.1"/>' +
+        '<path d="M38 54 C35 59 46 61 42 68 M44 54 C42 58 53 61 50 68" stroke="' + vurguRenk + '" stroke-width="1.3"/>' +
+        '<path d="M18 18 Q24 15 30 18 M55 15 Q60 13 65 15" stroke-width="1" opacity="0.6"/>';
+    } else if (id === 'medine') {
+      /* Hurma dalı */
+      cizim =
+        '<path d="M16 64 C26 48 40 31 62 17" stroke-width="1.8"/>' +
+        '<path d="M26 51 C20 43 17 35 16 26" />' +
+        '<path d="M33 43 C27 34 25 25 26 16" />' +
+        '<path d="M41 34 C37 26 36 18 39 11" />' +
+        '<path d="M49 26 C47 19 49 14 53 10" />' +
+        '<path d="M30 48 C40 47 49 49 58 54" />' +
+        '<path d="M38 39 C47 37 56 38 64 42" />' +
+        '<path d="M46 30 C54 27 61 27 67 29" />' +
+        '<ellipse cx="27" cy="58" rx="3" ry="4.2" fill="' + vurguRenk + '" fill-opacity="0.3" stroke="' + vurguRenk + '"/>' +
+        '<ellipse cx="34" cy="60" rx="3" ry="4.2" fill="' + vurguRenk + '" fill-opacity="0.3" stroke="' + vurguRenk + '"/>' +
+        '<ellipse cx="31" cy="66" rx="3" ry="4.2" fill="' + vurguRenk + '" fill-opacity="0.3" stroke="' + vurguRenk + '"/>';
+    } else if (id === 'meclis') {
+      /* Kemerli ahşap kapı */
+      cizim =
+        '<path d="M20 65 V29 C20 17 29 11 40 11 C51 11 60 17 60 29 V65" stroke-width="1.6"/>' +
+        '<path d="M25 65 V30 C25 21 31 16 40 16 C49 16 55 21 55 30 V65" stroke-width="1.1"/>' +
+        '<path d="M40 16 V65" stroke-width="1.2"/>' +
+        '<rect x="29" y="34" width="8" height="12" rx="1" stroke-width="1"/>' +
+        '<rect x="43" y="34" width="8" height="12" rx="1" stroke-width="1"/>' +
+        '<rect x="29" y="50" width="8" height="11" rx="1" stroke-width="1"/>' +
+        '<rect x="43" y="50" width="8" height="11" rx="1" stroke-width="1"/>' +
+        '<circle cx="36" cy="48" r="1.8" stroke="' + vurguRenk + '"/>' +
+        '<circle cx="44" cy="48" r="1.8" stroke="' + vurguRenk + '"/>' +
+        '<path d="M14 65 H66 M18 69 H62" stroke-width="1.2"/>';
+    } else if (id === 'soz') {
+      /* Kamış kalem ve hokka */
+      cizim =
+        '<path d="M23 36 H35 L39 45 V59 C39 62 36 64 29 64 C22 64 19 62 19 59 V45 Z" />' +
+        '<rect x="24" y="31" width="10" height="5" rx="1" />' +
+        '<path d="M21 51 H37" stroke-width="1" opacity="0.6"/>' +
+        '<path d="M62 14 L42 54 L39 62 L46 57 L66 17 Z" />' +
+        '<path d="M42 54 L46 57" stroke-width="1"/>' +
+        '<path d="M39 62 C46 66 56 64 65 60" stroke="' + vurguRenk + '" stroke-width="1.3"/>';
+    } else if (id === 'sizma') {
+      /* Ağ düğümleri ve mercek */
+      cizim =
+        '<path d="M18 24 L36 18 L54 24 L50 44 L24 44 Z" stroke-width="1" opacity="0.65"/>' +
+        '<path d="M18 24 L50 44 M36 18 L24 44" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.6"/>' +
+        '<circle cx="18" cy="24" r="3" />' +
+        '<circle cx="36" cy="18" r="3" />' +
+        '<circle cx="54" cy="24" r="3" />' +
+        '<circle cx="24" cy="44" r="3" />' +
+        '<circle cx="43" cy="39" r="14" stroke="' + vurguRenk + '" stroke-width="1.8"/>' +
+        '<circle cx="43" cy="39" r="4" fill="' + vurguRenk + '" fill-opacity="0.25" stroke="' + vurguRenk + '"/>' +
+        '<path d="M53 49 L65 61" stroke="' + vurguRenk + '" stroke-width="2.6"/>';
+    } else if (id === 'sifre') {
+      /* Anahtar ve kasa kilidi */
+      cizim =
+        '<circle cx="28" cy="34" r="12" stroke-width="1.6"/>' +
+        '<circle cx="28" cy="34" r="5.5" stroke-width="1.1"/>' +
+        '<path d="M40 34 H66" stroke-width="1.8"/>' +
+        '<path d="M55 34 V43 M61 34 V41 M66 34 V44" stroke-width="1.6"/>' +
+        '<path d="M46 30 V38" stroke="' + vurguRenk + '" stroke-width="1.4"/>' +
+        '<rect x="21" y="51" width="38" height="16" rx="2" stroke-width="1.1" opacity="0.75"/>' +
+        '<circle cx="40" cy="57" r="2.2" stroke="' + vurguRenk + '"/>' +
+        '<path d="M40 59.5 V63.5" stroke="' + vurguRenk + '" stroke-width="1.4"/>';
+    } else if (id === 'termux') {
+      /* Terminal penceresi */
+      cizim =
+        '<rect x="13" y="16" width="54" height="44" rx="4" stroke-width="1.6"/>' +
+        '<path d="M13 26 H67" stroke-width="1.1"/>' +
+        '<circle cx="20" cy="21" r="1.4" fill="' + anaRenk + '"/>' +
+        '<circle cx="26" cy="21" r="1.4" fill="' + anaRenk + '"/>' +
+        '<circle cx="32" cy="21" r="1.4" fill="' + anaRenk + '"/>' +
+        '<path d="M22 35 L28 40 L22 45" stroke="' + vurguRenk + '" stroke-width="1.8"/>' +
+        '<path d="M33 45 H43" stroke="' + vurguRenk + '" stroke-width="1.8"/>' +
+        '<path d="M22 52 H50" stroke-width="1.1" opacity="0.6"/>' +
+        '<path d="M26 66 C33 62 47 70 54 65" stroke-width="1.2" opacity="0.7"/>';
+    } else {
+      /* Git: Dal çizgisi */
+      cizim =
+        '<path d="M28 14 V64" stroke-width="1.8"/>' +
+        '<path d="M28 24 C45 24 52 29 52 38 C52 47 45 53 28 53" stroke="' + vurguRenk + '" stroke-width="1.7"/>' +
+        '<circle cx="28" cy="18" r="4" fill="' + anaRenk + '" fill-opacity="0.18"/>' +
+        '<circle cx="28" cy="39" r="4" fill="' + anaRenk + '" fill-opacity="0.18"/>' +
+        '<circle cx="28" cy="60" r="4" fill="' + anaRenk + '" fill-opacity="0.18"/>' +
+        '<circle cx="52" cy="38" r="4.5" fill="' + vurguRenk + '" fill-opacity="0.28" stroke="' + vurguRenk + '"/>' +
+        '<path d="M56 35 C60 32 63 32 65 34 M56 41 C60 44 63 44 65 42" stroke="' + vurguRenk + '" stroke-width="1.1" opacity="0.75"/>';
+    }
+
+    return '<svg viewBox="0 0 80 76" fill="none" stroke="' + anaRenk + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      tarama + cizim + '</svg>';
+  }
+
+  /* ========================================================================
+     SEÇENEK 1: KİTAPÇI
+     ======================================================================== */
+  (function () {
+    var kok = document.getElementById('suffe-s1');
+    if (!kok) return;
+    var tel = kok.parentElement;
+    var listeAlan = kok.querySelector('.s1-liste');
+    var detayAlan = kok.querySelector('.s1-detay');
+    var aktifRaf = 'tumu';
+    var kayitliScroll = 0;
+
+    function kapakHtml(kitap, boySinif) {
+      return '<div class="s1-cilt ' + (boySinif || '') + '">' +
+        '<div class="s1-kagit-kenar"></div>' +
+        '<div class="s1-kapak" style="background:' + kitap.renk + '">' +
+          '<svg class="s1-doku-katman" aria-hidden="true"><rect width="100%" height="100%" fill="url(#s1-bez-dokuma)"/></svg>' +
+          '<div class="s1-sirt-oluk"></div>' +
+          '<div class="s1-kapak-cerceve"></div>' +
+          '<div class="s1-etiket-plaka"><p class="s1-kapak-ad">' + kitap.ad + '</p></div>' +
+          '<div class="s1-motif-kutu">' + motifSvg(kitap.id, '#F6F0E4', '#E8C57B', false) + '</div>' +
+          '<div class="s1-yayin-ad">Suffe</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function listeCiz() {
+      var okunan = kitapBul('sizma');
+      var filtreHtml = '<button type="button" class="s1-filtre' + (aktifRaf === 'tumu' ? ' s1-aktif' : '') + '" data-raf="tumu">Tümü</button>';
+      for (var f = 0; f < RAFLAR.length; f++) {
+        filtreHtml += '<button type="button" class="s1-filtre' + (aktifRaf === RAFLAR[f].id ? ' s1-aktif' : '') + '" data-raf="' + RAFLAR[f].id + '">' + RAFLAR[f].kisa + '</button>';
+      }
+
+      var raflarHtml = '';
+      for (var r = 0; r < RAFLAR.length; r++) {
+        if (aktifRaf !== 'tumu' && aktifRaf !== RAFLAR[r].id) continue;
+        var rafKitaplari = '';
+        for (var k = 0; k < KITAPLAR.length; k++) {
+          if (KITAPLAR[k].raf !== RAFLAR[r].id) continue;
+          var kt = KITAPLAR[k];
+          rafKitaplari += '<button type="button" class="s1-kitap-btn" data-kitap="' + kt.id + '" aria-label="' + kt.ad + '">' +
+            kapakHtml(kt, '') +
+            '<span class="s1-raf-durum' + (kt.hazir ? ' s1-hazir' : '') + '">' + kt.durum + '</span>' +
+          '</button>';
+        }
+        raflarHtml += '<section class="s1-raf">' +
+          '<div class="s1-raf-ust"><h3 class="s1-raf-ad">' + RAFLAR[r].ad + '</h3><span class="s1-raf-cizgi"></span></div>' +
+          '<div class="s1-kaydir">' + rafKitaplari + '</div>' +
+        '</section>';
+      }
+
+      listeAlan.innerHTML =
+        '<header class="s1-ust">' +
+          '<h2 class="s1-baslik">Suffe</h2>' +
+          '<p class="s1-alt-yazi">Kütüphane</p>' +
+        '</header>' +
+        '<div class="s1-filtreler" role="tablist" aria-label="Raflar">' + filtreHtml + '</div>' +
+        '<section class="s1-okunan">' +
+          '<p class="s1-okunan-etiket">Okunmakta olan</p>' +
+          '<div class="s1-okunan-satir">' +
+            '<button type="button" class="s1-okunan-kapak-btn" data-kitap="' + okunan.id + '" aria-label="' + okunan.ad + '">' + kapakHtml(okunan, 's1-cilt-orta') + '</button>' +
+            '<div class="s1-okunan-bilgi">' +
+              '<p class="s1-okunan-raf">' + rafAdBul(okunan.raf) + '</p>' +
+              '<h3 class="s1-okunan-ad">' + okunan.ad + '</h3>' +
+              '<p class="s1-okunan-ozet">' + okunan.ozet + '</p>' +
+              '<div class="s1-okunan-eylem">' +
+                '<button type="button" class="s1-devam-btn" data-oku="' + okunan.id + '">Devam et</button>' +
+                '<span class="s1-sure-not">' + okunan.durum + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+        '<div class="s1-raflar">' + raflarHtml + '</div>';
+    }
+
+    function detayAc(id, dogrudanOku) {
+      var kt = kitapBul(id);
+      kayitliScroll = tel.scrollTop;
+      var bolumlerHtml = '';
+      for (var i = 0; i < kt.bolumler.length; i++) {
+        bolumlerHtml += '<li class="s1-bolum-madde"><span class="s1-bolum-nokta"></span><span>' + kt.bolumler[i] + '</span></li>';
+      }
+
+      detayAlan.innerHTML =
+        '<div class="s1-detay-ust">' +
+          '<button type="button" class="s1-geri-btn" data-geri="1">' + ikonGeri() + '<span>Raflara dön</span></button>' +
+          '<span class="s1-detay-raf">' + rafAdBul(kt.raf) + '</span>' +
+        '</div>' +
+        '<div class="s1-detay-sahne">' +
+          kapakHtml(kt, 's1-cilt-buyuk') +
+          '<h3 class="s1-detay-baslik">' + kt.ad + '</h3>' +
+          '<p class="s1-detay-kunye">Suffe · ' + kt.durum + '</p>' +
+        '</div>' +
+        '<div class="s1-detay-govde">' +
+          '<p class="s1-detay-ozet">' + kt.ozet + '</p>' +
+          '<h4 class="s1-bolum-baslik">Bölümler</h4>' +
+          '<ul class="s1-bolum-liste">' + bolumlerHtml + '</ul>' +
+          '<button type="button" class="s1-oku-btn" data-baslat="' + kt.id + '">' + ikonKitap() + '<span>Oku</span></button>' +
+          '<div class="s1-okuma-kap"></div>' +
+        '</div>';
+
+      listeAlan.classList.add('s1-gizli');
+      detayAlan.classList.remove('s1-gizli');
+      tel.scrollTop = 0;
+
+      if (dogrudanOku) {
+        okumaGoster(kt);
+      }
+    }
+
+    function okumaGoster(kt) {
+      var kap = detayAlan.querySelector('.s1-okuma-kap');
+      if (!kap) return;
+      if (kt.hazir) {
+        kap.innerHTML = '<div class="s1-okuma-kutusu"><h4>' + kt.metinBaslik + '</h4><p>' + kt.metin + '</p></div>';
+      } else {
+        kap.innerHTML = '<div class="s1-hazir-not">Bu kitap şu an hazırlanıyor. Yayına alındığında buradan okuyabilirsiniz.</div>';
+      }
+    }
+
+    kok.addEventListener('click', function (e) {
+      var filtreBtn = e.target.closest('[data-raf]');
+      if (filtreBtn) {
+        aktifRaf = filtreBtn.getAttribute('data-raf');
+        listeCiz();
+        return;
+      }
+      var devamBtn = e.target.closest('[data-oku]');
+      if (devamBtn) {
+        detayAc(devamBtn.getAttribute('data-oku'), true);
+        return;
+      }
+      var kitapBtn = e.target.closest('[data-kitap]');
+      if (kitapBtn) {
+        detayAc(kitapBtn.getAttribute('data-kitap'), false);
+        return;
+      }
+      var geriBtn = e.target.closest('[data-geri]');
+      if (geriBtn) {
+        detayAlan.classList.add('s1-gizli');
+        listeAlan.classList.remove('s1-gizli');
+        tel.scrollTop = kayitliScroll;
+        return;
+      }
+      var baslatBtn = e.target.closest('[data-baslat]');
+      if (baslatBtn) {
+        okumaGoster(kitapBul(baslatBtn.getAttribute('data-baslat')));
+      }
+    });
+
+    listeCiz();
+  })();
+
+  /* ========================================================================
+     SEÇENEK 2: CİLT SIRALARI
+     ======================================================================== */
+  (function () {
+    var kok = document.getElementById('suffe-s2');
+    if (!kok) return;
+    var tel = kok.parentElement;
+    var listeAlan = kok.querySelector('.s2-liste');
+    var detayAlan = kok.querySelector('.s2-detay');
+    var seciliId = 'sizma';
+    var kayitliScroll = 0;
+
+    function kapakHtml(kt, buyuk) {
+      return '<div class="s2-cilt' + (buyuk ? ' s2-cilt-buyuk' : '') + '">' +
+        '<div class="s2-kagit"></div>' +
+        '<div class="s2-kapak" style="background:' + kt.renk + '">' +
+          '<div class="s2-kapak-sirt"></div>' +
+          '<div class="s2-kapak-ic">' +
+            '<p class="s2-kapak-baslik">' + kt.ad + '</p>' +
+            '<div class="s2-kapak-motif">' + motifSvg(kt.id, '#F7F1E5', '#E8C574', false) + '</div>' +
+            '<span class="s2-kapak-yayin">Suffe</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function vitrinHtml(kt) {
+      return '<button type="button" class="s2-vitrin-kapak-btn" data-ac="' + kt.id + '" aria-label="' + kt.ad + '">' +
+          kapakHtml(kt, false) +
+        '</button>' +
+        '<div class="s2-vitrin-bilgi">' +
+          '<p class="s2-vitrin-raf">' + rafAdBul(kt.raf) + '</p>' +
+          '<h3 class="s2-vitrin-ad">' + kt.ad + '</h3>' +
+          '<p class="s2-vitrin-ozet">' + kt.ozet + '</p>' +
+          '<div class="s2-vitrin-alt">' +
+            '<button type="button" class="s2-ac-btn" data-ac="' + kt.id + '">Kitabı aç</button>' +
+            '<span class="s2-vitrin-durum">' + kt.durum + '</span>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function listeCiz() {
+      var secili = kitapBul(seciliId);
+      var raflarHtml = '';
+
+      for (var r = 0; r < RAFLAR.length; r++) {
+        var sirtlarHtml = '';
+        for (var k = 0; k < KITAPLAR.length; k++) {
+          var kt = KITAPLAR[k];
+          if (kt.raf !== RAFLAR[r].id) continue;
+          var seciliMi = kt.id === seciliId;
+          sirtlarHtml += '<button type="button" class="s2-sirt' + (seciliMi ? ' s2-secili' : '') + '"' +
+            ' data-sirt="' + kt.id + '"' +
+            ' aria-pressed="' + (seciliMi ? 'true' : 'false') + '"' +
+            ' style="width:' + kt.sirtGenislik + 'px;height:' + kt.sirtBoy + 'px;background:' + kt.renk + '">' +
+              '<span class="s2-sirt-siraze"></span>' +
+              '<span class="s2-sirt-yazi">' + kt.ad + '</span>' +
+              '<span class="s2-sirt-alt"><span class="s2-sirt-nokta"></span><span class="s2-sirt-siraze"></span></span>' +
+            '</button>';
+        }
+        raflarHtml += '<section class="s2-raf-blok">' +
+          '<div class="s2-sirt-sirasi">' + sirtlarHtml + '<div class="s2-destek" aria-hidden="true"></div></div>' +
+          '<div class="s2-tahta">' +
+            '<span class="s2-tahta-vida" aria-hidden="true"></span>' +
+            '<span class="s2-pirinc-etiket">' + RAFLAR[r].ad + '</span>' +
+            '<span class="s2-tahta-vida" aria-hidden="true"></span>' +
+          '</div>' +
+        '</section>';
+      }
+
+      listeAlan.innerHTML =
+        '<header class="s2-ust">' +
+          '<h2 class="s2-baslik">Suffe</h2>' +
+          '<p class="s2-ipucu">Sırt seçip incele</p>' +
+        '</header>' +
+        '<section class="s2-vitrin">' + vitrinHtml(secili) + '</section>' +
+        '<div class="s2-dolap">' + raflarHtml + '</div>';
+    }
+
+    function vitrinGuncelle(yeniId) {
+      seciliId = yeniId;
+      var sirtlar = listeAlan.querySelectorAll('.s2-sirt');
+      for (var i = 0; i < sirtlar.length; i++) {
+        var btn = sirtlar[i];
+        var esles = btn.getAttribute('data-sirt') === yeniId;
+        btn.classList.toggle('s2-secili', esles);
+        btn.setAttribute('aria-pressed', esles ? 'true' : 'false');
+      }
+      var vitrin = listeAlan.querySelector('.s2-vitrin');
+      if (vitrin) {
+        vitrin.innerHTML = vitrinHtml(kitapBul(yeniId));
+      }
+    }
+
+    function detayAc(id) {
+      var kt = kitapBul(id);
+      kayitliScroll = tel.scrollTop;
+      var bolumlerHtml = '';
+      for (var i = 0; i < kt.bolumler.length; i++) {
+        bolumlerHtml += '<li><span class="s2-bolum-cizik"></span><span>' + kt.bolumler[i] + '</span></li>';
+      }
+
+      detayAlan.innerHTML =
+        '<div class="s2-detay-ust">' +
+          '<button type="button" class="s2-geri-btn" data-geri="1">' + ikonGeri() + '<span>Raflara dön</span></button>' +
+          '<span class="s2-ipucu">' + rafAdBul(kt.raf) + '</span>' +
+        '</div>' +
+        '<div class="s2-detay-sahne">' +
+          kapakHtml(kt, true) +
+          '<h3 class="s2-detay-ad">' + kt.ad + '</h3>' +
+          '<p class="s2-detay-alt">Suffe · ' + kt.durum + '</p>' +
+        '</div>' +
+        '<div class="s2-detay-govde">' +
+          '<p class="s2-detay-ozet">' + kt.ozet + '</p>' +
+          '<h4 class="s2-bolum-baslik">Bölümler</h4>' +
+          '<ul class="s2-bolumler">' + bolumlerHtml + '</ul>' +
+          '<button type="button" class="s2-oku-btn" data-baslat="' + kt.id + '">' + ikonKitap() + '<span>Oku</span></button>' +
+          '<div class="s2-okuma-kap"></div>' +
+        '</div>';
+
+      listeAlan.classList.add('s2-gizli');
+      detayAlan.classList.remove('s2-gizli');
+      tel.scrollTop = 0;
+    }
+
+    kok.addEventListener('click', function (e) {
+      var sirtBtn = e.target.closest('[data-sirt]');
+      if (sirtBtn) {
+        var id = sirtBtn.getAttribute('data-sirt');
+        if (id === seciliId) {
+          detayAc(id);
+        } else {
+          vitrinGuncelle(id);
+        }
+        return;
+      }
+      var acBtn = e.target.closest('[data-ac]');
+      if (acBtn) {
+        detayAc(acBtn.getAttribute('data-ac'));
+        return;
+      }
+      var geriBtn = e.target.closest('[data-geri]');
+      if (geriBtn) {
+        detayAlan.classList.add('s2-gizli');
+        listeAlan.classList.remove('s2-gizli');
+        tel.scrollTop = kayitliScroll;
+        return;
+      }
+      var baslatBtn = e.target.closest('[data-baslat]');
+      if (baslatBtn) {
+        var kt = kitapBul(baslatBtn.getAttribute('data-baslat'));
+        var kap = detayAlan.querySelector('.s2-okuma-kap');
+        if (!kap) return;
+        if (kt.hazir) {
+          kap.innerHTML = '<div class="s2-okuma-alani"><h4>' + kt.metinBaslik + '</h4><p>' + kt.metin + '</p></div>';
+        } else {
+          kap.innerHTML = '<div class="s2-hazir-not">Bu kitap şu an hazırlanıyor. Tamamlandığında raflarda okunabilir olacak.</div>';
+        }
+      }
+    });
+
+    listeCiz();
+  })();
+
+  /* ========================================================================
+     SEÇENEK 3: OKUMA SALONU
+     ======================================================================== */
+  (function () {
+    var kok = document.getElementById('suffe-s3');
+    if (!kok) return;
+    var tel = kok.parentElement;
+    var listeAlan = kok.querySelector('.s3-liste');
+    var detayAlan = kok.querySelector('.s3-detay');
+    var kayitliScroll = 0;
+
+    function kapakHtml(kt, buyuk) {
+      if (buyuk) {
+        return '<div class="s3-cilt s3-cilt-buyuk">' +
+          '<div class="s3-kagit-kenar"></div>' +
+          '<div class="s3-kapak">' +
+            '<div class="s3-yarim-sirt" style="background:' + kt.renk + '"></div>' +
+            '<div class="s3-kapak-yuz">' +
+              '<p class="s3-kapak-ad">' + kt.ad + '</p>' +
+              motifSvg(kt.id, '#241E18', kt.renk, false) +
+              '<span class="s3-kapak-yayin">Suffe</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+      return '<div class="s3-cilt">' +
+        '<div class="s3-kagit-kenar"></div>' +
+        '<div class="s3-kapak">' +
+          '<div class="s3-yarim-sirt" style="background:' + kt.renk + '"></div>' +
+          '<div class="s3-kapak-yuz">' + motifSvg(kt.id, '#241E18', kt.renk, false) + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function listeCiz() {
+      var masadaki = kitapBul('termux');
+      var katalogHtml = '';
+
+      for (var r = 0; r < RAFLAR.length; r++) {
+        var satirlar = '';
+        for (var k = 0; k < KITAPLAR.length; k++) {
+          var kt = KITAPLAR[k];
+          if (kt.raf !== RAFLAR[r].id) continue;
+          satirlar += '<button type="button" class="s3-satir" data-kitap="' + kt.id + '">' +
+            kapakHtml(kt, false) +
+            '<div class="s3-satir-bilgi">' +
+              '<h4 class="s3-satir-ad">' + kt.ad + '</h4>' +
+              '<p class="s3-satir-ozet">' + kt.ozet + '</p>' +
+              '<div class="s3-satir-alt">' +
+                '<span>Suffe</span><span>·</span>' +
+                '<span class="' + (kt.hazir ? 's3-satir-hazir' : '') + '">' + kt.durum + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="s3-satir-ok">' + ikonOk() + '</span>' +
+          '</button>';
+        }
+        katalogHtml += '<section class="s3-bolum">' +
+          '<h3 class="s3-raf-baslik">' + RAFLAR[r].ad + '</h3>' +
+          satirlar +
+        '</section>';
+      }
+
+      listeAlan.innerHTML =
+        '<header class="s3-ust">' +
+          '<h2 class="s3-baslik">Suffe</h2>' +
+          '<p class="s3-yer">Okuma salonu</p>' +
+        '</header>' +
+        '<section class="s3-masa">' +
+          '<p class="s3-masa-not">Masada açık duran kitap · ' + masadaki.durum + '</p>' +
+          '<button type="button" class="s3-acik-kitap-btn" data-oku="' + masadaki.id + '" aria-label="' + masadaki.ad + ' okumaya devam et">' +
+            '<div class="s3-acik-cilt">' +
+              '<div class="s3-sayfalar">' +
+                '<div class="s3-sayfa s3-sayfa-sol">' +
+                  '<span class="s3-sayfa-ust">Suffe</span>' +
+                  '<div class="s3-sayfa-cizim">' + motifSvg(masadaki.id, '#241E18', '#1B312E', false) + '</div>' +
+                  '<p class="s3-sayfa-ad">' + masadaki.ad + '</p>' +
+                '</div>' +
+                '<div class="s3-sayfa s3-sayfa-sag">' +
+                  '<div>' +
+                    '<p class="s3-sayfa-bolum">' + masadaki.metinBaslik + '</p>' +
+                    '<p class="s3-sayfa-metin">Termux, telefonunuzda hafif bir Linux komut satırı sunar. İlk Python betiğinizi hemen deneyebilirsiniz.</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="s3-kurdele" aria-hidden="true"></span>' +
+            '</div>' +
+          '</button>' +
+          '<div class="s3-masa-eylem">' +
+            '<button type="button" class="s3-devam-btn" data-oku="' + masadaki.id + '">Okumaya devam et</button>' +
+            '<button type="button" class="s3-bilgi-btn" data-kitap="' + masadaki.id + '">Kitap bilgisi</button>' +
+          '</div>' +
+        '</section>' +
+        '<div class="s3-katalog">' + katalogHtml + '</div>';
+    }
+
+    function detayAc(id, dogrudanOku) {
+      var kt = kitapBul(id);
+      kayitliScroll = tel.scrollTop;
+      var bolumlerHtml = '';
+      for (var i = 0; i < kt.bolumler.length; i++) {
+        bolumlerHtml += '<li>' + kt.bolumler[i] + '</li>';
+      }
+
+      detayAlan.innerHTML =
+        '<div class="s3-detay-ust">' +
+          '<button type="button" class="s3-geri-btn" data-geri="1">' + ikonGeri() + '<span>Kataloğa dön</span></button>' +
+          '<span class="s3-yer">' + rafAdBul(kt.raf) + '</span>' +
+        '</div>' +
+        '<div class="s3-detay-sahne">' +
+          kapakHtml(kt, true) +
+          '<h3 class="s3-detay-ad">' + kt.ad + '</h3>' +
+          '<p class="s3-detay-alt">Suffe · ' + kt.durum + '</p>' +
+        '</div>' +
+        '<div class="s3-detay-govde">' +
+          '<p class="s3-detay-ozet">' + kt.ozet + '</p>' +
+          '<h4 class="s3-bolum-baslik">Bölümler</h4>' +
+          '<ul class="s3-bolumler">' + bolumlerHtml + '</ul>' +
+          '<button type="button" class="s3-oku-btn" data-baslat="' + kt.id + '">' + ikonKitap() + '<span>Oku</span></button>' +
+          '<div class="s3-okuma-kap"></div>' +
+        '</div>';
+
+      listeAlan.classList.add('s3-gizli');
+      detayAlan.classList.remove('s3-gizli');
+      tel.scrollTop = 0;
+
+      if (dogrudanOku) {
+        okumaGoster(kt);
+      }
+    }
+
+    function okumaGoster(kt) {
+      var kap = detayAlan.querySelector('.s3-okuma-kap');
+      if (!kap) return;
+      if (kt.hazir) {
+        kap.innerHTML = '<div class="s3-okuma-sayfasi"><h4>' + kt.metinBaslik + '</h4><p>' + kt.metin + '</p></div>';
+      } else {
+        kap.innerHTML = '<div class="s3-hazir-not">Bu kitap şu an hazırlanıyor. Yayına hazır olduğunda okuma masasında açılabilir.</div>';
+      }
+    }
+
+    kok.addEventListener('click', function (e) {
+      var okuBtn = e.target.closest('[data-oku]');
+      if (okuBtn) {
+        detayAc(okuBtn.getAttribute('data-oku'), true);
+        return;
+      }
+      var kitapBtn = e.target.closest('[data-kitap]');
+      if (kitapBtn) {
+        detayAc(kitapBtn.getAttribute('data-kitap'), false);
+        return;
+      }
+      var geriBtn = e.target.closest('[data-geri]');
+      if (geriBtn) {
+        detayAlan.classList.add('s3-gizli');
+        listeAlan.classList.remove('s3-gizli');
+        tel.scrollTop = kayitliScroll;
+        return;
+      }
+      var baslatBtn = e.target.closest('[data-baslat]');
+      if (baslatBtn) {
+        okumaGoster(kitapBul(baslatBtn.getAttribute('data-baslat')));
+      }
+    });
+
+    listeCiz();
+  })();
+
+  /* ========================================================================
+     SEÇENEK 4: SAHAF
+     ======================================================================== */
+  (function () {
+    var kok = document.getElementById('suffe-s4');
+    if (!kok) return;
+    var tel = kok.parentElement;
+    var listeAlan = kok.querySelector('.s4-liste');
+    var detayAlan = kok.querySelector('.s4-detay');
+    var aktifRaf = 'tumu';
+    var kayitliScroll = 0;
+
+    function kapakHtml(kt, buyuk) {
+      return '<div class="s4-cilt' + (buyuk ? ' s4-cilt-buyuk' : '') + '">' +
+        '<div class="s4-kagit-blok"></div>' +
+        '<div class="s4-kapak" style="background:' + kt.kagitRenk + '">' +
+          '<div class="s4-eski-sirt" style="background:' + kt.renk + '"></div>' +
+          '<div class="s4-gravur-cerceve">' +
+            '<div class="s4-gravur-ic-cizgi"></div>' +
+            '<p class="s4-kapak-ad">' + kt.ad + '</p>' +
+            '<div class="s4-gravur-kutu">' + motifSvg(kt.id, '#2A2118', kt.renk, true) + '</div>' +
+            '<span class="s4-kapak-yayin">Suffe</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function listeCiz() {
+      var sekmeler = '<button type="button" class="s4-sekme' + (aktifRaf === 'tumu' ? ' s4-aktif' : '') + '" data-raf="tumu">Tümü</button>';
+      for (var s = 0; s < RAFLAR.length; s++) {
+        sekmeler += '<button type="button" class="s4-sekme' + (aktifRaf === RAFLAR[s].id ? ' s4-aktif' : '') + '" data-raf="' + RAFLAR[s].id + '">' + RAFLAR[s].kisa + '</button>';
+      }
+
+      var vitrinHtml = '';
+      for (var r = 0; r < RAFLAR.length; r++) {
+        if (aktifRaf !== 'tumu' && aktifRaf !== RAFLAR[r].id) continue;
+        var kartlar = '';
+        for (var k = 0; k < KITAPLAR.length; k++) {
+          var kt = KITAPLAR[k];
+          if (kt.raf !== RAFLAR[r].id) continue;
+          kartlar += '<button type="button" class="s4-kitap-btn" data-kitap="' + kt.id + '" aria-label="' + kt.ad + '">' +
+            kapakHtml(kt, false) +
+            '<span class="s4-vitrin-durum' + (kt.hazir ? ' s4-hazir' : '') + '">' + kt.durum + '</span>' +
+          '</button>';
+        }
+        vitrinHtml += '<section class="s4-raf-bolum">' +
+          '<div class="s4-raf-ayrac"><span class="s4-raf-cizgi"></span><h3 class="s4-raf-ad">' + RAFLAR[r].ad + '</h3><span class="s4-raf-cizgi"></span></div>' +
+          '<div class="s4-izgara">' + kartlar + '</div>' +
+        '</section>';
+      }
+
+      listeAlan.innerHTML =
+        '<header class="s4-ust">' +
+          '<div class="s4-damga"><h2 class="s4-baslik">Suffe</h2></div>' +
+          '<p class="s4-alt">Seçme Kitaplar Vitrini</p>' +
+        '</header>' +
+        '<div class="s4-sekmeler" role="tablist" aria-label="Raflar">' + sekmeler + '</div>' +
+        '<div class="s4-vitrin">' + vitrinHtml + '</div>';
+    }
+
+    function detayAc(id) {
+      var kt = kitapBul(id);
+      kayitliScroll = tel.scrollTop;
+      var bolumlerHtml = '';
+      for (var i = 0; i < kt.bolumler.length; i++) {
+        bolumlerHtml += '<li>' + kt.bolumler[i] + '</li>';
+      }
+
+      detayAlan.innerHTML =
+        '<div class="s4-detay-ust">' +
+          '<button type="button" class="s4-geri-btn" data-geri="1">' + ikonGeri() + '<span>Vitrine dön</span></button>' +
+          '<span class="s4-alt">Kütüphane Fişi</span>' +
+        '</div>' +
+        '<div class="s4-detay-kapak-alan">' +
+          kapakHtml(kt, true) +
+        '</div>' +
+        '<div class="s4-fis-kap">' +
+          '<div class="s4-fis">' +
+            '<div class="s4-fis-ust">' +
+              '<div class="s4-fis-baslik-alan">' +
+                '<p class="s4-fis-etiket">' + rafAdBul(kt.raf) + '</p>' +
+                '<h3 class="s4-fis-ad">' + kt.ad + '</h3>' +
+                '<p class="s4-fis-yayin">Yayın: Suffe</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="s4-fis-satir"><span class="s4-fis-anahtar">Durum:</span>' + kt.durum + '</div>' +
+            '<div class="s4-fis-satir"><span class="s4-fis-anahtar">Özet:</span>' + kt.ozet + '</div>' +
+            '<h4 class="s4-fis-bolum-baslik">Bölümler</h4>' +
+            '<ul class="s4-fis-bolumler">' + bolumlerHtml + '</ul>' +
+            '<div class="s4-fis-eylem">' +
+              '<button type="button" class="s4-oku-btn" data-baslat="' + kt.id + '">' + ikonKitap() + '<span>Oku</span></button>' +
+            '</div>' +
+            '<div class="s4-okuma-kap"></div>' +
+            '<span class="s4-fis-delik" aria-hidden="true"></span>' +
+          '</div>' +
+        '</div>';
+
+      listeAlan.classList.add('s4-gizli');
+      detayAlan.classList.remove('s4-gizli');
+      tel.scrollTop = 0;
+    }
+
+    kok.addEventListener('click', function (e) {
+      var sekmeBtn = e.target.closest('[data-raf]');
+      if (sekmeBtn) {
+        aktifRaf = sekmeBtn.getAttribute('data-raf');
+        listeCiz();
+        return;
+      }
+      var kitapBtn = e.target.closest('[data-kitap]');
+      if (kitapBtn) {
+        detayAc(kitapBtn.getAttribute('data-kitap'));
+        return;
+      }
+      var geriBtn = e.target.closest('[data-geri]');
+      if (geriBtn) {
+        detayAlan.classList.add('s4-gizli');
+        listeAlan.classList.remove('s4-gizli');
+        tel.scrollTop = kayitliScroll;
+        return;
+      }
+      var baslatBtn = e.target.closest('[data-baslat]');
+      if (baslatBtn) {
+        var kt = kitapBul(baslatBtn.getAttribute('data-baslat'));
+        var kap = detayAlan.querySelector('.s4-okuma-kap');
+        if (!kap) return;
+        if (kt.hazir) {
+          kap.innerHTML = '<div class="s4-okuma-notu"><h4>' + kt.metinBaslik + '</h4><p>' + kt.metin + '</p></div>';
+        } else {
+          kap.innerHTML = '<div class="s4-okuma-notu"><p>Bu cilt şu an hazırlanıyor. Tamamlandığında fiş üzerinden doğrudan okunabilecek.</p></div>';
+        }
+      }
+    });
+
+    listeCiz();
+  })();
+})();
+</script>
