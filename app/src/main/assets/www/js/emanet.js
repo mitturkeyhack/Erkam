@@ -65,11 +65,11 @@
   E.is['tanitim-izle']=function(){ E.emanetSihirbaz(function(){},{izle:true}); };
   E.emanetSihirbaz = function (tamam,ayar) {
     if (E.$('.emn')) return;
-    var izle=ayar && ayar.izle, kilit=false, kapandi=false, muhurZ=null;
+    var izle=ayar && ayar.izle, kilit=false, kapandi=false;
     var b = E.ben || {}, guncelleme = !izle && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
     var A = guncelleme ? [] : ANLAT.slice();
     if (!izle) { if (!dogumVar) A.push(DOGUM); A.push(AHID); }
-    var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null;
+    var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null, ahitZ = [];
     var kok = document.createElement('div');
     kok.className = 'emn tn';
     kok.innerHTML = '<div class="tn-ust"><button class="tn-geri" aria-label="Geri">' + ikon('arrow-left') + '</button><div class="tn-cizgi">' + A.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
@@ -105,6 +105,7 @@
       ileri.classList.toggle('son', !!a.son);
       ileri.textContent = a.son ? 'Ahdimi veriyorum' : izle && sira === A.length - 1 ? 'Bitti' : 'Devam';
       if (a.dogum) dogumKur();
+      if (a.son) E.sesHazirla(E.ahitSesi);
       denetle();
     }
     function dogumKur() {
@@ -204,20 +205,45 @@
       if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
-    // Ahit verilince noktalar yoldaşın adını yazar, sonra saçılıp meclisi açar.
+    // Ahit verilince: noktalar bir ışığa toplanır, dönen halkayı kurar; halkadaki boş yere yoldaşın ışığı oturur,
+    // bütün halka yanar, noktalar onun adını yazar ve meclis açılır. Vuruşlar müzikle aynı andadır.
     function muhurle(genc) {
-      var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '';
-      E.dokun('basari'); kok.classList.add('bitti');
-      sahne.innerHTML = '<div class="tn-hazir" role="status"><h2>' + (genc ? 'Hesabın hazır.' : 'Hazırsın' + (ad.length > 9 ? ', ' + esc(ad) : '') + '.') + '</h2>' +
-        (genc ? '<p>Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.</p>' : '') + '</div>';
-      var w = kok.clientWidth, h = kok.clientHeight;
-      E.sahne.yer(w / 2, h * .42, Math.min(200, w * .5));
-      E.sahne.bicim(ad && ad.length <= 9 ? { yazi: ad.toLocaleUpperCase('tr') } : 'star-crescent').vur();
-      clearTimeout(muhurZ);
-      muhurZ = setTimeout(function () {
-        muhurZ = null;
-        if (!kapandi && kok.isConnected && E.oturum && E.ben && E.ben.id === b.id) { E.sahneSac(); kapat(); tamam(); }
-      }, genc ? 3600 : 2100);
+      var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
+      var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false;
+      kok.classList.add('bitti'); ahitZ.forEach(clearTimeout); ahitZ = [];
+      sahne.innerHTML = '<div class="tn-hazir" role="status"></div>';
+      var yazi = sahne.firstChild;
+      function yaz(html) { yazi.innerHTML = html; }
+      function son() {
+        if (bitti || kapandi || !kok.isConnected || !E.oturum || !E.ben || E.ben.id !== b.id) return;
+        bitti = true; ahitZ.forEach(clearTimeout); E.sesKis(muzik, 1500);
+        E.sahneSac(); kapat(); tamam();
+      }
+      function adYaz() {
+        if (bitti || kapandi) return;
+        E.dokun('basari');
+        E.sahne.yer(w / 2, h * .42, Math.min(200, w * .5)).bicim(kisa ? { yazi: ad.toLocaleUpperCase('tr') } : 'star-crescent').vur();
+        yaz('<h2>Hazırsın' + (kisa ? '' : ', ' + esc(ad)) + '.</h2>' + (genc ? '<p>Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.</p>' : ''));
+      }
+      if (az) { adYaz(); ahitZ.push(setTimeout(son, genc ? 4200 : 2200)); return; }
+      var muzik = E.sesCal(E.ahitSesi, .8), bas = performance.now();
+      // Müzik çalıyorsa saat odur; gecikir ya da çalmazsa kendi saatimiz sürer.
+      function saat() { return muzik && muzik._calan && !muzik.paused ? muzik.currentTime * 1000 : performance.now() - bas; }
+      E.sahne.yer(w / 2, h * .4, Math.min(w * .47, h * .3)).halka(saat);
+      function sirala(l) {
+        ahitZ.push(setTimeout(function bak() {
+          if (bitti || kapandi || !l.length) return;
+          if (saat() >= l[0][0]) l.shift()[1]();
+          if (l.length) ahitZ.push(setTimeout(bak, 16));
+        }, 16));
+      }
+      sirala([
+        [900, function () { yaz('<p class="tn-dize">Halkada bir yer boş.</p>'); }],
+        [2400, function () { yaz('<p class="tn-dize">Artık senin.</p>'); }],
+        [3560, adYaz],
+        [genc ? 7600 : 5400, son]
+      ]);
+      kok.addEventListener('click', function () { if (performance.now() - bas > 700) son(); });      // dokunan bekletilmez
     }
     function kucukEkrani() {
       kok.classList.add('bitti');
@@ -243,7 +269,7 @@
     }
     function kapat() {
       kapandi = true;
-      clearTimeout(muhurZ); muhurZ = null; clearTimeout(tz); removeEventListener('resize', yerles);
+      ahitZ.forEach(clearTimeout); clearTimeout(tz); removeEventListener('resize', yerles);
       if (E.sahne.burada(kok)) E.sahne.birak();
       document.body.classList.remove('emn-acik');
       if (kok.parentNode) kok.parentNode.removeChild(kok);

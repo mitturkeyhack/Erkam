@@ -6,7 +6,7 @@
   var ADET = 1250, KAFES = 38;
   var tuval, c, ev, en = 0, boy = 0, dpr = 1, kare = 0, once = 0, p = [];
   var merkez = { x: 0, y: 0, b: 190 }, sekil = 'star-crescent', nokta = [], bellek = {};
-  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0;
+  var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, halka = null;
 
   // ---------- şekiller ----------
   var YILDIZ = 'M19.78 19.78 4.22 19.78 4.22 4.22 19.78 4.22ZM12 23 1 12 12 1 23 12Z';
@@ -41,7 +41,7 @@
   }
   function noktalar(ad) {
     if (typeof ad === 'object') {
-      var g = Math.min(en - 48, 360), t = document.createElement('canvas'), x = t.getContext('2d', { willReadFrequently: true }), pt = Math.min(150, merkez.b * .74);
+      var g = Math.min(ad.en || en - 48, 360), t = document.createElement('canvas'), x = t.getContext('2d', { willReadFrequently: true }), pt = Math.min(150, ad.boy || merkez.b * .74);
       do { x.font = '800 ' + pt + 'px Alexandria,sans-serif'; pt -= 4; } while (x.measureText(ad.yazi).width > g && pt > 20);
       t.width = g; t.height = pt * 1.5; x.font = '800 ' + (pt + 4) + 'px Alexandria,sans-serif';
       x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(ad.yazi, g / 2, t.height / 2);
@@ -72,7 +72,7 @@
     });
   }
   function dagit(ad) {
-    sekil = ad; nokta = noktalar(ad);
+    halka = null; sekil = ad; nokta = noktalar(ad);
     var sirali = nokta.slice().sort(function (a, b) { return a.u - b.u; });
     p.sort(function (a, b) { return a.x - b.x; });
     var adim = p.length / sirali.length, i = 0, j = 0;
@@ -83,6 +83,53 @@
     hedefle();
   }
 
+  // ---------- halka: iç içe dönen sıralar, birinde boş bir yer ----------
+  // Zamanlar ses/ahit.mp3 vuruşlarıyla aynıdır: 0,6 kurulur; 2,4 yoldaş yerine oturur.
+  var KUR = 600, OTUR = 2400, SIRA = 11, BOSLUK = 8;
+  function halkaKur() {
+    var toplam = 0, yer = [], i, k;
+    for (i = 0; i < SIRA; i++) toplam += i + 4;
+    for (i = 0; i < SIRA; i++) {
+      var adet = Math.round((ADET - 210) * (i + 4) / toplam);
+      for (k = 0; k < adet; k++) {
+        var a = k / adet * 6.2832;
+        if (i === BOSLUK && Math.min(a, 6.2832 - a) < .17) continue;      // senin yerin
+        yer.push({ s: i, a: a, r: (i + 4) / (SIRA + 3) });
+      }
+    }
+    for (i = yer.length - 1; i > 0; i--) { k = Math.random() * (i + 1) | 0; var g = yer[i]; yer[i] = yer[k]; yer[k] = g; }
+    p.forEach(function (o, n) { o.h = yer[n] || null; if (o.h) { o.toz = false; o.k = 3; } else toz(o); });
+  }
+  function halkaYer(sira, aci, r, t) {
+    // Boş yer 2,4. saniyede tam önde olacak biçimde döner
+    var don = (t - OTUR) / 1000 * .42 * (sira === BOSLUK ? 1 : (sira % 2 ? -1 : 1) * (1.15 - sira * .05)) + 1.5708, a = aci + don;
+    var egim = .46 + .5 * Math.exp(-Math.max(0, t - KUR) / 620), z = Math.sin(a), b = merkez.b * (1 + z * .07);
+    return { x: merkez.x + Math.cos(a) * r * b, y: merkez.y + z * r * b * egim, z: z };
+  }
+  function senCiz(t) {
+    var g = halka.sen, r = (BOSLUK + 4) / (SIRA + 3), son = halkaYer(BOSLUK, 0, r, t), q = Math.max(0, Math.min(1, (t - 1250) / (OTUR - 1250))), i;
+    if (t > 850 && t < OTUR) {               // boş yerin nabzı
+      var n0 = (t - 850) / 520 % 1; c.lineWidth = 1.4; c.strokeStyle = RENK[1];
+      c.globalAlpha = Math.min(1, (t - 850) / 250) * .95; c.beginPath(); c.arc(son.x, son.y, 6, 0, 6.3); c.stroke();
+      c.globalAlpha = .7 * (1 - n0); c.beginPath(); c.arc(son.x, son.y, 6 + n0 * 13, 0, 6.3); c.stroke();
+    }
+    if (t < 1250) return;
+    function yol(q) {                       // aşağıdaki düğmeden kavis çizerek gelir
+      var e = q * q * (3 - 2 * q), u = 1 - e, bx = en / 2, by = boy + 30, kx = en * .98, ky = son.y + (boy - son.y) * .42;
+      return { x: u * u * bx + 2 * u * e * kx + e * e * son.x, y: u * u * by + 2 * u * e * ky + e * e * son.y };
+    }
+    var n = q < 1 ? yol(q) : son;
+    if (q < 1) for (i = 1; i < 16; i++) {
+      var iz = yol(Math.max(0, q - i * .014)); c.globalAlpha = .5 * (1 - i / 16);
+      c.beginPath(); c.arc(iz.x, iz.y, 5 * (1 - i / 18), 0, 6.3); c.fillStyle = RENK[1]; c.fill();
+    }
+    var buyuk = q < 1 ? 26 : 26 + 46 * Math.exp(-(t - OTUR) / 260), isima = c.createRadialGradient(n.x, n.y, 0, n.x, n.y, buyuk);
+    isima.addColorStop(0, 'rgba(240,174,75,.75)'); isima.addColorStop(1, 'rgba(240,174,75,0)');
+    c.globalAlpha = 1; c.fillStyle = isima; c.beginPath(); c.arc(n.x, n.y, buyuk, 0, 6.3); c.fill();
+    c.fillStyle = '#FFE3B3'; c.beginPath(); c.arc(n.x, n.y, 5.5, 0, 6.3); c.fill();
+    if (g) g(n);
+  }
+
   // ---------- çizim ----------
   var RENK = ['#DDF5EB', '#F0AE4B', '#DDF5EB', '#7FC9AD'];
   function ciz(t) {
@@ -91,6 +138,7 @@
     var dt = Math.min(.033, once ? (t - once) / 1000 : .016), hareket = 0, i, o;
     if (once && !dalga && !sars && !savrul && !dokunus && son < t && t - once < 30) { iste(); return; }
     once = t;
+    var ht = halka ? (halka.saat ? halka.saat() : t - halka.bas) : 0;
     for (i = 0; i < p.length; i++) {
       o = p[i]; o.ox = o.x; o.oy = o.y;
       if (o.bas) {                                   // yağış: süreye bağlı, vuruşa tam yetişir
@@ -99,6 +147,17 @@
         if (q >= 1) { o.bas = 0; o.x = o.tx; o.y = o.ty; o.vx = o.vy = 0; }
         else { q = 1 - Math.pow(1 - q, 3); o.x = o.tx; o.y = o.y0 + (o.ty - o.y0) * q; }
         hareket = 1; continue;
+      }
+      if (halka) {
+        if (o.h && ht < KUR) { o.tx = merkez.x; o.ty = merkez.y; }
+        else if (o.h) {
+          var hy3 = halkaYer(o.h.s, o.h.a, o.h.r, ht), gec = ht - OTUR - Math.abs(((o.h.a + 3.1416) % 6.2832) - 3.1416) * 210 - Math.abs(o.h.s - BOSLUK) * 26;
+          o.tx = hy3.x; o.ty = hy3.y; o.r = merkez.b * .0088 * (.78 + .34 * hy3.z);
+          o.k = gec < 0 ? 3 : gec < 230 ? 1 : 0; if (gec > 0) o.r *= 1 + .7 * Math.exp(-gec / 160);
+        }
+        if (ht >= KUR && !halka.vurdu) { halka.vurdu = true; S.vur(); }
+        if (ht >= OTUR && !halka.oturdu) { halka.oturdu = true; dalga = t; E.dokun('orta'); if (halka.oturunca) halka.oturunca(); }
+        hareket = 1;
       }
       if (savrul) { o.vx *= .985; o.vy *= .985; }
       else if (az.matches) { o.x = o.ox = o.tx; o.y = o.oy = o.ty; o.vx = o.vy = 0; }
@@ -129,18 +188,19 @@
       for (i = 0; i < p.length; i++) {
         o = p[i];
         if (o.bas && t < o.bas) continue;
-        var sonuk = !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
+        var sonuk = !halka && !o.toz && oran < 1 && (nokta.px ? .5 : .5) - o.n.v > oran;
         if ((sonuk ? 2 : o.k) !== kat) continue;
         var r = o.r;
-        if (!o.toz) r *= sonuk ? .62 : .9 + .16 * Math.sin((o.n.u * 5 - o.n.v * 3) * (nokta.px ? .008 : 1) - faz) + (o.k === 1 ? isik * .35 : 0);
+        if (!o.toz && !halka) r *= sonuk ? .62 : .9 + .16 * Math.sin((o.n.u * 5 - o.n.v * 3) * (nokta.px ? .008 : 1) - faz) + (o.k === 1 ? isik * .35 : 0);
         var hx2 = o.x - o.ox, hy2 = o.y - o.oy;
         if (!o.toz && hx2 * hx2 + hy2 * hy2 > 20) { iz.moveTo(o.x, o.y); iz.lineTo(o.x - hx2 * 1.7, o.y - hy2 * 1.7); izVar = true; }
         if (r < .85) yol.rect(o.x - r, o.y - r, r * 2, r * 2);
         else { yol.moveTo(o.x + r, o.y); yol.arc(o.x, o.y, r, 0, 6.3); }
       }
-      c.globalAlpha = kat === 2 ? .2 : kat === 3 ? .26 : 1; c.fillStyle = RENK[kat]; c.fill(yol);
+      c.globalAlpha = kat === 2 ? .2 : kat === 3 ? (halka ? .46 : .26) : 1; c.fillStyle = RENK[kat]; c.fill(yol);
     }
-    if (izVar) { c.globalAlpha = .28; c.strokeStyle = RENK[3]; c.lineWidth = Math.max(1, nokta.aralik * (nokta.px ? 1 : merkez.b) * .5); c.lineCap = 'round'; c.stroke(iz); }
+    if (izVar) { c.globalAlpha = .28; c.strokeStyle = RENK[3]; c.lineWidth = Math.max(1, (halka ? 2.4 : nokta.aralik * (nokta.px ? 1 : merkez.b)) * .5); c.lineCap = 'round'; c.stroke(iz); }
+    if (halka) senCiz(ht);
     c.globalAlpha = 1;
     if (az.matches && !hareket && !dalga && !sars) return;
     if (!hareket && document.activeElement && document.activeElement.matches('input')) { setTimeout(iste, 250); return; }
@@ -187,6 +247,12 @@
       if (JSON.stringify(ad) === JSON.stringify(sekil) && nokta.length) return S;
       dagit(ad); son = performance.now() + 900; iste(); return S;
     },
+    // Noktalar önce bir ışığa toplanır, sonra halkayı kurar. saat: çalan müziğin süresi (ms) ya da boş.
+    halka: function (saat, oturunca) {
+      halkaKur(); oran = 1;
+      halka = { bas: performance.now(), saat: saat, oturunca: oturunca };
+      iste(); return S;
+    },
     // Dikey akan noktalar tam 700. milisaniyede kilitlenir (ses vuruşuyla aynı an).
     yagdir: function () {
       dagit(sekil);
@@ -212,14 +278,14 @@
     kay: function (y) { if (tuval) tuval.style.transform = y ? 'translateY(' + -y + 'px)' : ''; },
     // Noktalar ekrandan dışarı saçılır, arkadaki akış görünür.
     sac: function () {
-      savrul = true;
+      savrul = true; halka = null;
       p.forEach(function (o) {
         var x = o.x - merkez.x || 1, y = o.y - merkez.y || 1, m = Math.hypot(x, y), g = 260 + Math.random() * 900;
         o.bas = 0; o.vx = x / m * g; o.vy = y / m * g;
       });
       iste();
     },
-    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
+    birak: function () { if (tuval) tuval.remove(); ev = null; dokunus = null; halka = null; oran = 1; sekil = 'star-crescent'; nokta = []; p = []; en = boy = 0; }
   };
   addEventListener('resize', function () { olc(false); });
   document.addEventListener('visibilitychange', iste);
@@ -251,19 +317,32 @@
   // ---------- açılış ve ekranlar arası geçiş ----------
   // Tek açılış sesi. Dosya eklenince buraya yolu yazılır; boşken açılış sessizdir.
   E.acilisSesi = '';
-  var calindi = false;
-  function ses() {
-    if (calindi || !E.acilisSesi || E.tercih('acilis-ses') === 'kapali') return;
-    calindi = true;
+  E.ahitSesi = 'ses/ahit.mp3';
+  var calindi = false, hazirSes = {};
+  E.sesHazirla = function (yol) {
+    if (!hazirSes[yol]) { var a = new Audio(); a.preload = 'auto'; a.src = yol; hazirSes[yol] = a; }
+    return hazirSes[yol];
+  };
+  E.sesCal = function (yol, guc) {
+    if (!yol || E.tercih('acilis-ses') === 'kapali') return null;
     try {
-      if (window.Android && Android.sesAcik && !Android.sesAcik()) return;
-      var s = new Audio(E.acilisSesi), v = .7; s.volume = v;
-      s.play().then(function () {
-        setTimeout(function () {
-          var z = setInterval(function () { v -= .05; if (v <= 0) { clearInterval(z); s.pause(); } else s.volume = v; }, 40);
-        }, 2600);
-      }).catch(function () { /* cihaz izin vermedi */ });
-    } catch (e) { /* ses açılışı asla durdurmaz */ }
+      if (window.Android && Android.sesAcik && !Android.sesAcik()) return null;
+      var a = E.sesHazirla(yol); clearInterval(a._kis); a.currentTime = 0; a.volume = guc; a._calan = false;
+      a.play().then(function () { a._calan = true; }).catch(function () { /* cihaz izin vermedi */ });
+      return a;
+    } catch (e) { return null; /* ses hiçbir akışı durdurmaz */ }
+  };
+  E.sesKis = function (a, sure) {
+    if (!a || a.paused) return;
+    var v = a.volume, adim = v * 40 / sure;
+    clearInterval(a._kis);
+    a._kis = setInterval(function () { v -= adim; if (v <= 0) { clearInterval(a._kis); a.pause(); } else a.volume = v; }, 40);
+  };
+  function ses() {
+    if (calindi || !E.acilisSesi) return;
+    calindi = true;
+    var a = E.sesCal(E.acilisSesi, .7);
+    if (a) setTimeout(function () { E.sesKis(a, 560); }, 2600);
   }
   var perde = null, bekleyen = null;
   // Sahneyi isteyen ekran: açılış sürüyorsa bitmesini bekler.

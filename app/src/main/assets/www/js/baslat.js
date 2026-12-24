@@ -44,7 +44,21 @@
     var w = g.clientWidth, h = E.sahne.boy(), k = girisModu === 'karsilama';
     if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
     else E.sahne.yer(w / 2, 66, 66);
-    E.sahne.oran(girisModu === 'kayit' ? .12 + kayitAdim * .24 : 1);
+    E.sahne.oran(girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
+  }
+  // Üstteki noktalar yazdığın şeye bürünür: adın harf harf belirir, künye boştaysa tik olur, kilit şifre güçlendikçe dolar.
+  function simgeSec() {
+    if (girisModu === 'kod') return 'email-check-outline';
+    if (girisModu === 'unuttum') return 'lock-question';
+    if (girisModu === 'yeniSifre') return 'shield-key-outline';
+    if (girisModu !== 'kayit' || !E.$('#g-isim')) return 'star-crescent';
+    if (kayitAdim === 0) {
+      var ad = E.$('#g-isim').value.trim().split(/\s+/)[0];
+      return ad && ad.length <= 11 ? { yazi: ad.toLocaleUpperCase('tr'), en: E.$('#giris').clientWidth - 140, boy: 46 } : 'star-crescent';
+    }
+    if (kayitAdim === 1) return E.$('#g-kunye-not').classList.contains('iyi') ? 'check-decagram' : 'at';
+    if (kayitAdim === 2) return /^\S+@\S+\.\S+$/.test(E.$('#g-eposta').value.trim()) ? 'email-check-outline' : 'email-outline';
+    return 'lock';
   }
   function girisGoster(form, sessiz) {
     var g = form.parentNode, e = E.$('#g-eposta');
@@ -54,7 +68,7 @@
     E.sahneIste(function () {
       if (g.hidden) return;
       if (!E.sahne.burada(g)) E.sahne.tasi(g);
-      sahneYerles(); E.sahne.bicim('star-crescent');
+      sahneYerles();
     });
     if (E.$('.hata', form)) E.sahne.sars();
     else if (!sessiz) E.belir(form);
@@ -90,7 +104,7 @@
   function kayitCiz(mesaj, tur) {
     var g = yeniForm('kayit');
     function adim(i, ic) { return '<section class="k-adim" data-a="' + i + '"><h2>' + KAYIT[i][0] + '</h2>' + (KAYIT[i][1] ? '<p>' + KAYIT[i][1] + '</p>' : '') + ic + '</section>'; }
-    g.innerHTML = geriTusu() +
+    g.innerHTML = geriTusu() + '<div class="k-cizgi" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
       adim(0, '<input class="alan" id="g-isim" placeholder="İsim Soyisim" maxlength="40" autocomplete="name" enterkeyhint="next">') +
       adim(1, '<label class="et-kap"><span>@</span><input class="alan" id="g-kunye" aria-label="Künye" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="next"></label>' +
         '<div class="not" id="g-kunye-not">Küçük harf, rakam ve alt çizgi; 3-20 karakter.</div>') +
@@ -105,7 +119,7 @@
     [].forEach.call(g.querySelectorAll('[data-hk]'), function (a) { a.onclick = function () { E.hukukMetni(a.getAttribute('data-hk'), true); }; });
     [].forEach.call(g.querySelectorAll('.alan'), function (a) {
       a.onkeydown = function (o) { if (o.key === 'Enter') { o.preventDefault(); E.$('#g-dugme').click(); } };
-      a.addEventListener('input', hataSil);
+      a.addEventListener('input', function () { hataSil(); sahneYerles(); });
     });
     E.$('#g-sifre').oninput = function () { gucCiz(E.$('#g-sifre').value, E.$('.guc', g)); };
     var bekle = null, sayac = 0;
@@ -122,6 +136,7 @@
           if (s !== sayac || !E.$('#g-kunye-not')) return;
           not.className = 'not ' + (bos ? 'iyi' : 'kotu');
           not.textContent = bos ? '@' + v + ' müsait.' : 'Bu künye başka bir yoldaşa ait.';
+          sahneYerles(); if (kayitAdim === 1) { if (bos) { E.sahne.vur(); E.dokun('hafif'); } else E.sahne.sars(); }
         }).catch(function () { if (s === sayac && E.$('#g-kunye-not')) not.textContent = 'Künye şu an sorgulanamadı.'; });
       }, 350);
     };
@@ -137,6 +152,7 @@
     var g = E.$('.g-form'), geri = n < kayitAdim;
     kayitAdim = n; if (!ilk) hataSil();
     [].forEach.call(g.querySelectorAll('.k-adim'), function (a, i) { a.hidden = i !== n; });
+    [].forEach.call(g.querySelectorAll('.k-cizgi i'), function (c, i) { c.className = i <= n ? 'dolu' : ''; });
     var a = g.querySelectorAll('.k-adim')[n], alan = E.$('.alan', a);
     var d = E.$('#g-dugme'); d.textContent = n === 3 ? 'Meclise katıl' : 'Devam'; d._ilk = d.textContent;
     if (!ilk) {

@@ -65,10 +65,11 @@ html[data-tema] .giris .hata { color:var(--hata) }
 /* Tanıtım */
 .emn.tn { display:block; overflow:hidden }
 .tn-ust { position:absolute; z-index:2; top:env(safe-area-inset-top,0px); left:10px; right:24px; height:64px; display:flex; align-items:center; gap:8px }
-.tn-cizgi { flex:1; display:flex; gap:6px }
-.tn-cizgi i { flex:1; height:3px; border-radius:2px; background:var(--cizgi); overflow:hidden }
-.tn-cizgi i::after { content:""; display:block; height:100%; background:var(--yazi); transform:scaleX(0); transform-origin:left; transition:transform .4s var(--cikis) }
-.tn-cizgi i.dolu::after { transform:none }
+.k-cizgi { position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); left:24px; right:24px }
+.tn-cizgi,.k-cizgi { flex:1; display:flex; gap:6px }
+:is(.tn-cizgi,.k-cizgi) i { flex:1; height:3px; border-radius:2px; background:var(--cizgi); overflow:hidden }
+:is(.tn-cizgi,.k-cizgi) i::after { content:""; display:block; height:100%; background:var(--yazi); transform:scaleX(0); transform-origin:left; transition:transform .4s var(--cikis) }
+:is(.tn-cizgi,.k-cizgi) i.dolu::after { transform:none }
 .tn-sahne { position:absolute; z-index:1; top:var(--ust,34%); left:0; right:0; bottom:calc(92px + env(safe-area-inset-bottom,0px)); overflow-y:auto; overscroll-behavior:contain; padding:6px 24px 20px; scrollbar-width:none }
 .tn-kart { max-width:512px; margin:0 auto }
 .tn p { margin:0 0 14px; font-size:16.5px; line-height:1.55; color:var(--yazi2) }
@@ -107,5 +108,7 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .tn.bitti .tn-sahne { top:58%; text-align:center }
 .tn.bitti h2 { text-align:center; animation:sabirY .4s .35s var(--cikis) both }
 .tn.bitti p { max-width:34ch; margin:0 auto; animation:sabirY .4s .45s var(--cikis) both }
+.tn.bitti .tn-dize { font:600 20px/1.4 Alexandria,sans-serif; letter-spacing:-.01em; color:var(--yazi); animation-delay:0s }
+.tn.bitti .tn-sahne:has(.tn-dize) { top:68% }
 @keyframes sabirY { from { opacity:0; transform:translateY(14px) } }
 .emh-yazi { padding-top:22px }
