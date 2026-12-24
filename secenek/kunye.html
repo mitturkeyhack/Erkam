@@ -1,0 +1,4210 @@
+<style>
+.k1, .k1 *, .k2, .k2 *, .k3, .k3 *, .k4, .k4 *, .k5, .k5 *, .k6, .k6 * {
+  box-sizing: border-box;
+}
+
+.k1 button, .k1 input, .k1 textarea,
+.k2 button, .k2 input, .k2 textarea,
+.k3 button, .k3 input, .k3 textarea,
+.k4 button, .k4 input, .k4 textarea,
+.k5 button, .k5 input, .k5 textarea,
+.k6 button, .k6 input, .k6 textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.k1 .k1-sr, .k2 .k2-sr, .k3 .k3-sr, .k4 .k4-sr, .k5 .k5-sr, .k6 .k6-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   SEÇENEK 1: KİMLİK KARTI (.k1)
+   ========================================================= */
+.k1 {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.k1-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 6px;
+  border-bottom: 1px solid var(--cizgi);
+  background: var(--zemin);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.k1-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k1-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--yazi);
+  cursor: pointer;
+}
+
+.k1-ikon-btn:active {
+  transform: scale(0.95);
+}
+
+.k1-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k1-durum {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cizgi);
+  background: var(--kutu);
+  font-size: 13px;
+  color: var(--yazi2);
+}
+
+.k1-durum-nokta {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--soluk);
+}
+
+.k1-durum.k1-taslak {
+  border-color: var(--kandil);
+  color: var(--yazi);
+}
+
+.k1-durum.k1-taslak .k1-durum-nokta {
+  background: var(--kandil);
+}
+
+.k1-kart-kasa {
+  padding: 16px 16px 14px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.k1-kimlik {
+  position: relative;
+  background: var(--kart);
+  border: 1.5px solid var(--cizgi);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 14px 16px 12px;
+}
+
+.k1-kimlik-filigran {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 96px;
+  height: 96px;
+  color: var(--vurgu);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.k1-kimlik-serit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--vurgu);
+}
+
+.k1-kimlik-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.k1-kurum {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--baslik);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k1-kurum svg {
+  color: var(--vurgu);
+}
+
+.k1-belge-tur {
+  font-size: 13px;
+  color: var(--yazi2);
+}
+
+.k1-kimlik-govde {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.k1-foto-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1.5px solid var(--vurgu);
+  border-radius: 10px;
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.k1-foto-btn:active {
+  transform: scale(0.96);
+}
+
+.k1-foto-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.k1-foto-btn .k1-harf {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vurgu);
+}
+
+.k1-foto-rozet {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  color: var(--yazi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k1-kimlik-bilgi {
+  min-width: 0;
+  flex: 1;
+}
+
+.k1-kimlik-ad {
+  font-family: var(--baslik);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--yazi);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.k1-kimlik-kul {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vurgu);
+  word-break: break-all;
+}
+
+.k1-kimlik-bio {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--cizgi);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--yazi2);
+  word-break: break-word;
+  position: relative;
+  z-index: 1;
+}
+
+.k1-kimlik-bio.k1-bos {
+  color: var(--soluk);
+  font-style: italic;
+}
+
+.k1-form {
+  flex: 1;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.k1-foto-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.k1-foto-eylem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.k1-mini-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cizgi);
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.k1-mini-btn:active {
+  transform: scale(0.97);
+}
+
+.k1-mini-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.k1-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k1-etiket-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.k1-etiket {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+}
+
+.k1-sayac {
+  font-size: 13px;
+  color: var(--soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.k1-sayac.k1-uyari {
+  color: var(--kandil);
+  font-weight: 600;
+}
+
+.k1-sayac.k1-sinir {
+  color: var(--nar);
+  font-weight: 600;
+}
+
+.k1-girdi,
+.k1-alan-metin {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k1-girdi:focus,
+.k1-alan-metin:focus {
+  border-color: var(--vurgu);
+  box-shadow: 0 0 0 2px var(--vurgu-zemin);
+}
+
+.k1-kul-sar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  background: var(--kart);
+  padding: 0 12px;
+}
+
+.k1-kul-sar:focus-within {
+  border-color: var(--vurgu);
+  box-shadow: 0 0 0 2px var(--vurgu-zemin);
+}
+
+.k1-et {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vurgu);
+  margin-right: 2px;
+  user-select: none;
+}
+
+.k1-kul-girdi {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k1-alan-metin {
+  resize: none;
+  min-height: 78px;
+  line-height: 1.45;
+}
+
+.k1-alt {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px;
+  background: var(--zemin);
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 4;
+}
+
+.k1-bildirim {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 72px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vurgu-koyu);
+  color: var(--kontra);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 6;
+}
+
+.k1-bildirim.k1-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.k1-kaydet {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.k1-kaydet:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.k1-kaydet[disabled] {
+  background: var(--kutu);
+  color: var(--soluk);
+  border: 1px solid var(--cizgi);
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   SEÇENEK 2: YERİNDE DÜZENLEME (.k2)
+   ========================================================= */
+.k2 {
+  position: relative;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.k2-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 6px;
+  border-bottom: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+
+.k2-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--yazi);
+  cursor: pointer;
+}
+
+.k2-ikon-btn:active {
+  transform: scale(0.95);
+}
+
+.k2-ust-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k2-ust-bos {
+  width: 44px;
+  height: 44px;
+}
+
+.k2-akis {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 92px;
+}
+
+.k2-ipucu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--vurgu-zemin);
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 13px;
+  color: var(--vurgu);
+  font-weight: 500;
+}
+
+.k2-profil {
+  padding: 24px 18px 18px;
+}
+
+.k2-foto-alan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.k2-avatar-btn {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--vurgu);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.k2-avatar-btn:active {
+  transform: scale(0.97);
+}
+
+.k2-avatar-ic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k2-avatar-ic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.k2-harf {
+  font-family: var(--baslik);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--vurgu);
+}
+
+.k2-kamera-rozet {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--kart);
+  border: 1.5px solid var(--vurgu);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k2-foto-menu {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--kutu);
+  border: 1px solid var(--cizgi);
+}
+
+.k2-foto-menu.k2-acik {
+  display: flex;
+}
+
+.k2-foto-sec {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cizgi);
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.k2-foto-sec[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.k2-yerinde {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.k2-dokun {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin-left: -8px;
+  border: 1px dashed transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.k2-dokun:hover,
+.k2-dokun:focus-visible {
+  border-color: var(--cizgi);
+  background: var(--kutu);
+  outline: none;
+}
+
+.k2-dokun-kalem {
+  flex-shrink: 0;
+  color: var(--soluk);
+}
+
+.k2-ad-metin {
+  font-family: var(--baslik);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yazi);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.k2-kul-metin {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vurgu);
+  word-break: break-all;
+}
+
+.k2-duzenle-kutu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.k2-yerinde.k2-aktif .k2-dokun {
+  display: none;
+}
+
+.k2-yerinde.k2-aktif .k2-duzenle-kutu {
+  display: flex;
+}
+
+.k2-inline-satir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid var(--vurgu);
+  padding-bottom: 4px;
+}
+
+.k2-inline-girdi {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  padding: 4px 0;
+}
+
+.k2-inline-ad {
+  font-family: var(--baslik);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k2-inline-kul {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vurgu);
+}
+
+.k2-inline-et {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vurgu);
+}
+
+.k2-tamam-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--vurgu);
+  border-radius: 8px;
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.k2-ayrac {
+  height: 1px;
+  background: var(--cizgi);
+  margin: 14px 0;
+}
+
+.k2-bolum-ad {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+  margin-bottom: 4px;
+}
+
+.k2-bio-metin {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--yazi);
+  word-break: break-word;
+}
+
+.k2-bio-metin.k2-bos {
+  color: var(--soluk);
+  font-style: italic;
+}
+
+.k2-inline-bio {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--vurgu);
+  border-radius: 8px;
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.k2-bio-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.k2-sayac {
+  font-size: 13px;
+  color: var(--soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.k2-sayac.k2-uyari {
+  color: var(--kandil);
+  font-weight: 600;
+}
+
+.k2-sayac.k2-sinir {
+  color: var(--nar);
+  font-weight: 600;
+}
+
+.k2-sekme-bar {
+  display: flex;
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+  margin-top: 10px;
+}
+
+.k2-sekme {
+  flex: 1;
+  text-align: center;
+  padding: 12px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soluk);
+  position: relative;
+}
+
+.k2-sekme.k2-secili {
+  color: var(--yazi);
+}
+
+.k2-sekme.k2-secili::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 2px;
+  background: var(--vurgu);
+}
+
+.k2-iskelet-alan {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.k2-iskelet-not {
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+.k2-iskelet-satir {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--kutu);
+}
+
+.k2-iskelet-satir.k2-kisa {
+  width: 62%;
+}
+
+.k2-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--vurgu-koyu);
+  color: var(--kontra);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 6;
+}
+
+.k2-toast.k2-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.k2-kaydet-cubuk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 14px;
+  background: var(--kart);
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 8;
+}
+
+.k2-kaydet-cubuk.k2-acik {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.k2-vazgec {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--kutu);
+  color: var(--yazi);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.k2-kaydet {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.k2-kaydet:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.k2-kaydet[disabled] {
+  background: var(--kutu);
+  color: var(--soluk);
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   SEÇENEK 3: DEFTER SAYFASI (.k3)
+   ========================================================= */
+.k3 {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+  background: #F8F3E8;
+  color: #1F2421;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.k3 button, .k3 input, .k3 textarea {
+  font-family: Georgia, 'Noto Serif', serif;
+  color: #1F2421;
+}
+
+.k3-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px 6px;
+  border-bottom: 1px solid #C9BFA9;
+}
+
+.k3-ust-cift {
+  height: 3px;
+  border-bottom: 1px solid #DCD3C0;
+}
+
+.k3-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k3-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: #1F2421;
+  cursor: pointer;
+}
+
+.k3-baslik {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #18231D;
+}
+
+.k3-kurum-damga {
+  font-size: 13px;
+  color: #155B45;
+  font-weight: 700;
+}
+
+.k3-sayfa {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px 20px;
+}
+
+.k3-satir {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: start;
+  border-bottom: 1px solid #DFD6C3;
+  min-height: 54px;
+}
+
+.k3-etiket {
+  padding: 15px 10px 12px 0;
+  font-size: 13px;
+  color: #5C635E;
+  border-right: 1px solid #D5B5A3;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-start;
+}
+
+.k3-deger {
+  padding: 6px 0 6px 12px;
+  min-width: 0;
+}
+
+.k3-foto-alan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.k3-cerceve {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid #155B45;
+  background: #FAF6EE;
+}
+
+.k3-cerceve-ic {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #C9BFA9;
+  background: #EFE7D6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #155B45;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.k3-cerceve-ic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.k3-foto-linkler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.k3-metin-btn {
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #155B45;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.k3-metin-btn.k3-soluk-btn {
+  color: #5C635E;
+  font-weight: 400;
+}
+
+.k3-metin-btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.k3-girdi {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: #18231D;
+  outline: none;
+}
+
+.k3-girdi:focus {
+  background: #F2EBD9;
+}
+
+.k3-girdi-ad {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.k3-kul-sar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.k3-et {
+  font-size: 15px;
+  color: #155B45;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.k3-bio-sar {
+  position: relative;
+  padding: 6px 0 4px;
+}
+
+.k3-bio-cizgiler {
+  position: absolute;
+  inset: 6px 0 30px 0;
+  pointer-events: none;
+  width: 100%;
+  height: 112px;
+}
+
+.k3-bio {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 112px;
+  padding: 2px 2px 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  line-height: 28px;
+  color: #1F2421;
+  resize: none;
+  outline: none;
+}
+
+.k3-bio-alt {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.k3-sayac {
+  font-size: 13px;
+  color: #5C635E;
+  font-variant-numeric: tabular-nums;
+}
+
+.k3-sayac.k3-uyari {
+  color: #9A5B13;
+  font-weight: 700;
+}
+
+.k3-sayac.k3-sinir {
+  color: #9E2A2B;
+  font-weight: 700;
+}
+
+.k3-onizleme-serit {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-top: 1px solid #C9BFA9;
+  border-bottom: 1px solid #C9BFA9;
+  background: #F3ECDC;
+}
+
+.k3-onizleme-ust {
+  font-size: 13px;
+  color: #5C635E;
+  margin-bottom: 4px;
+}
+
+.k3-onizleme-imza {
+  font-size: 15px;
+  font-weight: 700;
+  color: #18231D;
+  word-break: break-word;
+}
+
+.k3-onizleme-kul {
+  font-weight: 400;
+  color: #155B45;
+}
+
+.k3-onizleme-bio {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #464E49;
+  word-break: break-word;
+}
+
+.k3-muhur-alan {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.k3-muhur-btn {
+  position: relative;
+  min-width: 212px;
+  min-height: 54px;
+  padding: 10px 24px;
+  background: #155B45;
+  color: #FAF6EE;
+  border: 2px solid #0E4131;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.k3-muhur-btn::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(250, 246, 238, 0.55);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.k3-muhur-btn:active:not([disabled]) {
+  transform: scale(0.95);
+}
+
+.k3-muhur-btn[disabled] {
+  background: transparent;
+  color: #7A7F79;
+  border-color: #B8B09E;
+  cursor: not-allowed;
+}
+
+.k3-muhur-btn[disabled]::before {
+  border-color: #D2C9B6;
+}
+
+.k3-muhur-durum {
+  min-height: 20px;
+  font-size: 13px;
+  color: #155B45;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.k3-muhur-durum.k3-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   SEÇENEK 4: ÇİFT BÖLME (.k4)
+   ========================================================= */
+.k4 {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+  background: #12342B;
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.k4-kapak {
+  position: relative;
+  height: 228px;
+  background: #12342B;
+  color: #F4F7F5;
+  overflow: hidden;
+}
+
+.k4-kapak-desen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.k4-kapak-ust {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 4px 6px;
+}
+
+.k4-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.k4-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: #F4F7F5;
+  cursor: pointer;
+}
+
+.k4-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 15px;
+  font-weight: 700;
+  color: #F4F7F5;
+}
+
+.k4-klavye-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 247, 245, 0.28);
+  background: rgba(18, 52, 43, 0.72);
+  color: #F4F7F5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.k4-hero-genis {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4px 20px 0;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.k4.k4-kb .k4-hero-genis {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.88);
+  pointer-events: none;
+}
+
+.k4-buyuk-avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #F4F7F5;
+  background: #1C4D3F;
+  color: #F4F7F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.k4-avatar-ic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k4-avatar-ic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.k4-harf {
+  font-family: var(--baslik);
+  font-size: 26px;
+  font-weight: 700;
+  color: #F4F7F5;
+}
+
+.k4-kamera-nokta {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #D9A441;
+  color: #12261F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #12342B;
+}
+
+.k4-hero-ad {
+  margin-top: 8px;
+  font-family: var(--baslik);
+  font-size: 17px;
+  font-weight: 700;
+  color: #F4F7F5;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k4-hero-kul {
+  font-size: 13px;
+  color: #BBD4C9;
+  font-weight: 500;
+}
+
+.k4-hero-bio {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #DAE8E1;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k4-hero-dar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 52px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.k4.k4-kb .k4-hero-dar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.k4-kucuk-avatar {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid #F4F7F5;
+  background: #1C4D3F;
+  color: #F4F7F5;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--baslik);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.k4-kucuk-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k4-dar-metin {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k4-dar-ad {
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  color: #F4F7F5;
+}
+
+.k4-dar-kul {
+  font-size: 13px;
+  color: #BBD4C9;
+}
+
+.k4-panel {
+  position: absolute;
+  top: 228px;
+  left: 0;
+  right: 0;
+  height: 552px;
+  background: var(--zemin);
+  border-radius: 20px 20px 0 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.k4.k4-kb .k4-panel {
+  transform: translateY(-132px);
+}
+
+.k4-tutamac-alan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 4px;
+  flex-shrink: 0;
+}
+
+.k4-tutamac {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cizgi);
+}
+
+.k4-panel-ic {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 18px 156px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.k4.k4-kb .k4-panel-ic {
+  padding-bottom: 24px;
+}
+
+.k4-foto-cubuk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.k4-foto-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--cizgi);
+  background: var(--kutu);
+  color: var(--yazi);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.k4-foto-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.k4-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k4-etiket-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.k4-etiket {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+}
+
+.k4-sayac {
+  font-size: 13px;
+  color: var(--soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.k4-sayac.k4-uyari {
+  color: var(--kandil);
+  font-weight: 600;
+}
+
+.k4-sayac.k4-sinir {
+  color: var(--nar);
+  font-weight: 600;
+}
+
+.k4-girdi,
+.k4-bio {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--kutu);
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k4-girdi:focus,
+.k4-bio:focus {
+  border-color: var(--vurgu);
+  background: var(--kart);
+}
+
+.k4-kul-sar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--kutu);
+}
+
+.k4-kul-sar:focus-within {
+  border-color: var(--vurgu);
+  background: var(--kart);
+}
+
+.k4-et {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vurgu);
+  margin-right: 2px;
+}
+
+.k4-kul-girdi {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k4-bio {
+  min-height: 84px;
+  resize: none;
+  line-height: 1.45;
+}
+
+.k4-alt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  padding: 12px 18px;
+  background: var(--zemin);
+  border-top: 1px solid var(--cizgi);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 8;
+}
+
+.k4-kaydet {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.k4-kaydet:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.k4-kaydet[disabled] {
+  background: var(--kutu);
+  color: var(--soluk);
+  border: 1px solid var(--cizgi);
+  cursor: not-allowed;
+}
+
+.k4-toast {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 82px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vurgu-koyu);
+  color: var(--kontra);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9;
+}
+
+.k4-toast.k4-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   SEÇENEK 5: KÜNYE CETVELİ (.k5)
+   ========================================================= */
+.k5 {
+  position: relative;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.k5-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 6px;
+  border-bottom: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+
+.k5-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k5-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--yazi);
+  cursor: pointer;
+}
+
+.k5-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.k5-akis {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.k5-ozet {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--kutu);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.k5-ozet-avatar {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1.5px solid var(--vurgu);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--baslik);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.k5-ozet-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k5-ozet-metin {
+  min-width: 0;
+  flex: 1;
+}
+
+.k5-ozet-ad {
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k5-ozet-kul {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vurgu);
+}
+
+.k5-ozet-bio {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--yazi2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k5-grup-baslik {
+  padding: 16px 16px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+}
+
+.k5-cetvel {
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+  background: var(--kart);
+}
+
+.k5-satir {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--cizgi);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.k5-satir:last-child {
+  border-bottom: 0;
+}
+
+.k5-satir:active {
+  background: var(--kutu);
+}
+
+.k5-satir-ad {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--yazi2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.k5-degisti-nokta {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kandil);
+  opacity: 0;
+}
+
+.k5-satir.k5-degisti .k5-degisti-nokta {
+  opacity: 1;
+}
+
+.k5-satir-sag {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.k5-satir-deger {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yazi);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.k5-satir-mini-foto {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--vurgu-zemin);
+  border: 1px solid var(--vurgu);
+  color: var(--vurgu);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--baslik);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.k5-satir-mini-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k5-kalem {
+  flex-shrink: 0;
+  color: var(--soluk);
+}
+
+.k5-satir.k5-degisti .k5-kalem {
+  color: var(--vurgu);
+}
+
+.k5-bilgi-satir {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+.k5-alt {
+  padding: 12px 16px;
+  background: var(--zemin);
+  border-top: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+
+.k5-kaydet {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.k5-kaydet:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.k5-kaydet[disabled] {
+  background: var(--kutu);
+  color: var(--soluk);
+  border: 1px solid var(--cizgi);
+  cursor: not-allowed;
+}
+
+.k5-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 78px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vurgu-koyu);
+  color: var(--kontra);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 6;
+}
+
+.k5-toast.k5-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.k5-perde {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 10;
+}
+
+.k5.k5-acik .k5-perde {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.k5-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--kart);
+  border-top: 1px solid var(--cizgi);
+  border-radius: 18px 18px 0 0;
+  padding: 12px 16px 18px;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+  z-index: 11;
+}
+
+.k5.k5-acik .k5-panel {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.k5-panel-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.k5-panel-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k5-panel-bolum {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.k5-panel-bolum.k5-secili {
+  display: flex;
+}
+
+.k5-panel-girdi,
+.k5-panel-bio {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--vurgu);
+  border-radius: 10px;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k5-panel-kul {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid var(--vurgu);
+  border-radius: 10px;
+  background: var(--zemin);
+}
+
+.k5-panel-et {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vurgu);
+  margin-right: 2px;
+}
+
+.k5-panel-kul-girdi {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k5-panel-bio {
+  min-height: 96px;
+  resize: none;
+  line-height: 1.45;
+}
+
+.k5-panel-sayac {
+  text-align: right;
+  font-size: 13px;
+  color: var(--soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.k5-panel-sayac.k5-uyari {
+  color: var(--kandil);
+  font-weight: 600;
+}
+
+.k5-panel-sayac.k5-sinir {
+  color: var(--nar);
+  font-weight: 600;
+}
+
+.k5-foto-panel-oniz {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.k5-panel-buyuk-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: 1.5px solid var(--vurgu);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--baslik);
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.k5-panel-buyuk-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k5-foto-secenekler {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.k5-secenek-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--kutu);
+  color: var(--yazi);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.k5-secenek-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.k5-uygula {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================================
+   SEÇENEK 6: ÜÇ ADIM (.k6)
+   ========================================================= */
+.k6 {
+  position: relative;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.k6-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 6px 6px;
+  flex-shrink: 0;
+}
+
+.k6-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k6-ikon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--yazi);
+  cursor: pointer;
+}
+
+.k6-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.k6-adim-not {
+  font-size: 13px;
+  color: var(--yazi2);
+  font-weight: 600;
+}
+
+.k6-ilerleme {
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--cizgi);
+  flex-shrink: 0;
+}
+
+.k6-cubuklar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.k6-cubuk {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--cizgi);
+  overflow: hidden;
+}
+
+.k6-cubuk-dolu {
+  width: 100%;
+  height: 100%;
+  background: var(--vurgu);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.k6-cubuk.k6-gecti .k6-cubuk-dolu {
+  transform: scaleX(1);
+}
+
+.k6-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.k6-sekme-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--soluk);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.k6-sekme-btn.k6-secili {
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+}
+
+.k6-sahne {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 18px;
+}
+
+.k6-adim {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.k6-adim.k6-aktif {
+  display: flex;
+  animation: k6-giris 0.22s ease;
+}
+
+@keyframes k6-giris {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.k6-adim-baslik {
+  margin: 0;
+  font-family: var(--baslik);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k6-adim-aciklama {
+  margin: -10px 0 0;
+  font-size: 14px;
+  color: var(--yazi2);
+}
+
+.k6-gorunus-merkez {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 6px;
+  gap: 10px;
+}
+
+.k6-buyuk-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2.5px solid var(--vurgu);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--baslik);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.k6-buyuk-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k6-gorunus-isim {
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+}
+
+.k6-gorunus-kul {
+  margin-top: -6px;
+  font-size: 14px;
+  color: var(--vurgu);
+  font-weight: 600;
+}
+
+.k6-eylem-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k6-eylem-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.k6-eylem-btn svg {
+  color: var(--vurgu);
+}
+
+.k6-eylem-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.k6-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k6-etiket-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.k6-etiket {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+}
+
+.k6-sayac {
+  font-size: 13px;
+  color: var(--soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.k6-sayac.k6-uyari {
+  color: var(--kandil);
+  font-weight: 600;
+}
+
+.k6-sayac.k6-sinir {
+  color: var(--nar);
+  font-weight: 600;
+}
+
+.k6-girdi,
+.k6-bio {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--kart);
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k6-girdi:focus,
+.k6-bio:focus {
+  border-color: var(--vurgu);
+}
+
+.k6-kul-sar {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--kart);
+}
+
+.k6-kul-sar:focus-within {
+  border-color: var(--vurgu);
+}
+
+.k6-et {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vurgu);
+  margin-right: 2px;
+}
+
+.k6-kul-girdi {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--yazi);
+  font-size: 15px;
+  outline: none;
+}
+
+.k6-yardim {
+  font-size: 13px;
+  color: var(--soluk);
+}
+
+.k6-bio {
+  min-height: 92px;
+  resize: none;
+  line-height: 1.45;
+}
+
+.k6-son-oniz {
+  margin-top: 4px;
+  padding: 14px;
+  border: 1.5px solid var(--cizgi);
+  border-radius: 12px;
+  background: var(--kutu);
+}
+
+.k6-son-etiket {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yazi2);
+  margin-bottom: 10px;
+}
+
+.k6-son-ust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.k6-son-avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--vurgu);
+  background: var(--vurgu-zemin);
+  color: var(--vurgu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--baslik);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.k6-son-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.k6-son-ad {
+  font-family: var(--baslik);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yazi);
+  word-break: break-word;
+}
+
+.k6-son-kul {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vurgu);
+}
+
+.k6-son-bio {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cizgi);
+  font-size: 14px;
+  color: var(--yazi2);
+  word-break: break-word;
+}
+
+.k6-alt {
+  padding: 12px 16px;
+  border-top: 1px solid var(--cizgi);
+  background: var(--zemin);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.k6-geri {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--kutu);
+  color: var(--yazi);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.k6-geri.k6-gizli {
+  display: none;
+}
+
+.k6-ileri,
+.k6-kaydet {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: var(--kontra);
+  font-family: var(--baslik);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.k6-ileri.k6-gizli,
+.k6-kaydet.k6-gizli {
+  display: none;
+}
+
+.k6-kaydet[disabled] {
+  background: var(--kutu);
+  color: var(--soluk);
+  border: 1px solid var(--cizgi);
+  cursor: not-allowed;
+}
+
+.k6-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 78px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vurgu-koyu);
+  color: var(--kontra);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 6;
+}
+
+.k6-toast.k6-gorunur {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k1 *, .k2 *, .k3 *, .k4 *, .k5 *, .k6 * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+
+<!-- SEÇENEK 1: KİMLİK KARTI -->
+<article class="sc" data-no="1" data-ad="Kimlik kartı">
+  <div class="tel">
+    <div class="k1" data-kunye="k1">
+      <header class="k1-ust">
+        <div class="k1-ust-sol">
+          <button type="button" class="k1-ikon-btn" aria-label="Geri dön">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="k1-baslik">Künyeyi Nakşet</h2>
+        </div>
+        <span class="k1-durum" data-k1-durum><span class="k1-durum-nokta"></span><span data-k1-durum-metin>Güncel</span></span>
+      </header>
+
+      <section class="k1-kart-kasa" aria-label="Canlı künye kartı">
+        <div class="k1-kimlik">
+          <div class="k1-kimlik-serit"></div>
+          <svg class="k1-kimlik-filigran" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="14" y="14" width="36" height="36" rx="2"/>
+            <rect x="14" y="14" width="36" height="36" rx="2" transform="rotate(45 32 32)"/>
+            <circle cx="32" cy="32" r="9"/>
+          </svg>
+          <div class="k1-kimlik-ust">
+            <span class="k1-kurum">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="5" width="14" height="14"/>
+                <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+              </svg>
+              ERKAM
+            </span>
+            <span class="k1-belge-tur">Üye Künyesi</span>
+          </div>
+          <div class="k1-kimlik-govde">
+            <button type="button" class="k1-foto-btn" data-k1-yukle-tetik aria-label="Profil fotoğrafını değiştir">
+              <span class="k1-harf" data-k1-avatar>SA</span>
+              <span class="k1-foto-rozet" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+              </span>
+            </button>
+            <div class="k1-kimlik-bilgi">
+              <div class="k1-kimlik-ad" data-k1-oniz-ad>Sadullah Akça</div>
+              <div class="k1-kimlik-kul" data-k1-oniz-kul>@sadullah</div>
+            </div>
+          </div>
+          <div class="k1-kimlik-bio" data-k1-oniz-bio>İlim paylaşıldıkça çoğalır.</div>
+        </div>
+      </section>
+
+      <div class="k1-form">
+        <input type="file" accept="image/*" class="k1-sr" data-k1-dosya>
+        <div class="k1-foto-satir">
+          <span class="k1-etiket">Profil görseli</span>
+          <div class="k1-foto-eylem">
+            <button type="button" class="k1-mini-btn" data-k1-yukle-tetik>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+              Seç
+            </button>
+            <button type="button" class="k1-mini-btn" data-k1-rozet-tetik>Rozet</button>
+            <button type="button" class="k1-mini-btn" data-k1-kaldir-tetik disabled>Kaldır</button>
+          </div>
+        </div>
+
+        <div class="k1-alan">
+          <label class="k1-etiket" for="k1-ad">İsim</label>
+          <input id="k1-ad" type="text" class="k1-girdi" value="Sadullah Akça" maxlength="60" data-k1-ad>
+        </div>
+
+        <div class="k1-alan">
+          <label class="k1-etiket" for="k1-kul">Kullanıcı adı</label>
+          <div class="k1-kul-sar">
+            <span class="k1-et" aria-hidden="true">@</span>
+            <input id="k1-kul" type="text" class="k1-kul-girdi" value="sadullah" maxlength="32" data-k1-kul>
+          </div>
+        </div>
+
+        <div class="k1-alan">
+          <div class="k1-etiket-ust">
+            <label class="k1-etiket" for="k1-bio">Biyografi</label>
+            <span class="k1-sayac" data-k1-sayac>27 / 160</span>
+          </div>
+          <textarea id="k1-bio" class="k1-alan-metin" maxlength="160" data-k1-bio>İlim paylaşıldıkça çoğalır.</textarea>
+        </div>
+      </div>
+
+      <footer class="k1-alt">
+        <div class="k1-bildirim" data-k1-bildirim role="status" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Künye kaydedildi
+        </div>
+        <button type="button" class="k1-kaydet" data-k1-kaydet disabled>Künyeyi kaydet</button>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<!-- SEÇENEK 2: YERİNDE DÜZENLEME -->
+<article class="sc" data-no="2" data-ad="Yerinde düzenleme">
+  <div class="tel">
+    <div class="k2" data-kunye="k2">
+      <header class="k2-ust">
+        <button type="button" class="k2-ikon-btn" aria-label="Geri dön">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h2 class="k2-ust-baslik">Künyeyi Nakşet</h2>
+        <span class="k2-ust-bos" aria-hidden="true"></span>
+      </header>
+
+      <div class="k2-akis">
+        <div class="k2-ipucu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+          Düzenlemek istediğin alana doğrudan dokun.
+        </div>
+
+        <section class="k2-profil">
+          <input type="file" accept="image/*" class="k2-sr" data-k2-dosya>
+          <div class="k2-foto-alan">
+            <button type="button" class="k2-avatar-btn" data-k2-foto-ac aria-label="Profil fotoğrafını düzenle">
+              <span class="k2-avatar-ic" data-k2-avatar><span class="k2-harf">SA</span></span>
+              <span class="k2-kamera-rozet" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+              </span>
+            </button>
+            <div class="k2-foto-menu" data-k2-foto-menu>
+              <button type="button" class="k2-foto-sec" data-k2-yukle>Fotoğraf seç</button>
+              <button type="button" class="k2-foto-sec" data-k2-rozet>Rozet kullan</button>
+              <button type="button" class="k2-foto-sec" data-k2-kaldir disabled>Baş harf</button>
+            </div>
+          </div>
+
+          <div class="k2-yerinde" data-k2-alan="ad">
+            <button type="button" class="k2-dokun" data-k2-ac="ad" aria-label="İsmi düzenle">
+              <span class="k2-ad-metin" data-k2-gor-ad>Sadullah Akça</span>
+              <svg class="k2-dokun-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <div class="k2-duzenle-kutu">
+              <div class="k2-inline-satir">
+                <input type="text" class="k2-inline-girdi k2-inline-ad" value="Sadullah Akça" maxlength="60" aria-label="İsim" data-k2-girdi-ad>
+                <button type="button" class="k2-tamam-btn" data-k2-kapat="ad">Tamam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="k2-yerinde" data-k2-alan="kul">
+            <button type="button" class="k2-dokun" data-k2-ac="kul" aria-label="Kullanıcı adını düzenle">
+              <span class="k2-kul-metin" data-k2-gor-kul>@sadullah</span>
+              <svg class="k2-dokun-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <div class="k2-duzenle-kutu">
+              <div class="k2-inline-satir">
+                <span class="k2-inline-et" aria-hidden="true">@</span>
+                <input type="text" class="k2-inline-girdi k2-inline-kul" value="sadullah" maxlength="32" aria-label="Kullanıcı adı" data-k2-girdi-kul>
+                <button type="button" class="k2-tamam-btn" data-k2-kapat="kul">Tamam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="k2-ayrac"></div>
+
+          <div class="k2-bolum-ad">Biyografi</div>
+          <div class="k2-yerinde" data-k2-alan="bio">
+            <button type="button" class="k2-dokun" data-k2-ac="bio" aria-label="Biyografiyi düzenle">
+              <span class="k2-bio-metin" data-k2-gor-bio>İlim paylaşıldıkça çoğalır.</span>
+              <svg class="k2-dokun-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <div class="k2-duzenle-kutu">
+              <textarea class="k2-inline-bio" maxlength="160" aria-label="Biyografi" data-k2-girdi-bio>İlim paylaşıldıkça çoğalır.</textarea>
+              <div class="k2-bio-alt">
+                <span class="k2-sayac" data-k2-sayac>27 / 160</span>
+                <button type="button" class="k2-tamam-btn" data-k2-kapat="bio">Tamam</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="k2-sekme-bar" aria-hidden="true">
+          <div class="k2-sekme k2-secili">Paylaşımlar</div>
+          <div class="k2-sekme">Notlar</div>
+          <div class="k2-sekme">Kaydedilenler</div>
+        </div>
+        <div class="k2-iskelet-alan" aria-hidden="true">
+          <div class="k2-iskelet-not">Profilindeki diğer bölümler görünümde korunur.</div>
+          <div class="k2-iskelet-satir"></div>
+          <div class="k2-iskelet-satir k2-kisa"></div>
+        </div>
+      </div>
+
+      <div class="k2-toast" data-k2-toast role="status" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        Künye kaydedildi
+      </div>
+
+      <div class="k2-kaydet-cubuk" data-k2-cubuk>
+        <button type="button" class="k2-vazgec" data-k2-vazgec>Vazgeç</button>
+        <button type="button" class="k2-kaydet" data-k2-kaydet disabled>Künyeyi kaydet</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- SEÇENEK 3: DEFTER SAYFASI -->
+<article class="sc" data-no="3" data-ad="Defter sayfası">
+  <div class="tel">
+    <div class="k3" data-kunye="k3">
+      <header class="k3-ust">
+        <div class="k3-ust-sol">
+          <button type="button" class="k3-ikon-btn" aria-label="Geri dön">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="k3-baslik">Künyeyi Nakşet</h2>
+        </div>
+        <span class="k3-kurum-damga">ERKAM</span>
+      </header>
+      <div class="k3-ust-cift"></div>
+
+      <div class="k3-sayfa">
+        <input type="file" accept="image/*" class="k3-sr" data-k3-dosya>
+
+        <div class="k3-satir">
+          <div class="k3-etiket">Fotoğraf</div>
+          <div class="k3-deger">
+            <div class="k3-foto-alan">
+              <div class="k3-cerceve">
+                <div class="k3-cerceve-ic" data-k3-avatar>SA</div>
+              </div>
+              <div class="k3-foto-linkler">
+                <button type="button" class="k3-metin-btn" data-k3-yukle>Görsel ekle</button>
+                <button type="button" class="k3-metin-btn k3-soluk-btn" data-k3-rozet>Mühür rozeti</button>
+                <button type="button" class="k3-metin-btn k3-soluk-btn" data-k3-kaldir disabled>Baş harfe dön</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="k3-satir">
+          <label class="k3-etiket" for="k3-ad">İsim</label>
+          <div class="k3-deger">
+            <input id="k3-ad" type="text" class="k3-girdi k3-girdi-ad" value="Sadullah Akça" maxlength="60" data-k3-ad>
+          </div>
+        </div>
+
+        <div class="k3-satir">
+          <label class="k3-etiket" for="k3-kul">Kullanıcı</label>
+          <div class="k3-deger">
+            <div class="k3-kul-sar">
+              <span class="k3-et" aria-hidden="true">@</span>
+              <input id="k3-kul" type="text" class="k3-girdi" value="sadullah" maxlength="32" data-k3-kul>
+            </div>
+          </div>
+        </div>
+
+        <div class="k3-satir">
+          <label class="k3-etiket" for="k3-bio">Biyografi</label>
+          <div class="k3-deger">
+            <div class="k3-bio-sar">
+              <svg class="k3-bio-cizgiler" viewBox="0 0 220 112" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="28" x2="220" y2="28" stroke="#DFD6C3" stroke-width="1"/>
+                <line x1="0" y1="56" x2="220" y2="56" stroke="#DFD6C3" stroke-width="1"/>
+                <line x1="0" y1="84" x2="220" y2="84" stroke="#DFD6C3" stroke-width="1"/>
+              </svg>
+              <textarea id="k3-bio" class="k3-bio" maxlength="160" data-k3-bio>İlim paylaşıldıkça çoğalır.</textarea>
+              <div class="k3-bio-alt">
+                <span class="k3-sayac" data-k3-sayac>27 / 160</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="k3-onizleme-serit" aria-label="Kayıt önizlemesi">
+          <div class="k3-onizleme-ust">Kayıt özeti</div>
+          <div class="k3-onizleme-imza">
+            <span data-k3-oniz-ad>Sadullah Akça</span>
+            <span class="k3-onizleme-kul" data-k3-oniz-kul> · @sadullah</span>
+          </div>
+          <div class="k3-onizleme-bio" data-k3-oniz-bio>İlim paylaşıldıkça çoğalır.</div>
+        </div>
+
+        <div class="k3-muhur-alan">
+          <button type="button" class="k3-muhur-btn" data-k3-kaydet disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5" y="5" width="14" height="14"/>
+              <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+            </svg>
+            Künyeyi kaydet
+          </button>
+          <div class="k3-muhur-durum" data-k3-durum role="status" aria-live="polite">Deftere nakşedildi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- SEÇENEK 4: ÇİFT BÖLME -->
+<article class="sc" data-no="4" data-ad="Çift bölme">
+  <div class="tel">
+    <div class="k4" data-kunye="k4">
+      <section class="k4-kapak">
+        <svg class="k4-kapak-desen" viewBox="0 0 360 228" fill="none" stroke="#9FC7B7" stroke-width="1" aria-hidden="true">
+          <path d="M0 40H360M0 96H360M0 152H360M0 208H360"/>
+          <path d="M60 0V228M140 0V228M220 0V228M300 0V228"/>
+          <rect x="276" y="16" width="56" height="56"/>
+          <rect x="276" y="16" width="56" height="56" transform="rotate(45 304 44)"/>
+        </svg>
+
+        <header class="k4-kapak-ust">
+          <div class="k4-ust-sol">
+            <button type="button" class="k4-ikon-btn" aria-label="Geri dön">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <h2 class="k4-baslik">Künyeyi Nakşet</h2>
+          </div>
+          <button type="button" class="k4-klavye-btn" data-k4-kb-tetik aria-pressed="false">Klavye modu</button>
+        </header>
+
+        <div class="k4-hero-genis">
+          <button type="button" class="k4-buyuk-avatar" data-k4-yukle aria-label="Profil fotoğrafını değiştir">
+            <span class="k4-avatar-ic" data-k4-avatar-buyuk><span class="k4-harf">SA</span></span>
+            <span class="k4-kamera-nokta" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+            </span>
+          </button>
+          <div class="k4-hero-ad" data-k4-oniz-ad>Sadullah Akça</div>
+          <div class="k4-hero-kul" data-k4-oniz-kul>@sadullah</div>
+          <div class="k4-hero-bio" data-k4-oniz-bio>İlim paylaşıldıkça çoğalır.</div>
+        </div>
+
+        <div class="k4-hero-dar">
+          <div class="k4-kucuk-avatar" data-k4-avatar-kucuk>SA</div>
+          <div class="k4-dar-metin">
+            <span class="k4-dar-ad" data-k4-dar-ad>Sadullah Akça</span>
+            <span class="k4-dar-kul" data-k4-dar-kul>@sadullah</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="k4-panel">
+        <div class="k4-tutamac-alan" aria-hidden="true"><span class="k4-tutamac"></span></div>
+        <div class="k4-panel-ic">
+          <input type="file" accept="image/*" class="k4-sr" data-k4-dosya>
+          <div class="k4-foto-cubuk">
+            <button type="button" class="k4-foto-btn" data-k4-yukle>Fotoğraf seç</button>
+            <button type="button" class="k4-foto-btn" data-k4-rozet>Rozet</button>
+            <button type="button" class="k4-foto-btn" data-k4-kaldir disabled>Kaldır</button>
+          </div>
+
+          <div class="k4-alan">
+            <label class="k4-etiket" for="k4-ad">İsim</label>
+            <input id="k4-ad" type="text" class="k4-girdi" value="Sadullah Akça" maxlength="60" data-k4-ad>
+          </div>
+
+          <div class="k4-alan">
+            <label class="k4-etiket" for="k4-kul">Kullanıcı adı</label>
+            <div class="k4-kul-sar">
+              <span class="k4-et" aria-hidden="true">@</span>
+              <input id="k4-kul" type="text" class="k4-kul-girdi" value="sadullah" maxlength="32" data-k4-kul>
+            </div>
+          </div>
+
+          <div class="k4-alan">
+            <div class="k4-etiket-ust">
+              <label class="k4-etiket" for="k4-bio">Biyografi</label>
+              <span class="k4-sayac" data-k4-sayac>27 / 160</span>
+            </div>
+            <textarea id="k4-bio" class="k4-bio" maxlength="160" data-k4-bio>İlim paylaşıldıkça çoğalır.</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="k4-toast" data-k4-toast role="status" aria-live="polite">Künye kaydedildi</div>
+
+      <footer class="k4-alt">
+        <button type="button" class="k4-kaydet" data-k4-kaydet disabled>Künyeyi kaydet</button>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<!-- SEÇENEK 5: KÜNYE CETVELİ -->
+<article class="sc" data-no="5" data-ad="Künye cetveli">
+  <div class="tel">
+    <div class="k5" data-kunye="k5">
+      <header class="k5-ust">
+        <div class="k5-ust-sol">
+          <button type="button" class="k5-ikon-btn" aria-label="Geri dön">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="k5-baslik">Künyeyi Nakşet</h2>
+        </div>
+      </header>
+
+      <div class="k5-akis">
+        <section class="k5-ozet" aria-label="Canlı profil özeti">
+          <div class="k5-ozet-avatar" data-k5-ozet-avatar>SA</div>
+          <div class="k5-ozet-metin">
+            <div class="k5-ozet-ad" data-k5-ozet-ad>Sadullah Akça</div>
+            <div class="k5-ozet-kul" data-k5-ozet-kul>@sadullah</div>
+            <div class="k5-ozet-bio" data-k5-ozet-bio>İlim paylaşıldıkça çoğalır.</div>
+          </div>
+        </section>
+
+        <div class="k5-grup-baslik">Künye alanları</div>
+        <div class="k5-cetvel">
+          <button type="button" class="k5-satir" data-k5-ac="foto">
+            <span class="k5-satir-ad">Fotoğraf <span class="k5-degisti-nokta"></span></span>
+            <span class="k5-satir-sag">
+              <span class="k5-satir-mini-foto" data-k5-satir-foto>SA</span>
+              <span class="k5-satir-deger" data-k5-satir-foto-metin>Baş harf</span>
+              <svg class="k5-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="k5-satir" data-k5-ac="ad">
+            <span class="k5-satir-ad">İsim <span class="k5-degisti-nokta"></span></span>
+            <span class="k5-satir-sag">
+              <span class="k5-satir-deger" data-k5-satir-ad>Sadullah Akça</span>
+              <svg class="k5-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="k5-satir" data-k5-ac="kul">
+            <span class="k5-satir-ad">Kullanıcı adı <span class="k5-degisti-nokta"></span></span>
+            <span class="k5-satir-sag">
+              <span class="k5-satir-deger" data-k5-satir-kul>@sadullah</span>
+              <svg class="k5-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="k5-satir" data-k5-ac="bio">
+            <span class="k5-satir-ad">Biyografi <span class="k5-degisti-nokta"></span></span>
+            <span class="k5-satir-sag">
+              <span class="k5-satir-deger" data-k5-satir-bio>İlim paylaşıldıkça çoğalır.</span>
+              <svg class="k5-kalem" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="k5-bilgi-satir">
+          <span data-k5-durum-not>Değişiklik yok</span>
+          <span data-k5-sayac-ozet>27 / 160</span>
+        </div>
+      </div>
+
+      <div class="k5-toast" data-k5-toast role="status" aria-live="polite">Künye kaydedildi</div>
+
+      <footer class="k5-alt">
+        <button type="button" class="k5-kaydet" data-k5-kaydet disabled>Künyeyi kaydet</button>
+      </footer>
+
+      <div class="k5-perde" data-k5-kapat></div>
+      <div class="k5-panel" role="dialog" aria-modal="true" aria-label="Alan düzenleme paneli">
+        <input type="file" accept="image/*" class="k5-sr" data-k5-dosya>
+        <div class="k5-panel-ust">
+          <h3 class="k5-panel-baslik" data-k5-panel-baslik>Düzenle</h3>
+          <button type="button" class="k5-ikon-btn" data-k5-kapat aria-label="Paneli kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="k5-panel-bolum" data-k5-bolum="foto">
+          <div class="k5-foto-panel-oniz">
+            <div class="k5-panel-buyuk-foto" data-k5-panel-foto>SA</div>
+            <div>Profil fotoğrafın olmadığında isminin baş harfleri görünür.</div>
+          </div>
+          <div class="k5-foto-secenekler">
+            <button type="button" class="k5-secenek-btn" data-k5-yukle>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+              Cihazdan fotoğraf seç
+            </button>
+            <button type="button" class="k5-secenek-btn" data-k5-rozet>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+              Hazır rozet görseli
+            </button>
+            <button type="button" class="k5-secenek-btn" data-k5-kaldir disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M7 7l1 12a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-12"/></svg>
+              Baş harflere dön
+            </button>
+          </div>
+          <button type="button" class="k5-uygula" data-k5-kapat>Tamam</button>
+        </div>
+
+        <div class="k5-panel-bolum" data-k5-bolum="ad">
+          <input type="text" class="k5-panel-girdi" value="Sadullah Akça" maxlength="60" aria-label="İsim" data-k5-girdi-ad>
+          <button type="button" class="k5-uygula" data-k5-kapat>Uygula</button>
+        </div>
+
+        <div class="k5-panel-bolum" data-k5-bolum="kul">
+          <div class="k5-panel-kul">
+            <span class="k5-panel-et" aria-hidden="true">@</span>
+            <input type="text" class="k5-panel-kul-girdi" value="sadullah" maxlength="32" aria-label="Kullanıcı adı" data-k5-girdi-kul>
+          </div>
+          <button type="button" class="k5-uygula" data-k5-kapat>Uygula</button>
+        </div>
+
+        <div class="k5-panel-bolum" data-k5-bolum="bio">
+          <textarea class="k5-panel-bio" maxlength="160" aria-label="Biyografi" data-k5-girdi-bio>İlim paylaşıldıkça çoğalır.</textarea>
+          <div class="k5-panel-sayac" data-k5-panel-sayac>27 / 160</div>
+          <button type="button" class="k5-uygula" data-k5-kapat>Uygula</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- SEÇENEK 6: ÜÇ ADIM -->
+<article class="sc" data-no="6" data-ad="Üç adım">
+  <div class="tel">
+    <div class="k6" data-kunye="k6">
+      <header class="k6-ust">
+        <div class="k6-ust-sol">
+          <button type="button" class="k6-ikon-btn" data-k6-ust-geri aria-label="Geri">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="k6-baslik">Künyeyi Nakşet</h2>
+        </div>
+        <span class="k6-adim-not" data-k6-adim-not>Görünüş</span>
+      </header>
+
+      <div class="k6-ilerleme">
+        <div class="k6-cubuklar" aria-hidden="true">
+          <div class="k6-cubuk k6-gecti" data-k6-cubuk="1"><div class="k6-cubuk-dolu"></div></div>
+          <div class="k6-cubuk" data-k6-cubuk="2"><div class="k6-cubuk-dolu"></div></div>
+          <div class="k6-cubuk" data-k6-cubuk="3"><div class="k6-cubuk-dolu"></div></div>
+        </div>
+        <div class="k6-sekmeler" role="tablist" aria-label="Düzenleme adımları">
+          <button type="button" class="k6-sekme-btn k6-secili" role="tab" aria-selected="true" data-k6-git="1">Görünüş</button>
+          <button type="button" class="k6-sekme-btn" role="tab" aria-selected="false" data-k6-git="2">Kimlik</button>
+          <button type="button" class="k6-sekme-btn" role="tab" aria-selected="false" data-k6-git="3">Biyografi</button>
+        </div>
+      </div>
+
+      <div class="k6-sahne">
+        <input type="file" accept="image/*" class="k6-sr" data-k6-dosya>
+
+        <section class="k6-adim k6-aktif" data-k6-adim="1">
+          <h3 class="k6-adim-baslik">Profil görünüşü</h3>
+          <p class="k6-adim-aciklama">Fotoğraf seçebilir ya da baş harflerinle devam edebilirsin.</p>
+          <div class="k6-gorunus-merkez">
+            <div class="k6-buyuk-avatar" data-k6-avatar-1>SA</div>
+            <div class="k6-gorunus-isim" data-k6-ad-1>Sadullah Akça</div>
+            <div class="k6-gorunus-kul" data-k6-kul-1>@sadullah</div>
+          </div>
+          <div class="k6-eylem-liste">
+            <button type="button" class="k6-eylem-btn" data-k6-yukle>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="12.5" r="3"/></svg>
+              Fotoğraf yükle
+            </button>
+            <button type="button" class="k6-eylem-btn" data-k6-rozet>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+              Hazır rozet dene
+            </button>
+            <button type="button" class="k6-eylem-btn" data-k6-kaldir disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M7 7l1 12a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-12"/></svg>
+              Fotoğrafı kaldır
+            </button>
+          </div>
+        </section>
+
+        <section class="k6-adim" data-k6-adim="2">
+          <h3 class="k6-adim-baslik">Kimlik bilgileri</h3>
+          <p class="k6-adim-aciklama">ERKAM içinde seni tanıtan isim ve kullanıcı adın.</p>
+          <div class="k6-alan">
+            <label class="k6-etiket" for="k6-ad">İsim</label>
+            <input id="k6-ad" type="text" class="k6-girdi" value="Sadullah Akça" maxlength="60" data-k6-ad>
+          </div>
+          <div class="k6-alan">
+            <label class="k6-etiket" for="k6-kul">Kullanıcı adı</label>
+            <div class="k6-kul-sar">
+              <span class="k6-et" aria-hidden="true">@</span>
+              <input id="k6-kul" type="text" class="k6-kul-girdi" value="sadullah" maxlength="32" data-k6-kul>
+            </div>
+            <span class="k6-yardim" data-k6-adres>Görünüm: @sadullah</span>
+          </div>
+        </section>
+
+        <section class="k6-adim" data-k6-adim="3">
+          <h3 class="k6-adim-baslik">Biyografi ve önizleme</h3>
+          <div class="k6-alan">
+            <div class="k6-etiket-ust">
+              <label class="k6-etiket" for="k6-bio">Biyografi</label>
+              <span class="k6-sayac" data-k6-sayac>27 / 160</span>
+            </div>
+            <textarea id="k6-bio" class="k6-bio" maxlength="160" data-k6-bio>İlim paylaşıldıkça çoğalır.</textarea>
+          </div>
+
+          <div class="k6-son-oniz" aria-label="Son künye önizlemesi">
+            <div class="k6-son-etiket">Künye önizlemesi</div>
+            <div class="k6-son-ust">
+              <div class="k6-son-avatar" data-k6-avatar-3>SA</div>
+              <div>
+                <div class="k6-son-ad" data-k6-ad-3>Sadullah Akça</div>
+                <div class="k6-son-kul" data-k6-kul-3>@sadullah</div>
+              </div>
+            </div>
+            <div class="k6-son-bio" data-k6-bio-3>İlim paylaşıldıkça çoğalır.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="k6-toast" data-k6-toast role="status" aria-live="polite">Künye kaydedildi</div>
+
+      <footer class="k6-alt">
+        <button type="button" class="k6-geri k6-gizli" data-k6-geri>Geri</button>
+        <button type="button" class="k6-ileri" data-k6-ileri>İleri: Kimlik</button>
+        <button type="button" class="k6-kaydet k6-gizli" data-k6-kaydet disabled>Künyeyi kaydet</button>
+      </footer>
+    </div>
+  </div>
+</article>
+
+<script>
+(function () {
+  var VARSAYILAN = {
+    ad: 'Sadullah Akça',
+    kul: 'sadullah',
+    bio: 'İlim paylaşıldıkça çoğalır.',
+    fotoTur: 'yok',
+    fotoVeri: ''
+  };
+
+  function klonla(o) {
+    return {
+      ad: o.ad,
+      kul: o.kul,
+      bio: o.bio,
+      fotoTur: o.fotoTur,
+      fotoVeri: o.fotoVeri
+    };
+  }
+
+  function basHarf(ad) {
+    var temiz = (ad || '').trim().replace(/\s+/g, ' ');
+    if (!temiz) return 'SA';
+    var parca = temiz.split(' ');
+    if (parca.length === 1) {
+      return parca[0].slice(0, 2).toLocaleUpperCase('tr-TR');
+    }
+    return (parca[0].charAt(0) + parca[parca.length - 1].charAt(0)).toLocaleUpperCase('tr-TR');
+  }
+
+  function kulTemizle(deger) {
+    return (deger || '').replace(/^@+/, '').replace(/\s+/g, '');
+  }
+
+  function degistiMi(kayitli, taslak) {
+    return (
+      kayitli.ad !== taslak.ad ||
+      kayitli.kul !== taslak.kul ||
+      kayitli.bio !== taslak.bio ||
+      kayitli.fotoTur !== taslak.fotoTur ||
+      kayitli.fotoVeri !== taslak.fotoVeri
+    );
+  }
+
+  function kaydedilebilirMi(kayitli, taslak) {
+    return (
+      degistiMi(kayitli, taslak) &&
+      taslak.ad.trim().length > 0 &&
+      taslak.kul.trim().length > 0
+    );
+  }
+
+  function rozetSvg() {
+    return (
+      '<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" aria-hidden="true">' +
+      '<rect width="80" height="80" fill="#154E3E"/>' +
+      '<rect x="20" y="20" width="40" height="40" stroke="#D9A441" stroke-width="2.4"/>' +
+      '<rect x="20" y="20" width="40" height="40" stroke="#D9A441" stroke-width="2.4" transform="rotate(45 40 40)"/>' +
+      '<circle cx="40" cy="40" r="10" stroke="#F4F7F5" stroke-width="2"/>' +
+      '</svg>'
+    );
+  }
+
+  function avatarCiz(hedef, durum, harfSinif) {
+    if (!hedef) return;
+    if (durum.fotoTur === 'dosya' && durum.fotoVeri) {
+      hedef.innerHTML = '<img src="' + durum.fotoVeri + '" alt="Profil fotoğrafı">';
+    } else if (durum.fotoTur === 'rozet') {
+      hedef.innerHTML = rozetSvg();
+    } else {
+      var h = basHarf(durum.ad);
+      if (harfSinif) {
+        hedef.innerHTML = '<span class="' + harfSinif + '">' + h + '</span>';
+      } else {
+        hedef.textContent = h;
+      }
+    }
+  }
+
+  function sayacGuncelle(el, metin, uyariSinif, sinirSinif) {
+    if (!el) return;
+    var uzunluk = (metin || '').length;
+    el.textContent = uzunluk + ' / 160';
+    el.classList.toggle(uyariSinif, uzunluk >= 140 && uzunluk < 160);
+    el.classList.toggle(sinirSinif, uzunluk >= 160);
+  }
+
+  function dosyaBagla(inputEl, islem) {
+    if (!inputEl) return;
+    inputEl.addEventListener('change', function () {
+      var dosya = inputEl.files && inputEl.files[0];
+      if (!dosya) return;
+      var okuyucu = new FileReader();
+      okuyucu.onload = function (e) {
+        islem(String(e.target.result || ''));
+        inputEl.value = '';
+      };
+      okuyucu.readAsDataURL(dosya);
+    });
+  }
+
+  function bildirimGoster(el, sinif) {
+    if (!el) return;
+    el.classList.add(sinif);
+    clearTimeout(el._zaman);
+    el._zaman = setTimeout(function () {
+      el.classList.remove(sinif);
+    }, 2200);
+  }
+
+  /* ---------------------------------------------------------
+     SEÇENEK 1: KİMLİK KARTI
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k1"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+
+    var dosya = kok.querySelector('[data-k1-dosya]');
+    var adGirdi = kok.querySelector('[data-k1-ad]');
+    var kulGirdi = kok.querySelector('[data-k1-kul]');
+    var bioGirdi = kok.querySelector('[data-k1-bio]');
+    var sayac = kok.querySelector('[data-k1-sayac]');
+    var avatar = kok.querySelector('[data-k1-avatar]');
+    var onizAd = kok.querySelector('[data-k1-oniz-ad]');
+    var onizKul = kok.querySelector('[data-k1-oniz-kul]');
+    var onizBio = kok.querySelector('[data-k1-oniz-bio]');
+    var durum = kok.querySelector('[data-k1-durum]');
+    var durumMetin = kok.querySelector('[data-k1-durum-metin]');
+    var kaldirBtn = kok.querySelector('[data-k1-kaldir-tetik]');
+    var kaydetBtn = kok.querySelector('[data-k1-kaydet]');
+    var bildirim = kok.querySelector('[data-k1-bildirim]');
+
+    function guncelle() {
+      avatarCiz(avatar, taslak, '');
+      onizAd.textContent = taslak.ad.trim() || 'İsim belirtilmedi';
+      onizKul.textContent = '@' + (taslak.kul.trim() || 'kullanici');
+      if (taslak.bio.trim()) {
+        onizBio.textContent = taslak.bio;
+        onizBio.classList.remove('k1-bos');
+      } else {
+        onizBio.textContent = 'Henüz biyografi eklenmedi.';
+        onizBio.classList.add('k1-bos');
+      }
+      sayacGuncelle(sayac, taslak.bio, 'k1-uyari', 'k1-sinir');
+      var degis = degistiMi(kayitli, taslak);
+      durum.classList.toggle('k1-taslak', degis);
+      durumMetin.textContent = degis ? 'Taslak' : 'Güncel';
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kok.querySelectorAll('[data-k1-yukle-tetik]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        dosya.click();
+      });
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      guncelle();
+    });
+
+    kok.querySelector('[data-k1-rozet-tetik]').addEventListener('click', function () {
+      taslak.fotoTur = taslak.fotoTur === 'rozet' ? 'yok' : 'rozet';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      guncelle();
+      bildirimGoster(bildirim, 'k1-gorunur');
+    });
+
+    guncelle();
+  })();
+
+  /* ---------------------------------------------------------
+     SEÇENEK 2: YERİNDE DÜZENLEME
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k2"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+
+    var dosya = kok.querySelector('[data-k2-dosya]');
+    var avatar = kok.querySelector('[data-k2-avatar]');
+    var fotoMenu = kok.querySelector('[data-k2-foto-menu]');
+    var kaldirBtn = kok.querySelector('[data-k2-kaldir]');
+    var gorAd = kok.querySelector('[data-k2-gor-ad]');
+    var gorKul = kok.querySelector('[data-k2-gor-kul]');
+    var gorBio = kok.querySelector('[data-k2-gor-bio]');
+    var adGirdi = kok.querySelector('[data-k2-girdi-ad]');
+    var kulGirdi = kok.querySelector('[data-k2-girdi-kul]');
+    var bioGirdi = kok.querySelector('[data-k2-girdi-bio]');
+    var sayac = kok.querySelector('[data-k2-sayac]');
+    var cubuk = kok.querySelector('[data-k2-cubuk]');
+    var vazgecBtn = kok.querySelector('[data-k2-vazgec]');
+    var kaydetBtn = kok.querySelector('[data-k2-kaydet]');
+    var toast = kok.querySelector('[data-k2-toast]');
+
+    function tumunuKapat() {
+      kok.querySelectorAll('[data-k2-alan]').forEach(function (el) {
+        el.classList.remove('k2-aktif');
+      });
+    }
+
+    function guncelle() {
+      avatarCiz(avatar, taslak, 'k2-harf');
+      gorAd.textContent = taslak.ad.trim() || 'İsim ekle';
+      gorKul.textContent = '@' + (taslak.kul.trim() || 'kullanici');
+      if (taslak.bio.trim()) {
+        gorBio.textContent = taslak.bio;
+        gorBio.classList.remove('k2-bos');
+      } else {
+        gorBio.textContent = 'Biyografi eklemek için dokun.';
+        gorBio.classList.add('k2-bos');
+      }
+      sayacGuncelle(sayac, taslak.bio, 'k2-uyari', 'k2-sinir');
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      var degis = degistiMi(kayitli, taslak);
+      cubuk.classList.toggle('k2-acik', degis);
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kok.querySelector('[data-k2-foto-ac]').addEventListener('click', function () {
+      fotoMenu.classList.toggle('k2-acik');
+    });
+
+    kok.querySelector('[data-k2-yukle]').addEventListener('click', function () {
+      dosya.click();
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      fotoMenu.classList.remove('k2-acik');
+      guncelle();
+    });
+
+    kok.querySelector('[data-k2-rozet]').addEventListener('click', function () {
+      taslak.fotoTur = 'rozet';
+      taslak.fotoVeri = '';
+      fotoMenu.classList.remove('k2-acik');
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      fotoMenu.classList.remove('k2-acik');
+      guncelle();
+    });
+
+    kok.querySelectorAll('[data-k2-ac]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tur = btn.getAttribute('data-k2-ac');
+        tumunuKapat();
+        fotoMenu.classList.remove('k2-acik');
+        var sarmal = kok.querySelector('[data-k2-alan="' + tur + '"]');
+        sarmal.classList.add('k2-aktif');
+        var alan = sarmal.querySelector('input, textarea');
+        if (alan) {
+          alan.focus();
+          if (alan.setSelectionRange) {
+            var u = alan.value.length;
+            alan.setSelectionRange(u, u);
+          }
+        }
+      });
+    });
+
+    kok.querySelectorAll('[data-k2-kapat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tumunuKapat();
+      });
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+    adGirdi.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') tumunuKapat();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+    kulGirdi.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') tumunuKapat();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    vazgecBtn.addEventListener('click', function () {
+      taslak = klonla(kayitli);
+      adGirdi.value = taslak.ad;
+      kulGirdi.value = taslak.kul;
+      bioGirdi.value = taslak.bio;
+      tumunuKapat();
+      fotoMenu.classList.remove('k2-acik');
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      tumunuKapat();
+      fotoMenu.classList.remove('k2-acik');
+      guncelle();
+      bildirimGoster(toast, 'k2-gorunur');
+    });
+
+    guncelle();
+  })();
+
+  /* ---------------------------------------------------------
+     SEÇENEK 3: DEFTER SAYFASI
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k3"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+
+    var dosya = kok.querySelector('[data-k3-dosya]');
+    var avatar = kok.querySelector('[data-k3-avatar]');
+    var kaldirBtn = kok.querySelector('[data-k3-kaldir]');
+    var adGirdi = kok.querySelector('[data-k3-ad]');
+    var kulGirdi = kok.querySelector('[data-k3-kul]');
+    var bioGirdi = kok.querySelector('[data-k3-bio]');
+    var sayac = kok.querySelector('[data-k3-sayac]');
+    var onizAd = kok.querySelector('[data-k3-oniz-ad]');
+    var onizKul = kok.querySelector('[data-k3-oniz-kul]');
+    var onizBio = kok.querySelector('[data-k3-oniz-bio]');
+    var kaydetBtn = kok.querySelector('[data-k3-kaydet]');
+    var durum = kok.querySelector('[data-k3-durum]');
+
+    function guncelle() {
+      avatarCiz(avatar, taslak, '');
+      onizAd.textContent = taslak.ad.trim() || 'İsim belirtilmedi';
+      onizKul.textContent = ' · @' + (taslak.kul.trim() || 'kullanici');
+      onizBio.textContent = taslak.bio.trim() || 'Biyografi boş bırakıldı.';
+      sayacGuncelle(sayac, taslak.bio, 'k3-uyari', 'k3-sinir');
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kok.querySelector('[data-k3-yukle]').addEventListener('click', function () {
+      dosya.click();
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      guncelle();
+    });
+
+    kok.querySelector('[data-k3-rozet]').addEventListener('click', function () {
+      taslak.fotoTur = taslak.fotoTur === 'rozet' ? 'yok' : 'rozet';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      guncelle();
+      bildirimGoster(durum, 'k3-gorunur');
+    });
+
+    guncelle();
+  })();
+
+  /* ---------------------------------------------------------
+     SEÇENEK 4: ÇİFT BÖLME
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k4"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+
+    var dosya = kok.querySelector('[data-k4-dosya]');
+    var avatarBuyuk = kok.querySelector('[data-k4-avatar-buyuk]');
+    var avatarKucuk = kok.querySelector('[data-k4-avatar-kucuk]');
+    var onizAd = kok.querySelector('[data-k4-oniz-ad]');
+    var onizKul = kok.querySelector('[data-k4-oniz-kul]');
+    var onizBio = kok.querySelector('[data-k4-oniz-bio]');
+    var darAd = kok.querySelector('[data-k4-dar-ad]');
+    var darKul = kok.querySelector('[data-k4-dar-kul]');
+    var adGirdi = kok.querySelector('[data-k4-ad]');
+    var kulGirdi = kok.querySelector('[data-k4-kul]');
+    var bioGirdi = kok.querySelector('[data-k4-bio]');
+    var sayac = kok.querySelector('[data-k4-sayac]');
+    var kaldirBtn = kok.querySelector('[data-k4-kaldir]');
+    var kaydetBtn = kok.querySelector('[data-k4-kaydet]');
+    var kbBtn = kok.querySelector('[data-k4-kb-tetik]');
+    var toast = kok.querySelector('[data-k4-toast]');
+
+    function klavyeModuAyarla(acik) {
+      kok.classList.toggle('k4-kb', acik);
+      kbBtn.setAttribute('aria-pressed', acik ? 'true' : 'false');
+      kbBtn.textContent = acik ? 'Tam görünüm' : 'Klavye modu';
+    }
+
+    function guncelle() {
+      avatarCiz(avatarBuyuk, taslak, 'k4-harf');
+      avatarCiz(avatarKucuk, taslak, '');
+      var adMetin = taslak.ad.trim() || 'İsim belirtilmedi';
+      var kulMetin = '@' + (taslak.kul.trim() || 'kullanici');
+      onizAd.textContent = adMetin;
+      onizKul.textContent = kulMetin;
+      onizBio.textContent = taslak.bio.trim() || 'Henüz biyografi yok.';
+      darAd.textContent = adMetin;
+      darKul.textContent = kulMetin;
+      sayacGuncelle(sayac, taslak.bio, 'k4-uyari', 'k4-sinir');
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kbBtn.addEventListener('click', function () {
+      klavyeModuAyarla(!kok.classList.contains('k4-kb'));
+    });
+
+    [adGirdi, kulGirdi, bioGirdi].forEach(function (girdi) {
+      girdi.addEventListener('focus', function () {
+        klavyeModuAyarla(true);
+      });
+    });
+
+    kok.querySelectorAll('[data-k4-yukle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        dosya.click();
+      });
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      guncelle();
+    });
+
+    kok.querySelector('[data-k4-rozet]').addEventListener('click', function () {
+      taslak.fotoTur = taslak.fotoTur === 'rozet' ? 'yok' : 'rozet';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      klavyeModuAyarla(false);
+      guncelle();
+      bildirimGoster(toast, 'k4-gorunur');
+    });
+
+    guncelle();
+  })();
+
+  /* ---------------------------------------------------------
+     SEÇENEK 5: KÜNYE CETVELİ
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k5"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+
+    var dosya = kok.querySelector('[data-k5-dosya]');
+    var ozetAvatar = kok.querySelector('[data-k5-ozet-avatar]');
+    var ozetAd = kok.querySelector('[data-k5-ozet-ad]');
+    var ozetKul = kok.querySelector('[data-k5-ozet-kul]');
+    var ozetBio = kok.querySelector('[data-k5-ozet-bio]');
+    var satirFoto = kok.querySelector('[data-k5-satir-foto]');
+    var satirFotoMetin = kok.querySelector('[data-k5-satir-foto-metin]');
+    var satirAd = kok.querySelector('[data-k5-satir-ad]');
+    var satirKul = kok.querySelector('[data-k5-satir-kul]');
+    var satirBio = kok.querySelector('[data-k5-satir-bio]');
+    var durumNot = kok.querySelector('[data-k5-durum-not]');
+    var sayacOzet = kok.querySelector('[data-k5-sayac-ozet]');
+    var panelBaslik = kok.querySelector('[data-k5-panel-baslik]');
+    var panelFoto = kok.querySelector('[data-k5-panel-foto]');
+    var kaldirBtn = kok.querySelector('[data-k5-kaldir]');
+    var adGirdi = kok.querySelector('[data-k5-girdi-ad]');
+    var kulGirdi = kok.querySelector('[data-k5-girdi-kul]');
+    var bioGirdi = kok.querySelector('[data-k5-girdi-bio]');
+    var panelSayac = kok.querySelector('[data-k5-panel-sayac]');
+    var kaydetBtn = kok.querySelector('[data-k5-kaydet]');
+    var toast = kok.querySelector('[data-k5-toast]');
+
+    var BASLIKLAR = {
+      foto: 'Profil fotoğrafı',
+      ad: 'İsmi düzenle',
+      kul: 'Kullanıcı adını düzenle',
+      bio: 'Biyografiyi düzenle'
+    };
+
+    function panelAc(tur) {
+      panelBaslik.textContent = BASLIKLAR[tur] || 'Düzenle';
+      kok.querySelectorAll('[data-k5-bolum]').forEach(function (b) {
+        b.classList.toggle('k5-secili', b.getAttribute('data-k5-bolum') === tur);
+      });
+      kok.classList.add('k5-acik');
+      var aktif = kok.querySelector('[data-k5-bolum="' + tur + '"] input, [data-k5-bolum="' + tur + '"] textarea');
+      if (aktif) {
+        setTimeout(function () {
+          aktif.focus();
+        }, 60);
+      }
+    }
+
+    function panelKapat() {
+      kok.classList.remove('k5-acik');
+    }
+
+    function guncelle() {
+      avatarCiz(ozetAvatar, taslak, '');
+      avatarCiz(satirFoto, taslak, '');
+      avatarCiz(panelFoto, taslak, '');
+
+      var fotoYazi = taslak.fotoTur === 'dosya' ? 'Yüklendi' : (taslak.fotoTur === 'rozet' ? 'Rozet' : 'Baş harf');
+      satirFotoMetin.textContent = fotoYazi;
+
+      var adMetin = taslak.ad.trim() || 'Belirtilmedi';
+      var kulMetin = '@' + (taslak.kul.trim() || 'kullanici');
+      var bioMetin = taslak.bio.trim() || 'Boş';
+
+      ozetAd.textContent = adMetin;
+      ozetKul.textContent = kulMetin;
+      ozetBio.textContent = taslak.bio.trim() || 'Henüz biyografi yok.';
+
+      satirAd.textContent = adMetin;
+      satirKul.textContent = kulMetin;
+      satirBio.textContent = bioMetin;
+
+      kok.querySelector('[data-k5-ac="foto"]').classList.toggle('k5-degisti', taslak.fotoTur !== kayitli.fotoTur || taslak.fotoVeri !== kayitli.fotoVeri);
+      kok.querySelector('[data-k5-ac="ad"]').classList.toggle('k5-degisti', taslak.ad !== kayitli.ad);
+      kok.querySelector('[data-k5-ac="kul"]').classList.toggle('k5-degisti', taslak.kul !== kayitli.kul);
+      kok.querySelector('[data-k5-ac="bio"]').classList.toggle('k5-degisti', taslak.bio !== kayitli.bio);
+
+      sayacGuncelle(panelSayac, taslak.bio, 'k5-uyari', 'k5-sinir');
+      sayacOzet.textContent = taslak.bio.length + ' / 160';
+
+      var degis = degistiMi(kayitli, taslak);
+      durumNot.textContent = degis ? 'Kaydedilmemiş değişiklik var' : 'Değişiklik yok';
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kok.querySelectorAll('[data-k5-ac]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        panelAc(btn.getAttribute('data-k5-ac'));
+      });
+    });
+
+    kok.querySelectorAll('[data-k5-kapat]').forEach(function (btn) {
+      btn.addEventListener('click', panelKapat);
+    });
+
+    kok.querySelector('[data-k5-yukle]').addEventListener('click', function () {
+      dosya.click();
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      guncelle();
+    });
+
+    kok.querySelector('[data-k5-rozet]').addEventListener('click', function () {
+      taslak.fotoTur = 'rozet';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+    adGirdi.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') panelKapat();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+    kulGirdi.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') panelKapat();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      panelKapat();
+      guncelle();
+      bildirimGoster(toast, 'k5-gorunur');
+    });
+
+    guncelle();
+  })();
+
+  /* ---------------------------------------------------------
+     SEÇENEK 6: ÜÇ ADIM
+     --------------------------------------------------------- */
+  (function () {
+    var kok = document.querySelector('[data-kunye="k6"]');
+    if (!kok) return;
+
+    var kayitli = klonla(VARSAYILAN);
+    var taslak = klonla(VARSAYILAN);
+    var adim = 1;
+
+    var ADIM_AD = { 1: 'Görünüş', 2: 'Kimlik', 3: 'Biyografi' };
+
+    var dosya = kok.querySelector('[data-k6-dosya]');
+    var adimNot = kok.querySelector('[data-k6-adim-not]');
+    var avatar1 = kok.querySelector('[data-k6-avatar-1]');
+    var ad1 = kok.querySelector('[data-k6-ad-1]');
+    var kul1 = kok.querySelector('[data-k6-kul-1]');
+    var avatar3 = kok.querySelector('[data-k6-avatar-3]');
+    var ad3 = kok.querySelector('[data-k6-ad-3]');
+    var kul3 = kok.querySelector('[data-k6-kul-3]');
+    var bio3 = kok.querySelector('[data-k6-bio-3]');
+    var adres = kok.querySelector('[data-k6-adres]');
+    var adGirdi = kok.querySelector('[data-k6-ad]');
+    var kulGirdi = kok.querySelector('[data-k6-kul]');
+    var bioGirdi = kok.querySelector('[data-k6-bio]');
+    var sayac = kok.querySelector('[data-k6-sayac]');
+    var kaldirBtn = kok.querySelector('[data-k6-kaldir]');
+    var geriBtn = kok.querySelector('[data-k6-geri]');
+    var ustGeri = kok.querySelector('[data-k6-ust-geri]');
+    var ileriBtn = kok.querySelector('[data-k6-ileri]');
+    var kaydetBtn = kok.querySelector('[data-k6-kaydet]');
+    var toast = kok.querySelector('[data-k6-toast]');
+
+    function adimaGit(yeni) {
+      adim = Math.max(1, Math.min(3, yeni));
+      adimNot.textContent = ADIM_AD[adim];
+
+      kok.querySelectorAll('[data-k6-cubuk]').forEach(function (c) {
+        var no = Number(c.getAttribute('data-k6-cubuk'));
+        c.classList.toggle('k6-gecti', no <= adim);
+      });
+
+      kok.querySelectorAll('[data-k6-git]').forEach(function (s) {
+        var no = Number(s.getAttribute('data-k6-git'));
+        var secili = no === adim;
+        s.classList.toggle('k6-secili', secili);
+        s.setAttribute('aria-selected', secili ? 'true' : 'false');
+      });
+
+      kok.querySelectorAll('[data-k6-adim]').forEach(function (bolum) {
+        var no = Number(bolum.getAttribute('data-k6-adim'));
+        bolum.classList.toggle('k6-aktif', no === adim);
+      });
+
+      geriBtn.classList.toggle('k6-gizli', adim === 1);
+      ileriBtn.classList.toggle('k6-gizli', adim === 3);
+      kaydetBtn.classList.toggle('k6-gizli', adim !== 3);
+
+      if (adim === 1) ileriBtn.textContent = 'İleri: Kimlik';
+      if (adim === 2) ileriBtn.textContent = 'İleri: Biyografi';
+    }
+
+    function guncelle() {
+      avatarCiz(avatar1, taslak, '');
+      avatarCiz(avatar3, taslak, '');
+
+      var adMetin = taslak.ad.trim() || 'İsim belirtilmedi';
+      var kulMetin = '@' + (taslak.kul.trim() || 'kullanici');
+
+      ad1.textContent = adMetin;
+      kul1.textContent = kulMetin;
+      ad3.textContent = adMetin;
+      kul3.textContent = kulMetin;
+      bio3.textContent = taslak.bio.trim() || 'Henüz biyografi eklenmedi.';
+      adres.textContent = 'Görünüm: ' + kulMetin;
+
+      sayacGuncelle(sayac, taslak.bio, 'k6-uyari', 'k6-sinir');
+      kaldirBtn.disabled = taslak.fotoTur === 'yok';
+      kaydetBtn.disabled = !kaydedilebilirMi(kayitli, taslak);
+    }
+
+    kok.querySelectorAll('[data-k6-git]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        adimaGit(Number(btn.getAttribute('data-k6-git')));
+      });
+    });
+
+    ileriBtn.addEventListener('click', function () {
+      adimaGit(adim + 1);
+    });
+
+    geriBtn.addEventListener('click', function () {
+      adimaGit(adim - 1);
+    });
+
+    ustGeri.addEventListener('click', function () {
+      if (adim > 1) adimaGit(adim - 1);
+    });
+
+    kok.querySelector('[data-k6-yukle]').addEventListener('click', function () {
+      dosya.click();
+    });
+
+    dosyaBagla(dosya, function (veri) {
+      taslak.fotoTur = 'dosya';
+      taslak.fotoVeri = veri;
+      guncelle();
+    });
+
+    kok.querySelector('[data-k6-rozet]').addEventListener('click', function () {
+      taslak.fotoTur = taslak.fotoTur === 'rozet' ? 'yok' : 'rozet';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    kaldirBtn.addEventListener('click', function () {
+      taslak.fotoTur = 'yok';
+      taslak.fotoVeri = '';
+      guncelle();
+    });
+
+    adGirdi.addEventListener('input', function () {
+      taslak.ad = adGirdi.value;
+      guncelle();
+    });
+
+    kulGirdi.addEventListener('input', function () {
+      var temiz = kulTemizle(kulGirdi.value);
+      if (kulGirdi.value !== temiz) kulGirdi.value = temiz;
+      taslak.kul = temiz;
+      guncelle();
+    });
+
+    bioGirdi.addEventListener('input', function () {
+      taslak.bio = bioGirdi.value.slice(0, 160);
+      guncelle();
+    });
+
+    kaydetBtn.addEventListener('click', function () {
+      if (kaydetBtn.disabled) return;
+      kayitli = klonla(taslak);
+      guncelle();
+      bildirimGoster(toast, 'k6-gorunur');
+    });
+
+    adimaGit(1);
+    guncelle();
+  })();
+})();
+</script>
