@@ -176,6 +176,8 @@
   };
   E.temaUygula = function () {
     var acik = E.tercih('fecr') !== '0'; // varsayılan: Fecr Modu (açık tema)
+    var renk = E.tercih('renk');
+    document.documentElement.dataset.renk = ['cini','murdum'].includes(renk) ? renk : 'zumrut';
     document.documentElement.setAttribute('data-tema', acik ? 'acik' : 'koyu');
     try { if (window.Android && Android.tema) Android.tema(acik ? 'acik' : 'koyu'); } catch (e) { /* köprü yok */ }
   };
@@ -271,7 +273,7 @@
     if (t.kapaninca) t.kapaninca();
     var ust = E.yigin[E.yigin.length - 1];
     if (ust && ust.donunce) ust.donunce();
-    else if (!ust && E.kabukYenile) E.kabukYenile(true);
+    else if (!ust && E.geriTazele) E.geriTazele();
   };
   E.tumSayfalariKapat = function () {
     while (E.yigin.length) {
@@ -300,7 +302,8 @@
   E.is = {};
   document.addEventListener('click', function (o) {
     var el = o.target.closest('[data-is]');
-    if (!el || el.disabled) return;
+    if (!el || el.disabled || !el.isConnected || el.closest('[inert]')) return;
+    if (el.closest('#kabuk') && (E.yigin.length || E.katmanlar.length)) return;
     var f = E.is[el.getAttribute('data-is')];
     if (f) {
       try {

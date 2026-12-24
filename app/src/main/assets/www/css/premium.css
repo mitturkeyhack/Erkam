@@ -30,11 +30,11 @@ html[data-renk=cini][data-tema=koyu] {
   --zemin:#07151C; --kart:#0C212B; --kutu:#15313D; --yazi:#EAF6FA; --yazi2:#B3CBD4;
   --soluk:#809DA9; --cizgi:#1D3B48; --vurgu:#38BEDD;
 }
-html[data-renk=gece-moru] {
+html[data-renk=murdum] {
   --zemin:#F4EFF7; --kart:#FFFDFF; --kutu:#ECE3F2; --yazi:#24162E; --yazi2:#594663;
   --soluk:#846E91; --cizgi:#E2D6EA; --vurgu:#6A3F8F; --vurgu-koyu:#502E6F;
 }
-html[data-renk=gece-moru][data-tema=koyu] {
+html[data-renk=murdum][data-tema=koyu] {
   --zemin:#170F20; --kart:#25192F; --kutu:#352443; --yazi:#F6EEFB; --yazi2:#D2BFDF;
   --soluk:#A78FBA; --cizgi:#432D53; --vurgu:#B98AE0;
 }
@@ -100,8 +100,6 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .kelam .alt-satir .t { position:relative }
 .kelam .alt-satir .t.acik,.seckin-et { color:var(--yazi) }
 .kelam .alt-satir .t.acik svg,.seckin-et svg { color:var(--kandil) }
-.yanki { position:absolute; pointer-events:none; left:-9px; top:2px; width:40px; height:40px; background:var(--kandil);
-  clip-path:polygon(50% 0,57% 31%,85% 15%,69% 43%,100% 50%,69% 57%,85% 85%,57% 69%,50% 100%,43% 69%,15% 85%,31% 57%,0 50%,31% 43%,15% 15%,43% 31%,50% 0,50% 12%,12% 50%,50% 88%,88% 50%,50% 12%) }
 .iktibas,.kelam .gorsel,.ist-s { border-radius:14px }
 .ist-s { min-height:46px }
 .ist-cz i,.sayfa>.cubuk i { transform-origin:left; transition:transform var(--orta) var(--cikis) }
@@ -284,3 +282,67 @@ html body .giris .dugme:active { color:var(--beyaz) }
   .kelam .bas .bas-menu { margin-right:-6px }
   .bl-orta .ikili { flex-wrap:wrap }
 }
+
+/* Sabit gezinme alanı */
+html:root { --guven:env(safe-area-inset-bottom,0px); --derin:#075C44; --gece:#071513;
+  --zemrut:#0A7A5A; --cini:#0B6C86; --murdum:#6A3F8F; --isik:rgba(255,255,255,.24) }
+html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
+#kabuk::after { content:""; position:absolute; inset:auto 0 0; height:calc(112px + var(--guven)); z-index:1;
+  pointer-events:none; background:linear-gradient(transparent,var(--zemin) 58%) }
+.alt { bottom:calc(12px + var(--guven)) }
+#govde,#govde.dar { padding-bottom:calc(122px + var(--guven)); overflow-anchor:none }
+.yanki { position:absolute; left:-12.5px; top:50%; margin-top:-23px; width:46px; height:46px; pointer-events:none }
+.yanki i { position:absolute; inset:0 }
+.yanki i::before { content:""; display:block; margin:auto; width:2.5px; height:9px; border-radius:4px; background:var(--kandil); animation:raya 520ms var(--cikis) }
+@keyframes raya { from { transform:translateY(8px) scaleY(.2) } 55% { transform:scaleY(1.2) } to { transform:translateY(-1px) scaleY(.15) } }
+.nesir-boya { position:absolute; inset:0; z-index:5; pointer-events:none; background:var(--vurgu) }
+[inert] { pointer-events:none }
+.renkler.satir { display:flex; gap:4px; padding:14px 16px; align-items:center }
+.renkler b { flex:1; font-size:15px }
+.renkler button { min-width:52px; min-height:52px; font-size:12px; color:var(--yazi2); font-weight:600 }
+.renkler i { display:block; width:25px; height:25px; background:var(--zemrut); border-radius:50%; margin:4px auto 8px }
+.renkler [data-renk=cini] i { background:var(--cini) }
+.renkler [data-renk=murdum] i { background:var(--murdum) }
+.renkler [aria-pressed=true] i { outline:2px solid var(--vurgu); outline-offset:3px }
+.ders .sure { background:none; padding:0; font:500 13px Figtree,sans-serif; color:var(--yazi2) }
+.ders .sure svg,.ders .durum:empty { display:none }
+#devam button,.g-bas { position:relative; isolation:isolate; overflow:hidden }
+#devam .nakis,.g-bas .nakis,.acilis-isik .nakis { position:absolute; inset:0; opacity:.16; z-index:-1 }
+#devam .halka i { background:var(--vurgu-koyu); color:var(--beyaz) }
+#devam .halka { background:conic-gradient(var(--kandil) var(--pay),var(--isik) 0) }
+.bos-not>svg,.bl-yuv:is(.mavi,.yesil,.sari),.bl-yuv,.bildirim .yuv { border-radius:50%; background:var(--kutu); color:var(--soluk) }
+.bos-not>svg { width:64px; height:64px; padding:15px; margin-bottom:18px }
+
+/* Eşik */
+#acilis.bekliyor,.acilis-isik,.g-bas { background:var(--derin); color:var(--beyaz) }
+html[data-tema=koyu] :is(#acilis.bekliyor,.acilis-isik) { background:var(--gece) }
+.acilis-isik { isolation:isolate; z-index:6 }
+.acilis-isik .nakis { animation:aydin var(--uzun) 320ms var(--cikis) both }
+@keyframes aydin { from { opacity:.08; clip-path:circle(2% at calc(50% + 16px) 50%) } to { opacity:.24; clip-path:circle(100% at calc(50% + 16px) 50%) } }
+.g-bas::before,.acilis-isik::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at calc(50% + 16px) 50%,var(--isik),transparent 38%); z-index:-1 }
+.acilis-isik::before { animation:aydin var(--uzun) 300ms both }
+.ucus { color:var(--beyaz) }
+.ucus svg { animation:nefes 1200ms 1200ms infinite alternate }
+.ucus path:first-child { animation-duration:260ms }
+.ucus::before { display:none }
+@keyframes ciz { from { clip-path:inset(0 0 72% 0) } to { clip-path:inset(0) } }
+#acilis.bekliyor { z-index:7; background:transparent; pointer-events:none }
+html[data-tema=koyu] #acilis.bekliyor { background:transparent }
+#acilis.bekliyor span { color:var(--beyaz); animation:baglan 140ms 1200ms both }
+@keyframes baglan { from { opacity:0 } to { opacity:1 } }
+.giris { display:block; padding:0; background:var(--zemin); overscroll-behavior:contain }
+.giris::before,.giris::after { display:none }
+.g-bas { display:flex; align-items:center; justify-content:center; flex-direction:column; min-height:210px; height:35%; padding-bottom:20px }
+.g-bas .logo { color:inherit }
+.g-bas .logo svg { width:64px; height:64px }
+.g-bas h1 { font-size:32px; margin:6px 0 8px }
+.g-bas span { font-size:15px }
+.g-form { position:relative; display:flex; flex-direction:column; gap:0; margin:-22px auto 0; max-width:560px; padding:30px 24px calc(28px + var(--guven)); border-radius:24px 24px 0 0; background:var(--zemin) }
+.g-form>* { flex:none }
+.g-form .kod-simge { width:52px; height:52px; margin:0 auto 10px }
+.g-form .kod-simge svg { width:28px; height:28px }
+@media (prefers-reduced-motion:reduce) {
+  #acilis.bekliyor span { animation:baglan 100ms 1200ms both!important }
+}
+#acilis:empty { background:var(--derin) }
+html[data-tema=koyu] #acilis:empty { background:var(--gece) }

@@ -35,6 +35,7 @@
 
   // ---------- misafir modu ----------
   E.misafirAc = function () {
+    E.bellekTemizle();
     E.misafir = true;
     E.ben = null;
     E.veri.sura = null; E.veri.suffe = null;
@@ -46,11 +47,7 @@
   };
   E.misafirKapat = function () {
     E.misafir = false;
-    E.tumKatmanlariKapat();
-    E.tumSayfalariKapat();
-    if (E.cekmeceKapat) E.cekmeceKapat();
-    var k = E.$('#kabuk'); k.hidden = true; k.innerHTML = '';
-    E.veri.sura = null; E.veri.suffe = null;
+    E.bellekTemizle();
   };
 
   // "Yoldaş ol" yaprağı: misafirin yapamadığı her işlemde açılır

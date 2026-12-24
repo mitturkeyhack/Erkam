@@ -11,6 +11,7 @@
 
   // Mesajlar › Meclis Odaları listesi
   E.odaListesi = function (kap, q) {
+    var hesap = E.veri;
     function ciz() {
       var l = (E.veri.odalar || []).filter(function (o) { return !q || o.ad.toLocaleLowerCase('tr').indexOf(q) !== -1; });
       if (!E.veri.odalar) { kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>'; return; }
@@ -27,6 +28,7 @@
     }
     ciz();
     E.rpc('odalarim').then(function (d) {
+      if (hesap !== E.veri) return;
       E.veri.odalar = d || [];
       if (E.veri.mesajCip === 'meclis' && E.$('#mesaj-liste') === kap) ciz();
     }).catch(function (h) { if (!E.veri.odalar) kap.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });

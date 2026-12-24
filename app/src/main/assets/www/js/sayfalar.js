@@ -5,11 +5,11 @@
 
   // ---------- Kelam (detay + cevaplar) ----------
   E.kelamSayfa = function (id) {
-    var veri = null;
+    var veri = null, bilinen = E._kelamVeri[id];
     var tanim = {
       ad: 'kelam', kelamId: id,
       html: E.sayfaBasligi('<div class="ad">Kelam</div>', '<button class="ikb" data-is="kelam-menu-ust" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') +
-        '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>' +
+        '<div class="ic">' + (bilinen ? E.kelamKart(bilinen, {acik:true}) : '') + '<div class="yukleniyor"><div class="cark"></div></div></div>' +
         '<div class="yaz-kap"><div class="kime" hidden></div><div class="yaz"><textarea rows="1" maxlength="500" placeholder="Cevabını nakşet..."></textarea><button aria-label="Gönder" disabled>' + ikon('send') + '</button></div></div>',
       kur: function (el) {
         var ic = E.$('.ic', el), alan = E.$('.yaz textarea', el), dgm = E.$('.yaz button', el), kime = E.$('.kime', el);
@@ -20,6 +20,7 @@
         }
         function yukle() {
           return E.rpc('kelam_detay', { p_id: id }).then(function (d) {
+            if (!ic.isConnected || ic.closest('[inert]')) return;
             if (!d || !d.kelam) { ic.innerHTML = '<div class="bos-not">' + ikon('alert-circle-outline') + 'Aradığın kelam mecliste bulunamadı.</div>'; E.$('.yaz-kap', el).hidden = true; return; }
             veri = d; tanim.veri = d; ciz();
             E.ilkListe(ic, 'kelam-' + id);
@@ -90,6 +91,10 @@
       if (!evet) return;
       return E.rpc('kelam_sil', { p_id: id }).then(function (oldu) {
         if (!oldu) { E.tost('Kelam silinemedi.', 'kotu'); return; }
+        delete E._kelamVeri[id];
+        if (E._suraListe) E._suraListe.cikar(id);
+        if (E._heybeListe) E._heybeListe.cikar(id);
+        if (E.ben && E.ben.seckin && E.ben.seckin.id === id) E.ben.seckin = null;
         if (ust) E.sayfaKapat();
         else { var t = E.yigin[E.yigin.length - 1]; if (t && t.yukle) t.yukle(); }
       });
@@ -107,11 +112,17 @@
   };
 
   // ---------- Yoldaş Profili ----------
+  function tani(alan, deger) {
+    return (E.veri.sohbetler || []).map(function (s) { return s.kisi; })
+      .concat(Object.values(E._kelamVeri).map(function (k) { return k.yazar; }))
+      .find(function (k) { return k && deger && k[alan] === deger; });
+  }
   E.yoldasSayfa = function (kunye) {
+    var kisi = tani('kunye', kunye);
     var p = null, durum = { sekme: 'kelam' };
     var tanim = {
       ad: 'yoldas',
-      html: E.sayfaBasligi('<div class="ad">Yoldaş Profili</div>', '<button class="ikb" data-is="yoldas-menu" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') + '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
+      html: E.sayfaBasligi('<div class="ad">' + (kisi ? E.avatar(kisi) + esc(kisi.isim) : 'Yoldaş Profili') + '</div>', '<button class="ikb" data-is="yoldas-menu" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') + '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
         var ic = E.$('.ic', el);
         function ciz() {
@@ -130,6 +141,7 @@
         }
         function yukle() {
           return E.rpc('profil_getir', { p_kunye: kunye }).then(function (d) {
+            if (!ic.isConnected || ic.closest('[inert]')) return;
             if (!d) { ic.innerHTML = '<div class="bos-not">' + ikon('account-remove') + 'Yoldaş bulunamadı.</div>'; return; }
             p = d; tanim.profil = d; ciz();
           }).catch(function (h) { ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
@@ -155,6 +167,8 @@
 
   // ---------- Sohbet ----------
   E.sohbetSayfa = function (kisi) {
+    kisi = Object.assign({}, tani('id', kisi.id), kisi);
+    var oturumVerisi = E.veri;
     var mesajlar = [], zamanlayici = null, kapandi = false;
     var tanim = {
       ad: 'sohbet', kisiId: kisi.id,
@@ -213,6 +227,7 @@
       kapaninca: function () {
         kapandi = true;
         clearInterval(zamanlayici);
+        if (!E.oturum || oturumVerisi !== E.veri) return;
         E.sohbetleriYukle();
         E.beniYenile();
       }
@@ -260,6 +275,7 @@
       html: E.sayfaBasligi('<div class="ad">Suffe</div>') + '<div class="cubuk" style="border-radius:0;height:4px"><i style="width:0"></i></div>' +
         '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
+        var hesap = E.veri;
         var ic = E.$('.ic', el), cubuk = E.$('.cubuk i', el), yuzde = 0;
         function ilerlet(y) {
           y = Math.max(yuzde, Math.min(100, Math.round(y)));
@@ -270,7 +286,7 @@
           if (y - sonGonderilen >= 10 || y === 100) {
             sonGonderilen = y;
             E.rpc('ders_ilerlet', { p_id: id, p_yuzde: y }).then(function () {
-              (E.veri.suffe || []).forEach(function (d) { if (d.id === id) d.yuzde = Math.max(d.yuzde, y); });
+              (hesap.suffe || []).forEach(function (d) { if (d.id === id) d.yuzde = Math.max(d.yuzde, y); });
             }).catch(function () { /* sonraki kaydırmada tekrar denenir */ });
           }
         }
@@ -335,7 +351,7 @@
           ic.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
           var s = ++sayac;
           E.rpc('revacta').then(function (d) {
-            if (s !== sayac) return;
+            if (s !== sayac || !ic.isConnected) return;
             var l = (d && d.liste) || [], p = (d && d.pencere) || '';
             if (!l.length) { ic.innerHTML = '<div class="bos-not">' + ikon('magnify') + 'Kelam, yoldaş veya mühür ara.</div>'; return; }
             ic.innerHTML = '<div class="rv-bas"><b>' + ikon('star-crescent') + 'Revaçta</b><span>' +
@@ -354,7 +370,7 @@
           var s = ++sayac;
           ic.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
           E.rpc('ara', { p_q: q }).then(function (d) {
-            if (s !== sayac) return;
+            if (s !== sayac || !ic.isConnected) return;
             d = d || {};
             var h = '';
             if (d.yoldaslar && d.yoldaslar.length) {
@@ -614,6 +630,8 @@
   // ---------- Yeni Neşir ----------
   // Medya seçildiği an küçültülüp yüklenmeye başlar; Neşret'e basınca "nakşediliyor" ekranı kalanı bekler.
   E.is.nesret = function () {
+    if (E.katmanlar.some(function (k) { return E.$('.nesir', k); })) return;
+    var hesap = E.veri;
     var kategori = 'ilim', medya = [], mesgul = false, naksedildi = false, sira = 0, muhurler = [], gundem = [];
     var iktibas = E._nesirIktibas || null; E._nesirIktibas = null;
     var ben = E.ben || {};
@@ -914,10 +932,12 @@
           E.$('h3', ek).textContent = 'Kelamın nakşedildi';
           E.dokun('basari');
           setTimeout(function () {
+            if (hesap !== E.veri || E.katmanlar[E.katmanlar.length-1] !== n.parentNode) return;
             E.katmanKapat();
             E.tumSayfalariKapat();
-            if (E.ekran === 'sura' && E._suraListe && E.$('#sura-liste')) { E._suraListe.basaEkle(k); E.$('#govde').scrollTop = 0; }
-            else E.git('sura');
+            if (E.ekran !== 'sura') E.git('sura');
+            E._suraListe.basaEkle(k);
+            E.$('#govde').scrollTop = 0;
           }, 950);
         }).catch(function (h) { vazgec(E.hataMetni(h)); });
       }, 150);
