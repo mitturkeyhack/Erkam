@@ -124,9 +124,9 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .kart.ders { padding:20px 18px }
 .ders .ad b { font-size:16px; font-weight:650; line-height:1.45 }
 .ders .ad small { font-size:13px; margin-bottom:4px }
-.ders p { margin:8px 0 0 62px; color:var(--yazi2) }
+.ders p { margin:8px 0 0 58px; color:var(--yazi2) }
 .ders .cubuk { display:none }
-.ders .durum { margin-left:62px; text-align:left; font-size:11px; font-weight:600 }
+.ders .durum { margin-left:58px; text-align:left; font-size:11px; font-weight:600 }
 .okuma h3 { color:var(--yazi); font-size:18px }
 .okuma p { font-size:17px; line-height:1.7 }
 .okundu>.cubuk i,.okundu .son::before { background:var(--kandil) }
@@ -284,7 +284,7 @@ html body .giris .dugme:active { color:var(--beyaz) }
 }
 
 /* Sabit gezinme alanı */
-html:root { --guven:env(safe-area-inset-bottom,0px); --derin:#075C44; --gece:#071513;
+html:root { --guven:env(safe-area-inset-bottom,0px); --derin:var(--vurgu-koyu); --gece:var(--zemin);
   --zemrut:#0A7A5A; --cini:#0B6C86; --murdum:#6A3F8F; --isik:rgba(255,255,255,.24) }
 html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
 #kabuk::after { content:""; position:absolute; inset:auto 0 0; height:calc(112px + var(--guven)); z-index:1;
