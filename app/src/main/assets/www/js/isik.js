@@ -86,8 +86,8 @@
   }
 
   // ---------- giriş filmi: ses dalgası -> kıvrılan şeritler -> halka ----------
-  // 103 vuruş/dk; bir ölçü 2330 ms. Zamanlar ses/giris.mp3 ile aynıdır.
-  var OLCU = 2330.1, DALGA = OLCU, KIVRIL = OLCU * 3, KILIT = OLCU * 2, YOL = KIVRIL + 520, OTUR = OLCU * 4, SIRA = 11, BOSLUK = 8;
+  // 104,5 vuruş/dk; bir ölçü 2296 ms. Zamanlar ses/giris.mp3 ile aynıdır.
+  var OLCU = E.FILM_OLCU = 2296.08, DALGA = OLCU, KIVRIL = OLCU * 3, KILIT = OLCU * 2, YOL = KIVRIL + 520, OTUR = OLCU * 4, SIRA = 11, BOSLUK = 8;
   // KAPI: halka gerilir, ayağa kalkar, yoldaşın ışığı ortada yarık olur, yarık açılır, içinden geçilir.
   var DIK = OLCU * 5, YARIK = DIK + 760, ACIL = DIK + 1170, DAL = DIK + 1600, VARIS = OLCU * 6;
   function oran01(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
@@ -101,7 +101,13 @@
     var ro = merkez.b * .76 * k, y = oran01(t, YARIK, ACIL);
     return { dik: dik, ac: ac, gir: gir, k: k, rx: t < YARIK ? 0 : (1 + 6 * y) * (1 - ac) + ro * ac, ry: ro * yumusak(oran01(t, YARIK, YARIK + 330)), yan: y };
   }
-  var KICK = [0, 3, 6, 10, 16, 18, 23, 26, 27].map(function (n) { return DALGA + n * OLCU / 16; });
+  // ses/giris.mp3'ün gerçek bas ve orta ses gücü (saniyede 30 örnek, 36'lık tabanda): dalga müziği böyle duyar.
+  var BAS = '000000011222275111000000007310000000000000000000000000000000000011018nromblegtttsptrnonpnkoohklouqqekpnloklnrmsoqnpmjilhjhjcdjcdcd9bb9886forrleeljllmkipoojahkmhklkgjkki7eiiilkkijllfnqpjacjhhmlqonmmkjnmmkjkkhoopjbfijjhjigmmmi8gjjgkkjipoqk9fkja210000000000000000000000000001101eputkdlfgpomnlokjlkolinlfhlmpnl9elie555324543636433467755633455574554epnoie9522222fomohc6532223gommjb74346456544boonjf743dgcdejffejgffmlik',
+    ORTA = '00000122235467555a767b75556778aadidh42222222222221111111011000111246uf877779aaacbc9bbbdbccbc97xecd9b98ada88aa8766766665597899899898654423rd8777757a856q654698576656sfb998757a7556644ue977654gha867777bd888c867rc658c8769b76oa556a868b765ufb9ac868bgea8cbe966659eb8fb977ac77a8768bb9rcegdadaaacdeb9a98adghikdckeffknhenkjecb99abb987bcd98cjiedebacgeca86awe97dgabcbcaatb878cedlklfftijjkrmkppkjgeegcuggdggigjjimkkhefqnnkpfefd';
+  function guc(dizi, t) {
+    var y = Math.max(0, t * .03), i = y | 0, a = parseInt(dizi[i] || '0', 36), b = parseInt(dizi[i + 1] || '0', 36);
+    return (a + (b - a) * (y - i)) / 28;
+  }
   function halkaKur() {
     var toplam = 0, yer = [], i, k;
     for (i = 0; i < SIRA; i++) toplam += i + 4;
@@ -134,10 +140,10 @@
     var x = L * Math.sin(f * v) / f, y = m * (L * (1 - Math.cos(f * v)) / f - L / f), don = donus(h.s, t) * m;
     var c1 = Math.cos(don), s1 = Math.sin(don), hx = x * c1 - y * s1, hy = x * s1 + y * c1, z = m * hy / Math.max(1, R), dalgaY = 0;
     if (m < 1) {
-      var vurus = 0; for (var i = 0; i < KICK.length; i++) if (t >= KICK[i]) vurus += Math.exp(-(t - KICK[i]) / 210);
+var vurus = guc(BAS, t), tiz = guc(ORTA, t);
       var zarf = Math.pow(Math.cos(v * 3.1416), 1.4), g = t / 1000, son = Math.max(0, 1 - (t - KIVRIL) / 500);
-      dalgaY = zarf * boy * (.028 + .062 * Math.min(1.2, vurus)) * (.3 + h.s * .085) * Math.min(1, Math.max(0, son)) *
-        (Math.sin(v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(v * 17 - g * 2.9 + h.s * .62));
+      dalgaY = zarf * boy * (.018 + .078 * vurus) * (.3 + h.s * .085) * Math.min(1, Math.max(0, son)) *
+        (Math.sin(v * 9 + g * 2.1 + h.s * .3) + .55 * Math.sin(v * 17 - g * 2.9 + h.s * .62) + .2 * tiz * Math.sin(v * 61 + g * 9 + h.s));
     }
     var kp = m === 1 && kapiHal(t);
     if (kp) {                                // ayağa kalkar: ön yay öne, arka yay arkaya; iç sıralar kasaya çekilir

@@ -218,7 +218,7 @@
       var yazi = sahne.firstChild, ust = h * .38 + Math.min(w * .47, h * .3) + 26;
       if (!az) sahne.style.top = ust - 6 + 'px';
       function yaz(html) { ter.bitir(); yazi.innerHTML = html; }
-      var ter = E.terminal(yazi), OLCU = 2330.1;
+      var ter = E.terminal(yazi), OLCU = E.FILM_OLCU;
       var devir = null;
       // Şûra filmin altında hazırlanır; tuval, terminal ve "Geç" üstteki katmana taşınır.
       function devret() {
