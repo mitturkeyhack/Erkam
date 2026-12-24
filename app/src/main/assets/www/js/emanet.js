@@ -108,7 +108,7 @@
       ileri.classList.toggle('son', !!a.son);
       ileri.textContent = a.son ? 'Ahdimi veriyorum' : izle && sira === A.length - 1 ? 'Bitti' : 'Devam';
       if (a.dogum) dogumKur();
-      if (a.son) E.sesHazirla(E.ahitSesi);
+      if (a.son) { E.sesHazirla(E.ahitSesi); setTimeout(function () { if (!kapandi && A[sira].son) E.film3b.hazirla(); }, 420); }
       denetle();
     }
     function dogumKur() {
@@ -208,27 +208,25 @@
       if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
-    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve terminal, ses dalgası,
-    // halka, halkadaki boş yere oturan ışık ve o ışığın açtığı kapı: içinden gerçek Şûra'ya geçilir. Bütün anlar müzikle aynı saattedir.
+    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir). Bütün anlar müzikle aynı saattedir.
+    // Güçlü cihazda film gerçek zamanlı 3B'dir (film.js): usturlap kilitli kapı, dönen halkalar, boş yuva, yoldaşın ışığı
+    // ve açılan kapının içinden gerçek Şûra. Kaldıramayan cihazda aynı hikâyeyi noktalar anlatır (isik.js).
     function muhurle(genc) {
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
-      var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [];
-      kok.classList.add('bitti'); 
+      var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [], uc = null;
+      kok.classList.add('bitti');
       sahne.innerHTML = '<div class="tn-hazir" role="status"></div>';
-      var yazi = sahne.firstChild, ust = h * .38 + Math.min(w * .47, h * .3) + 26;
-      if (!az) sahne.style.top = ust - 6 + 'px';
+      var yazi = sahne.firstChild, ust = 0, ter = E.terminal(yazi), OLCU = E.FILM_OLCU, devir = null;
       function yaz(html) { ter.bitir(); yazi.innerHTML = html; }
-      var ter = E.terminal(yazi), OLCU = E.FILM_OLCU;
-      var devir = null;
       // Şûra filmin altında hazırlanır; tuval, terminal ve "Geç" üstteki katmana taşınır.
       function devret() {
         if (devir || kapandi || !kok.isConnected || !E.oturum || !E.ben || E.ben.id !== b.id) return false;
-        devir = document.createElement('div'); devir.className = 'acilis-isik kapi tn bitti';
+        devir = document.createElement('div'); devir.className = 'acilis-isik kapi tn bitti' + (uc ? ' uc3' : '');
         document.getElementById('uyg').appendChild(devir);
         yazi.className = 'kapi-yazi'; yazi.style.top = ust + 'px'; devir.appendChild(yazi);
         var g = E.$('.tn-gec', kok); if (g) devir.appendChild(g);
         devir.addEventListener('click', dokun);
-        E.sahne.tasi(devir);
+        if (uc) uc.tasi(devir, E.$('#kabuk')); else E.sahne.tasi(devir);
         E.filmde = true; E.gecisBitir = function () { son(true); return true; };
         kapat(); tamam();
         return true;
@@ -236,13 +234,14 @@
       function son(hizli) {
         if (bitti || (!devir && !devret())) return;
         bitti = true; filmZ.forEach(clearTimeout); E.gecisBitir = null; ter.bitir(); E.sesKis(muzik, hizli ? 500 : 1800);
-        var kb = E.$('#kabuk'), k = devir;
-        if (hizli) k.classList.add('gidiyor', 'solar');
+        var kb = E.$('#kabuk'), k = devir, sure = hizli || uc ? 380 : 30;
+        if (hizli || uc) k.classList.add('gidiyor', 'solar');
+        if (uc) uc.bitir(sure);
         setTimeout(function () {
           k.remove(); E.sahne.birak(); if (kb) { kb.style.transform = ''; kb.style.willChange = ''; }
           E.filmde = false; if (E.filmSonu) { var f = E.filmSonu; E.filmSonu = null; f(); }
           if (genc) E.katmanAc('<div class="yi" style="padding:22px 24px 26px"><h3 style="margin:0 0 8px">Hesabın gizli açıldı</h3><p style="margin:0 0 18px;line-height:1.55">Yaşına uygun olarak profilini yalnızca onayladığın yoldaşlar görecek.</p><button class="dolu" data-is="katman-kapat" style="width:100%;height:54px;border-radius:14px;font-size:16px;font-weight:700">Tamam</button></div>', 'yaprak kisa');
-        }, hizli ? 380 : 30);
+        }, sure);
       }
       function dokun() { if (performance.now() - bas > 700) son(true); }
       function adYaz() {
@@ -251,11 +250,8 @@
         yaz('<h2>Hazırsın' + (kisa ? '' : ', ' + esc(ad)) + '.</h2>' + (genc ? '<p>Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.</p>' : ''));
       }
       if (az) { adYaz(); bas = 0; filmZ.push(setTimeout(function () { son(true); }, genc ? 4200 : 2200)); return; }
-      muzik = E.sesCal(E.ahitSesi, .85, E.ahitBas); bas = performance.now();
       // Müzik çalıyorsa saat odur; gecikir ya da çalmazsa kendi saatimiz sürer.
       function saat() { return muzik && muzik._calan && !muzik.paused ? (muzik.currentTime - E.ahitBas) * 1000 : performance.now() - bas; }
-      kok.insertAdjacentHTML('beforeend', '<button class="tn-gec">Geç</button>');
-      E.sahne.yer(w / 2, h * .38, Math.min(170, w * .42)).solgun().bicim('star-crescent');
       function sirala(l) {
         filmZ.push(setTimeout(function bak() {
           if (bitti || !l.length || (kapandi && !devir)) return;
@@ -263,27 +259,36 @@
           if (l.length && !bitti) filmZ[0] = setTimeout(bak, 16);
         }, 16));
       }
-      sirala([
-        [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
-        [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
-        [1550, function () { E.sahne.vur(); }],
-        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).halka(saat).vur(); ter.yaz(FILM[0]); }],
-        [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
-        [OLCU * 2, function () { ter.yaz(FILM[2]); }],
-        [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],
-        [OLCU * 3 + 120, function () { ter.sil(); ter.yaz('Halkada bir yer boş.'); }],
-        [OLCU * 4, function () { ter.yaz('Artık senin.', 'altin'); }],
-        [OLCU * 4.55, function () {
-          if (!devret()) return;
-          var kb = E.$('#kabuk'); kb.style.willChange = 'transform';
-          E.sahne.kapi(function (o) { kb.style.transform = 'scale(' + o.toFixed(4) + ')'; });
-        }],
-        [OLCU * 5 - 160, function () { ter.sil(); }],
-        [OLCU * 5, function () { E.dokun('basari'); ter.yaz('kapı açık. gir' + (kisa ? ', ' + ad.toLocaleLowerCase('tr') : '') + '.'); }],
-        [OLCU * 5 + 1500, function () { yazi.classList.add('sonsun'); var g = E.$('.tn-gec', devir); if (g) g.classList.add('sonsun'); }],
-        [OLCU * 6 + 20, function () { son(); }]
-      ]);
-      kok.addEventListener('click', dokun);      // dokunan bekletilmez
+      E.sahne.yer(w / 2, h * .38, Math.min(170, w * .42)).solgun().bicim('star-crescent');
+      // Noktalar ay-yıldızı kurarken 3B film hazırsa o alınır.
+      E.film3b.al(620, 1700).then(function (f) {
+        if (bitti || kapandi || !kok.isConnected) { if (f) f.birak(); return; }
+        uc = f; ust = uc ? h * (h < 700 ? .70 : .73) : h * .38 + Math.min(w * .47, h * .3) + 26; sahne.style.top = ust - 6 + 'px'; sahne.classList.toggle('uc3', !!uc);
+        muzik = E.sesCal(E.ahitSesi, .85, E.ahitBas); bas = performance.now();
+        if (uc) uc.oynat(kok, saat, function () { son(true); });
+        kok.insertAdjacentHTML('beforeend', '<button class="tn-gec">Geç</button>');
+        kok.addEventListener('click', dokun);      // dokunan bekletilmez
+        sirala([
+          [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
+          [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
+          [1550, function () { if (!uc) E.sahne.vur(); }],
+          [OLCU, function () { ter.sil(); if (uc) E.dokun('orta'); else E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).halka(saat).vur(); ter.yaz(FILM[0]); }],
+          [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
+          [OLCU * 2, function () { ter.yaz(FILM[2]); }],
+          [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],
+          [OLCU * 3 + 120, function () { ter.sil(); ter.yaz('Halkada bir yer boş.'); }],
+          [OLCU * 4, function () { if (uc) E.dokun('orta'); ter.yaz('Artık senin.', 'altin'); }],
+          [OLCU * (uc ? 4.77 : 4.55), function () {       // 3B filmde halkaların durduğu an: hazırlık göze çarpmaz
+            if (!devret()) return;
+            var kb = E.$('#kabuk'); kb.style.willChange = 'transform';
+            if (!uc) E.sahne.kapi(function (o) { kb.style.transform = 'scale(' + o.toFixed(4) + ')'; });
+          }],
+          [OLCU * 5 - 160, function () { ter.sil(); }],
+          [OLCU * 5, function () { E.dokun('basari'); if (uc) yazi.style.top = h * .865 + 'px'; ter.yaz('kapı açık. gir' + (kisa ? ', ' + ad.toLocaleLowerCase('tr') : '') + '.'); }],
+          [OLCU * 5 + 1500, function () { yazi.classList.add('sonsun'); var g = E.$('.tn-gec', devir); if (g) g.classList.add('sonsun'); }],
+          [OLCU * 6 + (uc ? 0 : 20), function () { son(); }]
+        ]);
+      });
     }
     function kucukEkrani() {
       kok.classList.add('bitti');
@@ -311,6 +316,7 @@
       kapandi = true;
       clearTimeout(tz); removeEventListener('resize', yerles);
       if (E.sahne.burada(kok)) E.sahne.birak();
+      E.film3b.birak();                              // film oynuyorsa dokunmaz
       document.body.classList.remove('emn-acik');
       if (kok.parentNode) kok.parentNode.removeChild(kok);
       if (E._emanetKapat === kapat) E._emanetKapat = null;
