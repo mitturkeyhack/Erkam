@@ -72,9 +72,16 @@
               if (sayi) sayi.textContent=veri.kelam.cevap_sayisi;
               balon.outerHTML=E.kelamKart(c,{cevap:true,zamanUstte:true});
               E.yerel('detay/'+id,veri);
-            }).catch(function () {
-              balon.disabled=false; balon.classList.add('basarisiz');
-              balon.textContent=m+' · Gönderilemedi, dokun ve tekrar dene';
+            }).catch(function (h) {
+              if (!ic.isConnected) return;
+              E.tost(E.hataMetni(h), 'kotu');
+              if (!alan.value.trim()) {
+                balon.remove();
+                alan.value = m; alan.parentNode.dataset.yazi = m; dgm.disabled = false;
+              } else {
+                balon.disabled = false; balon.classList.add('basarisiz');
+                balon.textContent = m + ' · Gönderilemedi, dokun ve tekrar dene';
+              }
             });
           }
           balon.onclick=gonder; gonder();
@@ -398,7 +405,7 @@
       E.katmanKapat();
       if (k) E.sohbetSayfa(k);
     };
-    setTimeout(function () { g.focus(); }, 120);
+    g.focus({preventScroll:true});
   };
 
   // ---------- Ders ----------
@@ -530,7 +537,7 @@
         }
         g.oninput = function () { clearTimeout(bekle); bekle = setTimeout(ara, 320); };
         ara();
-        if (!ilk) setTimeout(function () { g.focus(); }, 150);
+        if (!ilk) g.focus({preventScroll:true});
       }
     });
   };
@@ -1115,7 +1122,7 @@
       }, 150);
       ciz();
     };
-    setTimeout(function () { if (n.isConnected && !sar.inert) alan.focus(); }, 150);
+    alan.focus({preventScroll:true});
   };
 
   // ---------- Yoldaş listesi (Yoldaş Edindiği / Yoldaşları) ----------

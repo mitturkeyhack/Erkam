@@ -193,6 +193,7 @@
       (dogumVar ? '' :
       '<label class="emn-et">Doğum tarihin</label><div class="emn-dogum">' +
         '<select id="em-g">' + secenek('Gün', gun) + '</select><select id="em-a">' + secenek('Ay', ay) + '</select><select id="em-y">' + secenek('Yıl', yl) + '</select></div>' +
+      '<div id="em-uyari" role="alert" hidden style="margin:8px 2px 0;color:var(--hata);font-size:13px;font-weight:700">Geçersiz tarih; günü veya ayı kontrol et.</div>' +
       '<small class="emn-ipucu">' + ikon('lock-outline') + '15 yaşından küçükler meclise katılamaz. Doğum tarihin kimseye gösterilmez.</small>') +
       '<button class="emn-onay" data-o="sartlar"><i>' + ikon('check') + '</i><span><a data-metin="sartlar">Kullanım Şartları</a>\'nı ve <a data-metin="nizam">Topluluk Nizamı</a>\'nı okudum; kabul ediyorum.</span></button>' +
       '<button class="emn-onay" data-o="aydinlatma"><i>' + ikon('check') + '</i><span><a data-metin="aydinlatma">KVKK Aydınlatma Metni</a>\'ni ve <a data-metin="gizlilik">Gizlilik Politikası</a>\'nı okudum.</span></button>' +
@@ -203,7 +204,7 @@
   E.is['tanitim-izle']=function(){ E.emanetSihirbaz(function(){},{izle:true}); };
   E.emanetSihirbaz = function (tamam,ayar) {
     if (E.$('.emn')) return;
-    var izle=ayar && ayar.izle, kilit=false;
+    var izle=ayar && ayar.izle, kilit=false, kapandi=false, muhurZ=null;
     var b = E.ben || {}, guncelleme = !izle && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
     var sira = guncelleme ? ADIM.length - 1 : 0, onay = { sartlar: false, aydinlatma: false };
     var kok = document.createElement('div');
@@ -246,13 +247,19 @@
     function dogum() {
       if (dogumVar) return null;
       var g = +E.$('#em-g', kok).value, a = +E.$('#em-a', kok).value, y = +E.$('#em-y', kok).value;
+      if (g && a && new Date(y || 2000, a - 1, g).getMonth() !== a - 1) return false;
       if (!g || !a || !y) return undefined;
-      var d = new Date(y, a - 1, g);
-      if (d.getMonth() !== a - 1) return false;
       return y + '-' + (a < 10 ? '0' : '') + a + '-' + (g < 10 ? '0' : '') + g;
     }
+    function yasKucukMu(d) {
+      if (!d) return false;
+      var p = d.split('-'), y = +p[0], a = +p[1], g = +p[2], bugun = new Date();
+      var by = bugun.getFullYear(), ba = bugun.getMonth() + 1, bg = bugun.getDate();
+      return (by - y < 15) || (by - y === 15 && (ba < a || (ba === a && bg < g)));
+    }
     function denetle() {
-      var d = dogum();
+      var d = dogum(), u = E.$('#em-uyari', kok);
+      if (u) u.hidden = d !== false;
       ileri.disabled = !(onay.sartlar && onay.aydinlatma && d !== undefined && d !== false);
     }
     sahne.addEventListener('click', function (o) {
@@ -279,12 +286,28 @@
       if(izle && !sira){ kapat(); tamam(); return; }
       if (ADIM[sira].son && (guncelleme || sira === 0)) {
         E.sor('Ahid vermeden çık', 'Onay vermeden meclise giremezsin. Oturumun kapatılacak; istediğin zaman geri dönebilirsin.', 'Çıkış Yap', true).then(function (e) {
-          if (e) { kapat(); E.cikisYap(); }
+          if (!kapandi && e) { kapat(); E.cikisYap(); }
         });
         return;
       }
       if (sira > 0) { sira--; ciz('geri'); }
     };
+    function gonder(d) {
+      kilit=geri.disabled=sahne.inert=true;
+      ileri.disabled = true; ileri.innerHTML = '<span class="cark kucuk"></span>';
+      E.rpc('emanet_onayla', { p_surum: H.surum, p_dogum: d, p_onaylar: { sartlar: true, aydinlatma: true, nizam: true, gizlilik: true, metin_tarihi: H.tarih } }).then(function (r) {
+        if(kapandi || !kok.isConnected || !E.ben || E.ben.id!==b.id) return;
+        E.ben.emanet_surum = H.surum; E.ben.emanet_tarih = new Date().toISOString(); E.ben.dogum_var = true; E.ben.genc = !!(r && r.genc);
+        if (r && r.genc) E.ben.izole = true;
+        muhurle(r && r.genc);
+      }).catch(function (h) {
+        if(kapandi || !kok.isConnected) return;
+        var m = String(h && h.message || '');
+        if (m.indexOf('yas_kucuk') !== -1) { kucukEkrani(); return; }
+        kilit=geri.disabled=sahne.inert=false; ileri.innerHTML = 'Ahdimi Veriyorum'; denetle();
+        E.tost(m.indexOf('dogum_gecersiz') !== -1 ? 'Geçerli bir doğum tarihi seç.' : E.hataMetni(h), 'kotu');
+      });
+    }
     ileri.onclick = function () {
       if(kilit) return;
       if (!ADIM[sira].son) { sira++; ciz('ileri'); return; }
@@ -292,27 +315,28 @@
       var d = dogum();
       if (!onay.sartlar || !onay.aydinlatma || d===undefined) return;
       if (d === false) { E.tost('Geçerli bir doğum tarihi seç.', 'kotu'); return; }
-      kilit=geri.disabled=sahne.inert=true;
-      ileri.disabled = true; ileri.innerHTML = '<span class="cark kucuk"></span>';
-      E.rpc('emanet_onayla', { p_surum: H.surum, p_dogum: d, p_onaylar: { sartlar: true, aydinlatma: true, nizam: true, gizlilik: true, metin_tarihi: H.tarih } }).then(function (r) {
-        if(!kok.isConnected || E.ben.id!==b.id) return;
-        E.ben.emanet_surum = H.surum; E.ben.emanet_tarih = new Date().toISOString(); E.ben.dogum_var = true; E.ben.genc = !!(r && r.genc);
-        if (r && r.genc) E.ben.izole = true;
-        muhurle(r && r.genc);
-      }).catch(function (h) {
-        if(!kok.isConnected) return;
-        var m = String(h && h.message || '');
-        if (m.indexOf('yas_kucuk') !== -1) { kucukEkrani(); return; }
-        kilit=geri.disabled=sahne.inert=false; ileri.innerHTML = 'Ahdimi Veriyorum'; denetle();
-        E.tost(m.indexOf('dogum_gecersiz') !== -1 ? 'Geçerli bir doğum tarihi seç.' : E.hataMetni(h), 'kotu');
-      });
+      if (yasKucukMu(d)) {
+        var p = d.split('-'), tarih = (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0];
+        kilit = true;
+        E.sor('Doğum tarihin doğru mu?', 'Seçtiğin tarih ' + tarih + '. 15 yaşını doldurmamış kişilerin hesabı kalıcı olarak silinir. Tarihi yanlış seçtiysen iptal edip düzeltebilirsin.', 'Evet, doğru', true).then(function (evet) {
+          if (kapandi || !kok.isConnected) return;
+          if (!evet) { kilit = false; return; }
+          gonder(d);
+        });
+        return;
+      }
+      gonder(d);
     };
     function muhurle(genc) {
       E.dokun('basari'); kok.classList.add('bitti');
       sahne.innerHTML = '<div class="emn-tamam"><div class="emn-muhur">' + E.rozet() + '</div><h2>Meclise hoş geldin, yoldaş</h2>' +
         '<p>' + (genc ? 'Hesabın, yaşına uygun olarak gizli açıldı. Profilini yalnızca onayladığın yoldaşlar görecek.' : 'Ahdin mühürlendi. Kapı artık sana açık.') + '</p></div>';
       E.$('.emn-alt', kok).style.display = 'none';
-      setTimeout(function () { if(kok.isConnected){ kapat(); tamam(); } }, 900);
+      clearTimeout(muhurZ);
+      muhurZ = setTimeout(function () {
+        muhurZ = null;
+        if (!kapandi && kok.isConnected && E.oturum && E.ben && E.ben.id === b.id) { kapat(); tamam(); }
+      }, 900);
     }
     function kucukEkrani() {
       kok.classList.add('bitti');
@@ -322,20 +346,27 @@
         ileri.disabled=true; ileri.textContent='…';
         bilgi.textContent='Kanun gereği 15 yaşını doldurmamış kişiler sosyal ağlara üye olamaz. Hesabın siliniyor.';
         E.dosyalarimiSil().then(function(){
-          if(kok.isConnected && E.ben.id===b.id) return E.rpc('hesabimi_sil');
+          if(!kapandi && kok.isConnected && E.ben && E.ben.id===b.id) return E.rpc('hesabimi_sil');
         }).then(function(r){
-          if(!kok.isConnected) return;
+          if(kapandi || !kok.isConnected) return;
           if(r===false) throw Error();
           bilgi.textContent='Kanun gereği 15 yaşını doldurmamış kişiler sosyal ağlara üye olamaz. Hesabın silindi; 15 yaşına girdiğinde seni meclisimizde görmekten mutluluk duyarız.';
           ileri.disabled=false; ileri.textContent='Tamam'; ileri.onclick=()=>{ kapat(); E.cikisYap(); };
         }).catch(function(){
+          if(kapandi || !kok.isConnected) return;
           bilgi.textContent='Hesabının silindiğini doğrulayamadık. Tekrar dene veya destek için yaz: '+H.eposta;
           ileri.disabled=false; ileri.textContent='Tekrar dene'; ileri.onclick=sil;
         });
       }
       geri.hidden=true; sil();
     }
-    function kapat() { document.body.classList.remove('emn-acik'); if (kok.parentNode) kok.parentNode.removeChild(kok); }
+    function kapat() {
+      kapandi = true;
+      clearTimeout(muhurZ); muhurZ = null;
+      document.body.classList.remove('emn-acik');
+      if (kok.parentNode) kok.parentNode.removeChild(kok);
+      if (E._emanetKapat === kapat) E._emanetKapat = null;
+    }
     E._emanetKapat = kapat;
     ciz();
   };
