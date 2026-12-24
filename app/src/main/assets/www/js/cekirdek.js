@@ -232,12 +232,14 @@
     E.katmanHareket(sar, false);
     return sar.lastChild;
   };
-  E.katmanKapat = function () {
+  E.katmanKapat = function (zorla) {
+    var ust = E.katmanlar[E.katmanlar.length-1];
+    if (ust && ust._gonderiyor && zorla !== true) return;
     var s = E.katmanlar.pop(); E.fener.guncelle(); if (E.videoSec) requestAnimationFrame(E.videoSec);
     if (s && s.parentNode) E.katmanHareket(s, true);
     if (s && s._kapaninca) s._kapaninca();
   };
-  E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(); };
+  E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(true); };
 
   // evet/hayır penceresi
   E.sor = function (baslik, metin, evet, kirmizi) {
@@ -279,6 +281,7 @@
     else if (!ust && E.geriTazele) E.geriTazele();
   };
   E.tumSayfalariKapat = function () {
+    E.suruklemeIptal();
     while (E.yigin.length) {
       var t = E.yigin.pop(); E.fener.guncelle(); if (E.videoSec) requestAnimationFrame(E.videoSec);
       if (t.el && t.el._olcu) t.el._olcu.disconnect();
@@ -296,8 +299,9 @@
     if (E.$('.muhurlu')) return true;
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild) { E.cekmeceKapat(); return true; }
+    if (E.fener && E.fener.kapat()) return true;
     if (E.yigin.length) { E.sayfaKapat(); return true; }
-    if (E.oturum && E.ekran !== 'sura') { E.git('sura'); return true; }
+    if ((E.oturum || E.misafir) && E.ekran !== 'sura') { E.git('sura'); return true; }
     return false;
   };
 
@@ -315,7 +319,13 @@
       } catch (h) { E.tost(E.hataMetni(h), 'kotu'); }
     }
   });
-  E.is['katman-kapat'] = function () { E.katmanKapat(); };
+  E.is['katman-kapat'] = function (el, olay) {
+    if (el && el.classList.contains('perde')) {
+      var sar = el.parentNode;
+      if (sar._erken || (olay ? olay.timeStamp : performance.now()) < sar._acilisBitis) return;
+    }
+    E.katmanKapat();
+  };
   E.is.geri = function () { E.sayfaKapat(); };
 
   // beklenmeyen hatalar görünür olsun
@@ -344,6 +354,8 @@
   }
   function uygun(k,v) {
     if (!v) return false;
+    if (k === 'taslak') return typeof v.metin === 'string' && v.metin.length <= 600 &&
+      Array.isArray(v.muhurler) && v.muhurler.length <= 5 && v.muhurler.every(m=>typeof m==='string' && m.length<=30);
     if (k === 'ben') return v.id === (E.oturum && E.oturum.user.id) && typeof v.kunye === 'string' && !v.rol && !v.uzak && !v.uzlet;
     if (k.startsWith('detay/')) return v.kelam && String(v.kelam.id) === k.slice(6) && Array.isArray(v.cevaplar) && v.cevaplar.every(c=>c && c.id!=null);
     if (k.startsWith('oda/')) return Array.isArray(v) && v.every(m => m && m.id != null && typeof m.icerik === 'string');
@@ -356,7 +368,7 @@
     try {
       if (arguments.length === 1) {
         var kayit = JSON.parse(localStorage.getItem(ad),dogrula);
-        if (kayit && uygun(k,kayit.v) && Date.now()-kayit.t < 86400000) return kayit.v;
+        if (kayit && uygun(k,kayit.v) && (k==='taslak' || Date.now()-kayit.t < 86400000)) return kayit.v;
         localStorage.removeItem(ad); return;
       }
       if (k === 'ben' && v) {
@@ -372,6 +384,7 @@
         if (a === ad || !a.startsWith(anahtar)) return;
         var d = localStorage.getItem(a);
         boy += d.length;
+        if (a===anahtar+'taslak') return;
         eski.push({a:a,n:d.length,t:Number(d.slice(6,19))||0});
       });
       eski.sort((a,b)=>a.t-b.t);

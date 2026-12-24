@@ -350,7 +350,7 @@ html[data-tema=koyu] #acilis:empty { background:var(--gece) }
 /* Fener */
 .yk-hap { position:absolute; z-index:19; top:70px; left:0; right:0; margin:auto; width:max-content; max-width:calc(100% - 32px);
   display:flex; align-items:center; gap:10px; padding:8px 17px 8px 11px; min-height:44px; background:var(--vurgu-koyu); color:var(--beyaz);
-  border-radius:28px; box-shadow:var(--golge); touch-action:none; text-align:left; overflow:hidden }
+  border-radius:999px; justify-content:center; box-shadow:var(--golge); touch-action:none; text-align:left; overflow:hidden }
 .yk-hap>span { display:flex; flex:none }
 .yk-hap .avatar { width:30px; height:30px; border:2px solid var(--vurgu-koyu); background:var(--kutu); color:var(--yazi) }
 .yk-hap .avatar+.avatar { margin-left:-10px }
@@ -376,7 +376,8 @@ html[data-tema=koyu] #acilis:empty { background:var(--gece) }
 .izle img { touch-action:none }
 .km-k img.hazir,.avatar img.hazir { animation:belir var(--hizli) }
 .ust.daral { box-shadow:none }
-.alt { box-shadow:0 3px 10px var(--perde) }
+.alt { box-shadow:var(--golge) }
+.sayfa[data-sayfa=sohbet] .ust .ad { text-align:left }
 erkam-video { display:block }
 #govde[data-ekran=sura],.sakli-akis { position:absolute; inset:62px 0 0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(122px + var(--guven)); overflow-anchor:none; background:var(--kart) }
 .sakli-akis { z-index:auto }
@@ -385,3 +386,4 @@ erkam-video { display:block }
 .sakli-akis { z-index:-1 }
 #govde { z-index:0 }
 .sakli-akis[data-ekran=suffe] { background:var(--zemin) }
+::view-transition { pointer-events:none }

@@ -380,6 +380,7 @@
     if (E.ekran === 'mesajlar') return E.sohbetleriYukle();
   }
   E.git = function (ekran) {
+    E.suruklemeIptal();
     var g = E.$('#govde'), yuzen = E.$('#yuzen-kok');
     if (g.dataset.ekran === ekran && sekmeler[ekran]) { tazele(); return; }
     var eski = sekmeler[g.dataset.ekran];
@@ -410,6 +411,7 @@
       if (['sura','suffe','mesajlar'].includes(ekran))
         sekmeler[ekran] = {ic:document.createDocumentFragment(),dugme:document.createDocumentFragment(),y:0};
       (EKRAN[ekran] || EKRAN.sura)(g);
+      g.scrollTop = 0;
     }
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (g.id==="govde") E.ustGuncelle(g); if (E.videoSec) E.videoSec(); }); });
   };
