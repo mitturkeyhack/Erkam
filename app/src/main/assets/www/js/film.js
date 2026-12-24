@@ -37,7 +37,7 @@
       if (!uygun()) return null;
       return E.betik('js/film-veri.js').then(function () { return bekle(0); }).then(function () { return E.betik('js/film3b.js'); }).then(function () {
         surer(); tuval = document.createElement('canvas'); tuval.className = 'film3b'; tuval.setAttribute('aria-hidden', 'true');
-        return ERKAM_FILM.kur(tuval, { olcu: E.FILM_OLCU });
+        return ERKAM_FILM.kur(tuval, { olcu: E.FILM_OLCU, zorla: !!E.film3bDene });
       }).then(function (a) { if (bu !== tur) { a.bit(); throw 0; } api = a; return api.derle(); })
         .then(function () { surer(); return api.isit(); }).then(function () { surer(); if (!olc()) { birak(); return null; } return api; });
     }).catch(function () { if (bu === tur) birak(); return null; }));

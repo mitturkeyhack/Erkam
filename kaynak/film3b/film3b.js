@@ -61,7 +61,7 @@ const DOKU = {
 };
 
 export async function kur(tuval, sec = {}) {
-  const O = sec.olcu || 2296.08, V4 = O / 4, G = await coz();
+  const O = sec.olcu || 2296.08, V4 = O / 4;
   const R = new WebGLRenderer({ canvas: tuval, alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!sec.sakla });
   const gl = R.getContext(); R.toneMapping = NoToneMapping; R.outputColorSpace = LinearSRGBColorSpace; R.autoClear = false; R.setPixelRatio(1); R.info.autoReset = true;
   const kalite = Object.assign({ doku: 1024, golge: 1024, ornek: 4, alan: true, isin: true }, sec.kalite);
@@ -73,7 +73,10 @@ export async function kur(tuval, sec = {}) {
     const h = new WebGLRenderTarget(w, w, { format: RGBAFormat, type: UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, wrapS: RepeatWrapping, wrapT: RepeatWrapping, anisotropy: Math.min(8, R.capabilities.getMaxAnisotropy()), colorSpace: NoColorSpace });
     const m = govde(GURULTU + 'uniform int kip;' + frag, { kip: { value: kip } }); ciz(m, h); m.dispose(); return h.texture;
   };
-  const D = {}; for (const [k, f, n] of [['metal', 'metal', 0], ['ahsap', 'ahsap', 0], ['ahsapN', 'ahsap', 1], ['tas', 'tas', 0], ['tasN', 'tas', 1]]) { D[k] = doku(DOKU[f], n, k === 'metal' ? 1024 : kalite.doku); await nefes(); }
+  const D = {}; for (const [k, f, n] of [['metal', 'metal', 0], ['ahsap', 'ahsap', 0], ['ahsapN', 'ahsap', 1], ['tas', 'tas', 0], ['tasN', 'tas', 1]]) { const t0 = performance.now(); D[k] = doku(DOKU[f], n, k === 'metal' ? 1024 : kalite.doku);
+    if (k === 'metal') { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (!sec.zorla && performance.now() - t0 > 340) { R.dispose(); R.forceContextLoss(); throw new Error('ekran kartı yavaş'); } }   // yavaş cihaz en başta anlaşılır
+    await nefes(); }
+  const G = await coz(); await nefes();
 
   // ---------- ortam ışığı: karanlık stüdyo, birkaç yumuşak ışık kutusu ----------
   const pm = new PMREMGenerator(R);
