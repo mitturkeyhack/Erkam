@@ -1,4 +1,4 @@
--- ERKAM 021 — Suffe: okuma süresi metnin gerçek uzunluğundan (dakikada 180 kelime). Metni olmayan ders 0 döner, uygulama "Hazırlanıyor" gösterir.
+-- ERKAM 022 — Suffe: okuma süresi metnin gerçek uzunluğundan (dakikada 180 kelime). Metni olmayan ders 0 döner, uygulama "Hazırlanıyor" gösterir.
 create or replace function public.okuma_dk(p_metin text)
 returns integer language sql immutable set search_path = '' as $$
   select case when btrim(coalesce(p_metin, '')) = '' then 0

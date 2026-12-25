@@ -88,3 +88,9 @@ jobs:
                u as (update public.uygulama_ayar set deger = (select v from d) where ad = 'son_yedek' returning 1)
           insert into public.uygulama_ayar (ad, deger) select 'son_yedek', (select v from d) where not exists (select 1 from u);
           SQL
+
+      # Silinen kelamların, mesajların ve kapatılan hesapların sahipsiz kalan dosyaları (yalnız kullanılmayanlar)
+      - name: Kullanılmayan dosyaları temizle
+        if: always()
+        continue-on-error: true
+        run: curl -fsS --max-time 60 -X POST https://xzbprcsiwaoxcmzklayu.supabase.co/functions/v1/depo-temizle

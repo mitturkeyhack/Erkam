@@ -16,14 +16,6 @@ async function ozet(m: string) {
   return Array.from(b.slice(0, 16), (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-// Kişi başına dakikada 40 arama
-const sayac = new Map<string, { n: number; bas: number }>();
-function hizli(kisi: string) {
-  const s = sayac.get(kisi), simdi = Date.now();
-  if (!s || simdi - s.bas > 60_000) { sayac.set(kisi, { n: 1, bas: simdi }); if (sayac.size > 2000) sayac.clear(); return false; }
-  return ++s.n > 40;
-}
-
 const kaynak = (u: unknown) => typeof u === "string" && /^https:\/\/static\.klipy\.com\/([A-Za-z0-9_-]+\/){1,12}[A-Za-z0-9_-]+\.(gif|webp|mp4)$/.test(u);
 type Dosya = { url: string; width: number; height: number; size: number };
 
@@ -55,7 +47,10 @@ Deno.serve(async (req) => {
     if (!data?.user || data.user.is_anonymous) return cevap({ hata: "giris_gerekli" }, 401);
     const anahtar = Deno.env.get("KLIPY_ANAHTAR");
     if (!anahtar) return cevap({ l: [], devam: false, kapali: true });
-    if (hizli(data.user.id)) return cevap({ hata: "cok_hizli" }, 429);
+    // Kişi başına dakikada 40 arama; sayaç veritabanında, işlevin kaç kopyası çalışırsa çalışsın ortak
+    const hak = await db.rpc("gif_hakki", { p_kisi: data.user.id });
+    if (hak.error) throw hak.error;
+    if (!hak.data) return cevap({ hata: "cok_hizli" }, 429);
     const g = await req.json(), sesli = g.tur === "sesgif", q = String(g.q || "").trim().slice(0, 60);
     const sayfa = Math.min(20, Math.max(1, Number(g.sayfa) || 1));
     const p = new URLSearchParams({ page: String(sayfa), per_page: "24", locale: "tr_TR", content_filter: "high", customer_id: await ozet(data.user.id) });

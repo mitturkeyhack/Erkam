@@ -1,4 +1,4 @@
--- ERKAM 022 — meclis odasına eklenme izni ve oda daveti
+-- ERKAM 023 — meclis odasına eklenme izni ve oda daveti
 -- İzin kapalıysa, ya da ekleyen kişiyi ben yoldaş edinmemişsem, odaya doğrudan alınmam: davet gelir, kabul edersem katılırım.
 -- (Açık bir hesabı herkes yoldaş edinebildiği için, izin açıkken de tanımadığı biri kimseyi odaya çekemez.)
 
@@ -22,11 +22,6 @@ create index if not exists bildirimler_oda_idx on public.bildirimler (oda) where
 alter table public.bildirimler drop constraint if exists bildirimler_tur_check;
 alter table public.bildirimler add constraint bildirimler_tur_check check (tur = any (array['hosgeldin','tasdik','cevap','etiket','yoldas','istek','kabul','duyuru','uyari','nakil','iktibas','oda_davet']));
 
--- Canlıda vardı, depodaki göçlerde yoktu: aynı bildirimin iki kez gitmemesi için tutulan kısa kayıt
-create table if not exists public.ulak_gidenler (tur text not null, id bigint not null, zaman timestamptz not null default now(), primary key (tur, id));
-alter table public.ulak_gidenler enable row level security;
-revoke all on public.ulak_gidenler from anon, authenticated;
-
 -- Tek kişiyi odaya kat: 'uye' (doğrudan girdi), 'davet' (soruldu) ya da null (eklenemez)
 create or replace function public.oda_kat(p_oda uuid, p_kisi uuid, p_ben uuid)
 returns text language plpgsql security definer set search_path = '' as $$
@@ -45,13 +40,13 @@ begin
     delete from public.oda_davetleri where oda = p_oda and kisi = p_kisi;
     return 'uye';
   end if;
-  if (select count(*) from public.oda_davetleri where eden = p_ben and durum = 'bekliyor') >= 200 then raise exception 'cok_hizli'; end if;
   -- Reddeden kişi aynı oda için 30 gün yeniden rahatsız edilmez; kurana bu söylenmez
   insert into public.oda_davetleri as d (oda, kisi, eden) values (p_oda, p_kisi, p_ben)
     on conflict (oda, kisi) do update set durum = 'bekliyor', eden = excluded.eden, olusturma = now()
       where d.durum <> 'bekliyor' and d.olusturma < now() - interval '30 days';
   get diagnostics n = row_count;
   if n = 1 then
+    if not public.hiz_uygun(p_ben, 'oda_davet', 60, 86400) then raise exception 'cok_hizli'; end if;   -- günde 60 davet; geri alıp yeniden göndermek de sayılır
     insert into public.bildirimler (alici, kimden, tur, oda, metin) select p_kisi, p_ben, 'oda_davet', o.id, o.ad from public.odalar o where o.id = p_oda;
   end if;
   return 'davet';
@@ -62,12 +57,14 @@ returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_ben uuid := (select auth.uid()); v_oda uuid; v_isim text; u uuid; n int := 0;
 begin
   if v_ben is null then raise exception 'giris_gerekli'; end if;
-  if (select uzak or uzlet or (susturma_bitis is not null and susturma_bitis > now()) from public.profiller where id = v_ben) then raise exception 'susturuldun'; end if;
+  -- Satır kilidi: aynı anda iki oda kurulup 20 sınırı aşılmasın
+  if (select uzak or uzlet or (susturma_bitis is not null and susturma_bitis > now()) from public.profiller where id = v_ben for update) then raise exception 'susturuldun'; end if;
   if char_length(btrim(coalesce(p_ad, ''))) not between 2 and 40 then raise exception 'oda_adi'; end if;
   if (select count(*) from public.oda_uyeleri where kisi = v_ben and rol = 'kurucu') >= 20 then raise exception 'oda_cok'; end if;
   insert into public.odalar (ad, kurucu) values (btrim(p_ad), v_ben) returning id into v_oda;
   insert into public.oda_uyeleri (oda, kisi, rol) values (v_oda, v_ben, 'kurucu');
-  foreach u in array coalesce(p_uyeler, '{}') loop
+  if not public.hiz_uygun(v_ben, 'oda_kur', 10, 86400) then raise exception 'cok_hizli'; end if;
+  foreach u in array coalesce(p_uyeler[1:60], '{}') loop
     exit when n >= 49;
     if public.oda_kat(v_oda, u, v_ben) is not null then n := n + 1; end if;
   end loop;
@@ -78,11 +75,11 @@ end $$;
 
 create or replace function public.oda_uye_ekle(p_oda uuid, p_kisiler uuid[])
 returns int language plpgsql security definer set search_path = '' as $$
-declare v_ben uuid := (select auth.uid()); u uuid; n int := 0; i int := 0; v_isim text;
+declare v_ben uuid := (select auth.uid()); u uuid; n int := 0; v_isim text;
 begin
-  if not exists (select 1 from public.odalar where id = p_oda and kurucu = v_ben) then raise exception 'yetki_yok'; end if;
-  foreach u in array coalesce(p_kisiler, '{}') loop
-    i := i + 1; exit when i > 60;
+  perform 1 from public.odalar where id = p_oda and kurucu = v_ben for update;   -- aynı anda ekleyenler 50 sınırını aşmasın
+  if not found then raise exception 'yetki_yok'; end if;
+  foreach u in array coalesce(p_kisiler[1:60], '{}') loop
     if public.oda_kat(p_oda, u, v_ben) = 'uye' then
       select isim into v_isim from public.profiller where id = u;
       perform public.oda_sistem(p_oda, v_isim || ' odaya katıldı.');
@@ -137,7 +134,8 @@ create or replace function public.oda_davet_iptal(p_oda uuid, p_kisi uuid)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare n int;
 begin
-  if not exists (select 1 from public.odalar where id = p_oda and kurucu = (select auth.uid())) then raise exception 'yetki_yok'; end if;
+  perform 1 from public.odalar where id = p_oda and kurucu = (select auth.uid()) for update;   -- kabulle aynı kilit: geri alınan davetle odaya girilemesin
+  if not found then raise exception 'yetki_yok'; end if;
   delete from public.bildirimler where alici = p_kisi and tur = 'oda_davet' and oda = p_oda;
   delete from public.oda_davetleri where oda = p_oda and kisi = p_kisi and durum = 'bekliyor';
   get diagnostics n = row_count;
@@ -161,7 +159,7 @@ create or replace function public.bildirim_listesi(p_limit integer default 40)
 returns jsonb language sql stable set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object(
       'id', b.id, 'tur', b.tur, 'okundu', b.okundu, 'olusturma', b.olusturma, 'kelam_id', b.kelam_id, 'metin', b.metin, 'oda', b.oda,
-      'kimden', (select public.profil_json(p) from public.profiller p where p.id = b.kimden),
+      'kimden', public.profil_kisa(b.kimden),
       'onizleme', (select jsonb_build_object('metin', left(k.icerik, 80),
                      'gorsel', coalesce(k.medya->0->>'kucuk', case when k.medya->0->>'tur' = 'foto' then k.medya->0->>'yol' end, k.medya->0->>'kapak', k.gorsel_yol))
                    from public.kelamlar k where k.id = b.kelam_id))
@@ -202,3 +200,16 @@ end $$;
 revoke execute on function public.oda_kat(uuid, uuid, uuid) from public, anon, authenticated;
 revoke execute on function public.oda_davetlerim(), public.oda_davet_yanit(uuid, boolean), public.oda_davetlileri(uuid), public.oda_davet_iptal(uuid, uuid), public.oda_izin_kaydet(boolean) from public, anon;
 grant execute on function public.oda_davetlerim(), public.oda_davet_yanit(uuid, boolean), public.oda_davetlileri(uuid), public.oda_davet_iptal(uuid, uuid), public.oda_izin_kaydet(boolean) to authenticated;
+
+-- "Verilerimi indir": bekleyen davetler de dökümde
+do $$
+declare d text;
+begin
+  d := pg_get_functiondef('public.verilerim()'::regprocedure);
+  if position('oda_davetlerim' in d) = 0 then
+    d := replace(d, $r$'heybe', coalesce($r$, $r$'oda_davetlerim', coalesce((select jsonb_agg(jsonb_build_object('oda', o.ad, 'durum', v.durum, 'tarih', v.olusturma)) from public.oda_davetleri v join public.odalar o on o.id = v.oda where v.kisi = v_ben), '[]'),
+    'heybe', coalesce($r$);
+    if position('oda_davetlerim' in d) = 0 then raise exception 'verilerim degistirilemedi'; end if;
+    execute d;
+  end if;
+end $$;

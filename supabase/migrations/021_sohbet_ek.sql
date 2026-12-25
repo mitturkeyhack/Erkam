@@ -1,4 +1,4 @@
--- ERKAM 020 — sohbette fotoğraf, GIF, sesli GIF ve çıkartma; aynı mesajın iki kez gitmemesi; mesaj silme (benden / herkesten)
+-- ERKAM 021 — sohbette fotoğraf, GIF, sesli GIF ve çıkartma; aynı mesajın iki kez gitmemesi; mesaj silme (benden / herkesten)
 -- Eski uygulama sürümleri çalışmaya devam eder: yeni parametreler isteğe bağlı, 'icerik' her zaman okunur bir metin taşır.
 
 -- Ekin biçimi: {"t":"cikartma","k":"selam"}, {"t":"foto"|"gif","y":"<gönderen>/<hedef>/<ad>.<uzantı>","g":320,"u":240}
@@ -6,7 +6,9 @@
 -- yoksa biri kendi sunucusunun adresini gönderip karşısındakinin internet adresini öğrenebilirdi. Telefondan video gönderilemez.
 create or replace function public.ek_gecerli(p_ek jsonb, p_yol text)
 returns boolean language sql immutable set search_path = '' as $$
-  select p_ek is null or (jsonb_typeof(p_ek) = 'object' and length(p_ek::text) < 600 and case p_ek ->> 't'
+  -- Fazladan alan da kabul edilmez: 'k' alanına kendi sunucusunu yazan biri, GIF'i kaydedenin internet adresini öğrenebilirdi
+  select p_ek is null or (jsonb_typeof(p_ek) = 'object' and length(p_ek::text) < 600
+    and p_ek - case when p_ek ->> 't' = 'cikartma' then array['t', 'k'] else array['t', 'y', 'g', 'u'] end = '{}'::jsonb and case p_ek ->> 't'
     when 'cikartma' then coalesce(p_ek ->> 'k', '') ~ '^[a-z]{2,20}$'
     when 'foto' then coalesce(p_ek ->> 'y', '') ~ ('^' || p_yol || '/[0-9a-f]{32}\.jpg$')
     when 'gif' then coalesce(p_ek ->> 'y', '') ~ ('^' || p_yol || '/[0-9a-f]{32}\.(gif|webp)$')
@@ -18,8 +20,21 @@ $$;
 revoke execute on function public.ek_gecerli(jsonb, text) from public, anon;
 grant execute on function public.ek_gecerli(jsonb, text) to authenticated;
 
--- gizli: mesajı yalnız kendi ekranından silenler
-alter table public.mesajlar add column if not exists ek jsonb, add column if not exists anahtar uuid, add column if not exists gizli uuid[] not null default '{}';
+alter table public.mesajlar add column if not exists ek jsonb, add column if not exists anahtar uuid;
+-- Birebirde "benden sil" ayrı tabloda durur: mesaj satırını iki taraf da okuyabildiği için karşı taraf görürdü.
+create table if not exists public.mesaj_gizleyen (
+  kisi uuid not null references public.profiller(id) on delete cascade,
+  mesaj bigint not null references public.mesajlar(id) on delete cascade,
+  zaman timestamptz not null default now(),
+  primary key (kisi, mesaj)
+);
+create index if not exists mesaj_gizleyen_mesaj_idx on public.mesaj_gizleyen (mesaj);
+alter table public.mesaj_gizleyen enable row level security;
+revoke all on public.mesaj_gizleyen from anon, authenticated;
+grant select on public.mesaj_gizleyen to authenticated;
+drop policy if exists gizleyen_kendi on public.mesaj_gizleyen;
+create policy gizleyen_kendi on public.mesaj_gizleyen for select to authenticated using (kisi = (select auth.uid()));
+-- Odada satır zaten yalnız işlevlerden okunur; gizleyenler satırda durur.
 alter table public.oda_mesajlari add column if not exists ek jsonb, add column if not exists anahtar uuid, add column if not exists gizli uuid[] not null default '{}';
 alter table public.mesajlar drop constraint if exists mesajlar_ek_gecerli;
 alter table public.mesajlar add constraint mesajlar_ek_gecerli check (public.ek_gecerli(ek, gonderen::text || '/' || alici::text));
@@ -27,6 +42,8 @@ alter table public.oda_mesajlari drop constraint if exists oda_mesajlari_ek_gece
 alter table public.oda_mesajlari add constraint oda_mesajlari_ek_gecerli check (public.ek_gecerli(ek, gonderen::text || '/oda-' || oda::text));
 create unique index if not exists mesajlar_anahtar_idx on public.mesajlar (gonderen, anahtar) where anahtar is not null;
 create unique index if not exists oda_mesajlari_anahtar_idx on public.oda_mesajlari (gonderen, anahtar) where anahtar is not null;
+create index if not exists mesajlar_ek_yol_idx on public.mesajlar ((ek ->> 'y')) where ek is not null;
+create index if not exists oda_mesajlari_ek_yol_idx on public.oda_mesajlari ((ek ->> 'y')) where ek is not null;
 grant insert (ek, anahtar) on public.mesajlar to authenticated;
 
 -- ---------- birebir ----------
@@ -70,28 +87,18 @@ begin
     update public.mesajlar set okundu = true where alici = v_ben and gonderen = p_kisi and not okundu;
   end if;
   select jsonb_build_object(
-    'kisi', (select public.profil_json(p) from public.profiller p where p.id = p_kisi),
+    'kisi', public.profil_kisa(p_kisi),
     'mesajlar', coalesce((
       select jsonb_agg(jsonb_build_object('id', x.id, 'icerik', x.icerik, 'olusturma', x.olusturma, 'ek', x.ek,
                                           'anahtar', case when x.gonderen = v_ben then x.anahtar end,
                                           'benden', x.gonderen = v_ben, 'okundu', x.okundu) order by x.id)
-        from (select * from public.mesajlar
+        from (select * from public.mesajlar m
                where ((gonderen = v_ben and alici = p_kisi) or (gonderen = p_kisi and alici = v_ben))
-                 and not (v_ben = any(gizli)) and (p_once is null or id < p_once)
+                 and not exists (select 1 from public.mesaj_gizleyen g where g.kisi = v_ben and g.mesaj = m.id) and (p_once is null or id < p_once)
                order by id desc limit least(greatest(coalesce(p_limit, 50), 1), 100)) x), '[]'::jsonb))
     into v;
   return v;
 end $$;
-
--- Uzletteki yoldaşa mesaj yazılamaz kuralı yalnız işlevdeydi; tabloya doğrudan yazılınca aşılıyordu
-create or replace function public.uzlet_mesaj() returns trigger language plpgsql security definer set search_path = '' as $$
-begin
-  if exists (select 1 from public.profiller where id = new.alici and uzlet) then raise exception 'uzlette'; end if;
-  return new;
-end $$;
-revoke execute on function public.uzlet_mesaj() from public, anon, authenticated;
-drop trigger if exists uzlet_mesaj on public.mesajlar;
-create trigger uzlet_mesaj before insert on public.mesajlar for each row execute function public.uzlet_mesaj();
 
 -- ---------- meclis odaları ----------
 create or replace function public.oda_mesaj_json(m public.oda_mesajlari)
@@ -115,7 +122,7 @@ begin
   end if;
   if m.id is null then
     if char_length(v_icerik) = 0 then raise exception 'bos_mesaj'; end if;
-    if (select count(*) from public.oda_mesajlari where gonderen = v_ben and olusturma > now() - interval '1 minute') >= 40 then raise exception 'cok_hizli'; end if;
+    if not public.hiz_uygun(v_ben, 'oda_mesaj', 40, 60) then raise exception 'cok_hizli'; end if;
     insert into public.oda_mesajlari (oda, gonderen, icerik, ek, anahtar) values (p_oda, v_ben, left(v_icerik, 2000), p_ek, p_anahtar)
       on conflict (gonderen, anahtar) where anahtar is not null do nothing
       returning * into m;
@@ -183,16 +190,21 @@ begin
   end;
   return true;
 end $$;
--- Benden: yalnız isteyenin ekranından kalkar, geri alınabilir. İki taraf da sildiyse satır kalkar.
+-- Benden: yalnız isteyenin ekranından kalkar, geri alınabilir. İki taraf da sildiyse bir gün sonra satır da kalkar.
 create or replace function public.mesaj_gizle(p_id bigint, p_gizle boolean default true)
 returns boolean language plpgsql security definer set search_path = '' as $$
-declare v_ben uuid := (select auth.uid()); n integer;
+declare v_ben uuid := (select auth.uid());
 begin
   if v_ben is null then raise exception 'giris_gerekli'; end if;
-  update public.mesajlar set gizli = case when p_gizle then array_append(array_remove(gizli, v_ben), v_ben) else array_remove(gizli, v_ben) end
-    where id = p_id and v_ben in (gonderen, alici);
-  get diagnostics n = row_count;
-  return n > 0;
+  if not exists (select 1 from public.mesajlar where id = p_id and v_ben in (gonderen, alici)) then return false; end if;
+  if coalesce(p_gizle, true) then
+    insert into public.mesaj_gizleyen (kisi, mesaj) values (v_ben, p_id) on conflict do nothing;
+    delete from public.mesajlar m using public.mesaj_gizleyen a, public.mesaj_gizleyen b
+     where a.kisi = v_ben and a.mesaj = m.id and b.mesaj = m.id and b.kisi <> v_ben and greatest(a.zaman, b.zaman) < now() - interval '1 day';
+  else
+    delete from public.mesaj_gizleyen where kisi = v_ben and mesaj = p_id;
+  end if;
+  return true;
 end $$;
 create or replace function public.oda_mesaj_sil(p_id bigint)
 returns boolean language plpgsql security definer set search_path = '' as $$
@@ -230,16 +242,33 @@ language sql stable set search_path = '' as $$
     select id, icerik, olusturma, okundu, gonderen, alici,
            case when gonderen = (select auth.uid()) then alici else gonderen end as kisi
       from public.mesajlar
-     where (gonderen = (select auth.uid()) or alici = (select auth.uid())) and not ((select auth.uid()) = any(gizli))),
+     where (gonderen = (select auth.uid()) or alici = (select auth.uid()))
+       and not exists (select 1 from public.mesaj_gizleyen g where g.kisi = (select auth.uid()) and g.mesaj = mesajlar.id)),
   son as (select distinct on (kisi) kisi, id, icerik, olusturma, gonderen from m order by kisi, id desc),
   say as (select kisi, count(*) filter (where alici = (select auth.uid()) and not okundu) as n
             from m group by kisi)
   select coalesce(jsonb_agg(jsonb_build_object(
-      'kisi', (select public.profil_json(p) from public.profiller p where p.id = son.kisi),
+      'kisi', public.profil_kisa(son.kisi),
       'son', son.icerik, 'zaman', son.olusturma,
       'benden', son.gonderen = (select auth.uid()), 'okunmamis', say.n)
       order by son.id desc), '[]'::jsonb)
     from son join say using (kisi);
+$$;
+create or replace function public.odalarim() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', o.id, 'ad', o.ad, 'son_mesaj', o.son_mesaj,
+      'uye_sayisi', (select count(*) from public.oda_uyeleri x where x.oda = o.id),
+      'uyeler', (select jsonb_agg(public.profil_json(p)) from (select p.* from public.oda_uyeleri x join public.profiller p on p.id = x.kisi
+                   where x.oda = o.id and x.kisi <> (select auth.uid()) order by x.katilma limit 3) p),
+      'son', (select jsonb_build_object('icerik', m.icerik, 'tur', m.tur, 'olusturma', m.olusturma,
+                'isim', (select p.isim from public.profiller p where p.id = m.gonderen), 'benden', coalesce(m.gonderen = (select auth.uid()), false))
+                from public.oda_mesajlari m where m.oda = o.id and not ((select auth.uid()) = any(m.gizli)) order by m.id desc limit 1),
+      'okunmamis', (select count(*) from public.oda_mesajlari m where m.oda = o.id and m.id > u.son_okunan and not ((select auth.uid()) = any(m.gizli))
+                      and m.gonderen is distinct from (select auth.uid()) and m.tur = 'mesaj'))
+      order by o.son_mesaj desc), '[]'::jsonb)
+  from public.oda_uyeleri u join public.odalar o on o.id = u.oda
+  where u.kisi = (select auth.uid());
 $$;
 
 -- ---------- dosyalar: herkese kapalı kova, yalnız iki taraf ya da oda üyeleri ----------
@@ -247,7 +276,8 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('sohbet', 'sohbet', false, 8388608, array['image/jpeg', 'image/gif', 'image/webp'])
 on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
--- Yol: <gönderen>/<alıcı>/<ad> ya da <gönderen>/oda-<oda>/<ad>. Günde en fazla 100 dosya.
+-- Yol: <gönderen>/<alıcı>/<ad> ya da <gönderen>/oda-<oda>/<ad>. Günde en fazla 100 dosya ve 60 MB.
+-- Karşı taraf dosyayı ancak onu taşıyan mesaj duruyorsa okur: gitmeyen ya da geri alınan mesajın dosyası kimseye açılmaz.
 create or replace function public.sohbet_dosyasi(p_ad text, p_yaz boolean)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
 declare v_ben uuid := (select auth.uid()); k text[] := string_to_array(p_ad, '/'); v_hedef uuid;
@@ -258,12 +288,16 @@ begin
   v_hedef := right(k[2], 36)::uuid;
   if p_yaz then
     if k[1] <> v_ben::text then return false; end if;
-    if (select count(*) from storage.objects where bucket_id = 'sohbet' and name like v_ben::text || '/%' and created_at > now() - interval '1 day') >= 100 then return false; end if;
+    if (select count(*) >= 100 or coalesce(sum((o.metadata ->> 'size')::bigint), 0) > 60 * 1048576 from storage.objects o
+         where o.bucket_id = 'sohbet' and o.name like v_ben::text || '/%' and o.created_at > now() - interval '1 day') then return false; end if;
     if k[2] like 'oda-%' then return public.oda_uyesi_mi(v_hedef); end if;
     return v_hedef <> v_ben and exists (select 1 from public.profiller where id = v_hedef) and not public.engelli_mi(v_ben, v_hedef);
   end if;
-  if k[2] like 'oda-%' then return public.oda_uyesi_mi(v_hedef); end if;
-  return v_ben::text in (k[1], k[2]);
+  if k[1] = v_ben::text then return true; end if;
+  if k[2] like 'oda-%' then
+    return public.oda_uyesi_mi(v_hedef) and exists (select 1 from public.oda_mesajlari m where m.oda = v_hedef and m.ek ->> 'y' = p_ad);
+  end if;
+  return v_hedef = v_ben and exists (select 1 from public.mesajlar m where m.alici = v_ben and m.ek ->> 'y' = p_ad);
 end $$;
 revoke execute on function public.sohbet_dosyasi(text, boolean) from public, anon;
 grant execute on function public.sohbet_dosyasi(text, boolean) to authenticated;
@@ -277,3 +311,18 @@ create policy erkam_sohbet_oku on storage.objects for select to authenticated
 drop policy if exists erkam_sohbet_sil on storage.objects;
 create policy erkam_sohbet_sil on storage.objects for delete to authenticated
   using (bucket_id = 'sohbet' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- Mesajı kalmamış dosyalar (silinen mesaj, kapatılan hesap, yarım kalan gönderim): depo-temizle işlevi siler.
+-- İki gün beklenir, çünkü bağlantısı kopan telefon dosyayı yüklediği mesajı bir gün boyunca yeniden dener.
+create or replace function public.yetim_sohbet()
+returns text[] language sql stable security definer set search_path = '' as $$
+  select coalesce(array_agg(o.name), '{}') from storage.objects o
+   where o.bucket_id = 'sohbet' and o.created_at < now() - interval '2 days'
+     and not exists (select 1 from public.mesajlar m where m.ek ->> 'y' = o.name)
+     and not exists (select 1 from public.oda_mesajlari m where m.ek ->> 'y' = o.name);
+$$;
+-- gif-ara işlevinin ortak sayacı: kişi başına dakikada 40 arama
+create or replace function public.gif_hakki(p_kisi uuid)
+returns boolean language sql security definer set search_path = '' as $$ select public.hiz_uygun(p_kisi, 'gif', 40, 60); $$;
+revoke execute on function public.yetim_sohbet(), public.gif_hakki(uuid) from public, anon, authenticated;
+grant execute on function public.yetim_sohbet(), public.gif_hakki(uuid) to service_role;
