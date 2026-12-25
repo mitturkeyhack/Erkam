@@ -746,3 +746,6 @@ html body .ba-ik.kirmizi { color:var(--yazi2) }
 .kt-raf>div { overscroll-behavior-x:contain }
 /* Yapraklar ve Neşret alttaki çizginin arkasına kendi zeminleriyle uzanır */
 #katman :is(.yaprak,.nesir) { margin-bottom:calc(-1*var(--cubuk,0px)); border-bottom:var(--cubuk,0px) solid transparent }
+/* Ana ekranda parmağın yatay hareketi menünündür; yana kayan raf ve çipler kendi kutularında kaymaya devam eder */
+#govde,.cekmece,#cekmece-kok .perde { touch-action:pan-y }
+#govde :is(.kt-raf>div,.cipler) { touch-action:pan-x pan-y }
