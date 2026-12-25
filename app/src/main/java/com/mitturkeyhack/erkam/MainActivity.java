@@ -744,6 +744,16 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> { if (web != null) web.performHapticFeedback(k); });
         }
 
+        // Panoya koyar. true: sistem kopyalamayı kendisi haber veriyor (Android 13+)
+        @JavascriptInterface
+        public boolean kopyala(final String metin) {
+            runOnUiThread(() -> {
+                android.content.ClipboardManager p = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (p != null) p.setPrimaryClip(android.content.ClipData.newPlainText("ERKAM", metin == null ? "" : metin));
+            });
+            return Build.VERSION.SDK_INT >= 33;
+        }
+
         @JavascriptInterface
         public void titret(int ms) {
             try {

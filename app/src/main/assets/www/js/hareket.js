@@ -2,7 +2,7 @@
   'use strict';
   var $ = E.$, hepsi = E.$$, az = matchMedia('(prefers-reduced-motion: reduce)');
   var yay = 'cubic-bezier(.2,.9,.25,1.12)', cik = 'cubic-bezier(.2,.8,.2,1)';
-  var hizli = 140, orta = 260, uzun = 420;
+  var hizli = 140, orta = 260, uzun = 420, NES = 220;   // NES: Neşret'in tüyden açılması
   // Titreşim yalnız kullanıcının yaptığı işin karşılığıdır; kaydırma, sekme, gelen mesaj ve açılışta yoktur.
   // tik: çark, hafif: tasdik/heybe, orta: basılı tut, ac/kapa: anahtar, basari, hata
   var sonTitre = 0, sonDokunus = -1e4;
@@ -261,7 +261,7 @@
       [{transform:'translateY(101%)'}, {transform:el.style.transform || 'none'}];
     if (yaz && sade) kareler=[{opacity:0},{opacity:1}];
     if (yaz && !kapat) {
-      sar._acilisBitis=performance.now()+uzun;
+      sar._acilisBitis=performance.now()+NES;
       // Perde alttaki sayfayı da korur. Erken başlayan uzun dokunuşu yut.
       sar.firstElementChild.onpointerdown=function (o) {
         sar._erken=o.timeStamp<sar._acilisBitis;
@@ -269,17 +269,17 @@
       var boya = document.createElement('div');
       boya.className = 'nesir-boya';
       el.appendChild(boya);
-      gecis(boya,[{opacity:1},{opacity:0}],orta,false,function () { boya.remove(); },100);
+      gecis(boya,[{opacity:1},{opacity:0}],150,false,function () { boya.remove(); },40);
       hepsi('.nb,.nesir-ic,.araclar',el).forEach(function (parca) {
-        gecis(parca,[{transform:'translateY(22px)',opacity:0},{transform:'none',opacity:1}],uzun,false,null,60);
+        gecis(parca,[{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1}],180,false,null,30);
       });
     }
     if (yaz && r && r.width) {
-      gecis($('#alt .orta i'), [{transform:'none'}, {transform:'scale(1.45)',opacity:0}], orta, kapat);
+      gecis($('#alt .orta i'), [{transform:'none'}, {transform:'scale(1.45)',opacity:0}], NES, kapat);
     }
     if (kapat && !yaz && !az.matches) { cikis(el,sar,false); return; }
-    gecis(sar.firstElementChild, [{opacity:0},{opacity:sar.firstElementChild.style.opacity || 1}], orta, kapat);
-    gecis(el, kareler, kapat ? orta : uzun, kapat, kapat && kaldir(sar), 0, yaz ? 'cubic-bezier(.42,0,.58,1)' : kapat ? cik : yay);
+    gecis(sar.firstElementChild, [{opacity:0},{opacity:sar.firstElementChild.style.opacity || 1}], yaz ? NES : orta, kapat);
+    gecis(el, kareler, yaz ? NES : kapat ? orta : uzun, kapat, kapat && kaldir(sar), 0, yaz ? 'cubic-bezier(.3,.5,.2,1)' : kapat ? cik : yay);
   };
 
   // Yatay geri ve tutamaç aynı anda tek bir hareketi sahiplenir.
