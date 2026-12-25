@@ -93,9 +93,11 @@
     var el = document.createElement('div');
     if (tur) el.className = tur;
     el.textContent = metin;
-    if (dugme) { var d = document.createElement('button'); d.textContent = dugme.ad; d.onclick = function () { el.remove(); dugme.is(); }; el.className = 'tost-is'; el.appendChild(d); }
+    function kapat() { if (el._git) return; el._git = true; el.classList.add('gidiyor'); setTimeout(function () { el.remove(); }, 170); }
+    if (tur === 'sil') el.insertAdjacentHTML('afterbegin', E.ikon('delete-outline'));
+    if (dugme) { var d = document.createElement('button'); d.textContent = dugme.ad; d.onclick = function () { kapat(); dugme.is(); }; el.classList.add('tost-is'); el.appendChild(d); }
     kutu.appendChild(el);
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dugme ? 5000 : 3200);
+    setTimeout(kapat, dugme ? 5000 : 3200);
   };
 
   // ---------- hata çevirisi ----------

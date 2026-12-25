@@ -376,7 +376,7 @@
     sekmeler = {};
     E.veri = { sura:null, suffe:null, sohbetler:null, mesajCip:'tumu', profilSekme:'kelam' };
     E._kelamVeri = {}; E._istisare = {};
-    E._suraListe = E._heybeListe = E._suffeCiz = E._mesajCiz = E.suffeYukle = null;
+    E._profilTazele = E._suraListe = E._heybeListe = E._suffeCiz = E._mesajCiz = E.suffeYukle = null;
     E._nesirIktibas = E._engelKisi = null;
     ['#katman','#sayfalar','#kabuk'].forEach(function (ad) { E.$(ad).replaceChildren(); });
     E.$('#kabuk').hidden = true;
@@ -386,52 +386,54 @@
     if (E.ekran === 'sura' && E._suraListe) return E.yeniKelamKontrol();
     if (E.ekran === 'suffe' && E.suffeYukle) return E.suffeYukle();
     if (E.ekran === 'mesajlar') return E.sohbetleriYukle();
+    if (E.ekran === 'profil') return E._profilTazele();
+    if (E.ekran === 'heybe' && E._heybeListe) return E._heybeListe.yenile();
   }
   // Aşağı çekince: yeni kelamlar da beklemeden listeye girer
   E.hemenTazele = function () {
     if (E.ekran === 'sura' && E._suraListe) return E._suraListe.hemen();
     if (sekmeler[E.ekran]) return tazele();
   };
+  // Bu ekranlar bir kez kurulur ve bölmesinde hazır bekler: geçişte yeniden çizilmez, kaydırma yeri de kaybolmaz
+  var KALICI = ['sura', 'suffe', 'mesajlar', 'profil', 'heybe'], gecisSon = null;
+  function gecisBitir() { var f = gecisSon; gecisSon = null; if (f) f(); }
+  function yeri(ekran) { return SEKME.findIndex(function (s) { return s.ad === ekran; }); }
   E.git = function (ekran) {
     if (ekran === 'kunye') return E.kunyeSayfa();
-    E.suruklemeIptal();
-    var g = E.$('#govde'), yuzen = E.$('#yuzen-kok');
-    if (g.dataset.ekran === ekran && sekmeler[ekran]) { tazele(); return; }
-    var eski = sekmeler[g.dataset.ekran];
-    if (eski) {
-      eski.y = g.scrollTop;
-      eski.dugme.append(...yuzen.childNodes);
-      // Uzun akışı DOM'dan sökmek yüzlerce satırı yeniden biçimlendirir.
-      if (g.dataset.ekran==='sura' || g.dataset.ekran==='suffe') {
-        eski.govde=g; g.removeAttribute('id'); g.classList.add('sakli-akis'); g.setAttribute('aria-hidden','true');
-        var diger=document.createElement('div'); diger.id='govde';
-        g.after(diger); g=diger; E.kaydir(g);
-      } else eski.ic.append(...g.childNodes);
-    }
-    g.replaceChildren(); yuzen.replaceChildren();
-    E.fener.guncelle(); E.ekran = ekran; g.dataset.ekran = ekran;
-    E.altCiz();
-    var kayit = sekmeler[ekran];
+    E.suruklemeIptal(); gecisBitir();
+    var g = E.$('#govde'), yuzen = E.$('#yuzen-kok'), once = g.dataset.ekran;
+    if (once === ekran && sekmeler[ekran]) { tazele(); return; }
+    var eski = sekmeler[once], giden = once ? g : null, kayit = sekmeler[ekran], ilk = !kayit;
+    if (eski) { eski.dugme.append(...yuzen.childNodes); eski.govde = g; }
+    yuzen.replaceChildren();
+    if (giden) { g.removeAttribute('id'); g.classList.add('sakli-akis'); g.setAttribute('aria-hidden', 'true'); }
     if (kayit) {
-      if (kayit.govde) {
-        g.remove(); g=kayit.govde; g.id='govde'; g.classList.remove('sakli-akis'); g.removeAttribute('aria-hidden');
-      } else g.append(kayit.ic);
+      g = kayit.govde; g.classList.remove('sakli-akis'); g.removeAttribute('aria-hidden');
+    } else if (giden) {
+      g = document.createElement('div'); giden.after(g); E.kaydir(g);
+    }
+    g.id = 'govde'; g.dataset.ekran = ekran;
+    E.fener.guncelle(); E.ekran = ekran;
+    E.altCiz();
+    if (ilk) {
+      if (KALICI.includes(ekran)) sekmeler[ekran] = { govde: g, dugme: document.createDocumentFragment() };
+      (EKRAN[ekran] || EKRAN.sura)(g);
+    } else {
       yuzen.append(kayit.dugme);
       if (ekran === 'suffe' && E.veri.suffe) E._suffeCiz();
       if (ekran === 'mesajlar' && E.veri.sohbetler) E._mesajCiz();
-      if (!kayit.govde) g.scrollTop = kayit.y;
-      if (ekran === 'mesajlar') E.sohbetleriYukle(true);
-      else tazele();
-    } else {
-      if (['sura','suffe','mesajlar'].includes(ekran))
-        sekmeler[ekran] = {ic:document.createDocumentFragment(),dugme:document.createDocumentFragment(),y:0};
-      (EKRAN[ekran] || EKRAN.sura)(g);
-      g.scrollTop = 0;
     }
-    if (g) { g._ust=null; E.ustGuncelle(g); }
-    requestAnimationFrame(function () { requestAnimationFrame(function () { if (E.videoSec) E.videoSec(); }); });
-    // Ağır ekranın (Suffe kapakları) resmi hazır olunca WebView onu hemen göstersin: kısa süre kare iste
-    var son = performance.now() + 700; (function kare() { if (performance.now() < son) requestAnimationFrame(kare); })();
+    g._ust = null; E.ustGuncelle(g);
+    // Tazeleme ve video seçimi geçiş bitince başlar, hareketin karelerini çalmaz
+    gecisSon = E.sekmeGecis(g, giden, yeri(ekran), yeri(once), function () {
+      gecisSon = null;
+      if (giden && !eski) giden.remove();
+      if (E.ekran !== ekran) return;
+      if (!ilk) { if (ekran === 'mesajlar') E.sohbetleriYukle(true); else tazele(); }
+      if (E.videoSec) E.videoSec();
+      // Ağır ekranın (Suffe kapakları) resmi hazır olunca WebView onu hemen göstersin: kısa süre kare iste
+      var son = performance.now() + 400; (function kare() { if (performance.now() < son) requestAnimationFrame(kare); })();
+    });
   };
   E.geriTazele = function () {
     var profil = E.$('#profil-alt');
@@ -439,7 +441,6 @@
       profil._liste.yenile();
       return;
     }
-    if (E.ekran === 'heybe' && E._heybeListe) return E._heybeListe.yenile();
     E.kabukYenile(true);
   };
   E.kabukYenile = function (sessiz) {
@@ -513,7 +514,7 @@
     var g=document.createElement('div');
     g.className='sakli-akis'; g.dataset.ekran='suffe'; g.setAttribute('aria-hidden','true');
     E.$('#govde').before(g);
-    sekmeler.suffe={govde:g,dugme:document.createDocumentFragment(),y:0};
+    sekmeler.suffe={govde:g,dugme:document.createDocumentFragment()};
     E.kaydir(g); EKRAN.suffe(g);
   };
   // ---------- Suffe ----------
@@ -635,13 +636,21 @@
     };
   };
   EKRAN.profil = function (g) {
-    var durum = { sekme: 'kelam' };
+    var durum = { sekme: 'kelam' }, imza;
+    // Sayaçlar sık değişir; künyede görünen bir şey değişmedikçe ekran yeniden kurulmaz
+    function hal() { return JSON.stringify(E.ben, function (k, v) { return /^(okunmamis|bekleyen)_/.test(k) ? undefined : v; }); }
     function ciz() {
+      var y = g.scrollTop; imza = hal();
       g.innerHTML = E.profilGovde(E.ben, true) + '<div id="profil-alt"></div>';
-      E.profilSekmeleri(E.$('#profil-alt'), E.ben, true, durum);
+      E.profilSekmeleri(E.$('#profil-alt', g), E.ben, true, durum);
+      g.scrollTop = y; if (E.ekran === 'profil') { g._ust = null; E.ustGuncelle(g); }
     }
-    ciz();
-    E.beniYenile().then(function (degisti) { if (degisti && E.ekran === 'profil' && !E.yigin.length) ciz(); });
+    function bak() { return E.beniYenile().then(function () { if (g.isConnected && E.ekran === 'profil' && imza !== hal()) ciz(); }); }
+    E._profilTazele = function () {
+      if (imza !== hal()) ciz(); else E.$('#profil-alt', g)._liste.yenile();
+      return bak();
+    };
+    ciz(); bak();
   };
   // ---------- Künye ----------
   // Çift bölme: üstte kapak ve canlı önizleme, altta form. Menüden de profilden de aynı sayfa açılır.

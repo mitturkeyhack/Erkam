@@ -144,12 +144,20 @@
       return E.rpc('kelam_sil', { p_id: id }).then(function (oldu) {
         if (!oldu) { E.tost('Kelam silinemedi.', 'kotu'); return; }
         delete E._kelamVeri[id]; E.yerel('detay/'+id,null);
-        if (E._suraListe) E._suraListe.cikar(id);
-        if (E._heybeListe) E._heybeListe.cikar(id);
         if (E.ben && E.ben.seckin && E.ben.seckin.id === id) E.ben.seckin = null;
-        var t = E.yigin[E.yigin.length - 1];
-        if (ust) { if (t && t.kelamId === id) E.sayfaKapat(); }
-        else if (t && t.yukle) t.yukle();
+        var t = E.yigin[E.yigin.length - 1], kapa = ust && t && t.kelamId === id;
+        function cikar() { if (E._suraListe) E._suraListe.cikar(id); if (E._heybeListe) E._heybeListe.cikar(id); var p = E.$('#profil-alt'); if (p && p._liste) p._liste.cikar(id); }
+        // Kelamın kendi sayfası açıksa önce o kapanır; dağılma, altta kalan ekranda görülür
+        if (kapa) E.sayfaKapat();
+        setTimeout(function () {
+          var u = E.yigin[E.yigin.length - 1];
+          E.dokun('sil');
+          E.kelamDagit(id, u ? u.el : E.$('#kabuk'), function () {
+            if (u) E.$$('[data-kelam="' + id + '"]', u.el).forEach(function (x) { x.remove(); });
+            cikar();
+            if (u && u.yukle) u.yukle(); else if (!u && E.ekran === 'profil') E._profilTazele();
+          });
+        }, kapa ? 300 : 0);
       });
     });
   };
