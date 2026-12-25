@@ -119,9 +119,9 @@
       if (E.sahne.burada(kok)) E.sahne.bicim(sekil());
       geri.style.visibility = sira === 0 && !izle && !guncelleme ? 'hidden' : '';
       ileri.classList.toggle('son', !!a.son);
-      ileri.textContent = a.son ? 'Ahdimi veriyorum' : sira === A.length - 1 ? (izle ? 'Bitti' : 'Meclise gir') : 'Devam';
+      ileri.textContent = a.son ? 'Ahdimi veriyorum' : sira === A.length - 1 ? (izle ? (E.oturum && E.ben ? 'Giriş filmini izle' : 'Bitti') : 'Meclise gir') : 'Devam';
       if (a.dogum) dogumKur();
-      if (a.son || bir && sira === A.length - 1) E.sesHazirla(E.ahitSesi);
+      if (a.son || (bir || izle) && sira === A.length - 1) E.sesHazirla(E.ahitSesi);
       denetle();
     }
     function dogumKur() {
@@ -205,8 +205,8 @@
     ileri.onclick = function () {
       if(kilit) return;
       var a = A[sira], d = dogum();
-      if (izle && sira === A.length - 1) { kapat(); tamam(); return; }
-      if (bir && sira === A.length - 1) { kilit=geri.disabled=sahne.inert=true; muhurle(false); return; }
+      if (izle && sira === A.length - 1 && !(E.oturum && E.ben)) { kapat(); tamam(); return; }
+      if ((bir || izle) && sira === A.length - 1) { kilit=geri.disabled=sahne.inert=true; muhurle(false); return; }
       if (a.dogum && !d) return;
       if (a.dogum && yasKucukMu(d)) {
         var p = d.split('-'), yazi = (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0];
@@ -225,7 +225,7 @@
     // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve kod, ses dalgası, mahya.
     // Mahyanın boş satırında yoldaşın adı yanar, gün ağarır ve gerçek Şûra görünür. Bütün anlar müzikle aynı saattedir.
     function muhurle(genc) {
-      E.tanitimGoruldu(b.id);
+      if (!izle) E.tanitimGoruldu(b.id);         // ayarlardan yeniden izleyen zaten görmüştür
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
       var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [];
       kok.classList.add('bitti'); 
@@ -245,7 +245,9 @@
         devir.addEventListener('click', dokun);
         E.sahne.tasi(devir);
         E.filmde = true; E.gecisBitir = function () { son(true); return true; };
-        kapat(); tamam();
+        kapat();
+        if (izle) { E.tumSayfalariKapat(); if (E.ekran !== 'sura') E.git('sura'); }     // film ayarların değil Şûra'nın üstünde açılır
+        tamam();
         return true;
       }
       function son(hizli) {
