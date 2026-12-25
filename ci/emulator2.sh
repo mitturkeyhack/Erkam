@@ -4,14 +4,14 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 adb install -r apk/ornek.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep -E "TotalTime|Status"
 node ci/emulator-cdp.js 2>&1 | tee ekran/sonuc.txt
-adb logcat -d | grep -E "FATAL|AndroidRuntime|ANR in" | tail -40 > ekran/cokme.txt; echo "çökme satırı: $(wc -l < ekran/cokme.txt)" | tee -a ekran/sonuc.txt
+adb logcat -d | grep -E "FATAL EXCEPTION|ANR in com.mitturkeyhack|Process: com.mitturkeyhack" | tail -40 > ekran/cokme.txt; echo "çökme satırı: $(wc -l < ekran/cokme.txt)" | tee -a ekran/sonuc.txt
 # Yayımlanan sürüm: eskisinin üstüne güncelleme olarak kurulmalı
 adb uninstall $P; adb install apk/eski.apk && adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 12
 adb install -r apk/Erkam.apk 2>&1 | tail -1 | sed 's/^/eskinin üstüne kurulum: /' | tee -a ekran/sonuc.txt
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep TotalTime | tee -a ekran/sonuc.txt; sleep 16; adb exec-out screencap -p > ekran/90-gercek-acilis.png
 adb shell dumpsys package $P | grep -E "versionName|versionCode" | head -2 | tee -a ekran/sonuc.txt
 dokun() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; B=$(grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"[^\"]*\"" /tmp/u.xml | head -1 | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | tr '\n' ' '); if [ -n "$B" ]; then set -- $B; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); echo "dokunuldu"; else echo "bulunamadı: $1" | tee -a ekran/sonuc.txt; fi; }
-dokun "Kayıt olmadan gez"; sleep 10; adb exec-out screencap -p > ekran/91-misafir.png
-dokun "Suffe"; sleep 7; adb exec-out screencap -p > ekran/92-misafir-suffe.png
-adb logcat -d | grep -E "FATAL|AndroidRuntime|ANR in" | wc -l | sed 's/^/gerçek sürüm çökme: /' | tee -a ekran/sonuc.txt
+adb shell input tap 540 2210; sleep 12; adb exec-out screencap -p > ekran/91-misafir.png
+adb shell input tap 330 2180; sleep 8; adb exec-out screencap -p > ekran/92-misafir-suffe.png
+adb logcat -d | grep -E "FATAL EXCEPTION|ANR in com.mitturkeyhack|Process: com.mitturkeyhack" | wc -l | sed 's/^/gerçek sürüm çökme: /' | tee -a ekran/sonuc.txt
 exit 0

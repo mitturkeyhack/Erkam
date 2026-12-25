@@ -26,7 +26,7 @@ jobs:
           p='app/src/main/assets/www/index.html'; s=open(p).read(); a='<script src="js/cekirdek.js"></script>'; assert a in s
           s=s.replace(a,'<script src="js/_veri.js"></script>'+a+'<script src="js/_suffe.js"></script><script src="js/_ornek.js"></script>'); open(p,'w').write(s)
           P
-          gradle assembleGithubDebug --no-daemon -q
+          GITHUB_RUN_NUMBER=9999 gradle assembleGithubDebug --no-daemon -q
           mkdir -p apk && cp app/build/outputs/apk/github/debug/app-github-debug.apk apk/ornek.apk
       - name: Yayımlanan APK
         env:
