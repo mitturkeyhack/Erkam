@@ -5,8 +5,7 @@
 
   var KATEGORI = { ilim: 'ilim', tecrube: 'tecrübe', infak: 'infak', adap: 'adap' };
   E.KATEGORI_AD = { ilim: 'İlim', tecrube: 'Tecrübe', infak: 'İnfak', adap: 'Adap' };
-  var SUFFE_KAT = { siber: 'Siber Güvenlik', yazilim: 'Yazılım', adap: 'Adap' };
-  E.veri = { sura: null, suffe: null, sohbetler: null, suffeCip: 'tumu', mesajCip: 'tumu', profilSekme: 'kelam' };
+  E.veri = { sura: null, suffe: null, sohbetler: null, mesajCip: 'tumu', profilSekme: 'kelam' };
 
   // ---------- kelam kartı ----------
   E.metinHtml = function (s) {
@@ -374,7 +373,7 @@
     if (!misafirBasliyor) E.yerelSil();
     E.fener.temizle(); E._medya={};
     sekmeler = {};
-    E.veri = { sura:null, suffe:null, sohbetler:null, suffeCip:'tumu', mesajCip:'tumu', profilSekme:'kelam' };
+    E.veri = { sura:null, suffe:null, sohbetler:null, mesajCip:'tumu', profilSekme:'kelam' };
     E._kelamVeri = {}; E._istisare = {};
     E._suraListe = E._heybeListe = E._suffeCiz = E._mesajCiz = E.suffeYukle = null;
     E._nesirIktibas = E._engelKisi = null;
@@ -388,6 +387,7 @@
     if (E.ekran === 'mesajlar') return E.sohbetleriYukle();
   }
   E.git = function (ekran) {
+    if (ekran === 'kunye') return E.kunyeSayfa();
     E.suruklemeIptal();
     var g = E.$('#govde'), yuzen = E.$('#yuzen-kok');
     if (g.dataset.ekran === ekran && sekmeler[ekran]) { tazele(); return; }
@@ -435,9 +435,10 @@
     E.kabukYenile(true);
   };
   E.kabukYenile = function (sessiz) {
+    if (E._kunyeGorsel) E._kunyeGorsel();
     if (!E.oturum && !E.misafir) return;
     if (sekmeler[E.ekran]) return tazele();
-    if (sessiz && (E.ekran === 'kunye' || E.ekran === 'adap' || E.ekran === 'gayemiz')) return;
+    if (sessiz && (E.ekran === 'adap' || E.ekran === 'gayemiz')) return;
     var g = E.$('#govde'), y = g ? g.scrollTop : 0;
     E.$('#yuzen-kok').innerHTML = '';
     (EKRAN[E.ekran] || EKRAN.sura)(g, true);
@@ -508,33 +509,8 @@
     E.kaydir(g); EKRAN.suffe(g);
   };
   // ---------- Suffe ----------
-  // E.suffeYeni açıksa Antigravity'nin önerdiği kütüphane (js/suffe.js) çizer; kapalıyken bugünkü liste
   EKRAN.suffe = function (g) {
-    if (E.suffeYeni) E.suffeOneri(g);
-    else g.innerHTML = '<div class="baslik">' + ikon('book-open-page-variant') + '<h2>Suffe Kütüphanesi</h2></div>' +
-      '<div id="devam"></div><div class="cipler" id="suffe-cip"></div><div id="suffe-liste"><div class="yukleniyor"><div class="cark"></div></div></div>';
-    function ciz() {
-      var c = E.veri.suffeCip;
-      var imza = JSON.stringify([c,E.veri.suffe]), liste = E.$('#suffe-liste');
-      if (!liste || liste._imza === imza) return;
-      liste._imza = imza;
-      E.$('#suffe-cip').innerHTML = [['tumu', 'Tümü'], ['siber', 'Siber Güvenlik'], ['yazilim', 'Yazılım'], ['adap', 'Adap']].map(function (x) {
-        return '<button class="cip' + (c === x[0] ? ' aktif' : '') + '" data-is="suffe-cip" data-cip="' + x[0] + '">' + x[1] + '</button>';
-      }).join('');
-      var d = (E.veri.suffe || []).filter(function (x) { return c === 'tumu' || x.kategori === c; });
-      var devam = (E.veri.suffe || []).find(function (x) { return x.yuzde > 0 && x.yuzde < 100; });
-      E.$('#devam').innerHTML = devam ? '<button data-is="ders-ac" data-id="' + esc(devam.id) + '">' +
-        E.nakis("suffe") + E.halka(devam) + '<span>Kaldığın yerden<b>' + esc(devam.baslik) + '</b></span>' + ikon('chevron-right') + '</button>' : '';
-      E.satirlariCiz(liste,d,function (x) {
-        var durum = !x.sure_dk ? 'Hazırlanıyor' : x.yuzde >= 100 ? 'Tamamlandı' : x.yuzde > 0 ? '' : 'Başlamadı';
-        return '<div class="kart ders" data-is="ders-ac" data-id="' + x.id + '"><div class="ust-satir">' + E.halka(x) +
-          '<div class="ad"><small>' + esc(SUFFE_KAT[x.kategori] || '') + '</small><b>' + esc(x.baslik) + '</b></div>' +
-          (x.sure_dk ? '<span class="sure">' + ikon('clock-outline') + x.sure_dk + ' dk</span>' : '') + '</div>' + (x.ozet ? '<p>' + esc(x.ozet) + '</p>' : '<p class="yakinda">İçerik yakında eklenecek.</p>') +
-          '<div class="cubuk"><i style="width:' + Math.max(0, Math.min(100, x.yuzde)) + '%"></i></div><div class="durum">' + durum + '</div></div>';
-      }, '<div class="bos-not">Bu rafta henüz ders yok.</div>');
-      E.ilkListe(E.$("#suffe-liste"), "suffe");
-    }
-    if (E.suffeYeni) ciz = E._suffeCiz; else E._suffeCiz = ciz;
+    var ciz = E.kitaplik(g);
     E.veri.suffe=E.veri.suffe||E.yerel('suffe');
     if (E.veri.suffe) ciz();
     E.suffeYukle = function () {
@@ -549,8 +525,7 @@
     };
     if (!g.classList.contains('sakli-akis')) E.suffeYukle();
   };
-  E.is['suffe-cip'] = function (el) { E.veri.suffeCip = el.getAttribute('data-cip'); if (E._suffeCiz) E._suffeCiz(); };
-  E.is['ders-ac'] = function (el) { E.dersSayfa(+el.getAttribute('data-id')); };
+  E.is['ders-ac'] = function (el) { E.kitapSayfa(+el.getAttribute('data-id')); };
 
   // ---------- Mesajlar ----------
   EKRAN.mesajlar = function (g) {
@@ -661,15 +636,39 @@
     E.beniYenile().then(function (degisti) { if (degisti && E.ekran === 'profil' && !E.yigin.length) ciz(); });
   };
   // ---------- Künye ----------
-  EKRAN.kunye = function (g) {
-    var b = E.ben;
-    g.innerHTML = '<div class="kunye-ust"><button data-is="gorsel-degis" data-tur="avatar" aria-label="Profil görseli">' + E.avatar(b) + '</button>' +
-      '<h2>Künyeyi Nakşet</h2><p>Siber meclisteki kimliğini şekillendir.</p></div>' +
-      '<div class="kart form" style="padding:26px 22px 8px;border-radius:30px">' +
-      '<label for="k-isim">İsim Soyisim</label><input class="girdi" id="k-isim" maxlength="40" value="' + esc(b.isim) + '">' +
-      '<label for="k-kunye">Kullanıcı Adı</label><input class="girdi" id="k-kunye" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" value="@' + esc(b.kunye) + '">' +
-      '<label for="k-bio">Biyografi</label><textarea class="girdi" id="k-bio" maxlength="160">' + esc(b.biyografi || '') + '</textarea></div>' +
-      '<button class="genis" data-is="kunye-kaydet">Mühürle ve Profile Dön ' + ikon('check') + '</button>';
+  // Çift bölme: üstte kapak ve canlı önizleme, altta form. Menüden de profilden de aynı sayfa açılır.
+  E.kunyeSayfa = function () {
+    var ust = E.yigin[E.yigin.length - 1];
+    if (ust && ust.ad === 'kunye') return;
+    var b = E.ben, sayfa;
+    function gorsel() {
+      if (!sayfa || !sayfa.isConnected) return;
+      E.$('.kn-foto>span', sayfa).innerHTML = E.avatar(E.ben);
+      E.$('[data-kn=kaldir]', sayfa).disabled = !E.ben.avatar_yol;
+    }
+    E.sayfaAc({
+      ad: 'kunye',
+      html: '<section class="kn-kapak"><svg class="kn-desen" viewBox="0 0 360 228" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#9FC7B7" aria-hidden="true"><path d="M0 40H360M0 96H360M0 152H360M0 208H360M60 0V228M140 0V228M220 0V228M300 0V228"/><path d="M276 16h56v56h-56z"/><path d="m304 4.400 39.600 39.600-39.600 39.600-39.600-39.600z"/></svg>' +
+        '<header class="kn-ust"><button class="ikb" data-is="geri" aria-label="Geri">' + ikon('arrow-left') + '</button><h2>Künyeyi Nakşet</h2></header>' +
+        '<div class="kn-hero"><button class="kn-foto" data-is="gorsel-degis" data-tur="avatar" aria-label="Profil görselini değiştir"><span></span><i>' + ikon('camera') + '</i></button><b></b><span></span><small></small></div></section>' +
+        '<div class="kn-panel"><div class="kn-ic"><div class="kn-dgm"><button data-is="gorsel-degis" data-tur="avatar" data-g="sec">Fotoğraf seç</button><button data-kn="kaldir" data-is="gorsel-degis" data-tur="avatar" data-g="kaldir">Kaldır</button></div>' +
+        '<label for="k-isim">İsim</label><div class="kn-g"><input id="k-isim" maxlength="40" autocomplete="off" value="' + esc(b.isim) + '"></div>' +
+        '<label for="k-kunye">Kullanıcı adı</label><div class="kn-g"><u>@</u><input id="k-kunye" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" value="' + esc(b.kunye) + '"></div>' +
+        '<label for="k-bio">Biyografi <em></em></label><div class="kn-g"><textarea id="k-bio" maxlength="160">' + esc(b.biyografi || '') + '</textarea></div></div>' +
+        '<footer class="kn-alt"><button data-is="kunye-kaydet" disabled>Künyeyi kaydet</button></footer></div>',
+      kur: function (el) {
+        sayfa = el;
+        var isim = E.$('#k-isim', el), kunye = E.$('#k-kunye', el), bio = E.$('#k-bio', el), say = E.$('.kn-ic em', el), kaydet = E.$('.kn-alt button', el);
+        function guncelle() {
+          var i = isim.value.trim(), k = kunye.value.trim().replace(/^@+/, ''), n = bio.value.length;
+          E.$('.kn-hero>b', el).textContent = i || 'İsmin'; E.$('.kn-hero>span', el).textContent = '@' + (k || 'kullaniciadi'); E.$('.kn-hero>small', el).textContent = bio.value.replace(/\s+/g, ' ').trim();
+          say.textContent = n + ' / 160'; say.className = n >= 160 ? 'tam' : n >= 140 ? 'az' : '';
+          kaydet.disabled = !i || !k || (i === (b.isim || '') && k === b.kunye && bio.value.trim() === (b.biyografi || '').trim());
+        }
+        el.addEventListener('input', guncelle); gorsel(); guncelle(); E._kunyeGorsel = gorsel;
+      },
+      kapaninca: function () { sayfa = null; E._kunyeGorsel = null; }
+    });
   };
   E.is['kunye-kaydet'] = function (el) {
     el.disabled = true;
@@ -677,7 +676,7 @@
       p_isim: E.$('#k-isim').value, p_kunye: E.$('#k-kunye').value, p_biyografi: E.$('#k-bio').value
     }).then(function (b) {
       E.ben = b;
-      if (el.isConnected) E.git('profil');
+      if (E.sayfamiKapat(el)) E.git('profil');
     }, function (h) { el.disabled = false; throw h; });
   };
 
@@ -740,7 +739,7 @@
       '<button class="satir duz" data-is="sifre-guncelle">' + ikon('key-chain') + '<span class="orta"><b>Şifre Güncelle</b></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz" data-is="cihazlar-ac">' + ikon('devices') + '<span class="orta"><b>Oturum Açık Cihazlar</b><span>Hangi telefonlarda giriş yapılı</span></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir duz kirmizi" data-is="cikis">' + ikon('logout') + '<span class="orta"><b>Meclisten Ayrıl (Çıkış Yap)</b></span></button></div>' +
-      '<div class="grup"><button class="satir duz" data-is="uzlet-ac">' + ikon('moon-waning-crescent') + '<span class="orta"><b>Uzlete Çekil</b><span>Hesabını silmeden bir süre gizle</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
+      '<div class="grup"><button class="satir duz" data-is="uzlet-ac">' + ikon('uzlet') + '<span class="orta"><b>Uzlete Çekil</b><span>Hesabını silmeden bir süre gizle</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="grup"><button class="satir duz kirmizi" data-is="hesap-sil">' + ikon('account-remove') + '<span class="orta"><b>Hesabımı Kalıcı Olarak Sil</b></span></button></div>' +
       (E.playSurumu && E.playSurumu() ? '' : '<div class="grup"><button class="satir duz" data-is="guncelleme-denetle">' + ikon('cellphone-arrow-down') + '<span class="orta"><b>Güncellemeleri Denetle</b><span>Şu an: ERKAM v' + esc(surum) + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>') +
       '<div class="surum">ERKAM v' + esc(surum) + '</div>';

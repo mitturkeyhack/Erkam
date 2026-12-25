@@ -3,16 +3,19 @@
   'use strict';
   var E = window.E, esc = E.esc, ikon = E.ikon;
 
-  // Oda mührü: odanın kimliğinden üretilen yıldız motifi ve adının baş harfleri. Aynı oda her yerde aynı mührü taşır.
-  var MUHUR = [['#0B5947', '#4FD6AA'], ['#0C4A60', '#6CC3E0'], ['#48305F', '#C3A0E8'], ['#5B3E14', '#F0AE4B']];
+  // Oda simgesi: her odaya kimliğinden bir gece manzarası düşer (dağ, orman, şehir, deniz, çöl; düz ya da ayna). Aynı oda her yerde aynı manzarayı taşır.
+  var MANZARA = [
+    '<rect width="48" height="48" fill="#17305A"/><circle cx="34" cy="13" r="5.500" fill="#F6E2AE"/><path d="M0 34 12 18l8 10 7-9 12 15 9-6v20H0z" fill="#2F5288"/><path d="m12 18 4.300 5.400-3 2.300-2.600-2.300-3 2.300zM27 19l4 5-2.600 1.800-2-1.800-2.300 2z" fill="#DCE8F7"/><path d="M0 40 14 31l12 8 10-6 12 7v8H0z" fill="#0E1F3E"/>',
+    '<rect width="48" height="48" fill="#0D4A3F"/><circle cx="14" cy="13" r="5" fill="#F0E3B2"/><path d="M0 37q24-9 48 0v11H0z" fill="#1E7A5E"/><path d="m33 13 7 11h-3l5 8h-4l5 8H23l5-8h-4l5-8h-3z" fill="#072C25"/><path d="m15 22 5 8h-2l4 6h-3l4 6H7l4-6H8l4-6h-2z" fill="#0A3A31"/><path d="M0 44q24-6 48 0v4H0z" fill="#052019"/>',
+    '<rect width="48" height="48" fill="#3A2350"/><path d="M36 8.500a5.500 5.500 0 1 0 4.600 8.600A4.600 4.600 0 0 1 36 8.500z" fill="#F6D58E"/><path d="M0 32h7v-6h9v9h5V22l5.500-5 5.500 5v10h6v-5h10v21H0z" fill="#22122F"/><path d="M10 29.500h3v3h-3zM24.800 24a1.700 1.700 0 0 1 3.400 0v4h-3.400zM40 30h3v3h-3zM3 36h3v3H3zM33 37h3v3h-3zM18 40h3v3h-3z" fill="#F0AE4B"/>',
+    '<rect width="48" height="48" fill="#0A3B57"/><circle cx="24" cy="18" r="7.500" fill="#F7E3B0"/><rect y="25" width="48" height="23" fill="#0E5A7C"/><path d="M18 28.500h12M15.500 32.500h17M19 36.500h10M21.500 40.500h5" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M0 42q12-5 24 0t24 0v6H0z" fill="#062B40"/>',
+    '<rect width="48" height="48" fill="#1C2B57"/><circle cx="12" cy="12" r="1.200" fill="#fff"/><circle cx="26" cy="8" r="1" fill="#fff"/><circle cx="38" cy="15" r="1.300" fill="#fff"/><path d="M0 31q14-12 28-2 8 5 20 0v19H0z" fill="#C98A44"/><path d="M0 40q16-10 30-1 8 4 18 0v9H0z" fill="#8F5A24"/>'
+  ];
   function odaAvatar(o) {
-    var ad = String(o.ad || ''), s = 7, yol = '', nokta = '', i, a, P = Math.PI * 2;
-    Array.from(String(o.id || ad)).forEach(function (c) { s = (s * 31 + c.codePointAt(0)) >>> 0; });
-    var r = MUHUR[s % 4], n = [8, 10, 12][(s >>> 4) % 3], adim = n === 8 ? 3 : n === 10 ? 3 : 5, don = (s >>> 7) % 24 / 24 * P / n;
-    for (i = 0; i <= n; i++) { a = don + i * adim * P / n; yol += (i ? 'L' : 'M') + (24 + 19 * Math.cos(a)).toFixed(1) + ' ' + (24 + 19 * Math.sin(a)).toFixed(1); }
-    for (i = 0; i < n; i++) { a = don + i * P / n; nokta += '<circle cx="' + (24 + 19 * Math.cos(a)).toFixed(1) + '" cy="' + (24 + 19 * Math.sin(a)).toFixed(1) + '" r="1.25"/>'; }
-    var harf = ad.trim().split(/\s+/).filter(function (x) { return /[\p{L}\d]/u.test(x); }).slice(0, 2).map(function (x) { return x.match(/[\p{L}\d]/u)[0]; }).join('').toLocaleUpperCase('tr') || 'M';
-    return '<span class="oda-av" style="--mz:' + r[0] + ';--mc:' + r[1] + '"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="' + yol + 'Z"/>' + nokta + '</svg><b>' + esc(harf) + '</b></span>';
+    var s = 7;
+    Array.from(String(o.id || o.ad || '')).forEach(function (c) { s = (Math.imul(s, 31) + c.codePointAt(0)) >>> 0; });
+    s = Math.imul(s ^ (s >>> 15), 2654435761) >>> 0;
+    return '<span class="oda-av"><svg viewBox="0 0 48 48" aria-hidden="true"' + (s >>> 31 ? ' class="ayna"' : '') + '>' + MANZARA[(s >>> 8) % 5] + '</svg></span>';
   }
 
   // Bana gelen oda davetleri: listenin üstünde ve bildirimlerde. Karar verilince ikisinden de kalkar.

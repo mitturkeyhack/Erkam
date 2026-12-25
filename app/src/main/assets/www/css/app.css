@@ -271,10 +271,6 @@ html[data-tema="acik"] .kapak { background-image: linear-gradient(135deg, #cbd5e
 .kilit svg { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--vurgu); }
 
 /* ---------- Künye ---------- */
-.kunye-ust { display: flex; flex-direction: column; align-items: center; padding: 26px 24px 30px; text-align: center; }
-.kunye-ust .avatar { width: 96px; height: 96px; border: 3px solid var(--vurgu); background: var(--kart); margin-bottom: 18px; }
-.kunye-ust h2 { margin: 0; color: var(--vurgu); font-size: 30px; font-weight: 800; }
-.kunye-ust p { margin: 6px 0 0; color: var(--soluk); font-size: 16px; }
 .form label { display: block; margin: 0 4px 9px; color: var(--soluk); font-weight: 700; font-size: 14px; }
 .form .girdi { width: 100%; height: 54px; padding: 0 18px; margin-bottom: 20px; border-radius: 16px; background: var(--kutu);
   border: 1px solid var(--cizgi); outline: 0; font-size: 17px; }
@@ -1590,16 +1586,15 @@ html:not([data-tema="acik"]) .ba-ik.koyu { background: #020617; }
 .ym-ac-not { margin: 12px 4px 0; font-size: 12px; color: var(--soluk); line-height: 1.45; text-align: center; }
 
 /* Oda mührü */
-.oda-av { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: var(--mz); overflow: hidden; }
-.oda-av svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--mc); stroke-width: 0.8; opacity: 0.42; }
-.oda-av circle { fill: var(--mc); stroke: none; }
-.oda-av b { position: relative; font: 700 17px/1 var(--baslik); letter-spacing: -0.02em; color: #fff; }
+.oda-av { flex: none; display: block; width: 50px; height: 50px; border-radius: 50%; background: #17305A; overflow: hidden; }
+.oda-av svg { width: 100%; height: 100%; display: block; }
+.oda-av .ayna { transform: scaleX(-1); }
 .oda-satir:has(.sag.yeni) .oda-av { box-shadow: 0 0 0 2px var(--kart), 0 0 0 4px var(--kandil); }
 .sohbet-satir.oda-satir .orta b { display: flex; align-items: baseline; gap: 7px; }
 .oda-satir .orta b em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .oda-satir .orta b small { flex: none; margin: 0; }
-.ust .oda-bas .oda-av { width: 40px; height: 40px; border-radius: 13px; } .ust .oda-bas .oda-av b { font-size: 14px; }
-.obl-b .oda-av { width: 76px; height: 76px; border-radius: 24px; margin: 0 auto; } .obl-b .oda-av b { font-size: 26px; }
+.ust .oda-bas .oda-av { width: 40px; height: 40px; }
+.obl-b .oda-av { width: 76px; height: 76px; margin: 0 auto; }
 /* Mesaj seçenekleri ve silme */
 .ms-on { margin: 4px 18px 6px; padding: 10px 14px; border-left: 3px solid var(--kandil); border-radius: 4px 14px 14px 4px; background: var(--kutu); }
 .ms-on b { display: block; font-size: 13.5px; } .ms-on span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.4; color: var(--yazi2); }

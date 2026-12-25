@@ -13,3 +13,13 @@ revoke execute on function public.ders_sure_hesapla() from public, anon, authent
 drop trigger if exists ders_sure on public.suffe_dersler;
 create trigger ders_sure before insert or update of icerik, sure_dk on public.suffe_dersler for each row execute function public.ders_sure_hesapla();
 update public.suffe_dersler set sure_dk = 0;   -- tetikleyici gerçek süreyi yazar
+
+-- Yeni raflar: İlmihal ve Siyer. Seçilen tasarımdaki kitaplar metinsiz eklenir; metni girilene kadar "Hazırlanıyor" görünür.
+alter table public.suffe_dersler drop constraint if exists suffe_dersler_kategori_check;
+alter table public.suffe_dersler add constraint suffe_dersler_kategori_check check (kategori in ('siber', 'yazilim', 'adap', 'ilmihal', 'siyer'));
+insert into public.suffe_dersler (kategori, baslik, ozet, icerik, sira)
+  select x.k, x.b, '', '', (select coalesce(max(sira), 0) from public.suffe_dersler) + x.n
+    from (values (1, 'ilmihal', 'Temizlik ve Abdest'), (2, 'ilmihal', 'Namaz'), (3, 'ilmihal', 'Oruç'), (4, 'ilmihal', 'Zekât'),
+                 (5, 'siyer', 'Mekke Yılları'), (6, 'siyer', 'Medine Yılları'), (7, 'adap', 'Söz Söyleme Adabı'),
+                 (8, 'siber', 'Güçlü Şifre, Sağlam Kasa'), (9, 'yazilim', 'Git ile Çalışmak')) as x(n, k, b)
+   where not exists (select 1 from public.suffe_dersler d where d.baslik = x.b);

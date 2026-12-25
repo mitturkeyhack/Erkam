@@ -154,7 +154,7 @@
   // ---------- Uzlet (hesabı geçici dondurma) ----------
   E.is['uzlet-ac'] = function () {
     E.katmanAc('<div class="uzl">' +
-      '<div class="uzl-ay">' + ikon('moon-waning-crescent') + '</div>' +
+      '<div class="uzl-ay">' + ikon('uzlet') + '</div>' +
       '<h3>Uzlete Çekil</h3>' +
       '<p>Bir süre meclisten uzaklaşıp kendine vakit ayırmak istersen, hesabını silmeden uzlete çekilebilirsin.</p>' +
       '<div class="uzl-l">' +
@@ -180,7 +180,7 @@
     var kok = document.createElement('div');
     kok.className = 'uzl-ekran';
     var tarih = E.ben && E.ben.uzlet_tarih ? new Date(E.ben.uzlet_tarih) : null;
-    kok.innerHTML = '<div class="uzl-ic"><div class="uzl-ay buyuk">' + ikon('moon-waning-crescent') + '</div>' +
+    kok.innerHTML = '<div class="uzl-ic"><div class="uzl-ay buyuk">' + ikon('uzlet') + '</div>' +
       '<h2>Uzletten dönüyorsun</h2>' +
       '<p>Hesabın uzlette, yoldaşlardan gizli duruyor. Meclise dönmek istersen profilin ve kelamların yeniden görünür olacak.</p>' +
       '<button class="emn-ileri" id="uzl-don">' + ikon('door-open') + 'Meclise Dön</button>' +

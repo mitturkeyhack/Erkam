@@ -165,7 +165,17 @@
   E.is['gorsel-degis'] = function (el) {
     var tur = el.getAttribute('data-tur'), t = TUR[tur];
     var var_ = tur === 'avatar' ? E.ben.avatar_yol : E.ben.kapak_yol;
-    if (!var_) return secVeKirp(tur);
+    function kaldir() {
+      E.sor(t.baslik, 'Görselin kaldırılacak.', 'Kaldır', true).then(function (evet) {
+        if (!evet) return;
+        return E.rpc('profil_gorsel', { p_tur: tur, p_yol: null }).then(function (ben) {
+          E.ben = ben; E.dosyaSil([var_]);
+          E.kabukYenile(true);
+        });
+      });
+    }
+    if (!var_ || el.dataset.g === 'sec') return secVeKirp(tur);
+    if (el.dataset.g === 'kaldir') return kaldir();
     var p = E.katmanAc('<div class="gs-ust">' + (tur === 'avatar'
         ? E.avatar(E.ben, 'gs-av')
         : '<span class="gs-kp" style="background-image:url(\'' + E.esc(E.gorselUrl(var_)) + '\')"></span>') +
@@ -183,13 +193,7 @@
       if (g === 'sec') secVeKirp(tur);
       else if (g === 'bak') E.katmanAc('<button class="izle-x" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button><img src="' + E.esc(E.gorselUrl(var_)) + '" alt="">', 'izle');
       else if (g === 'kaldir') {
-        E.sor(t.baslik, 'Görselin kaldırılacak.', 'Kaldır', true).then(function (evet) {
-          if (!evet) return;
-          return E.rpc('profil_gorsel', { p_tur: tur, p_yol: null }).then(function (ben) {
-            E.ben = ben; E.dosyaSil([var_]);
-E.kabukYenile(true);
-          });
-        });
+        kaldir();
       }
     });
   };

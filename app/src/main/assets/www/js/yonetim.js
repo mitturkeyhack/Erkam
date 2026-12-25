@@ -5,7 +5,7 @@
 
   var SEKME = [['genel', 'view-dashboard-outline', 'Genel'], ['acilis', 'cellphone', 'Açılışlar'], ['sikayet', 'flag-outline', 'Şikâyetler'],
     ['yoldas', 'account-group-outline', 'Yoldaşlar'], ['duyuru', 'bullhorn-outline', 'Duyuru'], ['suffe', 'book-open-variant', 'Suffe'], ['basvuru', 'gavel', 'KVKK']];
-  var KAT = { siber: 'Siber Güvenlik', yazilim: 'Yazılım', adap: 'Adap' };
+  var KAT = { siber: 'Siber Güvenlik', yazilim: 'Yazılım', adap: 'Adap', ilmihal: 'İlmihal', siyer: 'Siyer' };
 
   function bos(ik, m) { return '<div class="bos-not">' + ikon(ik) + esc(m) + '</div>'; }
   function cark() { return '<div class="yukleniyor"><div class="cark"></div></div>'; }

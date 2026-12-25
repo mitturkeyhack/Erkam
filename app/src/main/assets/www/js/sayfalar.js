@@ -187,7 +187,7 @@
                 : '<p>Bu yoldaş seni engellemiş. Kelamlarını göremez, ona mesaj gönderemezsin.</p>') + '</div>';
             return;
           }
-          if (p.uzlet) { ic.innerHTML = '<div class="uzl-profil"><div class="uzl-ay">' + ikon('moon-waning-crescent') + '</div><b>' + esc(p.isim) + '</b><small>@' + esc(p.kunye) + '</small><p>Bu yoldaş şu an uzlette. Döndüğünde profili yeniden görünecek.</p></div>'; return; }
+          if (p.uzlet) { ic.innerHTML = '<div class="uzl-profil"><div class="uzl-ay">' + ikon('uzlet') + '</div><b>' + esc(p.isim) + '</b><small>@' + esc(p.kunye) + '</small><p>Bu yoldaş şu an uzlette. Döndüğünde profili yeniden görünecek.</p></div>'; return; }
           ic.innerHTML = (en.ben === 'sessiz' ? '<div class="eng-serit">' + ikon('volume-off') + '<span>Bu yoldaşı sessize aldın.</span><button data-is="engel-kaldir" data-id="' + esc(p.id) + '">Sessizden çıkar</button></div>' : '') +
             E.profilGovde(p, false) + (p.gorebilir ? '<div class="pa"></div>'
             : '<div class="kilit">' + ikon('incognito-circle') + '<b>Bu yoldaşın kimliği izole.</b><br>Kelamlarını yalnızca tasdikli yoldaşları görür.</div>');
@@ -256,8 +256,7 @@
   };
 
   // ---------- Ders ----------
-  E.dersSayfa = function (id) {
-    if (E.suffeYeni) return E.dersOneri(id);
+  E.dersSayfa = function (id, bolum) {
     var sonGonderilen, gonderiliyor=false;
     E.sayfaAc({
       ad: 'ders',
@@ -294,16 +293,26 @@
             ic.innerHTML = h + '<div class="bos-not">' + ikon('book-open-variant') + 'Bu dersin içeriği yakında eklenecek yoldaş.</div></div>';
             return;
           }
-          String(d.icerik || '').split(/\n\s*\n/).forEach(function (blok) {
-            blok = blok.trim();
-            if (!blok) return;
-            var satirlar = blok.split('\n');
-            if (/^##\s+/.test(satirlar[0])) { h += '<h3>' + esc(satirlar.shift().replace(/^##\s+/, '')) + '</h3>'; }
-            if (satirlar.length) h += '<p>' + esc(satirlar.join(' ')) + '</p>';
+          // ## başlık, > not, - madde, ``` kod bloğu, `kod`, **kalın**
+          var bic = function (t) { return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'); };
+          String(d.icerik || '').replace(/\r/g, '').split(/^```.*$/m).forEach(function (parca, n) {
+            if (n % 2) { if (parca.trim()) h += '<pre>' + esc(parca.replace(/^\n+|\s+$/g, '')) + '</pre>'; return; }
+            parca.split(/\n\s*\n/).forEach(function (blok) {
+              var satirlar = blok.trim().split('\n'), son = '';
+              if (!blok.trim()) return;
+              satirlar.forEach(function (x) {
+                var t = /^##+\s/.test(x) ? 'h3' : /^>/.test(x) ? 'blockquote' : /^[-*]\s/.test(x) ? 'li' : 'p';
+                if (son && (son !== t || t === 'li' || t === 'h3')) { h += '</' + son + '>'; son = ''; }
+                h += (son ? ' ' : '<' + t + '>') + bic(x.replace(/^(##+\s+|>\s?|[-*]\s+)/, '')); son = t;
+              });
+              h += '</' + son + '>';
+            });
           });
           h += '<div class="son">' + ikon('check-decagram') + ' Dersin sonuna geldin yoldaş. İlmini infak etmeyi unutma.</div></div>';
           ic.innerHTML = h;
           E.ilkListe(ic, 'ders-' + id);
+          var bas = bolum > 0 && E.$$('.okuma h3', ic)[bolum];
+          if (bas) ic.scrollTop += bas.getBoundingClientRect().top - ic.getBoundingClientRect().top - 14;
           var toplam, kare;
           function olc() {
             if (el.inert || !el.isConnected) return;

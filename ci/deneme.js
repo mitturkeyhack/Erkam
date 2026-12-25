@@ -185,7 +185,7 @@ async function adim(ad, f) {
       await A.waitForFunction((d) => document.querySelector('#profil-alt') && document.querySelector('#profil-alt').textContent.indexOf(d) !== -1, { timeout: 15000 }, damga);
       await A.evaluate(() => E.git('kunye'));
       await A.waitForSelector('#k-bio');
-      await A.$eval('#k-bio', (e) => { e.value = 'ERKAM deneme hesabı'; });
+      await A.$eval('#k-bio', (e) => { e.value = 'ERKAM deneme hesabı'; e.dispatchEvent(new Event('input', { bubbles: true })); });
       await A.click('[data-is="kunye-kaydet"]');
       await A.waitForFunction(() => E.ekran === 'profil' && /deneme hesabı/.test(document.querySelector('.profil-bas .bio').textContent), { timeout: 15000 });
       await cek(A, '12_profil');
