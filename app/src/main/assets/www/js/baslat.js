@@ -465,7 +465,7 @@
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     E.yerelAc(girenKimlik);
     var kayit=E.yerel('ben');
-    if (kayit && E.tercih('biyometrik') !== '1' && E.tercih('tanitim_' + kayit.id)) {   // tanıtımı henüz görmediyse önce sunucuya sorulur
+    if (kayit && E.tercih('biyometrik') !== '1' && E.tercih('tanitim2_' + kayit.id)) {   // tanıtımı henüz görmediyse önce sunucuya sorulur
       E.ben=kayit;
       if (!E.emanetGerekli()) {
         E.veri.hizli=true; E.$('#acilis').hidden=true; meclisiAc();
@@ -533,7 +533,7 @@
         setTimeout(bu(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }), 2500);
       });
       if (E.filmde) E.filmSonu = sonra; else sonra();
-      setTimeout(bu(function () { if (E.oturumKaydet) E.oturumKaydet(); if (E.ben && E.tercih('tanitim_' + E.ben.id) === '0') E.tanitimGoruldu(E.ben.id); }), 1500);
+      setTimeout(bu(function () { if (E.oturumKaydet) E.oturumKaydet(); if (E.ben && E.tercih('tanitim2_' + E.ben.id) === '0') E.tanitimGoruldu(E.ben.id); }), 1500);
     })();
   }
   // meclisten uzaklaştırılan yoldaş
@@ -562,6 +562,8 @@
   }
   E.cikisYap = function () {
     E.yerelSil();
+    // Yeni girişte tanıtım işareti yine sunucudan sorulur; sunucuya yazılamamış olan (0) bekler
+    try { Object.keys(localStorage).filter(function (k) { return /^erkam_tanitim/.test(k) && localStorage.getItem(k) !== '0'; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* depolama kapalı */ }
     var once = E._fcm ? E.rpc('cihaz_sil', { p_token: E._fcm }).catch(function () {}) : Promise.resolve();
     E._fcm = null;
     try { if (window.Android && Android.bildirimDurdur) Android.bildirimDurdur(); } catch (e) { /* yok */ }

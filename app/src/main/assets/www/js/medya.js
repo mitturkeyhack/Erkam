@@ -359,7 +359,7 @@
     }, { passive: true });
     v.addEventListener('touchend', function () {
       if (y0 == null) return; y0 = null;
-      if (dy > 110) { E.katmanKapat(); return; }
+      if (dy > 110) { E.katmanimiKapat(p); return; }
       tv.style.transform = ''; tv.style.opacity = '';
     });
     p.parentNode._kapaninca = function () {
@@ -384,10 +384,11 @@
     var p = E.katmanAc('<button class="izle-x" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button>' + ic +
       (m.length > 1 ? '<div class="izle-sayi">' + (i + 1) + ' / ' + m.length + '</div>' : ''), 'izle');
     if (x.tur !== 'video') E.fotograf(p,el,function (yon) {
-      if (m.length<2) return;
+      if (m.length<2) return false;
       i=(i+yon+m.length)%m.length;
       E.$('img',p).src=E.gorselUrl(m[i].yol);
       E.$('.izle-sayi',p).textContent=(i+1)+' / '+m.length;
+      return true;
     });
   };
 })();

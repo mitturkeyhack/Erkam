@@ -84,7 +84,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .alt .orta i,.yuzen { box-shadow:0 0 0 4px var(--kart),var(--golge) }
 .alt .orta i { top:-10px }
 .alt .orta { padding-bottom:10px }
-.sayfa:has(.okuma) { background:var(--kart) }
+.sayfa[data-sayfa=ders],.sayfa:has(.okuma) { background:var(--kart) }
 #sura-liste { padding:0; margin:0 }
 .kart { border-radius:18px }
 .kart.kelam,.kart.sohbet-satir,.kart.ders {
@@ -211,7 +211,8 @@ html[data-tema=acik] .anahtar { background:var(--kutu); border-color:var(--cizgi
   button:active:not(:disabled),.ust.daral>* { transform:none }
 }
 
-.sayfa-golge { position:absolute; inset:0 100% 0 -100%; pointer-events:none; background:var(--perde); opacity:0 }
+.sayfa-golge { position:absolute; inset:0 100% calc(-1*var(--cubuk,0px)) -100%; pointer-events:none; background:linear-gradient(90deg,transparent calc(100% - 22px),rgba(0,0,0,.14)),rgba(4,14,12,.2); opacity:0 }
+html[data-tema=koyu] .sayfa-golge { background:linear-gradient(90deg,transparent calc(100% - 22px),rgba(0,0,0,.4)),rgba(0,0,0,.42) }
 .eski-sayi { position:absolute; left:27px; font-style:normal; pointer-events:none }
 .giris .misafir-dugme { color:var(--vurgu) }
 .giris .misafir-dugme:active { color:var(--beyaz) }
@@ -284,7 +285,10 @@ html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
 .yanki i { position:absolute; inset:0 }
 .yanki i::before { content:""; display:block; margin:auto; width:2.5px; height:9px; border-radius:4px; background:var(--kandil); animation:raya 520ms var(--cikis) }
 @keyframes raya { from { transform:translateY(8px) scaleY(.2) } 55% { transform:scaleY(1.2) } to { transform:translateY(-1px) scaleY(.15) } }
-.nesir-boya { position:absolute; inset:0; z-index:5; pointer-events:none; background:var(--vurgu) }
+.nesir-disk { display:flex; align-items:center; justify-content:center; color:var(--kontra); position:absolute; z-index:30; border-radius:50%; background:var(--vurgu); pointer-events:none; will-change:transform,opacity }
+.nesir { will-change:transform }
+.nesir.acilan { border-radius:36px; overflow:hidden }
+.nesir-disk svg { width:26px; height:26px }
 [inert] { pointer-events:none }
 .renkler.satir { display:flex; gap:4px; padding:14px 16px; align-items:center }
 .renkler b { flex:1; font-size:15px }
@@ -663,7 +667,6 @@ html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; mi
 :root { --yan:max(0px,calc((100vw - 680px)/2)) }
 #govde,.sakli-akis,.sayfa>.ic,.kt-ic,#kabuk>.ust,.sayfa>.ust,.sayfa>.yaz,.yaz-kap,.sb-kok,.nesir,.ym-ust,.kn-kapak,.kn-panel,.fg-ust,.fg-kuc,.fg-alt { border-left:var(--yan) solid transparent; border-right:var(--yan) solid transparent }
 .ym-ust,.kn-kapak { background-origin:border-box }
-.nesir-boya { left:calc(-1*var(--yan)); right:calc(-1*var(--yan)) }
 .alt { max-width:600px; margin:0 auto }
 .yuzen { right:calc(22px + var(--yan)) }
 .yaprak { max-width:680px; margin:0 auto }
@@ -730,3 +733,16 @@ html body .ba-ik.kirmizi { color:var(--yazi2) }
 #tost .sil button { margin-left:4px }
 #tost .sil::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:#F0AE4B; transform-origin:0 50%; animation:tost-sure 5s linear forwards }
 @keyframes tost-sure { to { transform:scaleX(0) } }
+
+/* Geçişler: sayfa ve ana ekran kendi katmanında durur, kayarken yeniden boyanmaz */
+.sayfa,#kabuk { will-change:transform }
+.sayfa::after { content:""; position:absolute; left:0; right:0; top:calc(100% - 1px); height:calc(var(--cubuk,0px) + 2px); background:inherit; pointer-events:none; z-index:-1 }
+.sayfa:has(>.yaz,>.yaz-kap,>.sb-kok)::after { background:var(--kart) }
+.sayfa[data-sayfa=kunye]::after { background:var(--zemin) }
+.pencere,.gsec,.izle { animation:none }
+#katman .izle { background:none }
+#katman .perde.kara { background:#000 }
+.izle-giden { position:absolute }
+.kt-raf>div { overscroll-behavior-x:contain }
+/* Yapraklar ve Neşret alttaki çizginin arkasına kendi zeminleriyle uzanır */
+#katman :is(.yaprak,.nesir) { margin-bottom:calc(-1*var(--cubuk,0px)); border-bottom:var(--cubuk,0px) solid transparent }

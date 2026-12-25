@@ -157,7 +157,7 @@
             cikar();
             if (u && u.yukle) u.yukle(); else if (!u && E.ekran === 'profil') E._profilTazele();
           });
-        }, kapa ? 300 : 0);
+        }, kapa ? 380 : 0);
       });
     });
   };
@@ -268,7 +268,7 @@
     var sonGonderilen, gonderiliyor=false;
     E.sayfaAc({
       ad: 'ders',
-      html: E.sayfaBasligi('<div class="ad">Suffe</div>') + '<div class="cubuk" style="border-radius:0;height:4px"><i style="width:0"></i></div>' +
+      html: E.sayfaBasligi('<div class="ad">Suffe</div>') + '<div class="cubuk" style="border-radius:0;height:4px"><i style="width:100%;transform:scaleX(0)"></i></div>' +
         '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
         var hesap = E.veri;
@@ -998,7 +998,8 @@
       }, 150);
       ciz();
     };
-    alan.focus({preventScroll:true});
+    // Klavye, açılış bitince gelir: pencerenin daralması hareketin ortasına düşmez
+    E.gecisSonra(function () { if (hesap === E.veri && n.isConnected && !sar.inert && E.katmanlar[E.katmanlar.length-1] === sar && !(document.activeElement !== alan && n.contains(document.activeElement) && document.activeElement.matches('input,textarea'))) alan.focus({preventScroll:true}); });
   };
 
   // ---------- Yoldaş listesi (Yoldaş Edindiği / Yoldaşları) ----------
@@ -1040,16 +1041,16 @@
             : (benim ? 'Henüz seni yoldaş edinen olmadı.' : 'Henüz yoldaşı yok.');
           kap.innerHTML = '<div class="bos-not">' + ikon('account-group') + bos + '</div>';
         }
-        function yukle() {
-          var no = ++istek;
-          kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
+        function yukle(sessiz) {          // sessiz: sayfaya geri dönünce liste ve kaydırma yeri yerinde kalır, yalnız değişen işlenir
+          var no = ++istek, onceki = sessiz === true && JSON.stringify(liste);
+          if (!onceki) kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
           return E.rpc('yoldas_listesi', { p_kisi: p.id, p_yon: yon, p_metin: girdi.value.trim() || null }).then(function (d) {
             if (no !== istek) return;
-            liste = d || [];
+            liste = d || []; if (onceki && onceki === JSON.stringify(liste)) return;
             if (!girdi.value.trim()) { say[yon] = liste.length; E.$('[data-yon="' + yon + '"]', sek).innerHTML = (yon === 'edindigi' ? 'Yoldaş Edindiği' : 'Yoldaşları') + '<i>' + liste.length + '</i>'; }
-            ciz();
+            var ic = E.$('.ic', el), y = ic.scrollTop; ciz(); if (onceki) ic.scrollTop = y;
           }, function (h) {
-            if (no !== istek) return;
+            if (no !== istek || onceki) return;
             kap.innerHTML = '<div class="bos-not">' + ikon('incognito-circle') + esc(E.hataMetni(h)) + '</div>';
           });
         }
@@ -1060,7 +1061,7 @@
           [].forEach.call(sek.children, function (x) { x.classList.toggle('aktif', x === b); });
           liste = []; yukle();
         };
-        girdi.oninput = function () { clearTimeout(aramaZ); aramaZ = setTimeout(yukle, 300); };
+        girdi.oninput = function () { clearTimeout(aramaZ); aramaZ = setTimeout(function () { yukle(); }, 300); };
         kap.onclick = function (o) {
           var b = o.target.closest('[data-y]');
           if (b) {
@@ -1080,7 +1081,7 @@
           var s = o.target.closest('.yl-satir');
           if (s) E.yoldasSayfa(s.getAttribute('data-kunye'));
         };
-        tanim.donunce = function () { yukle(); };
+        tanim.donunce = function () { yukle(!!liste.length); };
         yukle();
       }
     };

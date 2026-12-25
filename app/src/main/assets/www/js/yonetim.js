@@ -47,6 +47,7 @@
           r.hidden = !n; r.textContent = n > 99 ? '99+' : n;
         }
         rozet(E.ben && E.ben.bekleyen_sikayet);
+        var ISLER = { genel: genel, acilis: acilislar, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru };
         function ac(s) {
           aktif = s;
           [].forEach.call(sek.children, function (b) { b.classList.toggle('on', b.getAttribute('data-s') === s); });
@@ -55,10 +56,22 @@
           // Her sekme kendi kutusunda: geç gelen yanıt başka sekmenin üstüne yazmaz, eski sekmenin dokunuşu kalmaz
           var bolme = document.createElement('div');
           bolme.innerHTML = cark(); ic.textContent = ''; ic.appendChild(bolme);
-          ({ genel: genel, acilis: acilislar, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru })[s](bolme, rozet, ac);
+          ISLER[s](bolme, rozet, ac);
         }
         sek.onclick = function (o) { var b = o.target.closest('[data-s]'); if (b) ac(b.getAttribute('data-s')); };
-        tanim.donunce = function () { ac(aktif); };
+        // Geri dönünce sekme sıfırdan kurulmaz: yenisi arkada hazırlanır, hazır olunca aynı kaydırma yerinde eskisinin yerine geçer
+        tanim.donunce = function () {
+          var s = aktif, eski = ic.firstElementChild;
+          if (s === 'yoldas' || !eski || E.$('.cark', eski) || E.$$('input,textarea', eski).some(function (x) { return x.value; })) return;
+          var yeni = document.createElement('div'), y = ic.scrollTop, bas = Date.now(); yeni.innerHTML = cark(); yeni.hidden = true; ic.appendChild(yeni);
+          ISLER[s](yeni, rozet, ac);
+          (function bak() {
+            if (!yeni.isConnected) return;
+            if (aktif !== s || eski !== ic.firstElementChild) { yeni.remove(); return; }
+            if (E.$('.cark', yeni)) { if (Date.now() - bas > 8000) yeni.remove(); else setTimeout(bak, 60); return; }
+            y = ic.scrollTop; yeni.hidden = false; eski.remove(); ic.scrollTop = y;
+          })();
+        };
         ac(aktif);
       }
     };

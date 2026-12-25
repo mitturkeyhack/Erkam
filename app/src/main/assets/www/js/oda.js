@@ -250,7 +250,7 @@
             var gelen = new Set(l.map(function (m) { return m.id; })), kopuk = l.length >= 80 && anlik.size > 0 && !l.some(function (m) { return anlik.has(m.id); }); if (kopuk) eskiBitti = false;
             mesajlar = mesajlar.filter(function (m) { return typeof m.id !== 'number' || !gelen.has(m.id) && (!anlik.has(m.id) || m.id < enk && !kopuk); }).concat(l.map(function (m) { var v = bende.get(m.id); return v ? Object.assign(v, m) : m; }));
             if (l.length) sonId = Math.max(sonId, l[l.length - 1].id); if (l.length < 80) eskiBitti = true;
-            basCiz(); ciz(ilk); sakla();
+            basCiz(); ciz(ilk); sakla(); E.okunduSay('oda', id);
           }).catch(function (h) {
             if (kapandi || ayrildi(h)) return;
             if (ilk && !mesajlar.length) ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>';
@@ -341,9 +341,7 @@
         if (tanim._gorunur) document.removeEventListener('visibilitychange', tanim._gorunur);
         if (kanal && E.sb && E.sb.removeChannel) { try { E.sb.removeChannel(kanal); } catch (e) { /* önemsiz */ } kanal = null; }
         E._istisareDinle = null;
-        E.veri.odalar = null;
-        if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz();
-        E.beniYenile();
+        E.gecisSonra(function () { if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz(); if (E.oturum) E.beniYenile(); });
       }
     };
     E.sayfaAc(tanim);
@@ -385,7 +383,7 @@
       if (is === 'ayril') {
         E.sor('Odadan ayrıl', '"' + o.ad + '" odasından ayrılacaksın.' + (kurucu && d.uyeler.length > 1 ? ' Kuruculuk en eski üyeye geçecek.' : ''), 'Ayrıl', true).then(function (e) {
           if (!e) return;
-          E.rpc('oda_ayril', { p_oda: o.id }).then(function () { E.katmanimiKapat(y); E.sayfamiKapat(t.el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
+          E.rpc('oda_ayril', { p_oda: o.id }).then(function () { E.veri.odalar = (E.veri.odalar || []).filter(function (x) { return x.id !== o.id; }); E.katmanimiKapat(y); E.sayfamiKapat(t.el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
         });
       } else if (is === 'ekle') {
         var haric = {}; d.uyeler.forEach(function (k) { haric[k.id] = 1; });
