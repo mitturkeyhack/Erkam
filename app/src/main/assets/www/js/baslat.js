@@ -76,14 +76,7 @@
     if (E.$('.hata', form)) E.sahne.sars();
     else if (!sessiz) E.belir(form);
   }
-  // Küçük telefonda klavye "Devam" düğmesinin üstünü örtüyordu: yazı alanı görünür kalacak kadar yukarı kay
-  function dugmeGoster() {
-    var a = document.activeElement, f = a && a.matches && a.matches('input') && a.closest('.g-form'), d = f && E.$('#g-dugme', f);
-    if (!d) return;
-    var fark = d.getBoundingClientRect().bottom + 12 - innerHeight;
-    if (fark > 0) f.scrollTop += Math.min(fark, Math.max(0, a.getBoundingClientRect().top - 14));
-  }
-  addEventListener('resize', function () { sahneYerles(); dugmeGoster(); });
+  addEventListener('resize', function () { sahneYerles(); });
   function geriTusu() { return '<button class="g-geri" id="g-geri" aria-label="Geri">' + ikon('arrow-left') + '</button>'; }
   // Android geri tuşu ve ekrandaki ok aynı yolu izler
   E.girisGeri = function () {

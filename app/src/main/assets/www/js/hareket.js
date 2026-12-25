@@ -748,13 +748,20 @@
 })(window.E);
 
 (function(E){
-  var kok=document.documentElement, son=0, kopru=false, vv=window.visualViewport;
+  var kok=document.documentElement, son=0, kopru=false, vv=window.visualViewport, acik=0, enBoy=innerHeight;
+  // Klavye telefonda pencereyi kısaltır: yazı alanı seçiliyken pencere kısaldıysa klavye açıktır (alt çubuk gizlenir)
+  function yazilan(){ var a=document.activeElement; return a&&a.matches&&a.matches('input,textarea')?a:null; }
+  function klavyeBak(){
+    enBoy=Math.max(enBoy,innerHeight);
+    var v=acik>0||(innerHeight<enBoy-120&&!!yazilan());
+    kok.classList.toggle('klavyeli',v); return v;
+  }
   window.E_klavye=function(y,sure,asama){
     kopru=true; uygula(y,sure,asama);
   };
   function uygula(y,sure,asama){
     y=Math.max(0,Number(y)||0);
-    kok.classList.toggle('klavyeli',y>0);
+    acik=y; klavyeBak();
     kok.style.setProperty('--klavye',y+'px');
     E.$$('.sayfa>.yaz,.sayfa>.yaz-kap').forEach(function(b){
       if(asama==='basla'){
@@ -770,6 +777,23 @@
   if(vv) vv.addEventListener('resize',function(){
     if(!kopru) uygula(Math.max(0,innerHeight-vv.height-vv.offsetTop),0,'bitti');
   });
+  // Klavye açıkken yazılan alan görünür kalsın; sığıyorsa altındaki ana düğme de görünsün.
+  // Yalnız alanın kaydığı kutu oynatılır, sayfanın kendisi yerinden oynamaz.
+  function odakGoster(){
+    var a=yazilan(), k=a&&a.parentElement;
+    if(!klavyeBak()||!k) return;
+    while(k&&k!==document.body&&!(k.scrollHeight>k.clientHeight+1&&/auto|scroll/.test(getComputedStyle(k).overflowY))) k=k.parentElement;
+    if(!k||k===document.body) return;
+    var r=a.getBoundingClientRect(), q=k.getBoundingClientRect(), ust=Math.max(0,q.top)+10, alt=Math.min(innerHeight,q.bottom)-12;
+    var git=r.bottom>alt?Math.min(r.bottom-alt,r.top-ust):r.top<ust?r.top-ust:0;
+    var d=[].filter.call(k.querySelectorAll('.dolu,.dugme,.genis'),function(b){ return b.offsetParent&&a.compareDocumentPosition(b)&4; })[0];
+    var f=d?d.getBoundingClientRect().bottom-alt:0;
+    if(f>git&&f<=r.top-ust) git=f;
+    if(git) k.scrollTop+=git;
+  }
+  addEventListener('resize',odakGoster);
+  document.addEventListener('focusin',function(){ if(innerHeight<enBoy-120) setTimeout(odakGoster,60); });
+  document.addEventListener('focusout',function(){ if(innerHeight<enBoy-120) setTimeout(klavyeBak,60); });
   document.addEventListener('input',function(o){
     var t=o.target;
     if(t.matches('.yaz textarea')) t.parentNode.dataset.yazi=t.value;

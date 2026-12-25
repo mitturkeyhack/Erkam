@@ -51,8 +51,10 @@
           aktif = s;
           [].forEach.call(sek.children, function (b) { b.classList.toggle('on', b.getAttribute('data-s') === s); });
           ic.scrollTop = 0;
-          ic.innerHTML = cark();
-          ({ genel: genel, acilis: acilislar, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru })[s](ic, rozet, ac);
+          // Her sekme kendi kutusunda: geç gelen yanıt başka sekmenin üstüne yazmaz, eski sekmenin dokunuşu kalmaz
+          var bolme = document.createElement('div');
+          bolme.innerHTML = cark(); ic.textContent = ''; ic.appendChild(bolme);
+          ({ genel: genel, acilis: acilislar, sikayet: sikayet, yoldas: yoldaslar, duyuru: duyuru, suffe: suffe, basvuru: basvuru })[s](bolme, rozet, ac);
         }
         sek.onclick = function (o) { var b = o.target.closest('[data-s]'); if (b) ac(b.getAttribute('data-s')); };
         tanim.donunce = function () { ac(aktif); };
@@ -167,6 +169,7 @@
       };
       var kap = E.$('.ym-acilis', ic);
       E.rpc('yonetim_acilislar', { p_gun: acilisGun }).then(function (o) {
+        o = o || {};
         var g = o.gunler || [], enc = 1, GUN = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
         g.forEach(function (x) { enc = Math.max(enc, x.acilis); });
         var oran = o.misafir_toplam ? Math.round(o.gecen / o.misafir_toplam * 100) : 0;
@@ -203,7 +206,10 @@
     var durum = 'yeni';
     function yukle() {
       E.$('.ym-liste', ic).innerHTML = cark();
+      var istenen = durum;
       E.rpc('yonetim_sikayetler', { p_durum: durum }).then(function (l) {
+        if (istenen !== durum) return;
+        l = l || [];
         if (durum === 'yeni') rozet(l.length);
         E.$('.ym-liste', ic).innerHTML = l.length ? l.map(kart).join('')
           : bos('shield-check-outline', durum === 'yeni' ? 'Bekleyen şikâyet yok. Meclis huzurlu.' : 'Burada şikâyet yok.');
@@ -280,7 +286,10 @@
     function yukle() {
       var l = E.$('.ym-liste', ic);
       l.innerHTML = cark();
+      var istenen = durum;
       E.rpc('yonetim_basvurular', { p_durum: durum }).then(function (r) {
+        if (istenen !== durum) return;
+        r = r || [];
         if (durum === 'yeni') { var z = E.$('.ym-say2'); if (z) { z.hidden = !r.length; z.textContent = r.length; } if (E.ben) E.ben.bekleyen_basvuru = r.length; }
         l.innerHTML = r.length ? r.map(function (b) {
           var k = b.kisi || {};
@@ -329,7 +338,7 @@
       kap.innerHTML = cark();
       E.rpc('yonetim_yoldaslar', { p_ara: girdi.value.trim() || null, p_filtre: filtre }).then(function (l) {
         if (no !== istek) return;
-        liste = l;
+        liste = l = l || [];
         kap.innerHTML = l.length ? '<div class="ym-toplam">' + l.length + ' yoldaş</div>' + l.map(function (k) {
           return '<button class="ym-ys" data-id="' + esc(k.id) + '">' + E.avatar(k) +
             '<span class="ym-yo"><b>' + esc(k.isim) + '</b><small>@' + esc(k.kunye) + ' · ' + esc(k.eposta || '') + '</small>' +
@@ -417,6 +426,7 @@
     };
     function gecmis() {
       E.rpc('yonetim_duyurular').then(function (l) {
+        l = l || [];
         E.$('.ym-gecmis', ic).innerHTML = l.length ? l.map(function (d) {
           return '<div class="ym-gd"><p>' + esc(d.metin) + '</p><small>' + esc(E.once(d.olusturma)) + ' · ' + d.kisi + ' yoldaşa gitti</small></div>';
         }).join('') : bos('bullhorn-outline', 'Henüz duyuru gönderilmedi.');
@@ -442,6 +452,7 @@
     function yukle() {
       ic.innerHTML = cark();
       E.rpc('yonetim_dersler').then(function (l) {
+        l = l || [];
         ic.innerHTML = '<button class="ym-yeni" data-d="yeni">' + ikon('plus') + 'Yeni ders ekle</button>' +
           (l.length ? l.map(function (d) {
             var dolu = String(d.icerik || '').trim().length;

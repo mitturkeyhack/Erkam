@@ -573,3 +573,9 @@ html[data-tema=acik] .yr.y { color:#03603F }
 /* Küçük kalan bağlantılar */
 .uzl-cik { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; margin-top:6px }
 .misafir-kapi .mk-gecis { min-height:48px; margin-top:6px }
+/* Klavye açıkken: alt çubuk gibi onun arkasındaki geçiş de kalkar, yazılan alanı örtmez */
+.klavyeli #kabuk::after { display:none }
+/* Klavye açıkken yaprak kısalınca düğmesi erişilmez kalmasın */
+.yaprak { overflow:hidden auto; overscroll-behavior:contain }
+.klavyeli .yaprak { top:12px }
+.klavyeli .yaprak.kisa { top:auto; max-height:calc(100% - 12px) }
