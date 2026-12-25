@@ -57,4 +57,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd ekran && find . -size 0 -delete; git init -q && git checkout -q -b ci-emulator && git add -A && git -c user.name=erkam-ci -c user.email=ci@erkam.invalid commit -q -m "Emülatör #${GITHUB_RUN_NUMBER}" && git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-emulator
+          D="ci-emulator${{ github.event.inputs.mod == 'geri' && '-geri' || '' }}"
+          cd ekran && find . -size 0 -delete; git init -q && git checkout -q -b "$D" && git add -A && git -c user.name=erkam-ci -c user.email=ci@erkam.invalid commit -q -m "Emülatör #${GITHUB_RUN_NUMBER}" && git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$D"
