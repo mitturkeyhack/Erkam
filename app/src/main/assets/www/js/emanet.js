@@ -250,7 +250,7 @@
       }
       function son(hizli) {
         if (bitti || (!devir && !devret())) return;
-        bitti = true; filmZ.forEach(clearTimeout); E.gecisBitir = null; ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, hizli ? 500 : 1800);
+        bitti = true; clearTimeout(enGec); filmZ.forEach(clearTimeout); E.gecisBitir = null; ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, hizli ? 500 : 1800);
         var kb = E.$('#kabuk'), k = devir;
         if (hizli) k.classList.add('gidiyor', 'solar');
         setTimeout(function () {
@@ -261,7 +261,7 @@
       }
       filmDur = function () {                  // film uygulamaya geçmeden pencere kapandı (çıkış, hesap değişimi)
         if (devir || bitti) return;
-        bitti = true; E.gecisBitir = null; filmZ.forEach(clearTimeout); ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, 300);
+        bitti = true; clearTimeout(enGec); E.gecisBitir = null; filmZ.forEach(clearTimeout); ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, 300);
       };
       E.gecisBitir = function () { son(true); return true; };   // geri tuşu filmi baştan itibaren geçer
       function dokun() { if (performance.now() - bas > 700) son(true); }
@@ -272,14 +272,26 @@
       }
       if (az) { adYaz(); bas = 0; filmZ.push(setTimeout(function () { son(true); }, genc ? 4200 : 2200)); return; }
       muzik = E.sesCal(E.ahitSesi, .85, E.ahitBas); bas = performance.now();
-      // Müzik çalıyorsa saat odur; gecikir ya da çalmazsa kendi saatimiz sürer.
-      function saat() { return muzik && muzik._calan && !muzik.paused ? (muzik.currentTime - E.ahitBas) * 1000 : performance.now() - bas; }
+      // Filmin saati telefonun saatidir, hiçbir şey onu durduramaz. İlerleyen müzik yalnız ince ayar yapar;
+      // müzik takılır ya da çok geç başlarsa susturulur, film sonuna kadar sürer.
+      var kay = 0, sonSes = -1, sonAn = 0, ayarli = false;
+      function saat() {
+        var t = performance.now() - bas - kay;
+        if (muzik && muzik._calan && !muzik.paused) {
+          var s = (muzik.currentTime - E.ahitBas) * 1000, fark = t - s;
+          if (Math.abs(fark) > 2200) { E.sesKis(muzik, 200); muzik = null; }
+          else if (s > 20 && s !== sonSes) { sonSes = s; if (!ayarli || Math.abs(fark) > 250) { ayarli = true; kay += fark; t = s; } else { kay += fark * .15; t -= fark * .15; } }
+        }
+        return sonAn = Math.max(sonAn, t);
+      }
+      // Son çare: ne olursa olsun film kapanır, yoldaş bu ekranda kalmaz
+      filmZ.push(0); var enGec = setTimeout(function () { if (!bitti) son(true); }, OLCU * 6 + 3500);
       kok.insertAdjacentHTML('beforeend', '<button class="tn-gec">Geç</button>');
       E.sahne.yer(w / 2, h * .38, Math.min(170, w * .42)).solgun().bicim('star-crescent');
       function sirala(l) {
-        filmZ.push(setTimeout(function bak() {
+        filmZ[0] = (setTimeout(function bak() {
           if (bitti || !l.length || (kapandi && !devir)) return;
-          if (saat() >= l[0][0]) l.shift()[1]();
+          if (saat() >= l[0][0]) { var adim = l.shift()[1]; try { adim(); } catch (h) { try { console.error('ERKAM', h); } catch (e) { /* yok */ } } }     // bir adım bozulsa da film sürer
           if (l.length && !bitti) filmZ[0] = setTimeout(bak, 16);
         }, 16));
       }
@@ -294,7 +306,7 @@
         [OLCU * 3 + 280, function () { ter.yaz('Mahyada bir satır boş.'); }],
         [OLCU * 4, function () { ter.yaz('O satır senin.', 'altin'); }],
         [OLCU * 4.55, function () {
-          if (!devret()) return;
+          if (!devir && !devret()) return;
           var kb = E.$('#kabuk'); kb.style.willChange = 'transform';
           E.sahne.safak(function (o) { kb.style.transform = 'scale(' + o.toFixed(4) + ')'; });
         }],
@@ -340,14 +352,14 @@
   };
   // Yeni tanıtımı ve filmi görmemiş üye ilk girişinde bir kez görür. Kayıt hesapta durur, telefon değişse de tekrar etmez.
   E.tanitimGoruldu = function (id) {
-    E.tercih('tanitim_' + id, '0');            // 0: bu telefonda bitti, sunucuya yazılacak; 1: ikisinde de kayıtlı
-    E.rpc('tanitim_goruldu').then(function () { E.tercih('tanitim_' + id, '1'); }, function () { /* sonraki açılışta yeniden denenir */ });
+    E.tercih('tanitim2_' + id, '0');            // 0: bu telefonda bitti, sunucuya yazılacak; 1: ikisinde de kayıtlı
+    E.rpc('tanitim_goruldu').then(function () { E.tercih('tanitim2_' + id, '1'); }, function () { /* sonraki açılışta yeniden denenir */ });
   };
   E.tanitimBak = function () {                // Promise<boolean>: gösterilsin mi? Sunucu gecikirse bekletme, sonraki girişte sor
     var id = E.ben && E.ben.id;
-    if (!id || E.tercih('tanitim_' + id)) return Promise.resolve(false);
+    if (!id || E.tercih('tanitim2_' + id)) return Promise.resolve(false);
     return Promise.race([E.rpc('tanitim_gorulmedi'), new Promise(function (c) { setTimeout(c, 3000, null); })]).then(function (r) {
-      if (r === false) E.tercih('tanitim_' + id, '1');
+      if (r === false) E.tercih('tanitim2_' + id, '1');
       return r === true;
     }).catch(function () { return false; });
   };

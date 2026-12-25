@@ -342,8 +342,7 @@
         if (kanal && E.sb && E.sb.removeChannel) { try { E.sb.removeChannel(kanal); } catch (e) { /* önemsiz */ } kanal = null; }
         E._istisareDinle = null;
         E.veri.odalar = null;
-        if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz();
-        E.beniYenile();
+        E.gecisSonra(function () { if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz(); if (E.oturum) E.beniYenile(); });
       }
     };
     E.sayfaAc(tanim);

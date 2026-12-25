@@ -157,7 +157,7 @@
             cikar();
             if (u && u.yukle) u.yukle(); else if (!u && E.ekran === 'profil') E._profilTazele();
           });
-        }, kapa ? 300 : 0);
+        }, kapa ? 380 : 0);
       });
     });
   };

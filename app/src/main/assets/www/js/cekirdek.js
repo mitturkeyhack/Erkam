@@ -307,9 +307,13 @@
     if (!t) return;
     if (t.el && t.el.parentNode) E.sayfaHareket(t.el, true);
     if (t.kapaninca) t.kapaninca();
-    var ust = E.yigin[E.yigin.length - 1];
-    if (ust && ust.donunce) ust.donunce();
-    else if (!ust && E.geriTazele) E.geriTazele();
+    var ust = E.yigin[E.yigin.length - 1], hesap = E.veri;
+    // Alttaki ekran geçiş bitince tazelenir: geri dönüşün kareleri düşmez
+    E.gecisSonra(function () {
+      if (hesap !== E.veri || E.yigin[E.yigin.length - 1] !== ust) return;
+      if (ust && ust.donunce) ust.donunce();
+      else if (!ust && E.geriTazele) E.geriTazele();
+    });
   };
   E.tumSayfalariKapat = function () {
     E.suruklemeIptal();

@@ -211,7 +211,8 @@ html[data-tema=acik] .anahtar { background:var(--kutu); border-color:var(--cizgi
   button:active:not(:disabled),.ust.daral>* { transform:none }
 }
 
-.sayfa-golge { position:absolute; inset:0 100% 0 -100%; pointer-events:none; background:var(--perde); opacity:0 }
+.sayfa-golge { position:absolute; inset:0 100% calc(-1*var(--cubuk,0px)) -100%; pointer-events:none; background:linear-gradient(90deg,transparent calc(100% - 22px),rgba(0,0,0,.14)),rgba(4,14,12,.2); opacity:0 }
+html[data-tema=koyu] .sayfa-golge { background:linear-gradient(90deg,transparent calc(100% - 22px),rgba(0,0,0,.4)),rgba(0,0,0,.42) }
 .eski-sayi { position:absolute; left:27px; font-style:normal; pointer-events:none }
 .giris .misafir-dugme { color:var(--vurgu) }
 .giris .misafir-dugme:active { color:var(--beyaz) }
@@ -730,3 +731,15 @@ html body .ba-ik.kirmizi { color:var(--yazi2) }
 #tost .sil button { margin-left:4px }
 #tost .sil::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:#F0AE4B; transform-origin:0 50%; animation:tost-sure 5s linear forwards }
 @keyframes tost-sure { to { transform:scaleX(0) } }
+
+/* Geçişler: sayfa ve ana ekran kendi katmanında durur, kayarken yeniden boyanmaz */
+.sayfa,#kabuk { will-change:transform }
+.sayfa::after { content:""; position:absolute; left:0; right:0; top:100%; height:var(--cubuk,0px); background:var(--serit,var(--zemin)); pointer-events:none }
+.sayfa:is([data-sayfa=sohbet],[data-sayfa=oda])::after { background:var(--serit,var(--kart)) }
+.pencere,.gsec,.izle { animation:none }
+#katman .izle { background:none }
+#katman .perde.kara { background:#000 }
+.izle-giden { position:absolute }
+.kt-raf>div { overscroll-behavior-x:contain }
+/* Yapraklar ve Neşret alttaki çizginin arkasına kendi zeminleriyle uzanır */
+#katman :is(.yaprak,.nesir) { margin-bottom:calc(-1*var(--cubuk,0px)); border-bottom:var(--cubuk,0px) solid transparent }

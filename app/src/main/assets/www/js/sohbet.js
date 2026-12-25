@@ -27,7 +27,7 @@
     for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 30) return true;
     return false;
   }
-  function yalnizEmoji(m) { return m.length < 40 && /^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(m) && !/[0-9#*]/.test(m) && parcala(m.replace(/\s/g, '')).length <= 3; }
+  function yalnizEmoji(m) { m = String(m == null ? "" : m); return m.length < 40 && /^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(m) && !/[0-9#*]/.test(m) && parcala(m.replace(/\s/g, '')).length <= 3; }
   function yerel(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('erkam_' + k) || 'null'); localStorage.setItem('erkam_' + k, JSON.stringify(v)); } catch (e) { /* depo kapalı */ } return null; }
 
   // ---------- çıkartmalar ----------
@@ -656,7 +656,7 @@
       },
       kapaninca: function () {
         kapandi = true; if (birakDinle) birakDinle(); if (yazan) yazan(false, true); if (yazi) yazi.birak(); clearTimeout(zaman); removeEventListener('online', ag); E.$$('video.sg').forEach(function (v) { v.muted = true; });
-        if (!E.oturum || hesap !== E.veri) return; E.sohbetleriYukle(); E.beniYenile();
+        E.gecisSonra(function () { if (!E.oturum || hesap !== E.veri) return; E.sohbetleriYukle(); E.beniYenile(); });
       }
     };
     E.sayfaAc(tanim);
