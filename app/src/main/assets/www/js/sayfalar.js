@@ -76,7 +76,11 @@
               var bos=E.$('.bos-not',ic); if (bos) bos.remove();
               var sayi=E.$('[data-is="cevap-odak"] span',ic);
               if (sayi) sayi.textContent=veri.kelam.cevap_sayisi;
-              balon.outerHTML=E.kelamKart(c,{cevap:true,zamanUstte:true});
+              var yer=E.$('.yanitlar',ic), kap=document.createElement('div'); kap.innerHTML=E.kelamKart(c,{cevap:true,zamanUstte:true});
+              if (yer) {                                 // ilk cevapsa başlığı da gelsin
+                if (!E.$('.ara-bolum',ic)) yer.insertAdjacentHTML('beforebegin','<div class="ara-bolum">Cevaplar</div>');
+                yer.appendChild(kap.firstChild); balon.remove();
+              } else balon.replaceWith(kap.firstChild);
               if (!veri.gecici) E.yerel('detay/'+id,veri);
             }).catch(function (h) {
               if (!ic.isConnected) return;
@@ -172,7 +176,7 @@
     var p = null, durum = { sekme: 'kelam' };
     var tanim = {
       ad: 'yoldas',
-      html: E.sayfaBasligi('<div class="ad">' + (kisi ? E.avatar(kisi) + esc(kisi.isim) : 'Yoldaş Profili') + '</div>', '<button class="ikb" data-is="yoldas-menu" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') + '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
+      html: E.sayfaBasligi('<div class="ad">' + (kisi ? E.avatar(kisi) + '<span class="kes">' + esc(kisi.isim) + '</span>' : 'Yoldaş Profili') + '</div>', '<button class="ikb" data-is="yoldas-menu" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') + '<div class="ic"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
         var ic = E.$('.ic', el);
         function ciz() {
@@ -388,7 +392,7 @@
   E.muhurSayfa = function (muhur) {
     E.sayfaAc({
       ad: 'muhur',
-      html: E.sayfaBasligi('<div class="ad">' + ikon('pound') + esc(muhur) + '</div>') + '<div class="ic"><div style="height:20px"></div><div class="ml"></div></div>',
+      html: E.sayfaBasligi('<div class="ad">' + ikon('pound') + '<span class="kes">' + esc(muhur) + '</span></div>') + '<div class="ic"><div style="height:20px"></div><div class="ml"></div></div>',
       kur: function (el) {
         E.kelamListe(E.$('.ml', el), { kaynak: 'muhur', metin: muhur }, { bos: 'Bu mühürle nakşedilmiş kelam yok.', kart: { muhurlu: true } });
       }
@@ -995,7 +999,7 @@
     }
     var tanim = {
       ad: 'yoldas-liste',
-      html: E.sayfaBasligi('<div class="ad">' + esc(p.isim || 'Yoldaş') + (p.kunye ? '<small>@' + esc(p.kunye) + '</small>' : '') + '</div>') +
+      html: E.sayfaBasligi('<div class="ad"><span class="kes">' + esc(p.isim || 'Yoldaş') + (p.kunye ? '<small>@' + esc(p.kunye) + '</small>' : '') + '</span></div>') +
         '<div class="yl-sekme">' + sekme('edindigi', 'Yoldaş Edindiği') + sekme('yoldaslari', 'Yoldaşları') + '</div>' +
         '<div class="ic"><label class="ara-kutu yl-ara">' + ikon('magnify') + '<input placeholder="Yoldaş ara..." autocomplete="off"></label><div class="yl-liste"></div></div>',
       kur: function (el) {
@@ -1007,7 +1011,7 @@
         }
         function satir(k) {
           return '<div class="yl-satir" data-kunye="' + esc(k.kunye) + '">' + E.avatar(k) +
-            '<div class="yl-o"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b>' +
+            '<div class="yl-o"><b><span class="kes">' + esc(k.isim || 'Yoldaş') + '</span>' + E.rozetVar(k) + '</b>' +
             '<span>@' + esc(k.kunye) + (k.karsilikli && k.iliski !== 'ben' ? '<em>' + ikon('musafaha') + 'Karşılıklı</em>' : '') + '</span>' +
             (k.biyografi ? '<p>' + esc(k.biyografi) + '</p>' : '') + '</div>' + dugme(k) + '</div>';
         }

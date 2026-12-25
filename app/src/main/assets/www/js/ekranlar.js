@@ -130,7 +130,7 @@
         if (el !== sirada) kap.insertBefore(el, sirada);
         sirada = el.nextSibling;
       });
-      if (!liste.length) kap.innerHTML = '<div class="bos-not">' + ikon(o.bosIkon || 'star-crescent') + esc(o.bos || 'Henüz bir kelam nakşedilmemiş. İlk sen ol.') + '</div>';
+      if (!liste.length) kap.innerHTML = o.bos === '' ? '' : '<div class="bos-not">' + ikon(o.bosIkon || 'star-crescent') + esc(o.bos || 'Henüz bir kelam nakşedilmemiş. İlk sen ol.') + '</div>';
       else sonDugme();
       if (konum) g.scrollTop = y + eski.get(konum.ad).offsetTop - konum.ust;
     }

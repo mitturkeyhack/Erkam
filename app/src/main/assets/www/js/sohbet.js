@@ -311,7 +311,7 @@
       ciz();
     }
     function ciz() {
-      var ic = E.$('.pn-ic', panel); E.$$('.pn-alt [data-s]', panel).forEach(function (b) { b.classList.toggle('acik', b.dataset.s === sekme); }); E.$('.pn-sil', panel).style.visibility = sekme === 'emoji' ? '' : 'hidden'; ic.scrollTop = 0; ic.className = 'pn-ic ' + sekme; ic.onscroll = null; panel.classList.toggle('genis', sekme === 'gif');
+      var ic = E.$('.pn-ic', panel); E.$$('.pn-alt [data-s]', panel).forEach(function (b) { b.classList.toggle('acik', b.dataset.s === sekme); }); E.$('.pn-sil', panel).style.visibility = sekme === 'emoji' ? '' : 'hidden'; ic.scrollTop = 0; ic.className = 'pn-ic ' + sekme; ic.onscroll = null; panel.classList.toggle('gif-boy', sekme === 'gif');
       if (sekme === 'emoji') {
         var son = yerel('son_emoji') || [];
         ic.innerHTML = '<div class="em-ust">' + EMOJI.map(function (k, i) { return '<button data-k="' + i + '" aria-label="' + k[1] + '">' + ikon(k[0]) + '</button>'; }).join('') + '</div><div class="em-l">' +
@@ -443,7 +443,7 @@
   E.sohbetSayfa = function (kisi) {
     kisi = Object.assign({}, E.tani('id', kisi.id), kisi);
     var yazan, yazi, hesap = E.veri, mesajlar = [], zaman = null, kapandi = false, ag, birakDinle;
-    function bas(k) { return E.avatar(k) + '<span>' + esc(k.isim || 'Yoldaş') + '<small>' + (k.kunye ? '@' + esc(k.kunye) : '') + '</small></span>'; }
+    function bas(k) { return E.avatar(k) + '<span class="kes">' + esc(k.isim || 'Yoldaş') + '<small>' + (k.kunye ? '@' + esc(k.kunye) : '') + '</small></span>'; }
     var tanim = {
       ad: 'sohbet', kisiId: kisi.id,
       html: E.sayfaBasligi('<button class="ad" data-is="yoldas" data-kunye="' + esc(kisi.kunye || '') + '">' + bas(kisi) + '</button>') + '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',

@@ -318,6 +318,7 @@
     }
   };
   E.sayfaBasligi = function (ic, sag) {
+    ic = ic.replace(/^(<div class="ad[^"]*">)([^<]+)(<\/div>)$/, '$1<span class="kes">$2</span>$3');   // sığmayan başlık üç noktayla biter
     return '<div class="ust"><button class="ikb yesil" data-is="geri" aria-label="Geri">' + E.ikon('arrow-left') + '</button>' +
       ic + (sag || '<span class="bos"></span>') + '</div>';
   };

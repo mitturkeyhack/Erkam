@@ -100,6 +100,7 @@
   // ---------- Genel bakış ----------
   function genel(ic, rozet, ac) {
     E.rpc('yonetim_ozet').then(function (o) {
+      if (!o) throw new Error('baglanti');
       rozet(o.sikayet);
       var g = o.gunler || [], enc = 1;
       g.forEach(function (x) { enc = Math.max(enc, x.kelam, x.yoldas); });

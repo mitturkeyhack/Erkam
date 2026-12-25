@@ -149,7 +149,7 @@
     var veri = null, zamanlayici = null, kapandi = false, hesap = E.veri, mesajlar = [], kanal = null, canli = false, cekiliyor = false, sonCekim = 0, yazi, ag, birakDinle;
     var tanim = {
       ad: 'oda', odaId: id,
-      html: E.sayfaBasligi('<button class="ad oda-bas" data-is="oda-bilgi">' + odaAvatar({ id: id, ad: (ozet && ozet.ad) || 'Meclis Odası' }) + '<span>' + esc((ozet && ozet.ad) || 'Meclis Odası') + '<small>Meclis odası</small></span></button>',
+      html: E.sayfaBasligi('<button class="ad oda-bas" data-is="oda-bilgi">' + odaAvatar({ id: id, ad: (ozet && ozet.ad) || 'Meclis Odası' }) + '<span class="kes">' + esc((ozet && ozet.ad) || 'Meclis Odası') + '<small>Meclis odası</small></span></button>',
           '<button class="ikb" data-is="oda-bilgi" aria-label="Oda bilgisi">' + ikon('information-outline') + '</button>') +
         '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
@@ -177,7 +177,7 @@
         function basCiz() {
           var o = veri.oda, b = E.$('.oda-bas', el);
           if (b) b.innerHTML = odaAvatar({ id: id, ad: o.ad }) +
-            '<span>' + esc(o.ad) + '<small>' + (veri.uyeler || []).length + ' yoldaş</small></span>';
+            '<span class="kes">' + esc(o.ad) + '<small>' + (veri.uyeler || []).length + ' yoldaş</small></span>';
         }
         function satirYap(m, yeniKisi) {
           var k = m.kisi || {}, b = document.createElement('div'), ek = m.ek && E.ekEl(m.ek), e = b;
@@ -235,8 +235,9 @@
         function yukle(ilk) {
           var anlik = new Set(mesajlar.map(function (m) { return m.id; }));
           return E.rpc('oda_getir', { p_oda: id, p_once: null, p_limit: 80 }).then(function (d) {
-            if (kapandi || !d || hesap !== E.veri) return;
-            veri = d; tanim.veri = d;
+            if (kapandi || hesap !== E.veri) return;
+            if (!d || !d.oda) throw new Error('baglanti');
+            d.uyeler = d.uyeler || []; veri = d; tanim.veri = d;
             var l = d.mesajlar || [], enk = l.length ? l[0].id : Infinity, bende = new Map();
             l.forEach(function (m) { if (m.benden && m.anahtar) mesajlar.forEach(function (x) { if (x.q && x.an === m.anahtar) E.kuyruk.bitti(x.q, m); }); });
             mesajlar.forEach(function (m) { bende.set(m.id, m); });

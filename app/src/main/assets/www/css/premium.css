@@ -8,7 +8,7 @@ html:root {
   --zemin:#EDF3F1; --kart:#FFFFFF; --kutu:#E3ECE8; --yazi:#0B1F1A; --yazi2:#3F5650;
   --soluk:#536D64; --cizgi:#D5E1DC; --vurgu:#0A7A5A; --vurgu-koyu:#075C44;
   --kandil:#E9A23B; --nar:#C73650; --beyaz:#FFF; --murekkep:#071513;
-  --kontra:var(--beyaz); --tehlike:var(--nar); --hata:#AC233F;
+  --kontra:var(--beyaz); --tehlike:var(--nar); --hata:#AC233F; --vurgu-yazi:var(--vurgu-koyu); --kandil-yazi:#8F4207;
   --hizli:140ms; --orta:260ms; --uzun:420ms; --yay:cubic-bezier(.2,.9,.25,1.12); --cikis:cubic-bezier(.2,.8,.2,1);
   --baslik:Alexandria,Figtree,sans-serif;
   --soluk2:var(--yazi2); --cizgi-ince:var(--cizgi);
@@ -20,11 +20,11 @@ html:root {
 html[data-tema=koyu] {
   --zemin:#071513; --kart:#0E211D; --kutu:#16302A; --yazi:#EAF4F0; --yazi2:#B4C9C2;
   --soluk:#7F9A92; --cizgi:#1D3A33; --vurgu:#2BC493; --kandil:#F3B557;
-  --kontra:var(--murekkep); --hata:#FF92A3; --perde:rgba(0,0,0,.62);
+  --kontra:var(--murekkep); --hata:#FF92A3; --vurgu-yazi:var(--vurgu); --kandil-yazi:var(--kandil); --perde:rgba(0,0,0,.62);
 }
 html[data-renk=cini] {
   --zemin:#EDF4F6; --kart:#FCFEFF; --kutu:#DFEDF1; --yazi:#0A2029; --yazi2:#395560;
-  --soluk:#66818C; --cizgi:#D0E1E7; --vurgu:#0B6C86; --vurgu-koyu:#084F65;
+  --soluk:#4F6973; --cizgi:#D0E1E7; --vurgu:#0B6C86; --vurgu-koyu:#084F65;
 }
 html[data-renk=cini][data-tema=koyu] {
   --zemin:#07151C; --kart:#0C212B; --kutu:#15313D; --yazi:#EAF6FA; --yazi2:#B3CBD4;
@@ -32,7 +32,7 @@ html[data-renk=cini][data-tema=koyu] {
 }
 html[data-renk=murdum] {
   --zemin:#F4EFF7; --kart:#FFFDFF; --kutu:#ECE3F2; --yazi:#24162E; --yazi2:#594663;
-  --soluk:#846E91; --cizgi:#E2D6EA; --vurgu:#6A3F8F; --vurgu-koyu:#502E6F;
+  --soluk:#6B5678; --cizgi:#E2D6EA; --vurgu:#6A3F8F; --vurgu-koyu:#502E6F;
 }
 html[data-renk=murdum][data-tema=koyu] {
   --zemin:#170F20; --kart:#25192F; --kutu:#352443; --yazi:#F6EEFB; --yazi2:#D2BFDF;
@@ -206,7 +206,7 @@ html[data-tema=acik] .anahtar { background:var(--kutu); border-color:var(--cizgi
 @keyframes fecr { from { clip-path:circle(0 at var(--merkez)) } to { clip-path:circle(150vmax at var(--merkez)) } }
 @media (max-width:370px) {
   .kart.kelam { padding-inline:62px 12px }
-  .kelam .bas .tur { max-width:24%; font-size:11px }
+  .kelam .bas .tur { font-size:11px }
   .kelam .bas .kim .kz { font-size:11px }
   .kelam .alt-satir button,.kelam .alt-satir .gor { gap:3px; font-size:11px }
   .ders .ust-satir { gap:10px }
@@ -496,7 +496,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .gf-ara svg { width:21px; height:21px; flex:none; color:var(--yazi2) }
 .gf-ara input { flex:1; min-width:0; height:44px; border:0; outline:0; background:none; font-size:16px; -webkit-appearance:none }
 .gf-ara input::-webkit-search-cancel-button { filter:grayscale(1); opacity:.7 }
-.sb-panel.genis { height:max(var(--pn,292px),min(56vh,460px)) }
+.sb-panel.gif-boy { height:max(var(--pn,292px),min(56vh,460px)) }
 .gf-tur { display:flex; gap:6px; padding:3px 2px 9px }
 .gf-tur button { height:36px; padding:0 14px; border-radius:18px; font-size:14.5px; font-weight:650; color:var(--yazi2) }
 .gf-tur button.acik { background:var(--vurgu-zemin); color:var(--vurgu) }
@@ -551,3 +551,25 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 /* Codex incelemesi: okunurluk ve eski kalan başlıklar */
 .alt button { font-size:13px; font-weight:700 }
 body :is(.bolum,.ara-bolum,.bl-bol) { letter-spacing:0; font-size:14px; font-weight:700; color:var(--yazi2); text-transform:none }
+
+/* Uzun isim, dar ekran ve büyük yazı */
+.kes { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.kes small,.yl-o b { overflow:hidden; text-overflow:ellipsis }
+.yl-o span:not(.kes) { flex-wrap:wrap; gap:3px 8px }
+.profil-bas h3,.profil-bas .bio,.profil-bas .bio span,.ders .ad b,.ders p,.bl-orta b,.bl-orta p,.ist-et { min-width:0; overflow-wrap:anywhere }
+textarea::placeholder { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.kb textarea::placeholder,.ist-oda textarea::placeholder,.ym-ic textarea::placeholder { white-space:normal }
+.ym-dgm .kir,.ym-ks em,.ym-kalan.acil { color:var(--hata) }
+html[data-tema=acik] .yr.y { color:#03603F }
+.ym-eposta,.ep-simdi b,.oc-bilgi b { min-width:0; overflow-wrap:anywhere }
+.profil-bas .buyuk .kam::after { content:""; position:absolute; inset:-9px; border-radius:50% }
+.ist-d-sure button { min-height:40px }
+.kelam .bas .kim b { min-width:56px }
+.kelam .bas .kim .kz { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis }
+/* Mühür: yer varsa tam görünür, uzun isimde önce o kısalır; ⋮ düğmesiyle dokunma alanı çakışmaz */
+.kelam .bas .kim { flex:1 1 auto }
+.kelam .bas .tur { flex:0 6 auto; min-width:44px; max-width:46% }
+.kelam .bas .tur-muhur { padding-right:4px; margin-right:2px }
+/* Küçük kalan bağlantılar */
+.uzl-cik { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; margin-top:6px }
+.misafir-kapi .mk-gecis { min-height:48px; margin-top:6px }

@@ -55,12 +55,15 @@ public class MainActivity extends Activity {
     static final String ALAN = "appassets.androidplatform.net";
     static final String KOK = "https://" + ALAN + "/";
     static final String HATA_DOSYASI = "son_hata.txt";
+    static final String GUNCELLEME_KOK = "https://github.com/mitturkeyhack/Erkam/releases/";
     static final int DOSYA_ISTEGI = 41;
     static final int VIDEO_ISTEGI = 42;
     static final int KOYU = 0xFF0F172A;
     static final int ACIK = 0xFFF1F5F9;
 
     private WebView web;
+    private static int sayfaCokme = 0;
+    private static long sonCokme = 0;
     private FrameLayout kok;
     private boolean sayfaHazir = false;
     private ValueCallback<Uri[]> dosyaGeri;
@@ -120,7 +123,7 @@ public class MainActivity extends Activity {
         int p = (int) (20 * getResources().getDisplayMetrics().density);
         kutu.setPadding(p, p * 2, p, p);
         TextView h = new TextView(this);
-        h.setText("Bir hata oluştu.\nAşağıdaki yazının ekran görüntüsünü alıp Claude'a gönder.");
+        h.setText("Bir aksilik oldu.\nTekrar dene. Sürerse aşağıdaki yazının ekran görüntüsünü ERKAM'a gönder.");
         h.setTextColor(0xFF10B981);
         h.setTextSize(17);
         kutu.addView(h);
@@ -223,6 +226,8 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest istek) {
                 Uri u = istek.getUrl();
                 if (u != null && ALAN.equals(u.getHost())) return false;
+                String s = u == null || u.getScheme() == null ? "" : u.getScheme().toLowerCase(java.util.Locale.ROOT);
+                if (!s.equals("https") && !s.equals("http") && !s.equals("mailto") && !s.equals("market")) return true;   // başka şemalar telefonda işlem başlatabilir
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, u));
                 } catch (Throwable ignored) { }
@@ -236,8 +241,14 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detay) {
-                hatayiKaydet("Sayfa çöktü (didCrash=" + (detay != null && detay.didCrash()) + ")", null);
-                runOnUiThread(() -> recreate());
+                // Belleği az telefonda sistem arka plandaki sayfayı kapatabilir; bu bir hata değildir, sessizce yeniden açılır.
+                boolean coktu = detay == null || detay.didCrash();
+                long simdi = android.os.SystemClock.elapsedRealtime();
+                sayfaCokme = simdi - sonCokme < 60000 ? sayfaCokme + 1 : 1;
+                sonCokme = simdi;
+                if (coktu && sayfaCokme > 2) hatayiKaydet("Sayfa art arda çöktü", null);   // açılışta hata ekranı çıkar, sonsuz döngüye girmez
+                webiBirak();
+                recreate();
                 return true;
             }
         });
@@ -442,9 +453,23 @@ public class MainActivity extends Activity {
             web.evaluateJavascript("window.E_bildirimAc&&window.E_bildirimAc()", null);
     }
 
+    /** Kapanan ya da çöken sayfaya bir daha dokunulmaz; bellekte de kalmaz. */
+    private void webiBirak() {
+        WebView w = web;
+        web = null;
+        sayfaHazir = false;
+        if (w == null) return;
+        try {
+            if (kok != null) kok.removeView(w);
+            w.destroy();
+        } catch (Throwable ignored) { }
+    }
+
     @Override
     protected void onDestroy() {
         if (simdiki == this) simdiki = null;
+        if (video != null) { try { video.iptalEt(); } catch (Throwable ignored) { } video = null; }
+        webiBirak();
         super.onDestroy();
     }
 
@@ -539,6 +564,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void guncellemeIndir(String adres) {
             if (BuildConfig.PLAY) return;
+            if (adres == null || !adres.startsWith(GUNCELLEME_KOK)) { guncellemeBildir("hata", 0, "Güncelleme adresi geçersiz"); return; }
             new Thread(() -> guncellemeyiIndir(adres)).start();
         }
 

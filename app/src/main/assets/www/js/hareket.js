@@ -84,7 +84,7 @@
     var simge=c.baslik && (satir && $('svg',satir) || $('#alt [data-ekran="'+c.ekran+'"] svg'));
     c.isim.replaceChildren();
     if (simge) c.isim.append(simge.cloneNode(true));
-    if (ad) c.isim.append(ad.textContent);
+    if (ad) { var yz=document.createElement('span'); yz.className='kes'; yz.textContent=ad.textContent; c.isim.append(yz); }
   }
   E.ustGuncelle = function (g) {
     var c=g._ust, y=g.scrollTop;
