@@ -121,7 +121,7 @@
     function durum() { d.disabled = !soru.value.trim() || !ed.gecerli(); }
     var ed = E.istisareDuzenleyici(E.$('.ist-kap', y), durum);
     ed.kaldirinca = function () { E.katmanKapat(); };
-    E.$('.ist-d-x', y).hidden = true;
+    E.$('.ist-d-b', y).hidden = true;
     soru.oninput = durum;
     setTimeout(function () { soru.focus(); }, 120);
     d.onclick = function () {

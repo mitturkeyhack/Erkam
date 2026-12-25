@@ -901,7 +901,7 @@ html:not([data-tema="acik"]) .yr.y { color: #34d399; } html:not([data-tema="acik
 .ym-isl .yes { background: rgba(16,185,129,.12); }
 .ym-isl .kir { background: rgba(239,68,68,.1); color: #dc2626; }
 .ym-isl .kir svg { color: #dc2626; }
-.ym-dy textarea { display: block; width: 100%; min-height: 110px; border: 1px solid var(--cizgi); border-radius: 16px; background: var(--zemin); padding: 12px; font: inherit; font-size: 15px; color: var(--yazi); resize: vertical; outline: none; }
+.ym-dy textarea { display: block; width: 100%; min-height: 110px; border: 1px solid var(--cizgi); border-radius: 16px; background: var(--zemin); padding: 12px; font: inherit; font-size: 15px; color: var(--yazi); resize: none; outline: none; }
 .ym-dy textarea:focus { border-color: var(--vurgu); }
 .ym-dyalt { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
 .ym-dyalt small { font-size: 12px; color: var(--soluk); font-weight: 700; }
@@ -928,7 +928,7 @@ html:not([data-tema="acik"]) .yr.y { color: #34d399; } html:not([data-tema="acik
 .ym-form label { font-size: 12.5px; font-weight: 900; color: var(--soluk); margin: 12px 4px 6px; }
 .ym-form .alan { width: 100%; height: 50px; border: 1px solid var(--cizgi); border-radius: 14px; background: var(--kart); padding: 0 14px; font: inherit; font-size: 15px; color: var(--yazi); outline: none; }
 .ym-form .alan:focus { border-color: var(--vurgu); }
-.ym-form .ym-icerik { height: auto; min-height: 260px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+.ym-form .ym-icerik { height: auto; min-height: 260px; padding: 12px 14px; line-height: 1.55; resize: none; }
 .ym-ipucu { display: flex; gap: 6px; font-size: 12.5px; color: var(--soluk); margin: 0 4px 8px; line-height: 1.45; }
 .ym-ipucu svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
 .ym-anahtar { display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--kart); border: 1px solid var(--cizgi); }

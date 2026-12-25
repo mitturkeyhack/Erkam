@@ -709,3 +709,9 @@ html body :is(button.dolu,button.genis,.nesir .nb .gonder,.ym-gonder):disabled {
 :is(.ym-cipler,.hk-icindekiler) button,.eng-s .kucuk { position:relative; overflow:visible }
 :is(.ym-cipler,.hk-icindekiler) button::after,.eng-s .kucuk::after { content:""; position:absolute; inset:-6px 0 }
 .kt-raf .kt-devam { margin-top:10px }
+.ist-d-b[hidden] { display:none }
+.ym-hizli button { justify-content:center; padding:12px 6px }
+html body .ba-ik.kirmizi { color:var(--yazi2) }
+.gf-tur { padding-inline:10px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent); mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent) }
+.kt-raf>div { padding-top:19px }
+.kt-ayrac { top:-17px; right:7px }
