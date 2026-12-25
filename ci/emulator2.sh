@@ -14,5 +14,6 @@ adb uninstall $P; sleep 5
 for i in 1 2 3; do timeout 90 adb install -r apk/ornek.apk && break; sleep 10; done; adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep -E "TotalTime|Status"
 timeout 420 node ci/emulator-cdp.js 2>&1 | tee -a ekran/sonuc.txt
+timeout 40 adb logcat -d > /tmp/lc2.txt; grep -iE 'mitturkeyhack|fatal|died|lowmemory|lmkd|killing|chromium|libc  |DEBUG  |tombstone|crash|am_proc|am_kill|WIN DEATH|gone' /tmp/lc2.txt | tail -400 > ekran/gunluk2.txt; adb logcat -b events -d 2>/dev/null | grep -E 'am_(kill|proc_died|crash|anr|low_memory)|wm_(finish|destroy)' | tail -60 >> ekran/gunluk2.txt
 timeout 30 adb logcat -d | grep -E "FATAL EXCEPTION|ANR in com.mitturkeyhack|Process: com.mitturkeyhack" | tail -40 > ekran/cokme.txt; echo "çökme satırı: $(wc -l < ekran/cokme.txt)" | tee -a ekran/sonuc.txt
 exit 0
