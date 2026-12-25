@@ -93,6 +93,7 @@
     var sahne = E.$('.tn-sahne', kok), ileri = E.$('.tn-ileri', kok), geri = E.$('.tn-geri', kok);
     // Noktaların yeri: başlığın üstündeki boşluğun ortası
     function yerles() {
+      if (kok.classList.contains('bitti')) return;      // film kendi yerini bilir
       var h = kok.clientHeight, ust = h * (h < 700 ? .27 : .34);
       kok.style.setProperty('--ust', ust + 'px');
       E.sahne.yer(kok.clientWidth / 2, ust * .56, Math.min(200, ust * .66));
@@ -260,8 +261,9 @@
       }
       filmDur = function () {                  // film uygulamaya geçmeden pencere kapandı (çıkış, hesap değişimi)
         if (devir || bitti) return;
-        bitti = true; filmZ.forEach(clearTimeout); ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, 300);
+        bitti = true; E.gecisBitir = null; filmZ.forEach(clearTimeout); ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, 300);
       };
+      E.gecisBitir = function () { son(true); return true; };   // geri tuşu filmi baştan itibaren geçer
       function dokun() { if (performance.now() - bas > 700) son(true); }
       function adYaz() {
         E.dokun('basari');
@@ -375,7 +377,7 @@
       });
     }
     if (katman) {
-      var p = E.katmanAc('<div class="hk-yaprak"><div class="hk-tutamac"></div><button class="hk-kapat" data-is="katman-kapat">' + ikon('close') + '</button><div class="hk-kay">' + govde + '</div>' +
+      var p = E.katmanAc('<div class="hk-yaprak"><div class="hk-tutamac"></div><button class="hk-kapat" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button><div class="hk-kay">' + govde + '</div>' +
         '<button class="dolu hk-tamam" data-is="katman-kapat">Okudum</button></div>', 'yaprak hk-tam');
       kur(p);
     } else {

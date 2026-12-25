@@ -714,8 +714,8 @@
       return '<section><svg viewBox="3 0 354 206" aria-hidden="true">' + E.GAYE[i] + '</svg><h3>' + x[0] + '</h3><p>' + esc(x[1]) + '</p></section>';
     }).join('') + '</div>';
     // Çizim ekrana girince kendini çizer
-    var goz = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('gor'); goz.unobserve(x.target); } }); }, { root: g, threshold: .3 });
-    E.$$('section', g).forEach(function (x) { goz.observe(x); });
+    var goz = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { x.target.parentNode.classList.add('gor'); goz.unobserve(x.target); } }); }, { root: g, threshold: .15 });
+    E.$$('.gz svg', g).forEach(function (x) { goz.observe(x); });
   };
 
   // ---------- Nizam ----------

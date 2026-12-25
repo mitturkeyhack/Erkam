@@ -498,7 +498,7 @@ html body .yaz.sb .sb-gif.acik { color:var(--vurgu) }
 .gf-tur { flex:1; min-width:0; display:flex; gap:6px; padding:4px 2px; overflow-x:auto; scrollbar-width:none }
 .gf-tur::-webkit-scrollbar { display:none }
 .gf-ic { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:2px 10px 10px }
-.gf-tur button { flex:none; position:relative; height:36px; padding:0 14px; border-radius:18px; font-size:14.5px; font-weight:650; color:var(--yazi2) }
+.gf-tur button { flex:none; position:relative; min-height:36px; padding:0 14px; border-radius:18px; font-size:14.5px; font-weight:650; color:var(--yazi2) }
 .gf-tur button.acik { background:var(--vurgu-zemin); color:var(--vurgu) }
 .gf-l { display:flex; gap:7px; align-items:flex-start }
 .gf-l>div { flex:1; min-width:0; display:grid; gap:7px }
@@ -640,17 +640,19 @@ html[data-renk=murdum] .sayfa[data-sayfa=kunye] { --kn:#33244A; --kn2:#4B3669 }
 .gz .d { fill:var(--zemin) } .gz .i { stroke-width:1.05; opacity:.62 }
 .gz .k { fill:#F0AE4B; stroke:none } .gz .k2 { stroke:#F0AE4B; stroke-width:1.7 } .gz .yl { stroke:var(--vurgu); stroke-width:1.1 }
 @media (prefers-reduced-motion:no-preference) {
-  .gz :is(.d,.i,.k2) { stroke-dasharray:1; stroke-dashoffset:1 }
-  .gz .gor :is(.d,.i,.k2) { animation:gzCiz .9s calc(var(--s)*13ms) cubic-bezier(.5,0,.3,1) forwards }
-  .gz :is(.k,.yl) { opacity:0 }
+  .gz :is(.d,.k2) { stroke-dasharray:1; stroke-dashoffset:1 }
+  .gz .gor :is(.d,.k2) { animation:gzCiz .9s calc(var(--s)*13ms) cubic-bezier(.5,0,.3,1) forwards }
+  .gz :is(.k,.yl,.i) { opacity:0 }
   .gz .gor :is(.k,.yl) { animation:gzIsik .7s 1.5s forwards }
+  .gz .gor .i { animation:gzInce .4s 1s forwards }
 }
 @keyframes gzCiz { to { stroke-dashoffset:0 } }
 @keyframes gzIsik { to { opacity:1 } }
+@keyframes gzInce { to { opacity:.62 } }
 /* Okunmamış mesaj sayısı: porselen */
-html body :is(.sohbet-satir .sayi,.cip .cip-say) { display:inline-grid; place-items:center; box-sizing:border-box; min-width:23px; height:23px; padding:0 6px; border-radius:12px; font:700 13px/1 var(--baslik); letter-spacing:0; background:#D9EDE5; color:#07583F; box-shadow:inset 0 0 0 1px rgba(7,88,63,.2) }
+html body :is(.sohbet-satir .sayi,.cip .cip-say) { display:inline-grid; place-items:center; box-sizing:border-box; min-width:23px; height:auto; min-height:23px; padding:0 6px; border-radius:12px; font:700 13px/1 var(--baslik); letter-spacing:0; background:#D9EDE5; color:#07583F; box-shadow:inset 0 0 0 1px rgba(7,88,63,.2) }
 html[data-tema=koyu] body :is(.sohbet-satir .sayi,.cip .cip-say) { background:#153E34; color:#83DAB5; box-shadow:inset 0 0 0 1px rgba(131,218,181,.24) }
-html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; height:20px; padding:0 5px; font-size:12px }
+html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; min-height:20px; padding:0 5px; font-size:12px }
 .sohbet-satir .sag.yeni { font-weight:650 }
 .sohbet-satir:has(.sag.yeni) .orta span { color:var(--yazi); font-weight:550 }
 #kabuk:has(#govde[data-ekran=suffe]) { background:var(--kart) }

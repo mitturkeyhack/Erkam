@@ -66,7 +66,7 @@ async function adim(ad, f) {
   const cek = (s, ad) => s.screenshot({ path: path.join(RAPOR, ad + '.jpg'), type: 'jpeg', quality: 72 }).catch(() => {});
   async function ac(s) {
     await s.goto(ADRES, { waitUntil: 'domcontentloaded' });
-    await s.waitForSelector('#g-dugme', { timeout: 25000 });
+    await s.waitForSelector('#g-gir', { timeout: 25000, visible: true });
   }
   async function kayitOl(s, h) {
     await ac(s);
@@ -109,6 +109,8 @@ async function adim(ad, f) {
     return r.hata;
   });
   await adim('05 yanlış şifre reddediliyor', async () => {
+    await A.waitForFunction(() => !document.querySelector('.acilis-isik'), { timeout: 15000 });
+    await A.click('#g-gir'); await A.waitForSelector('#g-eposta', { visible: true });
     await A.type('#g-eposta', 'olmayan-' + rast() + '@erkam.test');
     await A.type('#g-sifre', 'yanlis-sifre-123');
     await A.click('#g-dugme');

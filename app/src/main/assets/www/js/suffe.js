@@ -73,7 +73,7 @@
   E.kitaplik = function (g) {
     var soz = '';
     g.innerHTML = '<div class="kt-bas"><h2>Suffe</h2><button data-kt-ara aria-label="Kitap ara" aria-expanded="false">' + ikon('magnify') + '</button></div>' +
-      '<label class="kt-ara" hidden>' + ikon('magnify') + '<input type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Kitap ara"></label>' +
+      '<label class="kt-ara" hidden>' + ikon('magnify') + '<input type="search" enterkeyhint="search" autocomplete="off" maxlength="60" aria-label="Kitap ara" placeholder="Kitap ara"></label>' +
       '<div id="suffe-liste"><div class="yukleniyor"><div class="cark"></div></div></div>';
     var ara = E.$('.kt-ara', g), dgm = E.$('[data-kt-ara]', g), giris = E.$('input', ara);
     dgm.onclick = function () {
@@ -113,7 +113,7 @@
     function govde() {
       if (!sayfa) return;
       d = kayit() || d;
-      var y = yuzdesi(d), hazir = !!d.sure_dk, bas = metin === null ? [] : (metin.match(/^##\s+.+$/gm) || []).map(function (x) { return x.replace(/^##\s+/, '').trim(); });
+      var y = yuzdesi(d), hazir = !!d.sure_dk, bas = metin === null ? [] : (metin.split(/^```.*$/m).filter(function (_, i) { return i % 2 === 0; }).join('\n').match(/^##+\s+.+$/gm) || []).map(function (x) { return x.replace(/^##+\s+/, '').trim(); });
       E.$('.kt-ic', sayfa).innerHTML = '<h2>' + esc(d.baslik) + '</h2>' + (d.ozet || !hazir ? '<p>' + (hazir || d.ozet ? esc(d.ozet) : 'Bu kitabın metni hazırlanıyor.') + '</p>' : '') +
         '<button class="kt-oku" data-kt-oku' + (hazir ? '>' + (y >= 100 ? 'Yeniden oku' : y > 0 ? 'Devam et, yüzde ' + y : 'Oku, ' + d.sure_dk + ' dk') : ' disabled>Hazırlanıyor') + '</button>' +
         (bas.length > 1 ? '<ol>' + bas.map(function (b, i) { return '<li><button data-kt-bolum="' + i + '">' + esc(b) + ikon('chevron-right') + '</button></li>'; }).join('') + '</ol>' : '');

@@ -110,7 +110,7 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .tn.bitti p { max-width:34ch; margin:0 auto; animation:sabirY .4s .45s var(--cikis) both }
 .emn.tn { transition:background-color .9s }
 .emn.tn.bitti:not(.kucuk) { background-color:#020C09 }
-.tn.bitti:not(.kucuk) .tn-sahne { top:60%; bottom:env(safe-area-inset-bottom,0px); padding-bottom:0 }
+.tn.bitti:not(.kucuk) .tn-sahne { top:60%; bottom:env(safe-area-inset-bottom,0px); padding:6px 14px 0 }
 .ter { display:inline-block; min-width:min(300px,82vw); text-align:left }
 .tn .ter p { white-space:pre-wrap; margin:0 0 6px; max-width:none; font:500 15.5px/1.5 ui-monospace,"Roboto Mono","Droid Sans Mono",monospace; color:#DDF5EB; animation:none }
 .tn .ter p.komut { color:var(--vurgu) }
@@ -120,14 +120,14 @@ html[data-tema] .giris .hata { color:var(--hata) }
 .ter i.kehribar { background:#F0AE4B; animation:none }
 .ter .eski i { display:none }
 /* Kod düzenleyici: yazılan satır ışıklanır */
-.ter.kod { display:block; width:min(372px,calc(100% - 28px)); min-width:0; margin:0 auto; font:500 14.5px/1.6 ui-monospace,"Roboto Mono","Droid Sans Mono",monospace }
+.ter.kod { display:block; width:min(372px,100%); min-width:0; margin:0 auto; font:500 min(14.5px,3.7vw)/1.6 ui-monospace,"Roboto Mono","Droid Sans Mono",monospace }
 .ter.kod div { display:grid; grid-template-columns:26px 1fr; padding:1px 0 1px 6px; border-left:2px solid transparent; transition:background .15s }
 .ter.kod .et { background:rgba(43,196,147,.09); border-color:#2BC493 }
 .ter.kod u { text-decoration:none; color:#5E8F80 }
 .tn .ter.kod p { margin:0; font:inherit; white-space:pre }
 .ter.kod i { width:2px; margin-left:1px } .ter.kod i.yaziyor { animation:none }
 .ter.kod .s { color:#7FA99B } .ter.kod .y { color:#2BC493 } .ter.kod .a { color:#F0AE4B } .ter.kod .m { color:#7CC8E8 } .ter.kod .p { color:#E7A0B0 } .ter.kod .b { color:#F0FAF6 }
-@media (max-height:700px) { .ter.kod { font-size:13.5px; line-height:1.45 } }
+@media (max-height:700px) { .ter.kod { font-size:min(13.5px,3.7vw); line-height:1.45 } }
 .dar .ter { min-width:min(246px,70vw) }          /* mahyada yazı iki minarenin arasında durur */
 @keyframes imlecTer { 50% { opacity:0 } }
 .tn-gec { transition:opacity .22s; position:absolute; z-index:3; right:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); min-width:64px; min-height:48px; font-size:15px; font-weight:600; color:var(--yazi2) }

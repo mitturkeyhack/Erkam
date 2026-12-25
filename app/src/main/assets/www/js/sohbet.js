@@ -143,7 +143,7 @@
         d.onclick = function () { sesli(v, v.muted); }; if (vgoz) vgoz.observe(v); else v.play().catch(function () {});
       }).catch(yok);
     };
-    function yok() { d.replaceChildren(kap); kap.className = 'ek-yok'; kap.textContent = (foto ? 'Fotoğraf' : 'GIF') + ' yüklenemedi, dokun'; d.onclick = function () { d.replaceWith(E.ekEl(ek) || d); }; }
+    function yok() { d.replaceChildren(kap); kap.className = 'ek-yok'; kap.textContent = (foto ? 'Fotoğraf' : 'GIF') + ' yüklenemedi, dokun'; d.onclick = function (o) { o.stopPropagation(); d.replaceWith(E.ekEl(ek) || d); }; }
     if (iner) iner.observe(d); else d._indir();
     return d;
   };
@@ -307,7 +307,7 @@
     }
     function isaret() {
       var a = !panel.hidden && !gecis, g = a && sekme === 'gif';
-      emo.innerHTML = ikon(a && !g ? 'keyboard-outline' : 'emoticon-outline'); emo.classList.toggle('acik', a && !g);
+      emo.innerHTML = ikon(a && !g ? 'keyboard-outline' : 'emoticon-outline'); emo.classList.toggle('acik', a && !g); emo.setAttribute('aria-label', a && !g ? 'Klavyeye dön' : 'Emoji, çıkartma ve GIF');
       gifD.innerHTML = ikon(g ? 'keyboard-outline' : 'file-gif-box'); gifD.classList.toggle('acik', g); gifD.setAttribute('aria-label', g ? 'Klavyeye dön' : 'GIF gönder');
     }
     // Klavye açık ya da kapanıyorken panel yalnız ondan artan yeri kaplar: yazı alanı ve konuşma yerinden oynamaz
@@ -339,7 +339,7 @@
     }
     function ciz() {
       if (gifDur) gifDur();
-      var ic = E.$('.pn-ic', panel); E.$$('.pn-alt [data-s]', panel).forEach(function (b) { b.classList.toggle('acik', b.dataset.s === sekme); }); panel.classList.toggle('gifli', sekme === 'gif'); E.$('.pn-sil', panel).style.visibility = sekme === 'emoji' ? '' : 'hidden'; ic.scrollTop = 0; ic.className = 'pn-ic ' + sekme; ic.onscroll = null;
+      var ic = E.$('.pn-ic', panel); E.$$('.pn-alt [data-s]', panel).forEach(function (b) { b.classList.toggle('acik', b.dataset.s === sekme); b.setAttribute('aria-pressed', String(b.dataset.s === sekme)); }); panel.classList.toggle('gifli', sekme === 'gif'); E.$('.pn-sil', panel).style.visibility = sekme === 'emoji' ? '' : 'hidden'; ic.scrollTop = 0; ic.className = 'pn-ic ' + sekme; ic.onscroll = null;
       if (sekme === 'gif') { ic.onclick = null; gifKur(ic); }
       else if (sekme === 'emoji') {
         var son = yerel('son_emoji') || [];
@@ -361,7 +361,7 @@
     function gifKur(ic) {
       ic.classList.remove('arar');
       ic.innerHTML = '<div class="gf-ust"><button class="gf-bul" aria-label="GIF ara">' + ikon('magnify') + '</button><div class="gf-tur" role="tablist">' + KONU.map(function (x, i) { return '<button role="tab" data-n="' + i + '" data-t="' + x[0] + '">' + x[2] + '</button>'; }).join('') + '</div>' +
-        '<label class="gf-ara"><input type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="KLIPY\'de GIF ara"></label><button class="gf-vaz" aria-label="Aramayı kapat">' + ikon('close') + '</button><button class="gf-boy" aria-label="Büyüt">' + ikon('chevron-down') + '</button></div>' +
+        '<label class="gf-ara"><input type="search" enterkeyhint="search" autocomplete="off" maxlength="60" aria-label="GIF ara" placeholder="KLIPY\'de GIF ara"></label><button class="gf-vaz" aria-label="Aramayı kapat">' + ikon('close') + '</button><button class="gf-boy" aria-label="Büyüt">' + ikon('chevron-down') + '</button></div>' +
         '<div class="gf-ic"><div class="gf-l"><div></div><div></div><div></div></div><p class="gf-not" hidden></p></div>';
       gifPaneli(ic);
     }
@@ -369,13 +369,19 @@
       var no = 0, sayfa = 1, devam = false, mesgul = false, z, konu = 0, gifSoz = '', gifTur = 'gif', ic = E.$('.gf-ic', kok2);
       var g = E.$('input', kok2), sut = E.$$('.gf-l>div', ic), not = E.$('.gf-not', ic), boy = [0, 0, 0];
       function bitir() { if (panel.contains(document.activeElement)) document.activeElement.blur(); E.dokun('hafif'); }
-      gifDur = function () { clearTimeout(z); no++; gifDur = null; };
+      var vizle = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) Promise.resolve(x.target.play()).catch(function () { /* dokununca gönderilir */ }); else x.target.pause(); }); }, { root: ic });
+      gifDur = function () { clearTimeout(z); no++; vizle.disconnect(); gifDur = null; };
       function yaz2(m, tekrar) { not.hidden = !m; not.textContent = m || ''; if (tekrar) { var b = document.createElement('button'); b.textContent = 'Tekrar dene'; b.onclick = function () { ara(true); }; not.appendChild(b); } }
       function kart(ek) {
         var b = document.createElement('button'), o = Math.max(.6, Math.min(2, (ek.g || 1) / (ek.u || 1))), n = boy.indexOf(Math.min.apply(0, boy)); boy[n] += 1 / o;
         b.className = 'gf'; b.style.aspectRatio = o; b.setAttribute('aria-label', (ek.t === 'sesgif' ? 'Sesli GIF' : 'GIF') + (ek.ad ? ', ' + ek.ad : '') + ', gönder');
         if (ek.k) { var r = new Image(); r.loading = 'lazy'; r.decoding = 'async'; r.alt = ''; r.src = ek.k; b.appendChild(r); }
-        else { var e = E.ekEl({ t: 'gif', y: ek.y, g: ek.g, u: ek.u }); if (ek.t === 'sesgif') { e = document.createElement('video'); e.muted = e.loop = e.autoplay = e.playsInline = true; e.src = ek.y; } e.style.width = '100%'; b.appendChild(e); }
+        else {
+          var e;
+          if (ek.t === 'sesgif') { e = document.createElement('video'); e.muted = e.loop = e.playsInline = true; e.preload = 'none'; e.src = ek.y; vizle.observe(e); }   // yalnız ekrandaki oynar
+          else e = E.ekEl({ t: 'gif', y: ek.y, g: ek.g, u: ek.u });
+          e.style.width = '100%'; b.appendChild(e);
+        }
         if (ek.t === 'sesgif') b.insertAdjacentHTML('beforeend', '<i>' + ikon('volume-high') + '</i>');
         b.onclick = function (o2) {
           o2.stopPropagation(); var temiz = { t: ek.t, y: ek.y, g: ek.g, u: ek.u };
