@@ -9,7 +9,7 @@
 
   function bos(ik, m) { return '<div class="bos-not">' + ikon(ik) + esc(m) + '</div>'; }
   function cark() { return '<div class="yukleniyor"><div class="cark"></div></div>'; }
-  function hata(kap) { return function (h) { kap.innerHTML = bos('wifi-off', E.hataMetni(h)); }; }
+  function hata(kap) { return function (h) { kap.innerHTML = bos('wifi-off', E.hataMetni(h)); kap.dataset.hata = '1'; }; }
   function sayi(n) { n = +n || 0; return n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'B' : String(n); }
   function susturmaYazi(t) {
     if (!t) return '';
@@ -63,12 +63,13 @@
         tanim.donunce = function () {
           var s = aktif, eski = ic.firstElementChild;
           if (s === 'yoldas' || !eski || E.$('.cark', eski) || E.$$('input,textarea', eski).some(function (x) { return x.value; })) return;
-          var yeni = document.createElement('div'), y = ic.scrollTop, bas = Date.now(); yeni.innerHTML = cark(); yeni.hidden = true; ic.appendChild(yeni);
+          var yeni = document.createElement('div'), y = ic.scrollTop, bas = Date.now(); yeni.innerHTML = cark(); yeni.hidden = true; yeni._durum = eski._durum; ic.appendChild(yeni);
           ISLER[s](yeni, rozet, ac);
           (function bak() {
             if (!yeni.isConnected) return;
             if (aktif !== s || eski !== ic.firstElementChild) { yeni.remove(); return; }
             if (E.$('.cark', yeni)) { if (Date.now() - bas > 8000) yeni.remove(); else setTimeout(bak, 60); return; }
+            if (E.$('[data-hata]', yeni)) { yeni.remove(); return; }      // bağlantı koptuysa eldeki liste kalır
             y = ic.scrollTop; yeni.hidden = false; eski.remove(); ic.scrollTop = y;
           })();
         };
@@ -218,8 +219,9 @@
 
   // ---------- Şikâyetler ----------
   function sikayet(ic, rozet) {
-    var durum = 'yeni';
+    var durum = ic._durum || 'yeni';
     function yukle() {
+      ic._durum = durum;
       E.$('.ym-liste', ic).innerHTML = cark();
       var istenen = durum;
       E.rpc('yonetim_sikayetler', { p_durum: durum }).then(function (l) {
@@ -293,12 +295,13 @@
 
   // ---------- KVKK başvuruları ----------
   function basvuru(ic) {
-    var durum = 'yeni';
+    var durum = ic._durum || 'yeni';
     function gun(b) {
       var kalan = 30 - Math.floor((Date.now() - new Date(b.tarih).getTime()) / 864e5);
       return b.durum === 'yeni' ? '<em class="ym-kalan' + (kalan <= 7 ? ' acil' : '') + '">' + ikon('timer-sand') + (kalan > 0 ? kalan + ' gün kaldı' : 'süre doldu') + '</em>' : '';
     }
     function yukle() {
+      ic._durum = durum;
       var l = E.$('.ym-liste', ic);
       l.innerHTML = cark();
       var istenen = durum;

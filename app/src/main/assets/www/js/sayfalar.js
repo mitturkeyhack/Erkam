@@ -1046,7 +1046,8 @@
           if (!onceki) kap.innerHTML = '<div class="yukleniyor"><div class="cark"></div></div>';
           return E.rpc('yoldas_listesi', { p_kisi: p.id, p_yon: yon, p_metin: girdi.value.trim() || null }).then(function (d) {
             if (no !== istek) return;
-            liste = d || []; if (onceki && onceki === JSON.stringify(liste)) return;
+            if (onceki && (onceki === JSON.stringify(d || []) || onceki !== JSON.stringify(liste))) return;      // aynıysa ya da bu arada düğmeye basıldıysa ekrandaki kalır
+            liste = d || [];
             if (!girdi.value.trim()) { say[yon] = liste.length; E.$('[data-yon="' + yon + '"]', sek).innerHTML = (yon === 'edindigi' ? 'Yoldaş Edindiği' : 'Yoldaşları') + '<i>' + liste.length + '</i>'; }
             var ic = E.$('.ic', el), y = ic.scrollTop; ciz(); if (onceki) ic.scrollTop = y;
           }, function (h) {
@@ -1071,7 +1072,7 @@
               : E.sor(k.iliski === 'onayli' ? 'Yoldaşlığı Bırak' : 'İsteği Geri Al', '@' + k.kunye + (k.iliski === 'onayli' ? ' ile yoldaşlığın bırakılacak.' : ' için gönderdiğin istek geri alınacak.'), 'Bırak', true);
             return onay.then(function (evet) {
               if (!evet) return;
-              b.disabled = true;
+              b.disabled = true; istek++;
               return E.rpc('yoldas_degistir', { p_kisi: k.id }).then(function (r) {
                 k.iliski = r; b.outerHTML = dugme(k);
                 if (benim && yon === 'edindigi') { E.ben.takip_edilen_sayisi = Math.max(0, (E.ben.takip_edilen_sayisi || 0) + (r === 'yok' ? -1 : r === 'onayli' ? 1 : 0)); }
@@ -1081,7 +1082,7 @@
           var s = o.target.closest('.yl-satir');
           if (s) E.yoldasSayfa(s.getAttribute('data-kunye'));
         };
-        tanim.donunce = function () { yukle(!!liste.length); };
+        tanim.donunce = function () { clearTimeout(aramaZ); yukle(!!E.$('.yl-satir', kap)); };
         yukle();
       }
     };
