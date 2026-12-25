@@ -640,8 +640,7 @@
   ['focusin','focusout','visibilitychange'].forEach(ad=>document.addEventListener(ad,E.fener.guncelle));
   // Karşıdaki yazarken açık sohbette üç nokta belirir (balonu js/sohbet.js çizer)
   E.yaziyor=function (id,acik) {
-    var t=E.yigin[E.yigin.length-1];
-    if (t && t.kisiId===id && t.yaziyor) t.yaziyor(!!acik);
+    E.yigin.forEach(function (t) { if (t.kisiId===id && t.yaziyor) t.yaziyor(!!acik); });
   };
   // Yalnız iki tarafın girebildiği özel kanal; yazının kendisi gitmez, yalnız "yazıyor" haberi gider.
   E.yaziyorKanal=function (id) {
@@ -659,7 +658,7 @@
           // Gönderince önce "durdu" haberi gelir; balon mesajın yerini almasını biraz bekler.
           timer=setTimeout(function () { E.yaziyor(id,false); },o.payload.acik?5000:1200);
         }).subscribe(function (d) {
-          hazir=d==='SUBSCRIBED'; if (hazir) girdi=true;
+          hazir=d==='SUBSCRIBED'; if (hazir) { girdi=true; if (acikti) { son=Date.now(); gonder(true); } }
           else if (d==='CHANNEL_ERROR' && !girdi) setTimeout(kaldir,0);   // sunucu izin vermiyor: ısrar etme
         });
       } catch (_) { kanal=null; }
@@ -667,7 +666,7 @@
     var izin=E.sb.realtime && E.sb.realtime.setAuth ? E.sb.realtime.setAuth() : null;
     if (izin && izin.then) izin.then(kur,kur); else kur();
     return function (acik,kapat) {
-      if (acik ? Date.now()-son>2500 : acikti) { son=acik?Date.now():0; acikti=acik; gonder(acik); }
+      if (acik ? Date.now()-son>2500 : acikti) { son=acik&&hazir?Date.now():0; acikti=acik; gonder(acik); }
       if (kapat) { bitti=true; clearTimeout(timer); kaldir(); }
     };
   };

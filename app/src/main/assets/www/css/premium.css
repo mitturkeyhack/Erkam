@@ -494,6 +494,7 @@ html body .yaz.sb .sb-gon:disabled { transform:scale(.86) }
 .gf-ara input::-webkit-search-cancel-button { display:none }
 .gf-vaz { display:none!important }
 .arar .gf-ara { display:block } .arar .gf-vaz { display:grid!important } .arar :is(.gf-tur,.gf-bul) { display:none } .arar .gf-ust { padding-left:12px }
+html body .yaz.sb :is(.sb-gif,.sb-fot,.sb-emo):disabled { opacity:.4 }
 html body .yaz.sb .sb-gif.acik { color:var(--vurgu) }
 .gf-tur { flex:1; min-width:0; display:flex; gap:6px; padding:4px 2px; overflow-x:auto; scrollbar-width:none }
 .gf-tur::-webkit-scrollbar { display:none }

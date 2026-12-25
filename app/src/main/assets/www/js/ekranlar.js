@@ -135,7 +135,7 @@
     }
     async function yukle(devam, kontrol, hemen) {
       if (hesap !== E.veri) return;
-      if (mesgul) { if (!devam) tekrar = true; return; }
+      if (mesgul) { if (!devam) tekrar = hemen || tekrar === 'hemen' ? 'hemen' : true; return; }
       mesgul = true; hata=false;
       if (sura && !devam) hesap.kontrol=Date.now();
       var ilk=!hazir, sayi=liste.length, bekleyen=new Set();
@@ -180,6 +180,7 @@
           });
         }
         bitti = sonSayfa; hazir = true;
+        if (hemen) E.fener.kelam([]);
         if (sura && !devam) {
           E.yerel('sura',liste.slice(0,20));
           if (!E.misafir && !hesap.onden) {
@@ -202,7 +203,7 @@
           '<button class="tekrar" data-liste-tekrar>Tekrar dene</button></div>';
       } finally {
         mesgul = false;
-        if (tekrar && hesap === E.veri) { tekrar = false; yukle(false); }
+        if (tekrar && hesap === E.veri) { var t = tekrar; tekrar = false; yukle(false, false, t === 'hemen'); }
       }
     }
     kap.onclick = function (ol) {
@@ -224,7 +225,7 @@
         ciz(); E.yerel('sura',liste.slice(0,20));
       },
       yenile: function () { return yukle(false); },
-      hemen: function () { return yukle(false,false,true).then(function () { E.fener.kelam([]); }); },
+      hemen: function () { return yukle(false,false,true); },
       basaEkle: function (k) {
         if (mesgul) eklenen.unshift(k);
         liste = liste.filter(function (x) { return ad(x) !== ad(k); });
