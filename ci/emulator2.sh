@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -u; mkdir -p ekran; P=com.mitturkeyhack.erkam
 adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell settings put global hide_error_dialogs 1; adb shell am force-stop com.google.android.apps.nexuslauncher || true; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 # Yayımlanan sürüm: eskisinin üstüne güncelleme olarak kurulmalı
 adb install apk/eski.apk && adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 12
 adb install -r apk/Erkam.apk 2>&1 | tail -1 | sed 's/^/eskinin üstüne kurulum: /' | tee -a ekran/sonuc.txt
