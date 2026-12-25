@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERKAM — Aşağı Çekerek Yenileme Seçenekleri</title>
+<style>
+/* =========================================================
+   SEÇENEK 1 (.yn-1): Çizim ve Yörünge
+   Yalnız transform, opacity, stroke-dashoffset kullanılır.
+   ========================================================= */
+.yn-1 {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --p: 0;
+}
+.yn-1 svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+}
+.yn-1 .y1-halka {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  opacity: calc(0.2 + var(--p, 0) * 0.8);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+.yn-1 .y1-hilal {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  opacity: calc(0.15 + var(--p, 0) * 0.85);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc((1 - var(--p, 0)) * -24deg));
+}
+.yn-1 .y1-yildiz {
+  opacity: calc(var(--p, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.35 + var(--p, 0) * 0.65)) rotate(calc(var(--p, 0) * 45deg));
+}
+.yn-1 .y1-onay {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* .yn-1 BEKLE: yörünge döngüsü */
+.yn-1.bekle .y1-halka {
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+  animation: yn1-yorunge 1.35s linear infinite;
+}
+.yn-1.bekle .y1-hilal {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  animation: yn1-salin 1.35s ease-in-out infinite;
+}
+.yn-1.bekle .y1-yildiz {
+  opacity: 1;
+  animation: yn1-yildiz-don 2.7s linear infinite;
+}
+
+/* .yn-1 BİTTİ: 400ms tamamlanma */
+.yn-1.bitti .y1-halka {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 0.35;
+  animation: none;
+  transition: stroke-dashoffset 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+}
+.yn-1.bitti .y1-onay {
+  animation: yn1-bitti-halka 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-1.bitti .y1-hilal {
+  stroke-dashoffset: 0;
+  animation: yn1-bitti-otur 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-1.bitti .y1-yildiz {
+  animation: yn1-bitti-yildiz 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes yn1-yorunge {
+  0% { transform: rotate(-90deg); stroke-dashoffset: 0; }
+  100% { transform: rotate(270deg); stroke-dashoffset: -100; }
+}
+@keyframes yn1-salin {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(-8deg) scale(0.96); opacity: 0.85; }
+}
+@keyframes yn1-yildiz-don {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(0.86); opacity: 0.72; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+@keyframes yn1-bitti-halka {
+  0% { stroke-dashoffset: 100; opacity: 1; transform: rotate(-90deg) scale(0.94); }
+  70% { stroke-dashoffset: 0; opacity: 1; transform: rotate(-90deg) scale(1.03); }
+  100% { stroke-dashoffset: 0; opacity: 0; transform: rotate(-90deg) scale(1.06); }
+}
+@keyframes yn1-bitti-otur {
+  0% { transform: scale(0.94) rotate(-6deg); opacity: 0.9; }
+  60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes yn1-bitti-yildiz {
+  0% { transform: scale(0.85) rotate(0deg); opacity: 0.9; }
+  55% { transform: scale(1.22) rotate(45deg); opacity: 1; }
+  100% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+/* =========================================================
+   SEÇENEK 2 (.yn-2): Doğuş ve Sükûn
+   Yalnız transform, opacity, stroke-dashoffset kullanılır.
+   ========================================================= */
+.yn-2 {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --p: 0;
+}
+.yn-2 svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+}
+.yn-2 .y2-ufuk {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  opacity: calc(0.25 + var(--p, 0) * 0.75);
+}
+.yn-2 .y2-hilal {
+  opacity: calc(0.1 + var(--p, 0) * 0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(calc((1 - var(--p, 0)) * 18px)) rotate(calc((1 - var(--p, 0)) * -32deg));
+}
+.yn-2 .y2-yildiz {
+  opacity: calc(var(--p, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(calc((1 - var(--p, 0)) * -10px)) scale(calc(0.4 + var(--p, 0) * 0.6));
+}
+.yn-2 .y2-dalga {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.8);
+}
+.yn-2 .y2-cerceve {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+/* .yn-2 BEKLE: yıldız pusula gibi döner, hilal sükûnetle nefes alır */
+.yn-2.bekle .y2-ufuk {
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+}
+.yn-2.bekle .y2-hilal {
+  opacity: 1;
+  animation: yn2-suz 1.6s ease-in-out infinite;
+}
+.yn-2.bekle .y2-yildiz {
+  opacity: 1;
+  animation: yn2-pusula 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.yn-2.bekle .y2-dalga {
+  animation: yn2-halka-yay 1.6s ease-out infinite;
+}
+
+/* .yn-2 BİTTİ: 400ms tamamlanma */
+.yn-2.bitti .y2-ufuk {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.yn-2.bitti .y2-hilal {
+  animation: yn2-bitti-hilal 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-2.bitti .y2-yildiz {
+  animation: yn2-bitti-yildiz 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-2.bitti .y2-dalga {
+  animation: none;
+  opacity: 0;
+}
+.yn-2.bitti .y2-cerceve {
+  animation: yn2-bitti-cerceve 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes yn2-suz {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(-2.5px) rotate(-4deg); opacity: 0.88; }
+}
+@keyframes yn2-pusula {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(0.9); opacity: 0.78; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+@keyframes yn2-halka-yay {
+  0% { transform: scale(0.76); opacity: 0.55; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@keyframes yn2-bitti-hilal {
+  0% { transform: translateY(-2px) scale(0.96); opacity: 0.92; }
+  60% { transform: translateY(0px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+@keyframes yn2-bitti-yildiz {
+  0% { transform: scale(0.85) rotate(-20deg); opacity: 0.9; }
+  55% { transform: scale(1.24) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes yn2-bitti-cerceve {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  75% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.35; }
+}
+
+/* =========================================================
+   SEÇENEK 3 (.yn-3): Kıble Yıldızı (Geometrik Çift Faz)
+   Yalnız transform, opacity, stroke-dashoffset kullanılır.
+   ========================================================= */
+.yn-3 {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --p: 0;
+}
+.yn-3 svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+}
+.yn-3 .y3-dis {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  opacity: calc(0.2 + var(--p, 0) * 0.8);
+}
+.yn-3 .y3-hilal-dis,
+.yn-3 .y3-hilal-ic {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+  opacity: calc(0.2 + var(--p, 0) * 0.8);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.yn-3 .y3-kare-a {
+  opacity: calc(var(--p, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.45 + var(--p, 0) * 0.55)) rotate(calc(var(--p, 0) * 45deg));
+}
+.yn-3 .y3-kare-b {
+  opacity: calc(var(--p, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.45 + var(--p, 0) * 0.55)) rotate(calc(45deg - var(--p, 0) * 45deg));
+}
+
+/* .yn-3 BEKLE: zıt yönlü geometrik yıldız fazı ve dış çevre akışı */
+.yn-3.bekle .y3-dis {
+  stroke-dasharray: 32 18;
+  stroke-dashoffset: 0;
+  opacity: 0.9;
+  animation: yn3-akis 1.8s linear infinite;
+}
+.yn-3.bekle .y3-hilal-dis,
+.yn-3.bekle .y3-hilal-ic {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  animation: yn3-hilal-nabiz 1.8s ease-in-out infinite;
+}
+.yn-3.bekle .y3-kare-a {
+  opacity: 1;
+  animation: yn3-faz-a 2.4s linear infinite;
+}
+.yn-3.bekle .y3-kare-b {
+  opacity: 1;
+  animation: yn3-faz-b 2.4s linear infinite;
+}
+
+/* .yn-3 BİTTİ: 400ms tamamlanma */
+.yn-3.bitti .y3-dis {
+  stroke-dasharray: 100;
+  animation: yn3-bitti-dis 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-3.bitti .y3-hilal-dis,
+.yn-3.bitti .y3-hilal-ic {
+  stroke-dashoffset: 0;
+  animation: yn3-bitti-hilal 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-3.bitti .y3-kare-a {
+  animation: yn3-bitti-a 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.yn-3.bitti .y3-kare-b {
+  animation: yn3-bitti-b 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes yn3-akis {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+@keyframes yn3-hilal-nabiz {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes yn3-faz-a {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(180deg) scale(1); }
+}
+@keyframes yn3-faz-b {
+  0% { transform: rotate(45deg) scale(1); }
+  100% { transform: rotate(-135deg) scale(1); }
+}
+@keyframes yn3-bitti-dis {
+  0% { stroke-dashoffset: 65; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.85; }
+}
+@keyframes yn3-bitti-hilal {
+  0% { opacity: 0.8; transform: scale(0.96); }
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes yn3-bitti-a {
+  0% { transform: rotate(24deg) scale(0.9); opacity: 0.9; }
+  60% { transform: rotate(0deg) scale(1.16); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes yn3-bitti-b {
+  0% { transform: rotate(21deg) scale(0.9); opacity: 0.9; }
+  60% { transform: rotate(45deg) scale(1.16); opacity: 1; }
+  100% { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   HAREKET AZALTMA DESTEĞİ (prefers-reduced-motion)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .yn-1.bekle .y1-halka,
+  .yn-1.bekle .y1-hilal,
+  .yn-1.bekle .y1-yildiz,
+  .yn-2.bekle .y2-hilal,
+  .yn-2.bekle .y2-yildiz,
+  .yn-2.bekle .y2-dalga,
+  .yn-3.bekle .y3-dis,
+  .yn-3.bekle .y3-hilal-dis,
+  .yn-3.bekle .y3-hilal-ic,
+  .yn-3.bekle .y3-kare-a,
+  .yn-3.bekle .y3-kare-b {
+    animation: yn1-az-nefes 2.2s ease-in-out infinite;
+    transform: none;
+  }
+  .yn-1 .y1-hilal,
+  .yn-1 .y1-yildiz,
+  .yn-2 .y2-hilal,
+  .yn-2 .y2-yildiz,
+  .yn-3 .y3-kare-a,
+  .yn-3 .y3-kare-b {
+    transform: none;
+  }
+  .yn-3 .y3-kare-b {
+    transform: rotate(45deg);
+  }
+  .yn-1.bitti .y1-onay,
+  .yn-1.bitti .y1-hilal,
+  .yn-1.bitti .y1-yildiz,
+  .yn-2.bitti .y2-hilal,
+  .yn-2.bitti .y2-yildiz,
+  .yn-2.bitti .y2-cerceve,
+  .yn-3.bitti .y3-dis,
+  .yn-3.bitti .y3-hilal-dis,
+  .yn-3.bitti .y3-hilal-ic,
+  .yn-3.bitti .y3-kare-a,
+  .yn-3.bitti .y3-kare-b {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+}
+@keyframes yn1-az-nefes {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+</style>
+</head>
+<body style="margin:0;padding:28px 18px 56px;background:#071D17;color:#F4E3C0;font-family:system-ui,-apple-system,sans-serif;">
+<main style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:24px;">
+  <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid rgba(244,227,192,0.16);padding-bottom:14px;">
+    <div>
+      <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F0AE4B;">ERKAM — Aşağı Çekerek Yenileme</p>
+      <h1 style="margin:0;font-size:22px;font-weight:600;color:#F4E3C0;">Hilal ve Yıldız · Üç Hareket Seçeneği</h1>
+    </div>
+    <p style="margin:0;font-size:12px;color:rgba(244,227,192,0.72);">64×64 SVG · Çekerken (--p) · Beklerken (.bekle) · Bitince (.bitti, 400 ms)</p>
+  </header>
+
+  <!-- Etkileşimli Önizleme Denetimleri -->
+  <section style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:#0B2B22;border:1px solid rgba(244,227,192,0.16);">
+    <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#F4E3C0;flex:1 1 220px;">
+      <span>Çekme (--p):</span>
+      <input id="cek-surgu" type="range" min="0" max="1" step="0.01" value="0.72" style="flex:1;accent-color:#F0AE4B;">
+      <output id="cek-deger" style="min-width:34px;text-align:right;color:#F0AE4B;font-variant-numeric:tabular-nums;">0.72</output>
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" data-durum="cek" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(244,227,192,0.24);background:#165B49;color:#F4E3C0;font-size:12px;font-weight:600;cursor:pointer;">Çekerken</button>
+      <button type="button" data-durum="bekle" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(244,227,192,0.24);background:#17305A;color:#F4E3C0;font-size:12px;font-weight:600;cursor:pointer;">Bekle</button>
+      <button type="button" data-durum="bitti" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(240,174,75,0.45);background:#A63D2F;color:#F4E3C0;font-size:12px;font-weight:600;cursor:pointer;">Bitti (400 ms)</button>
+      <button type="button" data-durum="dongu" style="padding:7px 12px;border-radius:8px;border:1px solid #F0AE4B;background:#F0AE4B;color:#0B2B22;font-size:12px;font-weight:700;cursor:pointer;">Tam Akışı Oynat</button>
+    </div>
+  </section>
+
+  <!-- Üç Seçenek Kartı -->
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;">
+
+    <!-- SEÇENEK 1: Çizim ve Yörünge -->
+    <div style="padding:24px 18px;border-radius:14px;background:#0B2B22;border:1px solid rgba(244,227,192,0.16);display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="yn yn-1" data-ad="Çizim ve Yörünge" style="--p:0.72;">
+        <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Çizim ve Yörünge hilal ve yıldız yenileme simgesi">
+          <!-- Zemin gece çemberi -->
+          <circle cx="32" cy="32" r="28" fill="#17305A" opacity="0.55"/>
+          <!-- Dış yörünge halkası -->
+          <circle class="y1-halka" cx="32" cy="32" r="25" pathLength="100" fill="none" stroke="#165B49" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Tamamlanma kehribar halkası -->
+          <circle class="y1-onay" cx="32" cy="32" r="25" pathLength="100" fill="none" stroke="#F0AE4B" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Hilal (ince zarif tek çizgi) -->
+          <path class="y1-hilal" pathLength="100" d="M35.5 16.5 A15.5 15.5 0 1 0 44.5 43.2 A12 12 0 1 1 35.5 16.5 Z" fill="none" stroke="#F4E3C0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 8 köşeli kehribar yıldız -->
+          <path class="y1-yildiz" d="M41 21 L42.8 25.2 L47 27 L42.8 28.8 L41 33 L39.2 28.8 L35 27 L39.2 25.2 Z" fill="#F0AE4B"/>
+        </svg>
+      </div>
+      <div style="text-align:center;">
+        <strong style="display:block;font-size:14px;color:#F4E3C0;">1 · Çizim ve Yörünge</strong>
+        <span style="font-size:12px;color:rgba(244,227,192,0.68);">Çizgiler çekişle örülür, beklerken yörüngede döner</span>
+      </div>
+    </div>
+
+    <!-- SEÇENEK 2: Doğuş ve Sükûn -->
+    <div style="padding:24px 18px;border-radius:14px;background:#0B2B22;border:1px solid rgba(244,227,192,0.16);display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="yn yn-2" data-ad="Doğuş ve Sükûn" style="--p:0.72;">
+        <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Doğuş ve Sükûn hilal ve yıldız yenileme simgesi">
+          <defs>
+            <clipPath id="yn2-ufuk-kirp">
+              <rect x="4" y="4" width="56" height="44" rx="22"/>
+            </clipPath>
+          </defs>
+          <!-- Zemin -->
+          <circle cx="32" cy="32" r="28" fill="#17305A" opacity="0.55"/>
+          <!-- Sakin yayılan halka (beklerken) -->
+          <circle class="y2-dalga" cx="32" cy="32" r="22" fill="none" stroke="#F0AE4B" stroke-width="1.4"/>
+          <!-- Tamamlanma çerçevesi -->
+          <circle class="y2-cerceve" cx="32" cy="32" r="26" pathLength="100" fill="none" stroke="#F0AE4B" stroke-width="2" stroke-linecap="round"/>
+          <!-- Ufuk üstü kırpılmış alan: doğan hilal ve yıldız -->
+          <g clip-path="url(#yn2-ufuk-kirp)">
+            <path class="y2-hilal" d="M35 16 A14.5 14.5 0 1 0 43.5 41.5 A11.2 11.2 0 1 1 35 16 Z" fill="#F4E3C0"/>
+            <g class="y2-yildiz">
+              <path d="M40.5 20.5 L42.2 24.8 L46.5 26.5 L42.2 28.2 L40.5 32.5 L38.8 28.2 L34.5 26.5 L38.8 24.8 Z" fill="#F0AE4B"/>
+              <circle cx="40.5" cy="26.5" r="1.4" fill="#F4E3C0"/>
+            </g>
+          </g>
+          <!-- Ufuk çizgisi -->
+          <path class="y2-ufuk" pathLength="100" d="M14 48 Q32 45 50 48" fill="none" stroke="#165B49" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="text-align:center;">
+        <strong style="display:block;font-size:14px;color:#F4E3C0;">2 · Doğuş ve Sükûn</strong>
+        <span style="font-size:12px;color:rgba(244,227,192,0.68);">Hilal ufuktan yükselir, yıldız sükûnetle döner</span>
+      </div>
+    </div>
+
+    <!-- SEÇENEK 3: Kıble Yıldızı -->
+    <div style="padding:24px 18px;border-radius:14px;background:#0B2B22;border:1px solid rgba(244,227,192,0.16);display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="yn yn-3" data-ad="Kıble Yıldızı" style="--p:0.72;">
+        <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kıble Yıldızı geometrik hilal ve yıldız yenileme simgesi">
+          <!-- Zemin -->
+          <circle cx="32" cy="32" r="28" fill="#17305A" opacity="0.55"/>
+          <!-- Sekizgen mimari dış çizgi -->
+          <polygon class="y3-dis" pathLength="100" points="32,6 50.4,13.6 58,32 50.4,50.4 32,58 13.6,50.4 6,32 13.6,13.6" fill="none" stroke="#165B49" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Çift yaylı geometrik hilal -->
+          <path class="y3-hilal-dis" pathLength="100" d="M36 16.5 A15.5 15.5 0 1 0 43.5 44.5" fill="none" stroke="#F4E3C0" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="y3-hilal-ic" pathLength="100" d="M36 16.5 A11.6 11.6 0 0 0 43.5 44.5" fill="none" stroke="#F0AE4B" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Çift kareli 8 köşeli geometrik yıldız -->
+          <rect class="y3-kare-a" x="34.5" y="22.5" width="9" height="9" fill="none" stroke="#F0AE4B" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect class="y3-kare-b" x="34.5" y="22.5" width="9" height="9" fill="none" stroke="#F4E3C0" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="text-align:center;">
+        <strong style="display:block;font-size:14px;color:#F4E3C0;">3 · Kıble Yıldızı</strong>
+        <span style="font-size:12px;color:rgba(244,227,192,0.68);">Çift kareli yıldız zıt fazda dönüp hizalanır</span>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+(function () {
+  var ogeler = document.querySelectorAll('.yn');
+  var surgu = document.getElementById('cek-surgu');
+  var deger = document.getElementById('cek-deger');
+  var dugmeler = document.querySelectorAll('[data-durum]');
+  var zamanlayici = null;
+  var raf = null;
+
+  function temizle() {
+    if (zamanlayici) { clearTimeout(zamanlayici); zamanlayici = null; }
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  function pAyarla(v) {
+    var s = Number(v).toFixed(2);
+    surgu.value = s;
+    deger.textContent = s;
+    ogeler.forEach(function (el) {
+      el.classList.remove('bekle', 'bitti');
+      el.style.setProperty('--p', s);
+    });
+  }
+
+  function bekleModu() {
+    ogeler.forEach(function (el) {
+      el.style.setProperty('--p', '1');
+      el.classList.remove('bitti');
+      el.classList.add('bekle');
+    });
+    surgu.value = '1.00';
+    deger.textContent = '1.00';
+  }
+
+  function bittiModu() {
+    ogeler.forEach(function (el) {
+      el.style.setProperty('--p', '1');
+      el.classList.remove('bekle', 'bitti');
+      void el.offsetWidth;
+      el.classList.add('bitti');
+    });
+    surgu.value = '1.00';
+    deger.textContent = '1.00';
+  }
+
+  function tamAkis() {
+    temizle();
+    var bas = performance.now();
+    var cekSure = 750;
+    function adim(simdi) {
+      var p = Math.min(1, (simdi - bas) / cekSure);
+      pAyarla(p);
+      if (p < 1) {
+        raf = requestAnimationFrame(adim);
+      } else {
+        bekleModu();
+        zamanlayici = setTimeout(function () {
+          bittiModu();
+        }, 1600);
+      }
+    }
+    raf = requestAnimationFrame(adim);
+  }
+
+  surgu.addEventListener('input', function () {
+    temizle();
+    pAyarla(surgu.value);
+  });
+
+  dugmeler.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var d = btn.getAttribute('data-durum');
+      temizle();
+      if (d === 'cek') pAyarla(surgu.value);
+      if (d === 'bekle') bekleModu();
+      if (d === 'bitti') bittiModu();
+      if (d === 'dongu') tamAkis();
+    });
+  });
+})();
+</script>
+</body>
+</html>

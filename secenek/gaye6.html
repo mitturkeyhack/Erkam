@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERKAM — Gayemiz İllüstrasyon Seçenekleri</title>
+<style>
+/* =========================================================
+   ÜSLUP 1 (.ag1): Katmanlı Düz Renk Gece Manzarası
+   ========================================================= */
+.ag1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #0B2B22;
+  border: 1px solid rgba(244, 227, 192, 0.14);
+}
+.ag1 figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #17305A;
+  border: 1px solid rgba(244, 227, 192, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+.ag1 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 200;
+}
+.ag1 figcaption {
+  padding: 12px 14px;
+  background: #0B2B22;
+  color: #F4E3C0;
+  font: 600 13px/1.4 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(244, 227, 192, 0.1);
+}
+.ag1 figcaption span {
+  color: #F0AE4B;
+  font-weight: 500;
+  font-size: 11px;
+}
+.ag1 .ag1-yildiz {
+  animation: ag1-parla 4.2s ease-in-out infinite;
+}
+.ag1 .ag1-yildiz-2 {
+  animation: ag1-parla 5.6s ease-in-out 1.4s infinite;
+}
+.ag1 .ag1-isik {
+  animation: ag1-nefes 5s ease-in-out infinite;
+}
+.ag1 .ag1-yaprak {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ag1-salin 7s ease-in-out infinite;
+}
+@keyframes ag1-parla {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 0.38; }
+}
+@keyframes ag1-nefes {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.34; }
+}
+@keyframes ag1-salin {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+/* =========================================================
+   ÜSLUP 2 (.ag2): İnce Tek Çizgi, Tek Kehribar Vurgu
+   ========================================================= */
+.ag2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #0B2B22;
+  border: 1px solid rgba(244, 227, 192, 0.14);
+}
+.ag2 figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0B2B22;
+  border: 1px solid rgba(244, 227, 192, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+.ag2 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 200;
+  cursor: pointer;
+}
+.ag2 figcaption {
+  padding: 12px 14px;
+  background: #0B2B22;
+  color: #F4E3C0;
+  font: 600 13px/1.4 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(244, 227, 192, 0.14);
+}
+.ag2 figcaption span {
+  color: #F0AE4B;
+  font-weight: 500;
+  font-size: 11px;
+}
+.ag2 .ciz {
+  fill: none;
+  stroke: #F4E3C0;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.ag2 .ciz-ince {
+  stroke-width: 0.85;
+  opacity: 0.52;
+}
+.ag2 .ciz-orta {
+  stroke-width: 1.05;
+  opacity: 0.78;
+}
+.ag2 .ciz-ana {
+  stroke-width: 1.35;
+  opacity: 0.96;
+}
+.ag2 .ciz-vurgu {
+  fill: none;
+  stroke: #F0AE4B;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.75s, opacity 0.6s ease 0.75s;
+}
+.ag2 .vurgu-dolgu {
+  fill: #F0AE4B;
+  opacity: 0;
+  transition: opacity 0.7s ease 1.1s;
+}
+.ag2 .k1 { transition-delay: 0.06s; }
+.ag2 .k2 { transition-delay: 0.24s; }
+.ag2 .k3 { transition-delay: 0.48s; }
+.ag2 .k4 { transition-delay: 0.78s; }
+.ag2 figure.gorunur .ciz,
+.ag2 figure.gorunur .ciz-vurgu {
+  stroke-dashoffset: 0;
+}
+.ag2 figure.gorunur .vurgu-dolgu {
+  opacity: 0.16;
+}
+.ag2 figure.gorunur .vurgu-dolgu-net {
+  opacity: 0.9;
+}
+
+/* =========================================================
+   ÜSLUP 3 (.ag3): Kesme Kâğıt, Sıcak ve Kalın Şekiller
+   ========================================================= */
+.ag3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #0B2B22;
+  border: 1px solid rgba(244, 227, 192, 0.14);
+}
+.ag3 figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F4E3C0;
+  border: 1px solid rgba(244, 227, 192, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+.ag3 svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 200;
+}
+.ag3 figcaption {
+  padding: 12px 14px;
+  background: #0B2B22;
+  color: #F4E3C0;
+  font: 600 13px/1.4 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(244, 227, 192, 0.12);
+}
+.ag3 figcaption span {
+  color: #F0AE4B;
+  font-weight: 500;
+  font-size: 11px;
+}
+.ag3 .kagit-nefes {
+  animation: ag3-sicak 5.5s ease-in-out infinite;
+}
+@keyframes ag3-sicak {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.84; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag1 .ag1-yildiz,
+  .ag1 .ag1-yildiz-2,
+  .ag1 .ag1-isik,
+  .ag1 .ag1-yaprak {
+    animation: none;
+  }
+  .ag2 .ciz,
+  .ag2 .ciz-vurgu {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .ag2 .vurgu-dolgu {
+    opacity: 0.16;
+    transition: none;
+  }
+  .ag2 .vurgu-dolgu-net {
+    opacity: 0.9;
+    transition: none;
+  }
+  .ag3 .kagit-nefes {
+    animation: none;
+  }
+}
+</style>
+</head>
+<body style="margin:0;padding:28px 18px 56px;background:#071D17;color:#F4E3C0;font-family:system-ui,-apple-system,sans-serif;">
+<main style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:34px;">
+  <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid rgba(244,227,192,0.16);padding-bottom:14px;">
+    <div>
+      <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F0AE4B;">ERKAM — Gayemiz Sayfası</p>
+      <h1 style="margin:0;font-size:22px;font-weight:600;color:#F4E3C0;">Üç Üslup, Dokuz Başlık İllüstrasyonu</h1>
+    </div>
+    <p style="margin:0;font-size:12px;color:rgba(244,227,192,0.72);">viewBox 360×200 · Kenardan kenara · Üslup 2 çizimlere tıklanınca yeniden çizilir</p>
+  </header>
+
+  <!-- =========================================================
+       A1: KATMANLI DÜZ RENK GECE MANZARASI
+       ========================================================= -->
+  <section style="display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+      <h2 style="margin:0;font-size:15px;font-weight:600;color:#F4E3C0;">A1 · Katmanlı Gece</h2>
+      <span style="font-size:12px;color:rgba(244,227,192,0.68);">Düz renk düzlemler, mimari derinlik ve tutarlı ışık yönü</span>
+    </div>
+    <article class="sc ag1" data-konu="gaye" data-no="A1" data-ad="Katmanlı Gece">
+
+      <!-- A1.1: Neden ERKAM? — Darülerkam, gece Mekke -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gece Mekke'de penceresinden sıcak ışık sızan Darülerkam evi">
+          <!-- Gökyüzü katmanları -->
+          <rect x="0" y="0" width="360" height="200" fill="#17305A"/>
+          <rect x="0" y="88" width="360" height="112" fill="#0B2B22" opacity="0.32"/>
+          <rect x="0" y="128" width="360" height="72" fill="#0B2B22" opacity="0.45"/>
+
+          <!-- Hilal (ışık sol üstten serin ay ışığı) -->
+          <path d="M52 24 A14 14 0 1 0 65 44 A11 11 0 1 1 52 24 Z" fill="#F4E3C0"/>
+
+          <!-- Yıldızlar -->
+          <circle class="ag1-yildiz" cx="26" cy="24" r="1.2" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz-2" cx="88" cy="18" r="1.3" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz" cx="122" cy="36" r="1" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz-2" cx="154" cy="20" r="1.4" fill="#F0AE4B"/>
+          <circle class="ag1-yildiz" cx="204" cy="16" r="1.1" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz-2" cx="242" cy="32" r="1.3" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz" cx="284" cy="22" r="1.5" fill="#F0AE4B"/>
+          <circle class="ag1-yildiz-2" cx="318" cy="38" r="1.1" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz" cx="340" cy="18" r="1.2" fill="#F4E3C0"/>
+          <path class="ag1-yildiz" d="M104 52 L105.5 48 L107 52 L111 53.5 L107 55 L105.5 59 L104 55 L100 53.5 Z" fill="#F4E3C0" opacity="0.85"/>
+          <path class="ag1-yildiz-2" d="M298 48 L299.2 45 L300.4 48 L303.4 49.2 L300.4 50.4 L299.2 53.4 L298 50.4 L295 49.2 Z" fill="#F4E3C0" opacity="0.78"/>
+
+          <!-- Uzak Mekke tepeleri (Safa yamacı silüeti) -->
+          <path d="M0 118 L34 94 L72 102 L118 76 L168 92 L222 68 L278 88 L322 72 L360 90 L360 200 L0 200 Z" fill="#0B2B22" opacity="0.58"/>
+          <path d="M0 118 L34 94 L72 102 L118 76" fill="none" stroke="#F4E3C0" stroke-width="0.9" opacity="0.22"/>
+          <path d="M168 92 L222 68 L278 88 L322 72" fill="none" stroke="#F4E3C0" stroke-width="0.9" opacity="0.18"/>
+
+          <!-- Orta katman kayalık ve komşu Hicaz evleri -->
+          <path d="M0 134 L48 114 L96 122 L144 106 L254 108 L308 98 L360 112 L360 200 L0 200 Z" fill="#165B49" opacity="0.55"/>
+          <rect x="22" y="108" width="54" height="58" fill="#0B2B22"/>
+          <rect x="22" y="108" width="54" height="5" fill="#165B49"/>
+          <rect x="34" y="122" width="10" height="14" rx="5" fill="#17305A"/>
+          <rect x="52" y="122" width="10" height="14" rx="5" fill="#17305A"/>
+
+          <rect x="268" y="98" width="66" height="72" fill="#0B2B22"/>
+          <rect x="268" y="98" width="66" height="5" fill="#165B49"/>
+          <rect x="282" y="114" width="12" height="16" rx="6" fill="#17305A"/>
+          <rect x="306" y="114" width="12" height="16" rx="6" fill="#17305A"/>
+
+          <!-- Ana yapı: Darülerkam (katmanlı taş ev) -->
+          <rect x="116" y="64" width="132" height="114" fill="#165B49"/>
+          <!-- Sol yüzeyde hafif ay ışığı, sağda derin gölge katmanı -->
+          <rect x="116" y="64" width="18" height="114" fill="#F4E3C0" opacity="0.09"/>
+          <rect x="234" y="64" width="14" height="114" fill="#0B2B22" opacity="0.55"/>
+          <!-- Üst parapet ve kiremit şerit -->
+          <rect x="112" y="58" width="140" height="7" fill="#0B2B22"/>
+          <rect x="116" y="65" width="132" height="4" fill="#A63D2F"/>
+          <!-- Çatı kiriş uçları -->
+          <rect x="122" y="72" width="5" height="3" fill="#0B2B22"/>
+          <rect x="136" y="72" width="5" height="3" fill="#0B2B22"/>
+          <rect x="150" y="72" width="5" height="3" fill="#0B2B22"/>
+          <rect x="208" y="72" width="5" height="3" fill="#0B2B22"/>
+          <rect x="222" y="72" width="5" height="3" fill="#0B2B22"/>
+          <rect x="236" y="72" width="5" height="3" fill="#0B2B22"/>
+
+          <!-- Taş dokusu (kesme taş blokları) -->
+          <rect x="122" y="84" width="18" height="8" fill="#0B2B22" opacity="0.26"/>
+          <rect x="144" y="96" width="14" height="8" fill="#0B2B22" opacity="0.22"/>
+          <rect x="124" y="112" width="22" height="9" fill="#0B2B22" opacity="0.25"/>
+          <rect x="216" y="86" width="18" height="8" fill="#0B2B22" opacity="0.32"/>
+          <rect x="220" y="106" width="16" height="9" fill="#0B2B22" opacity="0.32"/>
+          <rect x="196" y="138" width="24" height="9" fill="#0B2B22" opacity="0.28"/>
+          <rect x="122" y="144" width="16" height="8" fill="#0B2B22" opacity="0.26"/>
+
+          <!-- Kemerli ahşap kapı -->
+          <path d="M138 176 L138 142 A14 14 0 0 1 166 142 L166 176 Z" fill="#0B2B22"/>
+          <path d="M142 176 L142 143 A10 10 0 0 1 162 143 L162 176 Z" fill="#A63D2F" opacity="0.72"/>
+          <line x1="152" y1="133" x2="152" y2="176" stroke="#0B2B22" stroke-width="1.4"/>
+          <circle cx="148" cy="156" r="1.4" fill="#F0AE4B"/>
+          <circle cx="156" cy="156" r="1.4" fill="#F0AE4B"/>
+
+          <!-- Pencereden sızan düz geometrik ışık huzmesi (sağ alta tutarlı açıyla) -->
+          <polygon class="ag1-isik" points="168,116 206,116 264,190 198,190" fill="#F0AE4B"/>
+          <polygon points="174,116 200,116 244,182 204,182" fill="#F4E3C0" opacity="0.14"/>
+
+          <!-- Odak pencere ve ahşap kafes (meşrebiye) -->
+          <rect x="164" y="80" width="46" height="40" fill="#0B2B22"/>
+          <rect x="168" y="84" width="38" height="32" fill="#F0AE4B"/>
+          <rect x="174" y="88" width="26" height="24" fill="#F4E3C0" opacity="0.72"/>
+          <!-- Pencere kafesi çubukları -->
+          <line x1="177" y1="84" x2="177" y2="116" stroke="#0B2B22" stroke-width="1.5"/>
+          <line x1="187" y1="84" x2="187" y2="116" stroke="#0B2B22" stroke-width="1.8"/>
+          <line x1="197" y1="84" x2="197" y2="116" stroke="#0B2B22" stroke-width="1.5"/>
+          <line x1="168" y1="94" x2="206" y2="94" stroke="#0B2B22" stroke-width="1.5"/>
+          <line x1="168" y1="105" x2="206" y2="105" stroke="#0B2B22" stroke-width="1.5"/>
+          <!-- Pencere üst kornişi ve denizlik -->
+          <rect x="160" y="77" width="54" height="4" fill="#A63D2F"/>
+          <rect x="162" y="118" width="50" height="4" fill="#F4E3C0" opacity="0.7"/>
+
+          <!-- Sol ön hurma / zeytin ağacı -->
+          <g class="ag1-yaprak">
+            <path d="M74 176 Q78 136 86 108" fill="none" stroke="#0B2B22" stroke-width="5" stroke-linecap="round"/>
+            <path d="M86 108 Q66 96 48 106 Q68 106 86 112 Z" fill="#0B2B22"/>
+            <path d="M86 108 Q70 84 56 86 Q72 94 86 110 Z" fill="#165B49"/>
+            <path d="M86 108 Q92 82 110 86 Q96 96 86 110 Z" fill="#165B49"/>
+            <path d="M86 108 Q106 94 122 104 Q102 104 86 112 Z" fill="#0B2B22"/>
+          </g>
+
+          <!-- Ön avlu duvarı ve taş basamaklar -->
+          <rect x="0" y="166" width="126" height="34" fill="#0B2B22"/>
+          <rect x="244" y="162" width="116" height="38" fill="#0B2B22"/>
+          <rect x="0" y="164" width="126" height="3" fill="#165B49"/>
+          <rect x="244" y="160" width="116" height="3" fill="#165B49"/>
+          <!-- Kapı önü taş basamaklar ve sıcak ışık yansıması -->
+          <rect x="126" y="176" width="118" height="24" fill="#0B2B22"/>
+          <rect x="134" y="176" width="96" height="5" fill="#165B49"/>
+          <rect x="184" y="176" width="46" height="5" fill="#F0AE4B" opacity="0.55"/>
+          <rect x="196" y="184" width="54" height="5" fill="#F0AE4B" opacity="0.32"/>
+          <rect x="14" y="176" width="22" height="7" fill="#165B49" opacity="0.4"/>
+          <rect x="44" y="186" width="26" height="7" fill="#165B49" opacity="0.32"/>
+          <rect x="294" y="174" width="28" height="8" fill="#165B49" opacity="0.35"/>
+        </svg>
+        <figcaption>Neden ERKAM? <span>Darülerkam</span></figcaption>
+      </figure>
+
+      <!-- A1.2: Dijital Ahlak — Sakin oda: rahle, kitap, ters kapalı telefon, pencere -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pencereli sakin bir odada rahle üzerinde açık kitap ve yanında ters kapatılmış telefon">
+          <!-- Oda arka duvarı ve lambrisi -->
+          <rect x="0" y="0" width="360" height="146" fill="#17305A"/>
+          <rect x="0" y="106" width="360" height="40" fill="#0B2B22" opacity="0.65"/>
+          <rect x="0" y="104" width="360" height="3" fill="#A63D2F"/>
+          <!-- Duvar sıva çizgileri -->
+          <line x1="138" y1="36" x2="246" y2="36" stroke="#F4E3C0" stroke-width="0.6" opacity="0.1"/>
+          <line x1="150" y1="68" x2="236" y2="68" stroke="#F4E3C0" stroke-width="0.6" opacity="0.08"/>
+
+          <!-- Zemin düzlemi -->
+          <rect x="0" y="146" width="360" height="54" fill="#0B2B22"/>
+          <line x1="0" y1="158" x2="360" y2="158" stroke="#165B49" stroke-width="0.9" opacity="0.4"/>
+          <line x1="0" y1="174" x2="360" y2="174" stroke="#165B49" stroke-width="0.9" opacity="0.35"/>
+          <line x1="0" y1="190" x2="360" y2="190" stroke="#165B49" stroke-width="0.9" opacity="0.3"/>
+
+          <!-- Sol kemerli pencere -->
+          <path d="M36 128 L36 52 A38 38 0 0 1 112 52 L112 128 Z" fill="#0B2B22"/>
+          <path d="M42 124 L42 54 A32 32 0 0 1 106 54 L106 124 Z" fill="#17305A"/>
+          <!-- Pencereden görünen gece göğü, hilal, yıldız ve zeytin dalı -->
+          <path d="M62 34 A7 7 0 1 0 69 44 A5.5 5.5 0 1 1 62 34 Z" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz" cx="84" cy="36" r="1.1" fill="#F4E3C0"/>
+          <circle class="ag1-yildiz-2" cx="92" cy="50" r="1" fill="#F0AE4B"/>
+          <circle class="ag1-yildiz" cx="54" cy="54" r="0.9" fill="#F4E3C0"/>
+          <path d="M42 98 Q62 88 80 76" fill="none" stroke="#0B2B22" stroke-width="2.2"/>
+          <ellipse cx="62" cy="84" rx="6" ry="2.5" transform="rotate(-24 62 84)" fill="#165B49"/>
+          <ellipse cx="74" cy="79" rx="5.5" ry="2.3" transform="rotate(-14 74 79)" fill="#165B49"/>
+          <ellipse cx="52" cy="96" rx="5" ry="2.2" transform="rotate(16 52 96)" fill="#0B2B22"/>
+          <!-- Pencere kafesi -->
+          <line x1="74" y1="22" x2="74" y2="124" stroke="#0B2B22" stroke-width="2.2"/>
+          <line x1="58" y1="26" x2="58" y2="124" stroke="#0B2B22" stroke-width="1.3"/>
+          <line x1="90" y1="26" x2="90" y2="124" stroke="#0B2B22" stroke-width="1.3"/>
+          <line x1="42" y1="62" x2="106" y2="62" stroke="#0B2B22" stroke-width="2"/>
+          <line x1="42" y1="88" x2="106" y2="88" stroke="#0B2B22" stroke-width="1.5"/>
+          <line x1="42" y1="108" x2="106" y2="108" stroke="#0B2B22" stroke-width="1.5"/>
+          <!-- Pencere denizliği ve sade perde -->
+          <rect x="30" y="126" width="88" height="6" fill="#F4E3C0" opacity="0.85"/>
+          <path d="M24 14 L46 14 L42 132 L24 132 Z" fill="#165B49"/>
+          <line x1="31" y1="14" x2="29" y2="132" stroke="#0B2B22" stroke-width="1.2" opacity="0.5"/>
+          <line x1="38" y1="14" x2="36" y2="132" stroke="#0B2B22" stroke-width="1.2" opacity="0.35"/>
+
+          <!-- Pencereden yere düşen serin ay ışığı huzmesi -->
+          <polygon points="42,132 106,132 184,196 86,196" fill="#F4E3C0" opacity="0.08"/>
+
+          <!-- Sağ duvar nişi ve sıcak kandil (sağdan yumuşak kehribar ışık) -->
+          <path d="M276 96 L276 54 A22 22 0 0 1 320 54 L320 96 Z" fill="#0B2B22"/>
+          <path class="ag1-isik" d="M280 94 L280 56 A18 18 0 0 1 316 56 L316 94 Z" fill="#F0AE4B"/>
+          <!-- Pirinç kandil -->
+          <rect x="291" y="88" width="14" height="5" rx="1.5" fill="#A63D2F"/>
+          <path d="M293 88 L295 76 L301 76 L303 88 Z" fill="#F0AE4B"/>
+          <path d="M298 64 Q302 70 298 75 Q294 70 298 64 Z" fill="#F4E3C0"/>
+          <rect x="272" y="96" width="52" height="4" fill="#A63D2F"/>
+
+          <!-- Duvar rafı ve iki sade kitap -->
+          <rect x="150" y="54" width="84" height="4" fill="#0B2B22"/>
+          <rect x="158" y="42" width="28" height="12" fill="#A63D2F"/>
+          <rect x="162" y="34" width="22" height="8" fill="#165B49"/>
+          <path d="M206 54 L208 38 L222 38 L224 54 Z" fill="#F4E3C0" opacity="0.85"/>
+          <rect x="211" y="34" width="8" height="4" fill="#F0AE4B"/>
+
+          <!-- Dokuma kilim -->
+          <rect x="108" y="160" width="204" height="28" rx="3" fill="#A63D2F"/>
+          <rect x="116" y="164" width="188" height="20" fill="#165B49"/>
+          <rect x="122" y="168" width="176" height="12" fill="#A63D2F"/>
+          <!-- Kilim geometrik baklava desenleri -->
+          <polygon points="140,174 146,170 152,174 146,178" fill="#F0AE4B"/>
+          <polygon points="184,174 190,170 196,174 190,178" fill="#F0AE4B"/>
+          <polygon points="228,174 234,170 240,174 234,178" fill="#F0AE4B"/>
+          <polygon points="272,174 278,170 284,174 278,178" fill="#F0AE4B"/>
+          <!-- Kilim saçakları -->
+          <line x1="102" y1="164" x2="108" y2="164" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="102" y1="171" x2="108" y2="171" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="102" y1="178" x2="108" y2="178" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="102" y1="185" x2="108" y2="185" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="312" y1="164" x2="318" y2="164" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="312" y1="171" x2="318" y2="171" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="312" y1="178" x2="318" y2="178" stroke="#F4E3C0" stroke-width="1.2"/>
+          <line x1="312" y1="185" x2="318" y2="185" stroke="#F4E3C0" stroke-width="1.2"/>
+
+          <!-- Rahle (düz yan görünüş, ahşap oymalı) -->
+          <path d="M144 166 L166 134 L176 134 L154 166 Z" fill="#A63D2F"/>
+          <path d="M214 166 L192 134 L182 134 L204 166 Z" fill="#0B2B22"/>
+          <path d="M144 114 L180 144 L214 114 L206 110 L179 133 L152 110 Z" fill="#F0AE4B"/>
+          <rect x="164" y="144" width="30" height="4" fill="#A63D2F"/>
+
+          <!-- Rahle üzerinde açık kitap (soyut satır çizgileri) -->
+          <path d="M146 111 Q163 103 179 116 Q195 103 212 111 L208 124 Q194 117 179 128 Q164 117 150 124 Z" fill="#F4E3C0"/>
+          <line x1="179" y1="116" x2="179" y2="128" stroke="#A63D2F" stroke-width="1.4"/>
+          <line x1="154" y1="112" x2="172" y2="116" stroke="#0B2B22" stroke-width="0.9" opacity="0.45"/>
+          <line x1="153" y1="116" x2="171" y2="120" stroke="#0B2B22" stroke-width="0.9" opacity="0.45"/>
+          <line x1="186" y1="116" x2="204" y2="112" stroke="#0B2B22" stroke-width="0.9" opacity="0.45"/>
+          <line x1="187" y1="120" x2="205" y2="116" stroke="#0B2B22" stroke-width="0.9" opacity="0.45"/>
+          <!-- Kitap ayracı kurdelesi -->
+          <path d="M179 128 L183 144 L179 141 L175 144 Z" fill="#A63D2F"/>
+
+          <!-- Ters kapalı telefon (ekranı alta dönük, sessiz ve dingin) -->
+          <rect x="242" y="165" width="46" height="8" rx="3" fill="#0B2B22"/>
+          <rect x="244" y="163" width="42" height="5" rx="2.2" fill="#17305A"/>
+          <rect x="248" y="164.2" width="11" height="2.6" rx="1" fill="#0B2B22"/>
+          <circle cx="251" cy="165.5" r="0.9" fill="#F4E3C0" opacity="0.7"/>
+          <circle cx="255.5" cy="165.5" r="0.9" fill="#F4E3C0" opacity="0.7"/>
+          <!-- Telefonun üzerinde sakinlik belirten düz çizgi (ekran kapalı) -->
+          <line x1="264" y1="165.5" x2="280" y2="165.5" stroke="#165B49" stroke-width="1.1"/>
+        </svg>
+        <figcaption>Dijital Ahlak <span>Sakin Oda</span></figcaption>
+      </figure>
+
+      <!-- A1.3: Vizyonumuz — Ufuk: tan vakti yol, tepeler, uzakta ışıkları yanan evler -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tan vakti ufukta tepeler, kıvrılan yol ve uzakta ışıkları yanan evler">
+          <!-- Tan vakti katmanlı gökyüzü şeritleri -->
+          <rect x="0" y="0" width="360" height="200" fill="#17305A"/>
+          <rect x="0" y="42" width="360" height="44" fill="#165B49" opacity="0.45"/>
+          <rect x="0" y="72" width="360" height="36" fill="#A63D2F" opacity="0.42"/>
+          <rect x="0" y="92" width="360" height="34" fill="#F0AE4B" opacity="0.88"/>
+          <!-- Tan ufku yayı -->
+          <path d="M126 122 A94 46 0 0 1 314 122 Z" fill="#F4E3C0" opacity="0.85"/>
+          <path d="M164 122 A56 26 0 0 1 276 122 Z" fill="#F4E3C0"/>
+
+          <!-- Soluklaşan sabah yıldızları ve ince tan hilali -->
+          <path d="M46 22 A8 8 0 1 0 54 33 A6.4 6.4 0 1 1 46 22 Z" fill="#F4E3C0" opacity="0.82"/>
+          <circle class="ag1-yildiz" cx="24" cy="30" r="1" fill="#F4E3C0" opacity="0.65"/>
+          <circle class="ag1-yildiz-2" cx="84" cy="20" r="1.2" fill="#F4E3C0" opacity="0.7"/>
+          <circle class="ag1-yildiz" cx="128" cy="28" r="1" fill="#F4E3C0" opacity="0.55"/>
+          <circle class="ag1-yildiz-2" cx="176" cy="18" r="1.1" fill="#F4E3C0" opacity="0.5"/>
+          <circle class="ag1-yildiz" cx="248" cy="22" r="1" fill="#F4E3C0" opacity="0.45"/>
+          <circle class="ag1-yildiz-2" cx="316" cy="26" r="1.2" fill="#F4E3C0" opacity="0.6"/>
+
+          <!-- İnce yatay tan bulut şeritleri -->
+          <rect x="34" y="64" width="64" height="3" rx="1.5" fill="#F4E3C0" opacity="0.35"/>
+          <rect x="242" y="58" width="76" height="3" rx="1.5" fill="#F4E3C0" opacity="0.38"/>
+          <rect x="114" y="82" width="48" height="2.5" rx="1.2" fill="#F4E3C0" opacity="0.42"/>
+
+          <!-- En uzak dağ silsilesi -->
+          <path d="M0 116 Q58 88 122 108 Q186 84 252 102 Q308 88 360 108 L360 200 L0 200 Z" fill="#17305A"/>
+          <path d="M0 116 Q58 88 122 108 Q186 84 252 102 Q308 88 360 108" fill="none" stroke="#F0AE4B" stroke-width="1.2" opacity="0.65"/>
+
+          <!-- Orta tepeler -->
+          <path d="M0 132 Q82 104 166 124 Q244 102 360 126 L360 200 L0 200 Z" fill="#165B49"/>
+          <path d="M166 124 Q244 102 360 126" fill="none" stroke="#F0AE4B" stroke-width="1.1" opacity="0.55"/>
+
+          <!-- Uzakta ışıkları yanan evler kümesi (tepe yamacında) -->
+          <g>
+            <rect x="196" y="108" width="16" height="14" fill="#0B2B22"/>
+            <polygon points="194,108 204,101 214,108" fill="#A63D2F"/>
+            <rect x="200" y="112" width="3" height="3.5" fill="#F0AE4B"/>
+            <rect x="206" y="112" width="3" height="3.5" fill="#F4E3C0"/>
+
+            <rect x="218" y="102" width="20" height="19" fill="#0B2B22"/>
+            <rect x="216" y="100" width="24" height="3" fill="#A63D2F"/>
+            <rect x="222" y="106" width="3.5" height="4" fill="#F4E3C0"/>
+            <rect x="230" y="106" width="3.5" height="4" fill="#F0AE4B"/>
+            <rect x="226" y="114" width="3.5" height="4" fill="#F0AE4B"/>
+
+            <rect x="244" y="106" width="18" height="16" fill="#0B2B22"/>
+            <polygon points="242,106 253,99 264,106" fill="#A63D2F"/>
+            <rect x="248" y="110" width="3" height="3.5" fill="#F0AE4B"/>
+            <rect x="255" y="110" width="3" height="3.5" fill="#F4E3C0"/>
+
+            <rect x="268" y="110" width="15" height="13" fill="#0B2B22"/>
+            <rect x="272" y="114" width="3" height="3" fill="#F0AE4B"/>
+            <rect x="277" y="114" width="3" height="3" fill="#F4E3C0"/>
+
+            <!-- Uzak köy servileri -->
+            <path d="M190 122 L192 104 L194 122 Z" fill="#0B2B22"/>
+            <path d="M239 121 L241 101 L243 121 Z" fill="#0B2B22"/>
+            <path d="M288 123 L290 106 L292 123 Z" fill="#0B2B22"/>
+          </g>
+
+          <!-- Yakın tepeler (ön yamaçlar) -->
+          <path d="M0 144 Q96 128 178 148 Q270 132 360 148 L360 200 L0 200 Z" fill="#0B2B22"/>
+          <path d="M0 162 Q108 150 184 166 Q268 152 360 168 L360 200 L0 200 Z" fill="#0B2B22"/>
+
+          <!-- Tan vakti kıvrılan yol (ön plandan uzak ışıklı evlere uzanır) -->
+          <path d="M98 200 C118 176, 152 166, 184 152 C206 142, 224 134, 232 124 L238 124 C232 136, 218 146, 198 158 C176 172, 162 184, 154 200 Z" fill="#F0AE4B"/>
+          <path d="M112 200 C128 178, 158 168, 187 154 C208 144, 225 135, 234 124 L236 124 C229 136, 214 146, 192 158 C168 171, 152 184, 142 200 Z" fill="#F4E3C0" opacity="0.72"/>
+          <!-- Yol kenarı taşları -->
+          <rect x="106" y="184" width="7" height="3.5" rx="1.5" fill="#A63D2F"/>
+          <rect x="128" y="170" width="6" height="3" rx="1.2" fill="#A63D2F"/>
+          <rect x="164" y="182" width="7" height="3.5" rx="1.5" fill="#A63D2F"/>
+          <rect x="184" y="168" width="5" height="2.8" rx="1.2" fill="#A63D2F"/>
+
+          <!-- Sol ön taş duvar ve zeytin/selvi ağaçları -->
+          <rect x="0" y="176" width="84" height="24" fill="#165B49" opacity="0.48"/>
+          <rect x="8" y="180" width="18" height="6" fill="#0B2B22"/>
+          <rect x="30" y="180" width="22" height="6" fill="#0B2B22"/>
+          <rect x="56" y="180" width="18" height="6" fill="#0B2B22"/>
+          <rect x="16" y="189" width="20" height="6" fill="#0B2B22"/>
+          <rect x="42" y="189" width="24" height="6" fill="#0B2B22"/>
+
+          <g class="ag1-yaprak">
+            <path d="M36 176 L42 126 L48 176 Z" fill="#0B2B22"/>
+            <path d="M54 176 L58 138 L62 176 Z" fill="#165B49"/>
+            <path d="M312 188 L320 124 L328 188 Z" fill="#0B2B22"/>
+            <path d="M332 192 L338 140 L344 192 Z" fill="#165B49"/>
+          </g>
+        </svg>
+        <figcaption>Vizyonumuz <span>Tan Vakti Ufuk</span></figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       A2: İNCE TEK ÇİZGİ, TEK KEHRİBAR VURGU (stroke-dashoffset)
+       ========================================================= -->
+  <section style="display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+      <h2 style="margin:0;font-size:15px;font-weight:600;color:#F4E3C0;">A2 · Tek Çizgi Kehribar</h2>
+      <span style="font-size:12px;color:rgba(244,227,192,0.68);">Ekrana girince stroke-dashoffset ile çizilen tek çizgi üslubu</span>
+    </div>
+    <article class="sc ag2" data-konu="gaye" data-no="A2" data-ad="Tek Çizgi Kehribar">
+
+      <!-- A2.1: Neden ERKAM? — Monoline Darülerkam, tek kehribar pencere -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tek çizgi üslubunda gece Mekke'de kehribar ışıklı Darülerkam evi">
+          <rect x="0" y="0" width="360" height="200" fill="#0B2B22"/>
+
+          <!-- Gökyüzü: hilal, yıldızlar ve uzak dağlar -->
+          <path class="ciz ciz-orta k1" pathLength="100" d="M54 24 A13 13 0 1 0 66 43 A10 10 0 1 1 54 24 Z"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M26 24 L26 30 M23 27 L29 27"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M98 18 L98 24 M95 21 L101 21"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M158 22 L158 28 M155 25 L161 25"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M254 24 L254 30 M251 27 L257 27"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M314 28 L314 34 M311 31 L317 31"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="128" cy="40" r="1.4"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="212" cy="18" r="1.4"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="288" cy="44" r="1.3"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M0 116 L40 90 L82 102 L124 76 L168 90 L224 68 L280 90 L324 74 L360 92"/>
+          <path class="ciz ciz-ince k1" pathLength="100" d="M0 132 L54 114 L98 122 M254 114 L306 102 L360 116"/>
+
+          <!-- Komşu ev hatları -->
+          <path class="ciz ciz-orta k2" pathLength="100" d="M20 166 L20 110 L76 110 L76 166"/>
+          <path class="ciz ciz-ince k2" pathLength="100" d="M36 136 L36 124 A6 6 0 0 1 48 124 L48 136 Z"/>
+          <path class="ciz ciz-orta k2" pathLength="100" d="M270 164 L270 102 L336 102 L336 164"/>
+          <path class="ciz ciz-ince k2" pathLength="100" d="M294 132 L294 118 A7 7 0 0 1 308 118 L308 132 Z"/>
+
+          <!-- Darülerkam ana yapı hatları -->
+          <path class="ciz ciz-ana k2" pathLength="100" d="M116 176 L116 62 L248 62 L248 176"/>
+          <line class="ciz ciz-orta k2" pathLength="100" x1="112" y1="57" x2="252" y2="57"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="116" y1="68" x2="248" y2="68"/>
+          <!-- Kemerli kapı -->
+          <path class="ciz ciz-ana k2" pathLength="100" d="M136 176 L136 142 A15 15 0 0 1 166 142 L166 176"/>
+          <line class="ciz ciz-ince k3" pathLength="100" x1="151" y1="127" x2="151" y2="176"/>
+
+          <!-- Taş dokusu çizgileri ve kiriş uçları -->
+          <path class="ciz ciz-ince k3" pathLength="100" d="M124 84 L142 84 M124 90 L138 90 M138 104 L154 104"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M218 86 L238 86 M224 102 L242 102 M214 142 L236 142"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M126 73 L130 73 M140 73 L144 73 M216 73 L220 73 M230 73 L234 73"/>
+
+          <!-- Sol ağaç ve avlu duvarı -->
+          <path class="ciz ciz-orta k3" pathLength="100" d="M74 176 Q78 138 86 108"/>
+          <path class="ciz ciz-orta k3" pathLength="100" d="M86 108 Q68 96 50 105 M86 108 Q70 86 58 88 M86 108 Q96 86 112 90 M86 108 Q106 96 118 104"/>
+          <line class="ciz ciz-ana k3" pathLength="100" x1="0" y1="166" x2="116" y2="166"/>
+          <line class="ciz ciz-ana k3" pathLength="100" x1="248" y1="164" x2="360" y2="164"/>
+          <path class="ciz ciz-orta k3" pathLength="100" d="M116 176 L248 176 M130 184 L238 184 M146 192 L226 192"/>
+
+          <!-- TEK KEHRİBAR VURGU: Pencere kafesi ve dışarı sızan ışık çizgileri -->
+          <rect class="vurgu-dolgu" x="170" y="84" width="38" height="32"/>
+          <rect class="ciz-vurgu k4" pathLength="100" x="168" y="82" width="42" height="36"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="178" y1="82" x2="178" y2="118"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="189" y1="82" x2="189" y2="118"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="200" y1="82" x2="200" y2="118"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="168" y1="94" x2="210" y2="94"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="168" y1="106" x2="210" y2="106"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="172" y1="122" x2="200" y2="174"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="189" y1="122" x2="226" y2="176"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="206" y1="122" x2="252" y2="174"/>
+        </svg>
+        <figcaption>Neden ERKAM? <span>Darülerkam</span></figcaption>
+      </figure>
+
+      <!-- A2.2: Dijital Ahlak — Monoline sakin oda, tek kehribar açık kitap -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tek çizgi üslubunda pencereli sakin odada kehribar vurgulu açık kitap ve ters kapalı telefon">
+          <rect x="0" y="0" width="360" height="200" fill="#0B2B22"/>
+
+          <!-- Oda mimarisi, zemin ve duvar çizgileri -->
+          <line class="ciz ciz-ince k1" pathLength="100" x1="0" y1="146" x2="360" y2="146"/>
+          <line class="ciz ciz-ince k1" pathLength="100" x1="118" y1="104" x2="270" y2="104"/>
+          <line class="ciz ciz-ince k1" pathLength="100" x1="0" y1="188" x2="360" y2="188"/>
+
+          <!-- Kemerli pencere, kafes ve dışarıdaki gece -->
+          <path class="ciz ciz-ana k1" pathLength="100" d="M38 128 L38 52 A36 36 0 0 1 110 52 L110 128 Z"/>
+          <line class="ciz ciz-orta k2" pathLength="100" x1="32" y1="132" x2="116" y2="132"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="74" y1="16" x2="74" y2="128"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="56" y1="22" x2="56" y2="128"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="92" y1="22" x2="92" y2="128"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="38" y1="62" x2="110" y2="62"/>
+          <line class="ciz ciz-ince k2" pathLength="100" x1="38" y1="94" x2="110" y2="94"/>
+          <!-- Pencereden hilal, yıldız ve zeytin dalı -->
+          <path class="ciz ciz-orta k2" pathLength="100" d="M62 34 A6.5 6.5 0 1 0 68 43 A5 5 0 1 1 62 34 Z"/>
+          <circle class="ciz ciz-ince k2" pathLength="100" cx="86" cy="38" r="1.2"/>
+          <path class="ciz ciz-ince k2" pathLength="100" d="M40 100 Q60 90 78 78 M58 88 Q64 81 70 84 M48 96 Q54 98 58 94"/>
+          <!-- Perde hatları -->
+          <path class="ciz ciz-orta k2" pathLength="100" d="M22 14 L22 132 L38 132 M30 14 L28 132"/>
+
+          <!-- Sağ duvar nişi ve kandil çizimi -->
+          <path class="ciz ciz-orta k2" pathLength="100" d="M280 96 L280 56 A18 18 0 0 1 316 56 L316 96 Z"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M292 92 L295 78 L301 78 L304 92 Z M298 68 Q301 73 298 77 Q295 73 298 68 Z"/>
+
+          <!-- Duvar rafı ve testi -->
+          <line class="ciz ciz-orta k2" pathLength="100" x1="152" y1="54" x2="232" y2="54"/>
+          <rect class="ciz ciz-ince k3" pathLength="100" x="160" y="42" width="26" height="12"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M206 54 L208 38 L220 38 L222 54"/>
+
+          <!-- Kilim ve geometrik kenar -->
+          <rect class="ciz ciz-orta k2" pathLength="100" x="108" y="160" width="204" height="24" rx="2"/>
+          <rect class="ciz ciz-ince k3" pathLength="100" x="116" y="165" width="188" height="14"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M138 172 L144 168 L150 172 L144 176 Z"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M214 172 L220 168 L226 172 L220 176 Z"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M102 164 L108 164 M102 172 L108 172 M102 180 L108 180"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M312 164 L318 164 M312 172 L318 172 M312 180 L318 180"/>
+
+          <!-- Rahle -->
+          <path class="ciz ciz-ana k3" pathLength="100" d="M146 166 L178 134 L212 166"/>
+          <path class="ciz ciz-ana k3" pathLength="100" d="M144 114 L179 144 L214 114"/>
+          <line class="ciz ciz-ince k3" pathLength="100" x1="162" y1="150" x2="196" y2="150"/>
+
+          <!-- Ters kapalı telefon (sessiz, arka yüzü yukarıda) -->
+          <rect class="ciz ciz-ana k3" pathLength="100" x="242" y="163" width="46" height="8" rx="3"/>
+          <rect class="ciz ciz-ince k3" pathLength="100" x="248" y="165" width="11" height="4" rx="1"/>
+          <circle class="ciz ciz-ince k3" pathLength="100" cx="251.5" cy="167" r="1"/>
+          <circle class="ciz ciz-ince k3" pathLength="100" cx="256" cy="167" r="1"/>
+          <line class="ciz ciz-ince k3" pathLength="100" x1="264" y1="167" x2="282" y2="167"/>
+
+          <!-- TEK KEHRİBAR VURGU: Rahledeki açık kitap ve dingin okuma ışığı -->
+          <path class="vurgu-dolgu" d="M146 111 Q163 103 179 116 Q195 103 212 111 L208 124 Q194 117 179 128 Q164 117 150 124 Z"/>
+          <path class="ciz-vurgu k4" pathLength="100" d="M146 111 Q163 103 179 116 Q195 103 212 111 L208 124 Q194 117 179 128 Q164 117 150 124 Z"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="179" y1="116" x2="179" y2="128"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="154" y1="112" x2="172" y2="116"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="153" y1="117" x2="171" y2="121"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="186" y1="116" x2="204" y2="112"/>
+          <line class="ciz-vurgu k4" pathLength="100" x1="187" y1="121" x2="205" y2="117"/>
+          <path class="ciz-vurgu k4" pathLength="100" d="M179 128 L182 142 L179 139 L176 142 Z"/>
+        </svg>
+        <figcaption>Dijital Ahlak <span>Sakin Oda</span></figcaption>
+      </figure>
+
+      <!-- A2.3: Vizyonumuz — Monoline tan vakti ufuk, tek kehribar ufuk yayı ve uzak ev pencereleri -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tek çizgi üslubunda tan vakti ufuk, tepeler, kıvrılan yol ve kehribar ışıklı uzak evler">
+          <rect x="0" y="0" width="360" height="200" fill="#0B2B22"/>
+
+          <!-- Sabah yıldızları, ince hilal ve tan bulut çizgileri -->
+          <path class="ciz ciz-orta k1" pathLength="100" d="M46 22 A8 8 0 1 0 54 33 A6.4 6.4 0 1 1 46 22 Z"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="84" cy="20" r="1.2"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="136" cy="28" r="1.1"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="256" cy="22" r="1.2"/>
+          <circle class="ciz ciz-ince k1" pathLength="100" cx="316" cy="30" r="1.3"/>
+          <line class="ciz ciz-ince k1" pathLength="100" x1="34" y1="62" x2="96" y2="62"/>
+          <line class="ciz ciz-ince k1" pathLength="100" x1="252" y1="56" x2="322" y2="56"/>
+
+          <!-- Katmanlı tepeler ve dağ konturları -->
+          <path class="ciz ciz-ince k1" pathLength="100" d="M0 116 Q58 88 122 108 Q186 84 252 102 Q308 88 360 108"/>
+          <path class="ciz ciz-orta k2" pathLength="100" d="M0 132 Q82 104 166 124 Q244 102 360 126"/>
+          <path class="ciz ciz-ana k2" pathLength="100" d="M0 148 Q96 130 182 150 Q270 134 360 150"/>
+          <path class="ciz ciz-ince k2" pathLength="100" d="M18 164 Q80 152 132 162 M234 158 Q294 148 352 162"/>
+
+          <!-- Uzak ev silüetleri ve serviler -->
+          <path class="ciz ciz-orta k2" pathLength="100" d="M196 120 L196 108 L204 102 L212 108 L212 120"/>
+          <path class="ciz ciz-orta k2" pathLength="100" d="M218 120 L218 102 L238 102 L238 120"/>
+          <path class="ciz ciz-orta k2" pathLength="100" d="M244 121 L244 106 L253 100 L262 106 L262 121"/>
+          <path class="ciz ciz-orta k2" pathLength="100" d="M268 122 L268 110 L282 110 L282 122"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M190 121 L192 106 L194 121 M240 120 L241.5 103 L243 120 M287 122 L289 107 L291 122"/>
+
+          <!-- Tan vakti kıvrılan yol -->
+          <path class="ciz ciz-ana k3" pathLength="100" d="M100 200 C120 176, 152 166, 184 152 C206 142, 224 134, 232 124"/>
+          <path class="ciz ciz-ana k3" pathLength="100" d="M152 200 C162 184, 176 172, 198 158 C218 146, 232 136, 238 124"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M128 192 C144 176, 170 164, 194 152"/>
+
+          <!-- Ön plan taş duvar ve serviler -->
+          <path class="ciz ciz-orta k3" pathLength="100" d="M0 178 L82 178 M12 186 L34 186 M42 186 L68 186 M22 194 L52 194"/>
+          <path class="ciz ciz-orta k3" pathLength="100" d="M36 178 L42 128 L48 178"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M54 178 L58 142 L62 178"/>
+          <path class="ciz ciz-orta k3" pathLength="100" d="M312 192 L320 126 L328 192"/>
+          <path class="ciz ciz-ince k3" pathLength="100" d="M332 194 L338 142 L344 194"/>
+
+          <!-- TEK KEHRİBAR VURGU: Tan vakti ufuk yayı ve uzakta yanan ev pencereleri -->
+          <path class="vurgu-dolgu" d="M160 116 A62 28 0 0 1 284 116 Z"/>
+          <path class="ciz-vurgu k4" pathLength="100" d="M148 112 A74 36 0 0 1 296 112"/>
+          <path class="ciz-vurgu k4" pathLength="100" d="M174 106 A48 22 0 0 1 270 106"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="200" y="111" width="3.5" height="3.5"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="206" y="111" width="3" height="3.5"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="222" y="106" width="3.5" height="4"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="230" y="106" width="3.5" height="4"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="248" y="110" width="3.5" height="3.5"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="255" y="110" width="3" height="3.5"/>
+          <rect class="vurgu-dolgu vurgu-dolgu-net" x="273" y="114" width="3.5" height="3.5"/>
+        </svg>
+        <figcaption>Vizyonumuz <span>Tan Vakti Ufuk</span></figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       A3: KESME KÂĞIT, SICAK VE KALIN ŞEKİLLER, YUMUŞAK İÇ GÖLGE
+       ========================================================= -->
+  <section style="display:flex;flex-direction:column;gap:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+      <h2 style="margin:0;font-size:15px;font-weight:600;color:#F4E3C0;">A3 · Kesme Kâğıt</h2>
+      <span style="font-size:12px;color:rgba(244,227,192,0.68);">Sıcak, kalın kâğıt katmanları ve yumuşak iç gölge</span>
+    </div>
+    <article class="sc ag3" data-konu="gaye" data-no="A3" data-ad="Kesme Kâğıt">
+
+      <!-- A3.1: Neden ERKAM? — Kesme kâğıt Darülerkam -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kesme kâğıt üslubunda sıcak katmanlı gece Mekke ve Darülerkam evi">
+          <defs>
+            <filter id="ag3-s1-golge" x="-8%" y="-8%" width="116%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#0B2B22" flood-opacity="0.42"/>
+            </filter>
+            <filter id="ag3-s1-ic" x="-8%" y="-8%" width="116%" height="116%">
+              <feOffset dx="0" dy="2.2"/>
+              <feGaussianBlur stdDeviation="2.4" result="b"/>
+              <feComposite operator="out" in="SourceGraphic" in2="b" result="inv"/>
+              <feFlood flood-color="#0B2B22" flood-opacity="0.45" result="c"/>
+              <feComposite operator="in" in="c" in2="inv" result="sh"/>
+              <feComposite operator="over" in="sh" in2="SourceGraphic"/>
+            </filter>
+          </defs>
+
+          <!-- En arka sıcak krem/kehribar kağıt tabakası (oyulmuş yıldız ve pencereden görünür) -->
+          <rect x="0" y="0" width="360" height="200" fill="#17305A"/>
+
+          <!-- Gece göğü kesik yıldızlar ve kalın hilal -->
+          <path d="M50 22 A15 15 0 1 0 65 44 A11.5 11.5 0 1 1 50 22 Z" fill="#F4E3C0" filter="url(#ag3-s1-ic)"/>
+          <circle cx="96" cy="24" r="2.6" fill="#F4E3C0" filter="url(#ag3-s1-ic)"/>
+          <circle cx="148" cy="20" r="2.2" fill="#F0AE4B" filter="url(#ag3-s1-ic)"/>
+          <circle cx="232" cy="24" r="2.6" fill="#F4E3C0" filter="url(#ag3-s1-ic)"/>
+          <circle cx="294" cy="28" r="3" fill="#F0AE4B" filter="url(#ag3-s1-ic)"/>
+          <circle cx="332" cy="22" r="2" fill="#F4E3C0" filter="url(#ag3-s1-ic)"/>
+          <circle cx="26" cy="40" r="2" fill="#F4E3C0" filter="url(#ag3-s1-ic)"/>
+
+          <!-- Arka yuvarlaklaştırılmış dağ kâğıt katmanı -->
+          <path d="M0 116 Q46 78 98 98 Q162 66 226 88 Q292 64 360 96 L360 200 L0 200 Z" fill="#165B49" filter="url(#ag3-s1-golge)"/>
+
+          <!-- Orta kiremit yamaç ve komşu yapılar -->
+          <path d="M0 134 Q78 106 154 122 Q248 96 360 120 L360 200 L0 200 Z" fill="#A63D2F" filter="url(#ag3-s1-golge)"/>
+          <rect x="18" y="106" width="60" height="62" rx="4" fill="#165B49" filter="url(#ag3-s1-golge)"/>
+          <rect x="30" y="122" width="12" height="16" rx="6" fill="#0B2B22" filter="url(#ag3-s1-ic)"/>
+          <rect x="52" y="122" width="12" height="16" rx="6" fill="#0B2B22" filter="url(#ag3-s1-ic)"/>
+          <rect x="274" y="100" width="66" height="70" rx="4" fill="#165B49" filter="url(#ag3-s1-golge)"/>
+          <rect x="290" y="118" width="14" height="18" rx="7" fill="#0B2B22" filter="url(#ag3-s1-ic)"/>
+          <rect x="314" y="118" width="14" height="18" rx="7" fill="#0B2B22" filter="url(#ag3-s1-ic)"/>
+
+          <!-- Ana Darülerkam kesme kâğıt evi (sıcak krem & kiremit) -->
+          <rect x="114" y="60" width="136" height="118" rx="6" fill="#F4E3C0" filter="url(#ag3-s1-golge)"/>
+          <rect x="110" y="54" width="144" height="10" rx="4" fill="#A63D2F" filter="url(#ag3-s1-golge)"/>
+
+          <!-- Kalın kabartma taş dokusu (kesilmiş kâğıt blokları) -->
+          <rect x="122" y="76" width="22" height="10" rx="2" fill="#F0AE4B" opacity="0.45"/>
+          <rect x="124" y="96" width="18" height="10" rx="2" fill="#A63D2F" opacity="0.22"/>
+          <rect x="220" y="78" width="20" height="10" rx="2" fill="#F0AE4B" opacity="0.45"/>
+          <rect x="218" y="100" width="22" height="10" rx="2" fill="#A63D2F" opacity="0.24"/>
+          <rect x="206" y="136" width="28" height="10" rx="2" fill="#A63D2F" opacity="0.22"/>
+
+          <!-- Oyuk kemerli kapı -->
+          <path d="M134 176 L134 140 A16 16 0 0 1 166 140 L166 176 Z" fill="#A63D2F" filter="url(#ag3-s1-ic)"/>
+          <path d="M140 176 L140 142 A10 10 0 0 1 160 142 L160 176 Z" fill="#0B2B22"/>
+
+          <!-- Pencereden sızan sıcak kesme kâğıt ışık bandı -->
+          <polygon class="kagit-nefes" points="168,118 208,118 260,188 196,188" fill="#F0AE4B" opacity="0.42"/>
+
+          <!-- Derin iç gölgeli pencere oyuğu ve kalın ahşap kafes -->
+          <rect x="164" y="78" width="48" height="42" rx="5" fill="#F0AE4B" filter="url(#ag3-s1-ic)"/>
+          <rect x="172" y="84" width="32" height="30" rx="3" fill="#F4E3C0" opacity="0.65"/>
+          <rect x="176" y="78" width="3.5" height="42" fill="#0B2B22"/>
+          <rect x="187" y="78" width="3.5" height="42" fill="#0B2B22"/>
+          <rect x="198" y="78" width="3.5" height="42" fill="#0B2B22"/>
+          <rect x="164" y="91" width="48" height="3.5" fill="#0B2B22"/>
+          <rect x="164" y="104" width="48" height="3.5" fill="#0B2B22"/>
+          <rect x="160" y="118" width="56" height="6" rx="3" fill="#A63D2F" filter="url(#ag3-s1-golge)"/>
+
+          <!-- Kalın kesme kâğıt zeytin/hurma ağacı -->
+          <path d="M74 174 Q78 134 86 106" fill="none" stroke="#0B2B22" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="64" cy="100" rx="20" ry="9" transform="rotate(-14 64 100)" fill="#165B49" filter="url(#ag3-s1-golge)"/>
+          <ellipse cx="102" cy="98" rx="18" ry="8.5" transform="rotate(14 102 98)" fill="#165B49" filter="url(#ag3-s1-golge)"/>
+          <ellipse cx="84" cy="86" rx="16" ry="9" fill="#0B2B22" filter="url(#ag3-s1-golge)"/>
+
+          <!-- Ön plan koyu yeşil çerçeve duvarı ve taş basamaklar -->
+          <path d="M0 162 L124 162 L134 176 L232 176 L246 160 L360 160 L360 200 L0 200 Z" fill="#0B2B22" filter="url(#ag3-s1-golge)"/>
+          <rect x="142" y="176" width="84" height="7" rx="3" fill="#F0AE4B" filter="url(#ag3-s1-ic)"/>
+          <rect x="156" y="187" width="76" height="7" rx="3" fill="#A63D2F" filter="url(#ag3-s1-ic)"/>
+        </svg>
+        <figcaption>Neden ERKAM? <span>Darülerkam</span></figcaption>
+      </figure>
+
+      <!-- A3.2: Dijital Ahlak — Kesme kâğıt sakin oda -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kesme kâğıt üslubunda sakin odada rahle, açık kitap, ters kapalı telefon ve kemerli pencere">
+          <defs>
+            <filter id="ag3-s2-golge" x="-8%" y="-8%" width="116%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#0B2B22" flood-opacity="0.38"/>
+            </filter>
+            <filter id="ag3-s2-ic" x="-8%" y="-8%" width="116%" height="116%">
+              <feOffset dx="0" dy="2.5"/>
+              <feGaussianBlur stdDeviation="2.6" result="b"/>
+              <feComposite operator="out" in="SourceGraphic" in2="b" result="inv"/>
+              <feFlood flood-color="#0B2B22" flood-opacity="0.48" result="c"/>
+              <feComposite operator="in" in="c" in2="inv" result="sh"/>
+              <feComposite operator="over" in="sh" in2="SourceGraphic"/>
+            </filter>
+          </defs>
+
+          <!-- Sıcak krem oda duvar kâğıdı -->
+          <rect x="0" y="0" width="360" height="148" fill="#F4E3C0"/>
+          <rect x="0" y="110" width="360" height="38" fill="#165B49" filter="url(#ag3-s2-golge)"/>
+
+          <!-- Kemerli oyuk pencere (arka gece mavisi tabaka + iç gölge) -->
+          <path d="M34 128 L34 50 A38 38 0 0 1 110 50 L110 128 Z" fill="#17305A" filter="url(#ag3-s2-ic)"/>
+          <!-- Penceredeki hilal, yıldızlar ve kesme dal -->
+          <path d="M58 34 A8 8 0 1 0 66 45 A6 6 0 1 1 58 34 Z" fill="#F4E3C0"/>
+          <circle cx="84" cy="36" r="2" fill="#F0AE4B"/>
+          <circle cx="92" cy="52" r="1.6" fill="#F4E3C0"/>
+          <ellipse cx="56" cy="92" rx="12" ry="5" transform="rotate(-20 56 92)" fill="#165B49"/>
+          <ellipse cx="74" cy="84" rx="10" ry="4.5" transform="rotate(-10 74 84)" fill="#0B2B22"/>
+          <!-- Kalın pencere kafesi -->
+          <rect x="70" y="12" width="5" height="116" fill="#F4E3C0"/>
+          <rect x="34" y="64" width="76" height="5" fill="#F4E3C0"/>
+          <rect x="34" y="96" width="76" height="4" fill="#F4E3C0"/>
+          <rect x="26" y="126" width="92" height="8" rx="4" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+
+          <!-- Sağ oyuk duvar nişi ve sıcak kandil -->
+          <path d="M276 96 L276 52 A22 22 0 0 1 320 52 L320 96 Z" fill="#F0AE4B" filter="url(#ag3-s2-ic)"/>
+          <path class="kagit-nefes" d="M286 92 L292 74 L304 74 L310 92 Z" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+          <path d="M298 58 Q304 66 298 73 Q292 66 298 58 Z" fill="#F4E3C0"/>
+          <rect x="268" y="96" width="60" height="7" rx="3" fill="#0B2B22" filter="url(#ag3-s2-golge)"/>
+
+          <!-- Duvar rafı ve sade kitaplar -->
+          <rect x="148" y="54" width="92" height="7" rx="3" fill="#0B2B22" filter="url(#ag3-s2-golge)"/>
+          <rect x="156" y="40" width="32" height="14" rx="3" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+          <rect x="162" y="30" width="24" height="10" rx="3" fill="#165B49" filter="url(#ag3-s2-golge)"/>
+          <rect x="204" y="34" width="18" height="20" rx="5" fill="#17305A" filter="url(#ag3-s2-golge)"/>
+
+          <!-- Ön zemin ve kalın kesme kâğıt kilim -->
+          <rect x="0" y="146" width="360" height="54" fill="#0B2B22" filter="url(#ag3-s2-golge)"/>
+          <rect x="96" y="158" width="218" height="32" rx="6" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+          <rect x="108" y="164" width="194" height="20" rx="4" fill="#165B49" filter="url(#ag3-s2-ic)"/>
+          <polygon points="134,174 142,168 150,174 142,180" fill="#F0AE4B"/>
+          <polygon points="196,174 204,168 212,174 204,180" fill="#F0AE4B"/>
+          <polygon points="258,174 266,168 274,174 266,180" fill="#F0AE4B"/>
+
+          <!-- Kalın ahşap rahle (kesme kâğıt) -->
+          <path d="M138 168 L164 132 L176 132 L152 168 Z" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+          <path d="M218 168 L192 132 L180 132 L204 168 Z" fill="#F0AE4B" filter="url(#ag3-s2-golge)"/>
+          <path d="M136 112 L178 144 L220 112 L210 105 L178 130 L146 105 Z" fill="#A63D2F" filter="url(#ag3-s2-golge)"/>
+
+          <!-- Açık kitap (kalın krem sayfalar) -->
+          <path d="M140 108 Q160 98 178 114 Q196 98 216 108 L210 124 Q194 115 178 128 Q162 115 146 124 Z" fill="#F4E3C0" filter="url(#ag3-s2-golge)"/>
+          <rect x="176" y="114" width="4" height="14" fill="#A63D2F"/>
+          <rect x="150" y="111" width="18" height="2.2" rx="1" fill="#17305A" opacity="0.45"/>
+          <rect x="150" y="116" width="16" height="2.2" rx="1" fill="#17305A" opacity="0.45"/>
+          <rect x="188" y="111" width="18" height="2.2" rx="1" fill="#17305A" opacity="0.45"/>
+          <rect x="190" y="116" width="16" height="2.2" rx="1" fill="#17305A" opacity="0.45"/>
+
+          <!-- Ters kapalı telefon (kalın sakin gövde, altlık üstünde) -->
+          <rect x="238" y="160" width="54" height="12" rx="5" fill="#17305A" filter="url(#ag3-s2-golge)"/>
+          <rect x="244" y="163" width="14" height="6" rx="2.5" fill="#0B2B22" filter="url(#ag3-s2-ic)"/>
+          <circle cx="248" cy="166" r="1.4" fill="#F4E3C0"/>
+          <circle cx="254" cy="166" r="1.4" fill="#F4E3C0"/>
+          <rect x="266" y="165" width="18" height="2.4" rx="1.2" fill="#F0AE4B" opacity="0.6"/>
+        </svg>
+        <figcaption>Dijital Ahlak <span>Sakin Oda</span></figcaption>
+      </figure>
+
+      <!-- A3.3: Vizyonumuz — Kesme kâğıt tan vakti ufuk -->
+      <figure>
+        <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kesme kâğıt üslubunda tan vakti tepeler, kıvrılan yol ve uzakta ışıkları yanan evler">
+          <defs>
+            <filter id="ag3-s3-golge" x="-8%" y="-8%" width="116%" height="120%">
+              <feDropShadow dx="0" dy="3.2" stdDeviation="2.8" flood-color="#0B2B22" flood-opacity="0.4"/>
+            </filter>
+            <filter id="ag3-s3-ic" x="-8%" y="-8%" width="116%" height="116%">
+              <feOffset dx="0" dy="2"/>
+              <feGaussianBlur stdDeviation="2.2" result="b"/>
+              <feComposite operator="out" in="SourceGraphic" in2="b" result="inv"/>
+              <feFlood flood-color="#0B2B22" flood-opacity="0.44" result="c"/>
+              <feComposite operator="in" in="c" in2="inv" result="sh"/>
+              <feComposite operator="over" in="sh" in2="SourceGraphic"/>
+            </filter>
+          </defs>
+
+          <!-- Sıcak krem tan tabakası -->
+          <rect x="0" y="0" width="360" height="200" fill="#F4E3C0"/>
+
+          <!-- Katmanlı gökyüzü kâğıt kemerleri -->
+          <path d="M0 0 L360 0 L360 96 Q240 58 120 82 Q52 94 0 82 Z" fill="#17305A" filter="url(#ag3-s3-golge)"/>
+          <path d="M0 64 Q112 86 220 56 Q296 36 360 68 L360 124 L0 124 Z" fill="#F0AE4B" filter="url(#ag3-s3-golge)"/>
+          <!-- Tan güneşi kâğıt diski -->
+          <circle class="kagit-nefes" cx="222" cy="112" r="38" fill="#F4E3C0" filter="url(#ag3-s3-ic)"/>
+
+          <!-- Kesik hilal ve sabah yıldızları -->
+          <path d="M46 20 A9 9 0 1 0 55 32 A7 7 0 1 1 46 20 Z" fill="#F4E3C0" filter="url(#ag3-s3-ic)"/>
+          <circle cx="94" cy="24" r="2.2" fill="#F4E3C0"/>
+          <circle cx="152" cy="18" r="1.8" fill="#F0AE4B"/>
+          <circle cx="292" cy="26" r="2.2" fill="#F4E3C0"/>
+          <circle cx="332" cy="20" r="1.8" fill="#F4E3C0"/>
+
+          <!-- Uzak tepe kâğıt tabakası (kiremit) -->
+          <path d="M0 112 Q68 82 142 104 Q218 76 296 98 Q332 90 360 102 L360 200 L0 200 Z" fill="#A63D2F" filter="url(#ag3-s3-golge)"/>
+
+          <!-- Orta yeşil tepe tabakası -->
+          <path d="M0 132 Q88 102 178 124 Q264 100 360 126 L360 200 L0 200 Z" fill="#165B49" filter="url(#ag3-s3-golge)"/>
+
+          <!-- Uzakta ışıkları yanan kesme kâğıt evler -->
+          <g filter="url(#ag3-s3-golge)">
+            <rect x="194" y="106" width="18" height="16" rx="2" fill="#17305A"/>
+            <polygon points="192,106 203,98 214,106" fill="#A63D2F"/>
+            <rect x="198" y="110" width="4" height="4.5" rx="1" fill="#F0AE4B"/>
+            <rect x="205" y="110" width="4" height="4.5" rx="1" fill="#F4E3C0"/>
+
+            <rect x="218" y="100" width="22" height="22" rx="2" fill="#0B2B22"/>
+            <rect x="216" y="97" width="26" height="4" rx="2" fill="#A63D2F"/>
+            <rect x="222" y="105" width="4.5" height="5" rx="1" fill="#F4E3C0"/>
+            <rect x="231" y="105" width="4.5" height="5" rx="1" fill="#F0AE4B"/>
+
+            <rect x="246" y="104" width="20" height="18" rx="2" fill="#17305A"/>
+            <polygon points="244,104 256,96 268,104" fill="#A63D2F"/>
+            <rect x="250" y="109" width="4" height="4.5" rx="1" fill="#F0AE4B"/>
+            <rect x="258" y="109" width="4" height="4.5" rx="1" fill="#F4E3C0"/>
+
+            <rect x="272" y="108" width="16" height="15" rx="2" fill="#0B2B22"/>
+            <rect x="276" y="113" width="4" height="4" rx="1" fill="#F0AE4B"/>
+            <rect x="282" y="113" width="4" height="4" rx="1" fill="#F4E3C0"/>
+          </g>
+
+          <!-- Yakın koyu yeşil tepe tabakası -->
+          <path d="M0 148 Q100 128 184 148 Q272 130 360 150 L360 200 L0 200 Z" fill="#0B2B22" filter="url(#ag3-s3-golge)"/>
+
+          <!-- Kesme kâğıt kıvrılan tan yolu -->
+          <path d="M92 200 C114 174, 152 164, 184 150 C206 140, 224 132, 232 122 L240 122 C234 135, 220 146, 200 158 C178 172, 162 184, 154 200 Z" fill="#F4E3C0" filter="url(#ag3-s3-ic)"/>
+          <path d="M108 200 C128 176, 160 166, 190 152 C210 142, 226 133, 234 122" fill="none" stroke="#F0AE4B" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Ön plan kalın serviler ve kesme taş duvar -->
+          <path d="M28 184 Q38 118 48 184 Z" fill="#165B49" filter="url(#ag3-s3-golge)"/>
+          <path d="M48 186 Q56 134 64 186 Z" fill="#0B2B22" filter="url(#ag3-s3-golge)"/>
+          <path d="M304 192 Q316 116 328 192 Z" fill="#165B49" filter="url(#ag3-s3-golge)"/>
+          <path d="M326 196 Q336 136 346 196 Z" fill="#0B2B22" filter="url(#ag3-s3-golge)"/>
+
+          <rect x="0" y="176" width="82" height="24" rx="4" fill="#A63D2F" filter="url(#ag3-s3-golge)"/>
+          <rect x="10" y="182" width="22" height="7" rx="2" fill="#F4E3C0" opacity="0.35"/>
+          <rect x="38" y="182" width="28" height="7" rx="2" fill="#F4E3C0" opacity="0.28"/>
+        </svg>
+        <figcaption>Vizyonumuz <span>Tan Vakti Ufuk</span></figcaption>
+      </figure>
+    </article>
+  </section>
+</main>
+
+<script>
+(function () {
+  var figs = document.querySelectorAll('.ag2 figure');
+  if (!figs.length) return;
+
+  function tetikle(el) {
+    el.classList.add('gorunur');
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          tetikle(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    figs.forEach(function (fig) { io.observe(fig); });
+  } else {
+    figs.forEach(tetikle);
+  }
+
+  /* Önizlemede çizime tıklanınca stroke-dashoffset animasyonunu baştan oynat */
+  figs.forEach(function (fig) {
+    var svg = fig.querySelector('svg');
+    if (!svg) return;
+    svg.addEventListener('click', function () {
+      fig.classList.remove('gorunur');
+      void fig.offsetWidth;
+      requestAnimationFrame(function () {
+        fig.classList.add('gorunur');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
