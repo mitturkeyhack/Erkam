@@ -285,7 +285,10 @@ html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
 .yanki i { position:absolute; inset:0 }
 .yanki i::before { content:""; display:block; margin:auto; width:2.5px; height:9px; border-radius:4px; background:var(--kandil); animation:raya 520ms var(--cikis) }
 @keyframes raya { from { transform:translateY(8px) scaleY(.2) } 55% { transform:scaleY(1.2) } to { transform:translateY(-1px) scaleY(.15) } }
-.nesir-boya { position:absolute; inset:0; z-index:5; pointer-events:none; background:var(--vurgu) }
+.nesir-disk { display:flex; align-items:center; justify-content:center; color:var(--kontra); position:absolute; z-index:30; border-radius:50%; background:var(--vurgu); pointer-events:none; will-change:transform,opacity }
+.nesir { will-change:transform }
+.nesir.acilan { border-radius:36px; overflow:hidden }
+.nesir-disk svg { width:26px; height:26px }
 [inert] { pointer-events:none }
 .renkler.satir { display:flex; gap:4px; padding:14px 16px; align-items:center }
 .renkler b { flex:1; font-size:15px }
@@ -664,7 +667,6 @@ html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; mi
 :root { --yan:max(0px,calc((100vw - 680px)/2)) }
 #govde,.sakli-akis,.sayfa>.ic,.kt-ic,#kabuk>.ust,.sayfa>.ust,.sayfa>.yaz,.yaz-kap,.sb-kok,.nesir,.ym-ust,.kn-kapak,.kn-panel,.fg-ust,.fg-kuc,.fg-alt { border-left:var(--yan) solid transparent; border-right:var(--yan) solid transparent }
 .ym-ust,.kn-kapak { background-origin:border-box }
-.nesir-boya { left:calc(-1*var(--yan)); right:calc(-1*var(--yan)) }
 .alt { max-width:600px; margin:0 auto }
 .yuzen { right:calc(22px + var(--yan)) }
 .yaprak { max-width:680px; margin:0 auto }

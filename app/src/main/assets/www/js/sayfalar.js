@@ -998,7 +998,8 @@
       }, 150);
       ciz();
     };
-    alan.focus({preventScroll:true});
+    // Klavye, açılış bitince gelir: pencerenin daralması hareketin ortasına düşmez
+    E.gecisSonra(function () { if (hesap === E.veri && n.isConnected && !sar.inert && E.katmanlar[E.katmanlar.length-1] === sar) alan.focus({preventScroll:true}); });
   };
 
   // ---------- Yoldaş listesi (Yoldaş Edindiği / Yoldaşları) ----------
