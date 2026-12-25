@@ -84,7 +84,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .alt .orta i,.yuzen { box-shadow:0 0 0 4px var(--kart),var(--golge) }
 .alt .orta i { top:-10px }
 .alt .orta { padding-bottom:10px }
-.sayfa:has(.okuma) { background:var(--kart) }
+.sayfa[data-sayfa=ders],.sayfa:has(.okuma) { background:var(--kart) }
 #sura-liste { padding:0; margin:0 }
 .kart { border-radius:18px }
 .kart.kelam,.kart.sohbet-satir,.kart.ders {
@@ -736,8 +736,9 @@ html body .ba-ik.kirmizi { color:var(--yazi2) }
 
 /* Geçişler: sayfa ve ana ekran kendi katmanında durur, kayarken yeniden boyanmaz */
 .sayfa,#kabuk { will-change:transform }
-.sayfa::after { content:""; position:absolute; left:0; right:0; top:100%; height:var(--cubuk,0px); background:var(--serit,var(--zemin)); pointer-events:none }
-.sayfa:is([data-sayfa=sohbet],[data-sayfa=oda])::after { background:var(--serit,var(--kart)) }
+.sayfa::after { content:""; position:absolute; left:0; right:0; top:calc(100% - 1px); height:calc(var(--cubuk,0px) + 2px); background:inherit; pointer-events:none; z-index:-1 }
+.sayfa:has(>.yaz,>.yaz-kap,>.sb-kok)::after { background:var(--kart) }
+.sayfa[data-sayfa=kunye]::after { background:var(--zemin) }
 .pencere,.gsec,.izle { animation:none }
 #katman .izle { background:none }
 #katman .perde.kara { background:#000 }

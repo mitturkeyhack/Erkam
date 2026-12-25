@@ -611,7 +611,7 @@
               if (p) { if (m.anahtar) E.kuyruk.bitti(p.q, m); return; }
               var b = koy(m); if (b && !ilk) yeni.push(b);
             });
-            if (l.length < 50) eskiBitti = true; alindi = true; gelis(yeni);
+            if (l.length < 50) eskiBitti = true; alindi = true; gelis(yeni); E.okunduSay('sohbet', kisi.id);
             if (dip || ilk && !kayit) kay.alt(!ilk); else if (yeni.length) kay.yeni(yeni.filter(function (b) { return !b._m.benden; }).length);
             sakla(); if (ic.scrollHeight <= ic.clientHeight + 320) eskiler();
           }).catch(function (h) {

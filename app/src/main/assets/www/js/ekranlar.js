@@ -593,6 +593,14 @@
       }
     });
   };
+  // Okunan sohbetin sayısı ekran örtülüyken yerelde sıfırlanır: geri dönünce rozet sonradan sönmez, liste yeniden çizilmez
+  E.okunduSay = function (tur, id) {
+    var oda = tur === 'oda', l = (oda ? E.veri.odalar : E.veri.sohbetler) || [], s = l.find(function (x) { return (oda ? x.id : (x.kisi || {}).id) === id; });
+    if (!s || !(s.okunmamis > 0)) return;
+    s.okunmamis = 0;
+    if (E.ben) E.ben[oda ? 'okunmamis_oda' : 'okunmamis_mesaj'] = l.reduce(function (t, x) { return t + (x.okunmamis > 0 ? +x.okunmamis : 0); }, 0);
+    E.gecisSonra(function () { if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz(); E.rozetCiz(); });
+  };
   E.is['mesaj-cip'] = function (el) { E.veri.mesajCip = el.getAttribute('data-cip'); if (E._mesajCiz) E._mesajCiz(); };
   E.is['sohbet-ac'] = function (el) {
     var id = el.getAttribute('data-id');
