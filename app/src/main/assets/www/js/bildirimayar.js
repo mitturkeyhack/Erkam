@@ -6,7 +6,7 @@
     ['cevap', 'forum-outline', 'gok', 'Cevaplar ve etiketler', 'Kelamına cevap, seni anan kelamlar'],
     ['tasdik', 'star-crescent', 'yesil', 'Tasdikler', 'Kelamını tasdik edenler'],
     ['yoldas', 'account-plus', 'mor', 'Yoldaşlık', 'Yeni yoldaş ve istekler'],
-    ['oda', 'account-group-outline', 'sari', 'Meclis odaları', 'Odalardaki yeni mesajlar'],
+    ['oda', 'account-group-outline', 'sari', 'Meclis odaları', 'Oda mesajları ve davetler'],
     ['duyuru', 'bullhorn-outline', 'kirmizi', 'ERKAM duyuruları', 'Yenilikler ve önemli haberler']
   ];
   function telefonAcik() { return E.tercih('bildirim') !== '0'; }
