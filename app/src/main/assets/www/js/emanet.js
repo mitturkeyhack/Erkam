@@ -83,7 +83,7 @@
     var b = E.ben || {}, guncelleme = !izle && !bir && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
     var A = guncelleme ? [] : ANLAT.slice();
     if (!izle && !bir) { if (!dogumVar) A.push(DOGUM); A.push(AHID); }
-    var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null;
+    var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null, filmDur = null;
     var kok = document.createElement('div');
     kok.className = 'emn tn';
     kok.innerHTML = '<div class="tn-ust"><button class="tn-geri" aria-label="Geri">' + ikon('arrow-left') + '</button><div class="tn-cizgi">' + A.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
@@ -258,6 +258,10 @@
           if (genc) E.katmanAc('<div class="yi" style="padding:22px 24px 26px"><h3 style="margin:0 0 8px">Hesabın gizli açıldı</h3><p style="margin:0 0 18px;line-height:1.55">Yaşına uygun olarak profilini yalnızca onayladığın yoldaşlar görecek.</p><button class="dolu" data-is="katman-kapat" style="width:100%;height:54px;border-radius:14px;font-size:16px;font-weight:700">Tamam</button></div>', 'yaprak kisa');
         }, hizli ? 380 : 30);
       }
+      filmDur = function () {                  // film uygulamaya geçmeden pencere kapandı (çıkış, hesap değişimi)
+        if (devir || bitti) return;
+        bitti = true; filmZ.forEach(clearTimeout); ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, 300);
+      };
       function dokun() { if (performance.now() - bas > 700) son(true); }
       function adYaz() {
         E.dokun('basari');
@@ -322,7 +326,7 @@
       kok.classList.add('kucuk'); geri.hidden=true; E.sahne.bicim('star-crescent'); sil();
     }
     function kapat() {
-      kapandi = true;
+      kapandi = true; if (filmDur) filmDur();
       clearTimeout(tz); removeEventListener('resize', yerles);
       if (E.sahne.burada(kok)) E.sahne.birak();
       document.body.classList.remove('emn-acik');
@@ -334,8 +338,8 @@
   };
   // Yeni tanıtımı ve filmi görmemiş üye ilk girişinde bir kez görür. Kayıt hesapta durur, telefon değişse de tekrar etmez.
   E.tanitimGoruldu = function (id) {
-    E.tercih('tanitim_' + id, '1');
-    E.rpc('tanitim_goruldu').catch(function () { /* bu telefonda yine de bir daha açılmaz */ });
+    E.tercih('tanitim_' + id, '0');            // 0: bu telefonda bitti, sunucuya yazılacak; 1: ikisinde de kayıtlı
+    E.rpc('tanitim_goruldu').then(function () { E.tercih('tanitim_' + id, '1'); }, function () { /* sonraki açılışta yeniden denenir */ });
   };
   E.tanitimBak = function () {                // Promise<boolean>: gösterilsin mi? Sunucu gecikirse bekletme, sonraki girişte sor
     var id = E.ben && E.ben.id;

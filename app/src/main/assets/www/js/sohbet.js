@@ -415,7 +415,7 @@
       if (!kok.isConnected) { removeEventListener('resize', olc); return; }
       // Pencere, yazı alanı seçili değilken kısaldıysa ya da eni değiştiyse bu klavye değildir (bölünmüş ekran, döndürme)
       var o = document.activeElement, yazar = o && o.matches && o.matches('input,textarea') || Date.now() - sonOdak < 900;
-      if (innerWidth !== en0 || !yazar && innerHeight < son0) boy0 = innerHeight; en0 = innerWidth; son0 = innerHeight;
+      if (innerWidth !== en0 || !yazar && innerHeight < son0) boy0 = innerHeight; if (innerWidth !== en0) pn = Math.min(pn, Math.round(innerHeight * .5)); en0 = innerWidth; son0 = innerHeight;
       boy0 = Math.max(boy0, innerHeight); var k = klavyeBoyu();
       if (document.activeElement === alan && k > 150) yerel('klavye', k);
       ayarla();
@@ -508,7 +508,7 @@
       ad: 'sohbet', kisiId: kisi.id,
       html: E.sayfaBasligi('<button class="ad" data-is="yoldas" data-kunye="' + esc(kisi.kunye || '') + '">' + bas(kisi) + '</button>') + '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
-        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, canli = new Set();
+        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, canli = new Set(), nesil = 0;
         kap.className = 'balonlar';
         yazan = E.yaziyorKanal(kisi.id);
         yazi = E.yazAlani(el.lastElementChild, { yer: 'Kelamını nakşet...', yaz: function (b) { if (yazan) yazan(b); }, taslak: kisi.id, gonder: yolla });
@@ -562,9 +562,9 @@
         function cikar(m) { var b = satir.get(m.id); if (b) b.remove(); satir.delete(m.id); mesajlar = mesajlar.filter(function (x) { return x !== m; }); }
         function eskiler() {
           var ilk = mesajlar.filter(function (m) { return typeof m.id === 'number'; })[0];
-          if (!alindi || eskiBitti || eskiAl || !ilk || kapandi) return; eskiAl = true;
+          if (!alindi || eskiBitti || eskiAl || !ilk || kapandi) return; eskiAl = true; var bu = nesil;
           E.rpc('sohbet_getir', { p_kisi: kisi.id, p_once: ilk.id, p_limit: 50 }).then(function (d) {
-            if (kapandi || hesap !== E.veri) return; var l = (d && d.mesajlar) || [], y = ic.scrollHeight - ic.scrollTop; if (l.length < 50) eskiBitti = true;
+            if (kapandi || hesap !== E.veri || bu !== nesil) return; var l = (d && d.mesajlar) || [], y = ic.scrollHeight - ic.scrollTop; if (l.length < 50) eskiBitti = true;
             l = l.filter(function (m) { return m.id < ilk.id; }); l.forEach(koy); if (l.length) { duzenle(); ic.scrollTop = ic.scrollHeight - y; }
           }).catch(function () { /* yukarı kaydırınca yeniden denenir */ }).then(function () { eskiAl = false; });
         }
@@ -578,12 +578,12 @@
           var anlik = new Set(mesajlar.filter(function (m) { return typeof m.id === 'number'; }).map(function (m) { return m.id; }));
           return E.rpcTek('sohbet_getir', { p_kisi: kisi.id }).then(function (d) {
             if (kapandi || hesap !== E.veri) return;
-            if (!d || d.engel && (d.engel.ben === 'engel' || d.engel.o)) { E.yerel('oda/' + kisi.id, null); ic.replaceChildren(); yazi.kilitle(); return; }
+            if (!d || d.engel && (d.engel.ben === 'engel' || d.engel.o)) { E.yerel('oda/' + kisi.id, null); mesajlar = []; satir.clear(); canli.clear(); yz = null; alindi = false; nesil++; kap.replaceChildren(); ic.replaceChildren(); yazi.kilitle(); return; }
             if (d.kisi) { kisi = d.kisi; var ad = E.$('.ust .ad', el), im = JSON.stringify(kisi); if (ad && ad._k !== im) { ad._k = im; ad.dataset.kunye = kisi.kunye; ad.innerHTML = bas(kisi); } }
             var dip = kay.dipte(), l = d.mesajlar || [], gelen = new Set(l.map(function (m) { return m.id; })), enk = l.length ? l[0].id : Infinity, yeni = [];
             // Sunucudan silinen balon kalkar; istekten sonra onaylanan yerel balon ve daha eski geçmiş korunur.
             // Son 50 mesaj elimizdekilere değmiyorsa arada boşluk vardır: eskiyi bırak, yukarı kaydırınca sırayla gelsin.
-            var kopuk = l.length >= 50 && anlik.size && !l.some(function (m) { return anlik.has(m.id) && !canli.has(m.id); }); canli.clear(); if (kopuk) eskiBitti = false;
+            var kopuk = l.length >= 50 && anlik.size && !l.some(function (m) { return anlik.has(m.id) && !canli.has(m.id); }); canli.clear(); if (kopuk) { eskiBitti = false; nesil++; }
             mesajlar.slice().forEach(function (m) { if (anlik.has(m.id) && !gelen.has(m.id) && (kopuk || m.id >= enk || !l.length)) cikar(m); });
             l.forEach(function (m) {
               var p = m.benden && !satir.has(m.id) && mesajlar.filter(function (x) { return typeof x.id !== 'number' && (m.anahtar ? x.an === m.anahtar : x.bekle && x.icerik === m.icerik); })[0];

@@ -456,7 +456,7 @@
   function iceriAl(oturum) {
     if (E.misafir && E.misafirKapat) E.misafirKapat();
     if (girenKimlik && oturum.user && girenKimlik === oturum.user.id) { E.oturum = oturum; return; }
-    if (girenKimlik) { canliDurdur(); E.bellekTemizle(); E.ben = null; }
+    if (girenKimlik) { canliDurdur(); E.filmSonu = null; if (E.gecisBitir) E.gecisBitir(); if (E._emanetKapat) E._emanetKapat(); E.bellekTemizle(); E.ben = null; }
     girenKimlik = oturum.user ? oturum.user.id : null;
     E.oturum = oturum;
     E.$('#acilis').hidden = false;
@@ -475,7 +475,8 @@
   }
   function profiliBekle(deneme) {
     var hesap = E.veri;
-    E.rpcTek('ben').then(function (b) {
+    // Sunucu susarsa açılışta bekletme: kayıtlı içerik varsa onunla açılır, yoksa "Tekrar dene" çıkar
+    Promise.race([E.rpcTek('ben'), new Promise(function (_, red) { setTimeout(function () { red(new Error('Failed to fetch')); }, E.yerel('ben') ? 6000 : 15000); })]).then(function (b) {
       if (hesap !== E.veri) return;
       if (!b) {
         if (hesap.hizli) { E.bellekTemizle(); E.cikisYap(); return; }
@@ -485,7 +486,7 @@
       }
       E.ben = b;
       if (b.uzak || b.uzlet || E.emanetGerekli()) {
-        canliDurdur(); E.bellekTemizle(); E.ben=b;
+        canliDurdur(); E.bellekTemizle(); E.ben=b; hesap = E.veri;
         if (!b.uzak) E.yerelAc(b.id);
       } else {
         E.yerel('ben',b);
@@ -525,13 +526,14 @@
       E.kuyruk.ac();
       if (E.tercih('biyometrik') === '1') kilitle();
       // Giriş filmi oynuyorsa izin ve güncelleme pencereleri filmin bitmesini bekler
-      var sonra = function () {
+      var hesap = E.veri, bu = function (f) { return function () { if (hesap === E.veri && E.oturum && f) f(); }; };   // bu arada çıkıldıysa çalışmasın
+      var sonra = bu(function () {
         E.bildirimKur();
-        setTimeout(window.E_bildirimAc, 300);
-        setTimeout(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }, 2500);
-      };
+        setTimeout(bu(window.E_bildirimAc), 300);
+        setTimeout(bu(function () { if (E.guncellemeDenetle) E.guncellemeDenetle(false); }), 2500);
+      });
       if (E.filmde) E.filmSonu = sonra; else sonra();
-      setTimeout(function () { if (E.oturumKaydet) E.oturumKaydet(); }, 1500);
+      setTimeout(bu(function () { if (E.oturumKaydet) E.oturumKaydet(); if (E.ben && E.tercih('tanitim_' + E.ben.id) === '0') E.tanitimGoruldu(E.ben.id); }), 1500);
     })();
   }
   // meclisten uzaklaştırılan yoldaş
