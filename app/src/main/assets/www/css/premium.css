@@ -102,6 +102,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .kelam .bas .tur-muhur,.kelam .muhurler button,.nakil-ust { min-height:44px; min-width:44px }
 .kelam .metin { font-size:16.5px; line-height:1.5; margin-top:0 }
 .kelam .metin[data-is] { min-height:44px }
+.kelam .metin:empty { display:none }      /* yalnız fotoğraflı kelam */
 .kelam .alt-satir { margin:6px 0 0; padding:0; border:0; color:var(--yazi2); flex-wrap:wrap }
 .kelam .alt-satir button,.kelam .alt-satir .gor { min-width:44px; min-height:44px; font-size:12px; font-weight:600; gap:6px }
 .kelam .alt-satir button svg,.kelam .alt-satir .gor svg { width:21px; height:21px }
