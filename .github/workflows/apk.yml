@@ -160,9 +160,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.${{ github.run_number }}
-          name: ERKAM v0.1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: ERKAM v0.1.${{ github.run_number }}${{ github.ref != 'refs/heads/main' && ' (deneme)' || '' }}
           body_path: notlar.txt
           files: |
             Erkam.apk
-            Erkam-Play.aab
-          make_latest: ${{ steps.sira.outputs.enyeni }}
+            ${{ github.ref == 'refs/heads/main' && 'Erkam-Play.aab' || '' }}
+          # main dışındaki dal deneme sürümüdür: üyelere güncelleme olarak gitmez (uygulama ön sürümleri saymaz)
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          make_latest: ${{ github.ref == 'refs/heads/main' && steps.sira.outputs.enyeni || 'false' }}

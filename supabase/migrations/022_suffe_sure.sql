@@ -4,6 +4,8 @@ returns integer language sql immutable set search_path = '' as $$
   select case when btrim(coalesce(p_metin, '')) = '' then 0
     else greatest(1, ceil(array_length(regexp_split_to_array(btrim(p_metin), '\s+'), 1) / 180.0)::integer) end;
 $$;
+revoke execute on function public.okuma_dk(text) from public, anon;
+grant execute on function public.okuma_dk(text) to authenticated;
 create or replace function public.ders_sure_hesapla() returns trigger language plpgsql set search_path = '' as $$
 begin
   new.sure_dk := public.okuma_dk(new.icerik);
