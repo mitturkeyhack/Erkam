@@ -1,48 +1,57 @@
 name: Emülatör Testi
-
-# Yalnızca elle çalışır: en son Release'teki Erkam.apk'yı Android emülatörüne kurar,
-# misafir akışını dener ve ekran görüntülerini "emulator-ekranlar" artifact'ına koyar.
+# Örnek verili deneme derlemesi: gerçek WebView, gerçek klavye. Sunucuya bağlanmaz. İkinci adım yayımlanan APK'yı kurup açar.
 on:
   workflow_dispatch:
     inputs:
       etiket:
-        description: 'Release etiketi (boş = en son)'
+        description: 'Release etiketi'
         required: false
-
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-
-      - name: KVM aç
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Örnek veriyle derle
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-
-      - name: APK indir
+          W=app/src/main/assets/www
+          cp ci/ornek/*.js $W/js/
+          python3 - <<'P'
+          p='app/src/main/assets/www/index.html'; s=open(p).read(); a='<script src="js/cekirdek.js"></script>'; assert a in s
+          s=s.replace(a,'<script src="js/_veri.js"></script>'+a+'<script src="js/_suffe.js"></script><script src="js/_ornek.js"></script>'); open(p,'w').write(s)
+          P
+          gradle assembleGithubDebug --no-daemon -q
+          mkdir -p apk && cp app/build/outputs/apk/github/debug/app-github-debug.apk apk/ornek.apk
+      - name: Yayımlanan APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           E="${{ github.event.inputs.etiket }}"
-          if [ -z "$E" ]; then gh release download -R "$GITHUB_REPOSITORY" -p Erkam.apk -D apk; else gh release download "$E" -R "$GITHUB_REPOSITORY" -p Erkam.apk -D apk; fi
-          ls -la apk
-
-      - name: Emülatörde dene
-        uses: reactivecircus/android-emulator-runner@v2
+          gh release download "$E" -R "$GITHUB_REPOSITORY" -p Erkam.apk -D apk
+          gh release download v0.1.51 -R "$GITHUB_REPOSITORY" -p Erkam.apk -O apk/eski.apk
+          ls -la apk; $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs apk/Erkam.apk | head -3; $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/apksigner verify --print-certs apk/eski.apk | head -3
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          cd ci && npm init -y >/dev/null && npm i --no-audit --no-fund --silent ws
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          disable-animations: true
+          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/emulator.sh
-
-      - name: Ekranları yükle
+          script: bash ci/emulator2.sh
+      - name: Sonucu yayınla
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-ekranlar
-          path: ekran/
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd ekran && for f in *.png; do convert "$f" -resize 400x "${f%.png}.jpg" && rm "$f"; done; git init -q && git checkout -q -b ci-emulator && git add -A && git -c user.name=erkam-ci -c user.email=ci@erkam.invalid commit -q -m "Emülatör #${GITHUB_RUN_NUMBER}" && git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-emulator

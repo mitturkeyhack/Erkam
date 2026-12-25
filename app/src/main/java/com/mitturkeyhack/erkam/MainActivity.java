@@ -277,6 +277,7 @@ public class MainActivity extends Activity {
             }
         });
 
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         web.loadUrl(KOK + "index.html");
     }
 
