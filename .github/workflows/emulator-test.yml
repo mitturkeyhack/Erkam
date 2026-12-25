@@ -6,6 +6,9 @@ on:
       etiket:
         description: 'Release etiketi'
         required: false
+      mod:
+        description: 'tam | geri'
+        required: false
 permissions:
   contents: write
 jobs:
@@ -48,7 +51,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/emulator2.sh
+          script: bash ci/emulator${{ github.event.inputs.mod == 'geri' && '3' || '2' }}.sh
       - name: Sonucu yayınla
         if: always()
         env:
