@@ -68,6 +68,7 @@ public class MainActivity extends Activity {
     private FrameLayout kok;
     private Zemin zemin;
     private volatile boolean jest = false;
+    private volatile int cubukPx = 0;
     private boolean sayfaHazir = false;
     private ValueCallback<Uri[]> dosyaGeri;
     private boolean gorselIstegi = false;
@@ -217,7 +218,14 @@ public class MainActivity extends Activity {
             else if (Build.VERSION.SDK_INT >= 29) jest = insets.getSystemGestureInsets().left > 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout());
-                v.setPadding(i.left, i.top, i.right, i.bottom);
+                // Hareketle gezinmede sayfa alttaki çizginin arkasına uzanır; boyunu arayüz bilir. Klavye açıkken de aynı kalır ki yazı alanı zıplamasın.
+                int cizgi = jest ? insets.getInsets(WindowInsets.Type.navigationBars()).bottom : 0;
+                v.setPadding(i.left, i.top, i.right, Math.max(0, i.bottom - cizgi));
+                if (cizgi != cubukPx) {
+                    cubukPx = cizgi;
+                    if (web != null && sayfaHazir) web.evaluateJavascript("window.E_cubuk&&E_cubuk(" + cubukCss() + ")", null);
+                }
+                return WindowInsets.CONSUMED;      // boşluğu biz verdik; WebView ikinci kez eklemesin
             } else {
                 v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                         insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
@@ -534,6 +542,8 @@ public class MainActivity extends Activity {
         yonAyarla(c);
     }
 
+    private float cubukCss() { return cubukPx / getResources().getDisplayMetrics().density; }
+
     private boolean klavyeAcik() {
         if (kok == null) return false;
         WindowInsets i = kok.getRootWindowInsets();
@@ -777,17 +787,31 @@ public class MainActivity extends Activity {
         public void dokun(final String tur) {
             final int s = Build.VERSION.SDK_INT;
             final int k;
+            if ("sil".equals(tur) && s >= 33 && dagilma()) return;
             switch (tur == null ? "" : tur) {
                 case "tik": k = s >= 34 ? HapticFeedbackConstants.SEGMENT_FREQUENT_TICK : HapticFeedbackConstants.CLOCK_TICK; break;
                 case "esik": k = s >= 34 ? HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE : HapticFeedbackConstants.CONTEXT_CLICK; break;
                 case "ac": k = s >= 34 ? HapticFeedbackConstants.TOGGLE_ON : HapticFeedbackConstants.CONTEXT_CLICK; break;
                 case "kapa": k = s >= 34 ? HapticFeedbackConstants.TOGGLE_OFF : HapticFeedbackConstants.CLOCK_TICK; break;
                 case "orta": k = HapticFeedbackConstants.LONG_PRESS; break;
+                case "sil":
                 case "basari": k = s >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY; break;
                 case "hata": k = s >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS; break;
                 default: k = HapticFeedbackConstants.CONTEXT_CLICK;
             }
             runOnUiThread(() -> { if (web != null) web.performHapticFeedback(k); });
+        }
+
+        /** Silinen şeyin dağılma hissi: bir düşüş, ardından sönen iki tık. Telefon desteklemiyorsa ya da dokunma titreşimi kapalıysa false/sessiz. */
+        private boolean dagilma() {
+            try {
+                Vibrator v = (Vibrator) ctx.getSystemService(Context.VIBRATOR_SERVICE);
+                int dus = VibrationEffect.Composition.PRIMITIVE_QUICK_FALL, tik = VibrationEffect.Composition.PRIMITIVE_TICK;
+                if (v == null || !v.areAllPrimitivesSupported(dus, tik)) return false;
+                v.vibrate(VibrationEffect.startComposition().addPrimitive(dus, .7f).addPrimitive(tik, .5f, 40).addPrimitive(tik, .25f, 50).compose(),
+                        android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_TOUCH));
+                return true;
+            } catch (Throwable e) { return false; }
         }
 
         // Panoya koyar. true: sistem kopyalamayı kendisi haber veriyor (Android 13+)
@@ -857,6 +881,10 @@ public class MainActivity extends Activity {
                 } catch (Throwable ignored) { }
             });
         }
+
+        /** Alttaki gezinme çizgisinin boyu (css pikseli); düğmeyle gezinen telefonda 0. */
+        @JavascriptInterface
+        public float cubukBoy() { return cubukCss(); }
 
         /** Telefon hareketle mi geziniyor? Öyleyse kenardan geri çekme sistemindir. */
         @JavascriptInterface

@@ -33,7 +33,7 @@
             '<button class="satir ba-s" data-ba="telefon"><span class="ba-ik koyu">' + ikon('bell-ring-outline') + '</span>' +
             '<span class="orta"><b>Telefon bildirimleri</b><span>Hepsini birden aç / kapat</span></span>' + E.$anahtar(tel) + '</button></div>' +
             (kopru ? '<button class="satir ba-s" data-ba="izin"><span class="orta"><b>Sistem bildirim izni kapalı</b><span>Telefon ayarlarını aç</span></span></button>' : '') +
-            '<div class="bolum">NE ZAMAN HABER VERELİM?</div><div class="grup' + (tel ? '' : ' ba-kapali') + '">' +
+            '<div class="bolum">Ne zaman haber verelim?</div><div class="grup' + (tel ? '' : ' ba-kapali') + '">' +
             TURLER.map(function (t) {
               var acik = tercih[t[0]] !== false;
               return '<button class="satir ba-s" data-ba="' + t[0] + '"' + (tel ? '' : ' disabled') + '><span class="ba-ik ' + t[2] + '">' + ikon(t[1]) + '</span>' +

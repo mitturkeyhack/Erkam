@@ -71,7 +71,7 @@
             ic.innerHTML = bilgi + ['engel', 'sessiz'].map(function (tur) {
               var g = l.filter(function (k) { return k.tur === tur; });
               if (!g.length) return '';
-              return '<div class="bolum">' + (tur === 'engel' ? 'ENGELLENENLER' : 'SESSİZE ALINANLAR') + ' · ' + g.length + '</div><div class="grup">' + g.map(function (k) {
+              return '<div class="bolum">' + (tur === 'engel' ? 'Engellenenler' : 'Sessize alınanlar') + ' (' + g.length + ')' + '</div><div class="grup">' + g.map(function (k) {
                 return '<div class="satir eng-s">' + E.avatar(k) + '<span class="orta"><b>' + esc(k.isim) + '</b><span>@' + esc(k.kunye) + '</span></span>' +
                   '<button class="cerceve kucuk" data-is="engel-kaldir" data-id="' + esc(k.id) + '">' + (tur === 'engel' ? 'Engeli kaldır' : 'Sessizden çıkar') + '</button></div>';
               }).join('') + '</div>';

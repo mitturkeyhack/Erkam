@@ -257,10 +257,11 @@
       }
     });
   }
+  var gorulen = new Set();
   document.addEventListener('load',function (o) {
     var g = o.target;
     if (!(g instanceof HTMLImageElement)) return;
-    g.classList.add('hazir');
+    if (!gorulen.has(g.src)) { if (gorulen.size > 400) gorulen.clear(); gorulen.add(g.src); g.classList.add('hazir'); }   // önceden görülen resim yanıp sönmez
     // Eski kelamlarda fotoğrafın boyu kayıtlı değil: açılınca kendi oranını alır
     var t = g.closest('.km1'), y = t && g.naturalHeight && E.fotoOran(g.naturalWidth / g.naturalHeight);
     if (y && Math.abs(y - parseFloat(t.style.getPropertyValue('--oran'))) > .02) t.style.setProperty('--oran', y.toFixed(4));

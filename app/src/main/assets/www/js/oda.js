@@ -160,7 +160,7 @@
         // sonId yalnız sunucudan çekilenlerle ilerler: kendi mesajım araya giren bir yoldaşın mesajını atlatmasın
         var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), sonId = 0, eskiBitti = false, eskiAl = false, kay;
         kap.className = 'balonlar';
-        yazi = E.yazAlani(el.lastElementChild, { yer: 'Meclise kelamını söyle...', taslak: 'oda-' + id, ekler: '<button class="yaz-ist" aria-label="İstişare aç">' + ikon('poll') + '</button>',
+        yazi = E.yazAlani(el.lastElementChild, { yer: 'Kelamını söyle...', taslak: 'oda-' + id, ekler: '<button class="yaz-ist" aria-label="İstişare aç">' + ikon('poll') + '</button>',
           gonder: yolla });
         kay = E.sohbetKaydir(el, ic, eskiler);
         E.$('.yaz-ist', el).onclick = function () {
@@ -361,7 +361,7 @@
         return '<div class="kisi-satir">' + E.avatar(k) + '<span><b>' + esc(k.isim) + E.rozetVar(k) + (k.id === E.ben.id ? ' <em>(sen)</em>' : '') + '</b><span>@' + esc(k.kunye) + '</span></span>' +
           (k.oda_rol === 'kurucu' ? '<i class="obl-r">Kurucu</i>' : kurucu ? '<button class="obl-x" data-cikar="' + esc(k.id) + '" data-ad="' + esc(k.isim) + '" aria-label="Çıkar">' + ikon('account-remove-outline') + '</button>' : '') + '</div>';
       }).join('') + '</div><div class="obl-bek"></div>' +
-      '<button class="obl-ayril" data-o="ayril">' + ikon('logout') + 'Odadan Ayrıl</button></div>', 'yaprak');
+      '<button class="obl-ayril" data-o="ayril">' + ikon('logout') + 'Odadan Ayrıl</button></div>', 'yaprak kisa');
     if (kurucu) E.rpc('oda_davetlileri', { p_oda: o.id }).then(function (l) {
       if (!l || !l.length || !y.isConnected) return;
       E.$('.obl-bek', y).innerHTML = '<div class="bolum">Cevap beklenenler</div><div class="obl-l">' + l.map(function (k) {

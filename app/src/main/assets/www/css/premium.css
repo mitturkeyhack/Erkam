@@ -73,8 +73,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 @media (prefers-reduced-motion:reduce) { .ust .katmanli > span { transform:none } }
 .ust .ikb svg { width:24px; height:24px }
 .ust>* { transition:transform var(--orta) var(--cikis) }
-.ust.daral { box-shadow:var(--golge); transform:translateY(-6px) }
-.ust.daral .ad:not(.katmanli) { transform:scale(.89) }
+.ust.daral .ad:not(.katmanli) { transform:scale(.89); transform-origin:0 50% }
 .ust.daral .ikb svg { transform:scale(.9) }
 .alt { left:12px; right:12px; bottom:12px; height:70px; border-radius:24px; padding:0 }
 .alt::before { content:""; position:absolute; left:0; top:7px; width:20%; height:54px; transform:translateX(calc(var(--yer)*100%)) scaleX(.9);
@@ -276,11 +275,9 @@ html body .giris .dugme:active { color:var(--beyaz) }
 }
 
 /* Sabit gezinme alanı */
-html:root { --guven:env(safe-area-inset-bottom,0px); --derin:var(--vurgu-koyu); --gece:var(--zemin);
+html:root { --guven:0px; --derin:var(--vurgu-koyu); --gece:var(--zemin);
   --zemrut:#0A7A5A; --cini:#0B6C86; --murdum:#6A3F8F; --isik:rgba(255,255,255,.24) }
 html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
-#kabuk::after { content:""; position:absolute; inset:auto 0 0; height:calc(112px + var(--guven)); z-index:1;
-  pointer-events:none; background:linear-gradient(transparent,var(--zemin) 58%) }
 .alt { bottom:calc(12px + var(--guven)) }
 #govde,#govde.dar { padding-bottom:calc(122px + var(--guven)); overflow-anchor:none }
 .yanki { position:absolute; left:-12.5px; top:50%; margin-top:-23px; width:46px; height:46px; pointer-events:none }
@@ -350,9 +347,11 @@ erkam-video { display:block }
 .sakli-akis { z-index:auto }
 #govde:not([data-ekran=sura]) { position:absolute; inset:62px 0 0; background:var(--zemin) }
 .kart.ders:nth-child(-n+6),.sohbet-satir:nth-child(-n+6),.rv-satir:nth-child(-n+6) { content-visibility:visible }
-.sakli-akis { z-index:-1; visibility:hidden }     /* aşağı çekince arkadan görünmesin */
+.sakli-akis { z-index:-1; opacity:0 }     /* arkada hazır bekler; opacity alt öğelere geçmediği için geri gelişi beklemesizdir */
 #govde { z-index:0 }
-.sakli-akis[data-ekran=suffe] { background:var(--zemin) }
+.sakli-akis:not([data-ekran=sura],[data-ekran=suffe]) { background:var(--zemin) }
+#kabuk { isolation:isolate; overflow:hidden; overflow:clip }
+.sakli-akis.giden { opacity:1 }
 ::view-transition { pointer-events:none }
 
 /* Pencereden meclise */
@@ -576,8 +575,6 @@ html[data-tema=acik] .yr.y { color:#03603F }
 /* Küçük kalan bağlantılar */
 .uzl-cik { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; margin-top:6px }
 .misafir-kapi .mk-gecis { min-height:48px; margin-top:6px }
-/* Klavye açıkken: alt çubuk gibi onun arkasındaki geçiş de kalkar, yazılan alanı örtmez */
-.klavyeli #kabuk::after { display:none }
 /* Klavye açıkken yaprak kısalınca düğmesi erişilmez kalmasın */
 .yaprak { overflow:hidden auto; overscroll-behavior:contain }
 .klavyeli .yaprak { top:12px }
@@ -692,3 +689,44 @@ html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; mi
   :is(#kabuk,.sayfa)>.ust,.yaz-kap,.sb-kok { border-top:0; border-bottom:0; background-image:linear-gradient(var(--cizgi),var(--cizgi)); background-size:100% 1px; background-repeat:no-repeat; background-origin:border-box; background-position:0 0 }
   :is(#kabuk,.sayfa)>.ust { background-position:0 100% }
 }
+
+/* ---------- Görüntü denetimi, 25 Aralık ---------- */
+#kabuk>.ust .marka { margin-left:46px }                       /* sağda iki, solda bir düğme var: logo tam ortada dursun */
+#kabuk>.ust:has(.katil-dugme) .marka { margin-left:0 }
+.yanitlar .kelam { content-visibility:visible }               /* küsuratlı yükseklikte ayırıcı çizgi örtülmesin */
+.ara-kutu.ym-ara { margin:0 0 10px }
+.ba .satir+.satir::before { left:74px }
+.emh .satir.duz+.satir.duz::before { left:82px }
+.emh .grup>.satir.duz:first-child::before { display:none }
+.satir.kirmizi .ikon-kutu { background:var(--tehlike-zemin); color:var(--hata) }
+.renkler .ikon-kutu { margin-right:10px }
+.profil-bas .bio button { display:grid; place-items:center; margin:-12px -44px -12px -6px }
+.ym-cubuk { padding-top:20px }
+:is(.sayfa,.yaprak) .emn-et { margin:4px 2px 7px; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--yazi2) }
+html body :is(button.dolu,button.genis,.nesir .nb .gonder,.ym-gonder):disabled { opacity:1; background:var(--kutu); color:var(--yazi2) }
+:is(.ym-cipler,.hk-icindekiler) button,.eng-s .kucuk { position:relative; overflow:visible }
+:is(.ym-cipler,.hk-icindekiler) button::after,.eng-s .kucuk::after { content:""; position:absolute; inset:-6px 0 }
+.kt-raf .kt-devam { margin-top:10px }
+.ist-d-b[hidden] { display:none }
+.ym-hizli button { justify-content:center; padding:12px 6px }
+html body .ba-ik.kirmizi { color:var(--yazi2) }
+.gf-tur { padding-inline:10px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent); mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent) }
+.kt-raf>div { padding-top:19px }
+.kt-ayrac { top:-17px; right:7px }
+
+/* Menünün altından içerik akar: ana ekran ve sol menü telefonun en dibine uzanır, sayfalar alttaki çizginin üstünde biter (--cubuk: uygulama bildirir) */
+#uyg { bottom:var(--cubuk,0px) }
+#kabuk,#cekmece-kok>* { bottom:calc(-1*var(--cubuk,0px)) }
+#kabuk,#cekmece-kok { --guven:var(--cubuk,0px) }
+#katman .perde { bottom:calc(-1*var(--cubuk,0px)) }
+.yuzen { bottom:calc(104px + var(--guven)) }
+#alt-serit { position:fixed; left:0; right:0; bottom:0; height:var(--cubuk,0px); z-index:99; opacity:0; pointer-events:none; transition:opacity 140ms,background-color 140ms }
+#alt-serit.acik { opacity:1 }
+/* Silindi bilgisi: küçük hap, geri alma süresi alt çizgide azalır */
+#tost div { transition:opacity 160ms,transform 160ms }
+#tost .gidiyor { opacity:0; transform:translateY(8px) }
+#tost .sil { position:relative; overflow:hidden; justify-content:flex-start; gap:8px; border-radius:99px; padding-left:16px; font-weight:600 }
+#tost .sil svg { width:20px; height:20px; opacity:.75 }
+#tost .sil button { margin-left:4px }
+#tost .sil::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:#F0AE4B; transform-origin:0 50%; animation:tost-sure 5s linear forwards }
+@keyframes tost-sure { to { transform:scaleX(0) } }
