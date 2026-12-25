@@ -1034,13 +1034,13 @@
     var p = o.touches[0], dx = p.clientX - iz.x, dy = p.clientY - iz.y;
     if (!iz.basla) {
       if (Math.abs(dx) + Math.abs(dy) < 12) return;
-      if (Math.abs(dx) < Math.abs(dy) * 2 || (!iz.acik && dx < 0) || !o.cancelable) { birak(o); return; }
+      if (Math.abs(dx) < Math.abs(dy) * 2 || (!iz.acik && dx < 0)) { birak(o); return; }
       iz.basla = true; var pay = dx > 0 ? 12 : -12; iz.x += pay; dx -= pay;      // yalnız eşik düşülür: yavaş telefonda menü parmağın gerisinde kalmaz
       hazirla();
       yakala();
       iz.bas = iz.son = yer; iz.hiz = 0; iz.t = performance.now(); kapaniyor = false;
     }
-    o.preventDefault();
+    if (o.cancelable) o.preventDefault();      // yatay hareketi zaten touch-action uygulamaya bırakır
     var simdi = performance.now(), x = iz.bas + dx;
     x = Math.max(0, Math.min(en, x));
     if (simdi - iz.t > 0) iz.hiz = iz.hiz * .6 + (x - iz.son) / (simdi - iz.t) * .4;
