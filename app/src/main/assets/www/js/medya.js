@@ -178,8 +178,8 @@
     E._medya[k.id] = m;
     if (m[0].tur === 'video') {
       var v = m[0];
-      var oran = v.g && v.y ? Math.max(0.5, Math.min(1.78, v.y / v.g)) : 0.5625;
-      return '<erkam-video class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="--oran:' + (1 / oran).toFixed(4) + '">' +
+      var oran = v.g && v.y ? E.fotoOran(v.g / v.y) : 16 / 9;
+      return '<erkam-video class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="--oran:' + oran.toFixed(4) + '">' +
         '<video muted loop playsinline preload="none" data-src="' + esc(E.gorselUrl(v.yol)) + '"' +
         (v.kapak ? ' poster="' + esc(E.gorselUrl(v.kapak)) + '"' : '') + '></video>' +
         '<span class="km-isaret"></span>' +

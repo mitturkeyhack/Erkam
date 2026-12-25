@@ -343,7 +343,7 @@ html[data-tema=koyu] #acilis:empty { background:var(--gece) }
 .izle img { touch-action:none }
 .km-k img.hazir,.avatar img.hazir { animation:belir var(--hizli) }
 .ust.daral { box-shadow:none }
-.alt { box-shadow:var(--golge) }
+.alt { box-shadow:0 2px 10px rgba(7,21,19,.13) }      /* gölge pencerenin altında kesilmez */
 .sayfa:is([data-sayfa=sohbet],[data-sayfa=oda]) .ust .ad { text-align:left }
 erkam-video { display:block }
 #govde[data-ekran=sura],.sakli-akis { position:absolute; inset:62px 0 0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(122px + var(--guven)); overflow-anchor:none; background:var(--kart) }
