@@ -1,0 +1,8 @@
+eskinin üstüne kurulum: Success
+TotalTime: 3214
+    versionCode=56 minSdk=26 targetSdk=36
+    versionName=0.1.56
+süreç: 4120
+gerçek sürüm çökme: 0
+DURDU WebView bulunamadı
+çökme satırı: 0
