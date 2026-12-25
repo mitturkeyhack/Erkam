@@ -286,7 +286,7 @@ html[data-tema=koyu] { --zemrut:#2BC493; --cini:#38BEDD; --murdum:#B98AE0 }
 .yanki i::before { content:""; display:block; margin:auto; width:2.5px; height:9px; border-radius:4px; background:var(--kandil); animation:raya 520ms var(--cikis) }
 @keyframes raya { from { transform:translateY(8px) scaleY(.2) } 55% { transform:scaleY(1.2) } to { transform:translateY(-1px) scaleY(.15) } }
 .nesir-disk { display:flex; align-items:center; justify-content:center; color:var(--kontra); position:absolute; z-index:30; border-radius:50%; background:var(--vurgu); pointer-events:none; will-change:transform,opacity }
-.nesir { will-change:transform }
+.nesir { will-change:transform; transition:border-radius 130ms }
 .nesir.acilan { border-radius:36px; overflow:hidden }
 .nesir-disk svg { width:26px; height:26px }
 [inert] { pointer-events:none }

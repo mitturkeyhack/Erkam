@@ -52,7 +52,7 @@
     }
     if (!giden || az.matches || !gelen.animate || document.hidden) { bitir(); return bitir; }
     // Sol menüden açılan ekranlar (Heybe, Gayemiz, Nizam…) sekmelerin sağında sayılır: girerken sağdan, dönerken soldan gelir
-    var x = (yer < 0 ? 9 : yer) >= (eskiYer < 0 ? 9 : eskiYer) ? 20 : -20, ayar = { duration: 190, delay: 55, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' };
+    var x = (yer < 0 ? 9 : yer) >= (eskiYer < 0 ? 9 : eskiYer) ? 20 : -20, ayar = { duration: 190, delay: 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' };
     giden.classList.add('giden');
     a = gelen.animate([{ opacity: 0, transform: 'translateX(' + x + 'px)' }, { opacity: 1, transform: 'none' }], ayar);
     b = giden.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -x / 2 + 'px)' }], { duration: 70, easing: 'linear', fill: 'both' });
@@ -399,7 +399,7 @@
     function o(v) { v/=1000; return kapat ? v*bas : v; }                                       // 0: tüy, 1: tam ekran
     function kareler(f) { return l.map(function (v) { return f(Math.max(0,Math.min(1,o(v)))); }); }
     function ara(v,a,b) { return Math.max(0,Math.min(1,(v-a)/(b-a))); }
-    var a=el._gecis=el.animate(kareler(v=>({transform:'scale('+(KUCUK+(1-KUCUK)*v).toFixed(4)+')',opacity:(kapat ? Math.min(sol,ara(v,.06,.3)) : ara(v,.02,.2)).toFixed(3)})),ayar);
+    var a=el._gecis=el.animate(kareler(v=>({transform:'scale('+(KUCUK+(1-KUCUK)*v).toFixed(4)+')',opacity:(kapat ? Math.min(sol,ara(v,.16,.36)) : ara(v,.02,.2)).toFixed(3)})),ayar);
     perde._gecis=perde.animate(kareler(v=>({opacity:(kapat ? Math.min(golge,v) : v).toFixed(3)})),ayar);
     d._gecis=d.animate(kareler(v=>({transform:'scale('+(1+v*4).toFixed(3)+')',opacity:(1-ara(v,.1,.32)).toFixed(3)})),ayar);
     if (t.var_ && kabuk) kabuk._gecis=kabuk.animate(kareler(v=>({transform:'scale('+(1-.035*v).toFixed(4)+')'})),ayar);
@@ -1035,7 +1035,7 @@
     if (!iz.basla) {
       if (Math.abs(dx) + Math.abs(dy) < 12) return;
       if (Math.abs(dx) < Math.abs(dy) * 2 || (!iz.acik && dx < 0) || !o.cancelable) { birak(o); return; }
-      iz.basla = true; iz.x = p.clientX; dx = 0;
+      iz.basla = true; var pay = dx > 0 ? 12 : -12; iz.x += pay; dx -= pay;      // yalnız eşik düşülür: yavaş telefonda menü parmağın gerisinde kalmaz
       hazirla();
       yakala();
       iz.bas = iz.son = yer; iz.hiz = 0; iz.t = performance.now(); kapaniyor = false;
