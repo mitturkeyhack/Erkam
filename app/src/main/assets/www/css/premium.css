@@ -101,7 +101,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .kelam .bas .bas-menu { width:44px; height:44px; margin:-4px -7px -4px -8px }
 .kelam .bas .tur-muhur,.kelam .muhurler button,.nakil-ust { min-height:44px; min-width:44px }
 .kelam .metin { font-size:16.5px; line-height:1.5; margin-top:0 }
-.kelam .metin[data-is] { min-height:44px }
+.kelam .metin[data-is] { min-height:30px }
 .kelam .metin:empty { display:none }      /* yalnız fotoğraflı kelam */
 .kelam .alt-satir { margin:6px 0 0; padding:0; border:0; color:var(--yazi2); flex-wrap:wrap }
 .kelam .alt-satir button,.kelam .alt-satir .gor { min-width:44px; min-height:44px; font-size:12px; font-weight:600; gap:6px }
@@ -143,7 +143,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 .okundu .son svg { color:var(--kandil) }
 .okundu:not(.eski-ders) .son::before { content:""; position:absolute; inset:0; opacity:0; animation:isik var(--uzun) var(--cikis) }
 @keyframes isik { from { opacity:.55; clip-path:circle(0) } to { opacity:0; clip-path:circle(80%) } }
-html[data-tema] .kapak { background:var(--vurgu-koyu); height:164px }
+html[data-tema] .kapak { background:var(--vurgu-koyu); height:max(164px,calc(min(100vw,680px)/2.5)) }
 .ortu { position:absolute; inset:0; background:center/cover; overflow:hidden; color:var(--beyaz) }
 .cerceve-kapak { position:absolute; inset:0; overflow:hidden }
 .kapak .dgm { width:44px; height:44px }
@@ -336,8 +336,10 @@ html[data-tema=koyu] #acilis:empty { background:var(--gece) }
 .balon.basarisiz small,.balon.basarisiz:not(:has(small)) { color:var(--hata); opacity:1; font-size:14px }
 .yeni-mesaj { position:absolute; bottom:90px; left:0; right:0; margin:auto; width:max-content; border-radius:24px; padding:12px 18px; color:var(--kontra); background:var(--vurgu) }
 .kelam.heybede .bas-menu { color:var(--vurgu); background:var(--vurgu-zemin) }
-.km1 .km-k { aspect-ratio:var(--oran,4/3) }
-.km1 .km-k img { height:100% }
+/* Tek fotoğraf ve video kendi oranında durur; ekrandan uzunsa daralır, kırpılmaz */
+.km1,.km-v { --tavan:clamp(300px,66vh,640px); width:min(100%,calc(var(--tavan)*var(--oran,1.3333))) }
+.km1 .km-k,.km-v { aspect-ratio:var(--oran,1.3333) }
+.km1 .km-k img { object-position:50% 0 }
 .izle img { touch-action:none }
 .km-k img.hazir,.avatar img.hazir { animation:belir var(--hizli) }
 .ust.daral { box-shadow:none }
@@ -592,6 +594,7 @@ html[data-renk=murdum] .sayfa[data-sayfa=kunye] { --kn:#33244A; --kn2:#4B3669 }
 .kn-ust h2 { margin:0; font:700 17px/1.2 var(--baslik); letter-spacing:-.02em; color:#F4F7F5 }
 .kn-hero { position:relative; display:flex; flex-direction:column; align-items:center; padding:2px 20px 0; text-align:center }
 .kn-foto { position:relative; width:88px; height:88px; border-radius:50%; border:3px solid #F4F7F5; background:var(--kn2); padding:0 }
+.kn-hero .kn-foto .avatar { display:flex }
 .kn-foto .avatar { width:100%; height:100%; border:0; background:var(--kn2); color:#F4F7F5 }
 .kn-foto i { position:absolute; right:-4px; bottom:-4px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#D9A441; color:#12261F; border:2px solid var(--kn) }
 .kn-foto i svg { width:17px; height:17px }
@@ -657,3 +660,35 @@ html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; mi
 .sohbet-satir .sag.yeni { font-weight:650 }
 .sohbet-satir:has(.sag.yeni) .orta span { color:var(--yazi); font-weight:550 }
 #kabuk:has(#govde[data-ekran=suffe]) { background:var(--kart) }
+
+/* ---------- Tablet ve geniş ekran ---------- */
+/* İçerik 680 pikselden geniş olmaz, ortalanır; zemin ve başlık çizgileri kenara kadar sürer. Telefonda --yan sıfırdır. */
+:root { --yan:max(0px,calc((100vw - 680px)/2)) }
+#govde,.sakli-akis,.sayfa>.ic,.kt-ic,#kabuk>.ust,.sayfa>.ust,.sayfa>.yaz,.yaz-kap,.sb-kok,.nesir,.ym-ust,.kn-kapak,.kn-panel,.fg-ust,.fg-kuc,.fg-alt { border-left:var(--yan) solid transparent; border-right:var(--yan) solid transparent }
+.ym-ust,.kn-kapak { background-origin:border-box }
+.nesir-boya { left:calc(-1*var(--yan)); right:calc(-1*var(--yan)) }
+.alt { max-width:600px; margin:0 auto }
+.yuzen { right:calc(22px + var(--yan)) }
+.yaprak { max-width:680px; margin:0 auto }
+.pencere { max-width:460px; margin:0 auto }
+@media (min-width:700px) {
+  .kelam { border-inline:1px solid var(--cizgi) }
+  .kn-panel { border-radius:0 }
+}
+
+/* ---------- Kısa ekran: menü ---------- */
+.cm-ic { min-height:0; padding-bottom:18px; -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent); mask-image:linear-gradient(#000 calc(100% - 20px),transparent) }
+@media (max-height:690px) {
+  .cm-bas { flex:none; display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; padding:14px 20px }
+  .cm-bas .cm-lg { display:none }
+  .cm-bas .cm-av { grid-row:span 2; width:48px; height:48px; margin:0 }
+  .cm-bas b { margin:0; align-self:end; font-size:18px }
+  .cm-kn { margin:0; align-self:start }
+  .cm-dev { width:120px; height:120px; margin-top:-60px }
+  .cm-gb { padding-top:7px }
+  .cm-it { padding-block:2px }
+}
+@media (min-width:681px) {      /* yan boşluk saydam kenarlıktır: ince çizgiler köşede eğrilmesin diye zeminden çizilir */
+  :is(#kabuk,.sayfa)>.ust,.yaz-kap,.sb-kok { border-top:0; border-bottom:0; background-image:linear-gradient(var(--cizgi),var(--cizgi)); background-size:100% 1px; background-repeat:no-repeat; background-origin:border-box; background-position:0 0 }
+  :is(#kabuk,.sayfa)>.ust { background-position:0 100% }
+}

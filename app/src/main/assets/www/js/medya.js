@@ -170,14 +170,16 @@
     if (k.medya && k.medya.length) return k.medya;
     return k.gorsel_yol ? [{ tur: 'foto', yol: k.gorsel_yol }] : [];
   };
+  // Tek fotoğraf kendi oranında, kırpılmadan durur; yalnız çok uzun ekran görüntüsü baştan gösterilir
+  E.fotoOran = function (o) { return Math.max(.42, Math.min(4, +o || 4 / 3)); };
   E.medyaHtml = function (k) {
     var m = E.medyaListesi(k);
     if (!m.length) return '';
     E._medya[k.id] = m;
     if (m[0].tur === 'video') {
       var v = m[0];
-      var oran = v.g && v.y ? Math.max(0.56, Math.min(1.25, v.y / v.g)) : 0.56;
-      return '<erkam-video class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="padding-top:' + (oran * 100).toFixed(1) + '%">' +
+      var oran = v.g && v.y ? Math.max(0.5, Math.min(1.78, v.y / v.g)) : 0.5625;
+      return '<erkam-video class="km km-v" data-is="video-dokun" data-km="' + k.id + '" style="--oran:' + (1 / oran).toFixed(4) + '">' +
         '<video muted loop playsinline preload="none" data-src="' + esc(E.gorselUrl(v.yol)) + '"' +
         (v.kapak ? ' poster="' + esc(E.gorselUrl(v.kapak)) + '"' : '') + '></video>' +
         '<span class="km-isaret"></span>' +
@@ -186,8 +188,9 @@
         '<button class="km-tam" data-is="video-tam" aria-label="Tam ekran">' + ikon('fullscreen') + '</button>' +
         '<span class="km-cizgi"><i></i></span></erkam-video>';
     }
-    return '<div class="km km' + Math.min(m.length, 4) + '">' + m.map(function (x, i) {
-      return '<div class="km-k" style="--oran:' + (x.g && x.y ? +x.g / +x.y : 4/3) + '" data-is="medya-ac" data-km="' + k.id + '" data-i="' + i + '"><img decoding="async" src="' + esc(E.gorselUrl(x.kucuk || x.yol)) + '" alt="" loading="lazy"></div>';
+    var tek = m.length === 1 && m[0].g && m[0].y ? E.fotoOran(m[0].g / m[0].y) : 4 / 3;
+    return '<div class="km km' + Math.min(m.length, 4) + '" style="--oran:' + tek.toFixed(4) + '">' + m.map(function (x, i) {
+      return '<div class="km-k" data-is="medya-ac" data-km="' + k.id + '" data-i="' + i + '"><img decoding="async" src="' + esc(E.gorselUrl(x.kucuk || x.yol)) + '" alt="" loading="lazy"></div>';
     }).join('') + '</div>';
   };
 
@@ -255,7 +258,12 @@
     });
   }
   document.addEventListener('load',function (o) {
-    if (o.target instanceof HTMLImageElement) o.target.classList.add('hazir');
+    var g = o.target;
+    if (!(g instanceof HTMLImageElement)) return;
+    g.classList.add('hazir');
+    // Eski kelamlarda fotoğrafın boyu kayıtlı değil: açılınca kendi oranını alır
+    var t = g.closest('.km1'), y = t && g.naturalHeight && E.fotoOran(g.naturalWidth / g.naturalHeight);
+    if (y && Math.abs(y - parseFloat(t.style.getPropertyValue('--oran'))) > .02) t.style.setProperty('--oran', y.toFixed(4));
   },true);
   // sayfa/katman açılınca ya da kaydırınca yeniden seç (üstü örtülen video durur)
   var bekle = 0;

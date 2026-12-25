@@ -298,10 +298,11 @@
       pn = Math.round(Math.max(240, Math.min(boy0 * .56, k > 150 ? k : yerel('klavye') || 292)));
       kok.style.setProperty('--pn', pn + 'px'); panel.hidden = false; panel.classList.remove('buyuk'); alan.blur(); isaret(); ayarla();
       if (ilk && !k && !az.matches && panel.animate) panel.animate([{ transform: 'translateY(48px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 160, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      E.panelKapat = function () { if (panel.hidden || !kok.isConnected) { E.panelKapat = null; return false; } kapat(); return true; };
+      E.panelDur = function () { return !panel.hidden && kok.isConnected && !kok.closest('[inert]') && !!(panel.classList.contains('buyuk') || E.$('.arar', panel)); };
+      E.panelKapat = function () { if (panel.hidden || !kok.isConnected) { E.panelKapat = E.panelDur = null; return false; } kapat(); return true; };
     }
     function kapat() {
-      clearTimeout(gecis); gecis = 0; panel.hidden = true; panel.classList.remove('buyuk'); E.panelKapat = null; isaret();
+      clearTimeout(gecis); gecis = 0; panel.hidden = true; panel.classList.remove('buyuk'); E.panelKapat = E.panelDur = null; isaret();
       if (gifDur) gifDur();
       if (kurulu && sekme === 'gif') E.$('.pn-ic', panel).replaceChildren();   // arkada GIF oynamasın
     }
