@@ -62,7 +62,8 @@ jobs:
           $PGD "$DB" -Fc --no-owner --no-privileges --data-only -t storage.objects -t storage.buckets -f storage.dump
           date -u +%FT%TZ > zaman.txt
           ls -la
-          tar cf - public.dump auth.dump storage.dump zaman.txt | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$PAROLA" -o ../erkam-yedek.tar.gpg
+          # Depo herkese açık olduğu için dosyayı indiren biri şifreyi deneyebilir: her deneme en yavaş ayarda olsun
+          tar cf - public.dump auth.dump storage.dump zaman.txt | gpg --batch --yes --symmetric --cipher-algo AES256 --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 --passphrase "$PAROLA" -o ../erkam-yedek.tar.gpg
           cd .. && rm -rf y
           echo "Şifreli yedek: $(du -h erkam-yedek.tar.gpg | cut -f1)"
 
