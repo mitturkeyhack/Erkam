@@ -400,7 +400,7 @@
       html: E.sayfaBasligi('<div class="ad">Emanet ve Hukuk</div>') + '<div class="ic emh">' +
         '<div class="emh-kahraman">' + '<div class="emh-yazi"><b>Verilerin sana emanettir</b><span>Satılmaz · reklama verilmez · istediğinde silinir</span>' +
           (tarih ? '<em>' + E.rozet() + 'Ahdin ' + esc(tarih) + ' tarihinde mühürlendi · Sürüm ' + (b.emanet_surum || 0) + '</em>' : '') + '</div></div>' +
-        satir('book-open-variant','Tanıtımı yeniden izle','',['tanitim-izle'])+
+        '<div class="grup">' + satir('book-open-variant','Tanıtımı yeniden izle','Dört sayfa ve giriş filmi',['tanitim-izle']) + '</div>' +
         '<div class="bolum">Metinler</div><div class="grup">' +
           satir('script-text-outline', 'KVKK Aydınlatma Metni', 'Veri sorumlusu, amaçlar, hukuki sebepler', ['hukuk-metin', 'aydinlatma']) +
           satir('lock-outline', 'Gizlilik Politikası', 'Kim neyi görür, nasıl korunur', ['hukuk-metin', 'gizlilik']) +
@@ -439,7 +439,7 @@
 
   // ---------- KVKK başvurusu ----------
   var TUR = [['bilgi', 'Bilgi talebi', 'information-outline'], ['duzeltme', 'Düzeltme', 'pencil-outline'], ['silme', 'Silme', 'delete-outline'],
-    ['itiraz', 'İtiraz', 'hand-back-left-outline'], ['tazmin', 'Zararın giderilmesi', 'scale-balance'], ['diger', 'Diğer', 'dots-horizontal']];
+    ['itiraz', 'İtiraz', 'hand-back-left-outline'], ['tazmin', 'Zararın giderilmesi', 'scale-balance'], ['diger', 'Diğer', 'dots-horizontal-circle-outline']];
   E.KVKK_TUR = {}; TUR.forEach(function (t) { E.KVKK_TUR[t[0]] = t[1]; });
   E.is['kvkk-basvuru'] = function () {
     var secili = 'bilgi';

@@ -73,8 +73,7 @@ html body *,html body *::after { transition-property:transform,opacity,clip-path
 @media (prefers-reduced-motion:reduce) { .ust .katmanli > span { transform:none } }
 .ust .ikb svg { width:24px; height:24px }
 .ust>* { transition:transform var(--orta) var(--cikis) }
-.ust.daral { box-shadow:var(--golge); transform:translateY(-6px) }
-.ust.daral .ad:not(.katmanli) { transform:scale(.89) }
+.ust.daral .ad:not(.katmanli) { transform:scale(.89); transform-origin:0 50% }
 .ust.daral .ikb svg { transform:scale(.9) }
 .alt { left:12px; right:12px; bottom:12px; height:70px; border-radius:24px; padding:0 }
 .alt::before { content:""; position:absolute; left:0; top:7px; width:20%; height:54px; transform:translateX(calc(var(--yer)*100%)) scaleX(.9);
@@ -692,3 +691,21 @@ html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; mi
   :is(#kabuk,.sayfa)>.ust,.yaz-kap,.sb-kok { border-top:0; border-bottom:0; background-image:linear-gradient(var(--cizgi),var(--cizgi)); background-size:100% 1px; background-repeat:no-repeat; background-origin:border-box; background-position:0 0 }
   :is(#kabuk,.sayfa)>.ust { background-position:0 100% }
 }
+
+/* ---------- Görüntü denetimi, 25 Aralık ---------- */
+#kabuk>.ust .marka { margin-left:46px }                       /* sağda iki, solda bir düğme var: logo tam ortada dursun */
+#kabuk>.ust:has(.katil-dugme) .marka { margin-left:0 }
+.yanitlar .kelam { content-visibility:visible }               /* küsuratlı yükseklikte ayırıcı çizgi örtülmesin */
+.ara-kutu.ym-ara { margin:0 0 10px }
+.ba .satir+.satir::before { left:74px }
+.emh .satir.duz+.satir.duz::before { left:82px }
+.emh .grup>.satir.duz:first-child::before { display:none }
+.satir.kirmizi .ikon-kutu { background:var(--tehlike-zemin); color:var(--hata) }
+.renkler .ikon-kutu { margin-right:10px }
+.profil-bas .bio button { display:grid; place-items:center; margin:-12px -44px -12px -6px }
+.ym-cubuk { padding-top:20px }
+:is(.sayfa,.yaprak) .emn-et { margin:4px 2px 7px; font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--yazi2) }
+html body :is(button.dolu,button.genis,.nesir .nb .gonder,.ym-gonder):disabled { opacity:1; background:var(--kutu); color:var(--yazi2) }
+:is(.ym-cipler,.hk-icindekiler) button,.eng-s .kucuk { position:relative; overflow:visible }
+:is(.ym-cipler,.hk-icindekiler) button::after,.eng-s .kucuk::after { content:""; position:absolute; inset:-6px 0 }
+.kt-raf .kt-devam { margin-top:10px }

@@ -51,6 +51,7 @@
           aktif = s;
           [].forEach.call(sek.children, function (b) { b.classList.toggle('on', b.getAttribute('data-s') === s); });
           ic.scrollTop = 0;
+          var on = E.$('.on', sek); if (on) sek.scrollLeft = on.offsetLeft - (sek.clientWidth - on.offsetWidth) / 2;
           // Her sekme kendi kutusunda: geç gelen yanıt başka sekmenin üstüne yazmaz, eski sekmenin dokunuşu kalmaz
           var bolme = document.createElement('div');
           bolme.innerHTML = cark(); ic.textContent = ''; ic.appendChild(bolme);
@@ -65,7 +66,8 @@
   };
 
   // ---------- Sunucu kotası ----------
-  function boyut(b) { return b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB'; }
+  function tr(n, k) { return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: k, maximumFractionDigits: k }); }
+  function boyut(b) { return b >= 1073741824 ? tr(b / 1073741824, 2) + ' GB' : b >= 1048576 ? tr(b / 1048576, 1) + ' MB' : Math.round(b / 1024) + ' KB'; }
   function kotaCiz(kap) {
     if (!kap) return;
     E.rpc('yonetim_kota').then(function (k) {
@@ -92,7 +94,7 @@
           var o = Math.min(100, x[2] * 100 / x[3]);
           return '<div class="ym-kota-s' + (o >= 80 ? ' dolu' : o >= 60 ? ' yarim' : '') + '"><div class="ym-kota-b">' + ikon(x[0]) + '<span>' + x[1] + '</span><b>' +
             x[4](x[2]) + ' / ' + x[4](x[3]) + '</b></div><div class="ym-kota-c"><i style="width:' + Math.max(o, 1.5).toFixed(1) + '%"></i></div><small>%' +
-            (o < 1 ? o.toFixed(2) : o.toFixed(0)) + ' dolu</small></div>';
+            (o < 1 ? tr(o, 2) : tr(o, 0)) + ' dolu</small></div>';
         }).join('') +
         '<div class="ym-kota-alt">' + ikon('information-outline') + '<span>Son 24 saatte <b>' + k.gunluk_aktif + '</b> aktif yoldaş · ' + k.dosya + ' dosya. ' +
           'Aylık veri çıkışı (5 GB) yalnızca Supabase panelindeki Usage sayfasında görünür.</span></div>';
@@ -124,7 +126,7 @@
             return '<div class="ym-gun"><div class="ym-cubuk"><i class="c1" style="height:' + Math.round(x.kelam / enc * 100) + '%"><span>' + (x.kelam || '') + '</span></i>' +
               '<i class="c2" style="height:' + Math.round(x.yoldas / enc * 100) + '%"></i></div><small>' + GUN[d.getDay()] + '</small></div>';
           }).join('') + '</div></div>' +
-        '<div class="ym-bolum">SUNUCU KOTASI · ÜCRETSİZ PLAN</div><div class="ym-kart ym-kota"><div class="cark"></div></div>' +
+        '<div class="ym-bolum">Sunucu kotası, ücretsiz plan</div><div class="ym-kart ym-kota"><div class="cark"></div></div>' +
         '<div class="ym-bolum">Hızlı işlemler</div><div class="ym-hizli">' +
           '<button data-h="duyuru">' + ikon('bullhorn-outline') + '<span>Duyuru gönder</span></button>' +
           '<button data-h="sikayet">' + ikon('flag-outline') + '<span>Şikâyetler</span></button>' +
@@ -228,7 +230,7 @@
         (s.durum === 'yeni' ? '<div class="ym-dgm">' +
           (k ? '<button class="kir" data-k="sil" data-kelam="' + esc(k.id) + '">' + ikon('delete-outline') + 'Kelamı kaldır</button>' : '') +
           (h.id ? '<button class="sar" data-k="sustur" data-kisi="' + esc(h.id) + '">' + ikon('volume-off') + 'Sustur</button>' : '') +
-          '<button class="gri" data-k="yoksay">' + ikon('check') + (k ? 'Yoksay' : 'Kapat') + '</button></div>'
+          '<button class="gri" data-k="yoksay">' + ikon('check') + (k ? 'Yok say' : 'Kapat') + '</button></div>'
           : '<div class="ym-incelendi">' + ikon('check-circle') + 'İncelendi</div>') +
         '</div>';
     }
@@ -303,7 +305,7 @@
         }).join('') : bos('gavel', durum === 'yeni' ? 'Bekleyen KVKK başvurusu yok.' : 'Burada başvuru yok.');
       }).catch(hata(l));
     }
-    ic.innerHTML = '<div class="ym-bilgi">' + ikon('information-outline') + '<span>KVKK başvuruları <b>en geç 30 gün</b> içinde cevaplanmalıdır. Cevabın yoldaşa bildirim olarak gider.</span></div>' +
+    ic.innerHTML = '<div class="ym-not2">' + ikon('information-outline') + '<span>KVKK başvuruları <b>en geç 30 gün</b> içinde cevaplanmalıdır. Cevabın yoldaşa bildirim olarak gider.</span></div>' +
       '<div class="ym-cipler">' + [['yeni', 'Bekleyen'], ['cevaplandi', 'Cevaplanan'], ['hepsi', 'Hepsi']].map(function (x) {
         return '<button data-d="' + x[0] + '"' + (x[0] === durum ? ' class="on"' : '') + '>' + x[1] + '</button>';
       }).join('') + '</div><div class="ym-liste"></div>';
@@ -384,7 +386,7 @@
         '</div>' +
         '<div class="ym-isl">' + islemler.map(function (x) {
           return '<button class="' + x[3] + '" data-i="' + x[0] + '">' + ikon(x[1]) + '<span>' + x[2] + '</span></button>';
-        }).join('') + '</div></div>', 'yaprak');
+        }).join('') + '</div></div>', 'yaprak kisa');
     var SOR = {
       icerik_sil: ['Tüm Kelamlarını Sil', '@' + k.kunye + ' adlı yoldaşın ' + k.kelam_sayisi + ' kelamı ve cevabı kalıcı olarak silinecek.', 'Sil'],
       uzaklastir: ['Meclisten Uzaklaştır', '@' + k.kunye + ' artık hiçbir şey paylaşamaz, kelamları kimseye görünmez ve uygulamaya giremez. İstediğin zaman geri alabilirsin.', 'Uzaklaştır'],
