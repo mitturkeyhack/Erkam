@@ -6,6 +6,7 @@
   var ADET = 1250, KAFES = 38;
   var tuval, c, ev, en = 0, boy = 0, dpr = 1, kare = 0, once = 0, p = [];
   var merkez = { x: 0, y: 0, b: 190 }, sekil = 'star-crescent', nokta = [], bellek = {};
+  var hatali = 0;
   var oran = 1, isik = 0, sars = 0, dalga = null, savrul = false, dokunus = null, son = 0, film = null, solgun = false, yavas = 16;
 
   // ---------- şekiller ----------
@@ -325,10 +326,10 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, en, boy);
     if (film && ht >= YANIS && !film.yandi) { film.yandi = true; solgun = false; E.dokun('orta'); }
     if (mahya) safak = mahyaArka(ht);
-    if (sars) { var gecen = t - sars; if (gecen > 420) sars = 0; else c.translate(Math.sin(gecen / 26) * 9 * (1 - gecen / 420), 0); }
+    if (sars) { var gecen = Math.max(0, t - sars); if (gecen > 420) sars = 0; else c.translate(Math.sin(gecen / 26) * 9 * (1 - gecen / 420), 0); }
     isik = Math.max(0, isik - dt * 2.2);
     if (dalga) {
-      var y = (t - dalga) / 620;
+      var y = Math.max(0, (t - dalga) / 620);      // karenin zamanı vuruştan eski olabilir (yavaş telefon)
       if (y >= 1) dalga = null;
       else { c.beginPath(); c.arc(merkez.x, merkez.y, merkez.b * (.45 + (1 - Math.pow(1 - y, 3)) * 1.5), 0, 6.3); c.strokeStyle = RENK[1]; c.globalAlpha = .5 * (1 - y); c.lineWidth = 1.5; c.stroke(); }
     }
@@ -368,7 +369,9 @@
     if (!hareket && document.activeElement && document.activeElement.matches('input')) { setTimeout(iste, 250); return; }
     iste();
   }
-  function iste() { if (!kare) kare = requestAnimationFrame(ciz); }
+  // Tek karedeki bir hata bütün sahneyi durdurmasın
+  function guvenli(t) { try { ciz(t); } catch (e) { if (!(hatali++)) setTimeout(function () { throw e; }); if (hatali < 120) iste(); } }
+  function iste() { if (!kare) kare = requestAnimationFrame(guvenli); }
 
   function olc(zorla) {
     if (!ev) return;
