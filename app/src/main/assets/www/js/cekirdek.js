@@ -324,12 +324,15 @@
       ic + (sag || '<span class="bos"></span>') + '</div>';
   };
 
+  function klavyeAcik() { return document.documentElement.classList.contains('klavyeli') && document.activeElement && document.activeElement.matches('input,textarea'); }
+  function sohbette() { var u = E.yigin[E.yigin.length - 1]; return !!u && !E.katmanlar.length && /^(sohbet|oda)$/.test(u.ad); }
   // Android geri tuşu: true dönerse uygulama içinde bir şey kapandı
   window.handleBack = function () {
     if (E.$('.muhurlu')) return true;
+    if (klavyeAcik() && !sohbette()) { document.activeElement.blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.gecisBitir) return E.gecisBitir();
-    if (E.panelKapat && E.panelKapat()) return true;
+    if (E.panelDur && E.panelDur()) { E.panelKapat(); return true; }          // yalnız büyütülmüş ya da aranan GIF paneli önce kapanır
     var em=E.$('.emn'); if(em && em._geri){ em._geri(); return true; }
     if (!E.$('#giris').hidden && E.girisGeri) return E.girisGeri();
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild && !E.cekmeceKapaniyor()) { E.cekmeceKapat(); return true; }

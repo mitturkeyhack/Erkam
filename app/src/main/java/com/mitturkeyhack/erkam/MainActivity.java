@@ -66,6 +66,8 @@ public class MainActivity extends Activity {
     private static int sayfaCokme = 0;
     private static long sonCokme = 0;
     private FrameLayout kok;
+    private Zemin zemin;
+    private volatile boolean jest = false;
     private boolean sayfaHazir = false;
     private ValueCallback<Uri[]> dosyaGeri;
     private boolean gorselIstegi = false;
@@ -169,16 +171,34 @@ public class MainActivity extends Activity {
 
     private void arayuzuKur() {
         Window w = getWindow();
-        kok = new FrameLayout(this);
-        kok.setBackgroundColor(KOYU);
+        // Tablette ve katlanan telefonda ekran döner; telefonda dik kalır
+        if (getResources().getConfiguration().smallestScreenWidthDp >= 600)
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
+        kok = new FrameLayout(this) {
+            /** Android 12 ve öncesi: klavye açıkken geri tuşunu klavye yutar; sohbetten tek seferde çıkılsın diye önce biz alırız. */
+            @Override
+            public boolean dispatchKeyEventPreIme(android.view.KeyEvent o) {
+                if (o.getKeyCode() == android.view.KeyEvent.KEYCODE_BACK && Build.VERSION.SDK_INT < 33 && klavyeAcik()) {
+                    if (o.getAction() == android.view.KeyEvent.ACTION_UP && !o.isCanceled()) geriTusu();
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(o);
+            }
+        };
+        zemin = new Zemin(kok);
+        kok.setBackground(zemin);
         web = new WebView(this);
         web.setBackgroundColor(KOYU);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         kok.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(kok);
-        if (Build.VERSION.SDK_INT >= 33) {
+        // OVERLAY önceliği: klavye açıkken de geri önce uygulamaya gelir
+        if (Build.VERSION.SDK_INT >= 34) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::geriTusu);
+                android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY, GeriIzi.kur(this));
+        } else if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY, this::geriTusu);
         }
 
         try {
@@ -194,6 +214,8 @@ public class MainActivity extends Activity {
 
         // Durum çubuğu, gezinme çubuğu ve klavye için boşluk bırak
         kok.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (Build.VERSION.SDK_INT >= 30) jest = insets.getInsets(WindowInsets.Type.systemGestures()).left > 0;
+            else if (Build.VERSION.SDK_INT >= 29) jest = insets.getSystemGestureInsets().left > 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout());
                 v.setPadding(i.left, i.top, i.right, i.bottom);
@@ -502,7 +524,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void geriTusu() {
+    private boolean klavyeAcik() {
+        if (kok == null) return false;
+        WindowInsets i = kok.getRootWindowInsets();
+        if (i == null) return false;
+        if (Build.VERSION.SDK_INT >= 30) return i.isVisible(WindowInsets.Type.ime());
+        return i.getSystemWindowInsetBottom() > i.getStableInsetBottom() + 80;
+    }
+
+    /** Geri hareketi sürerken sayfanın parmağı izlemesi için arayüze konum yollar. */
+    void geriIzle(String is) {
+        if (web != null && sayfaHazir) web.evaluateJavascript("window.E_geri&&E_geri." + is, null);
+    }
+
+    void geriTusu() {
         if (web == null || !sayfaHazir) { finish(); return; }
         web.evaluateJavascript("(window.handleBack&&window.handleBack())?'1':'0'", r -> {
             if (r == null || !r.contains("1")) finish();
@@ -770,7 +805,7 @@ public class MainActivity extends Activity {
             final boolean acik = "acik".equals(ad);
             runOnUiThread(() -> {
                 try {
-                    if (kok != null) kok.setBackgroundColor(acik ? ACIK : KOYU);
+                    if (zemin != null) zemin.ilk(acik ? ACIK : KOYU);
                     if (web != null) web.setBackgroundColor(acik ? ACIK : KOYU);
                     Window w = getWindow();
                     if (Build.VERSION.SDK_INT >= 30) {
@@ -784,6 +819,45 @@ public class MainActivity extends Activity {
                         if (acik) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
                         w.getDecorView().setSystemUiVisibility(f);
                     }
+                } catch (Throwable ignored) { }
+            });
+        }
+
+        /** Üst ve alt çubuğun arkası, ekranın o kenarındaki renge bürünür; simgeler okunur renkte kalır. */
+        @JavascriptInterface
+        public void cubuk(final String ust, final String alt) {
+            final int u, a;
+            try { u = Color.parseColor(ust); a = Color.parseColor(alt); } catch (Exception e) { return; }
+            runOnUiThread(() -> {
+                try {
+                    if (zemin == null) return;
+                    zemin.git(u, a);
+                    boolean ua = Color.luminance(u) > .4f, aa = Color.luminance(a) > .4f;
+                    Window w = getWindow();
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        WindowInsetsController c = w.getInsetsController();
+                        if (c != null) c.setSystemBarsAppearance((ua ? WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0) | (aa ? WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0),
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+                    } else {
+                        int f = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+                        if (ua) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        if (aa) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        w.getDecorView().setSystemUiVisibility(f);
+                    }
+                } catch (Throwable ignored) { }
+            });
+        }
+
+        /** Telefon hareketle mi geziniyor? Öyleyse kenardan geri çekme sistemindir. */
+        @JavascriptInterface
+        public boolean jest() { return jest; }
+
+        @JavascriptInterface
+        public void klavyeKapat() {
+            runOnUiThread(() -> {
+                try {
+                    android.view.inputmethod.InputMethodManager m = (android.view.inputmethod.InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (m != null && web != null) m.hideSoftInputFromWindow(web.getWindowToken(), 0);
                 } catch (Throwable ignored) { }
             });
         }

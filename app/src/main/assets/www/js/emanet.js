@@ -96,7 +96,7 @@
       if (kok.classList.contains('bitti')) return;      // film kendi yerini bilir
       var h = kok.clientHeight, ust = h * (h < 700 ? .27 : .34);
       kok.style.setProperty('--ust', ust + 'px');
-      E.sahne.yer(kok.clientWidth / 2, ust * .56, Math.min(200, ust * .66));
+      E.sahne.yer(kok.clientWidth / 2, (60 + ust) / 2, Math.max(40, Math.min(200, (ust - 76) * .92)));
     }
     E.sahneIste(function () {
       if (kapandi) return;
