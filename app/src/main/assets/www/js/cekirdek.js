@@ -328,6 +328,13 @@
   function sohbette() { var u = E.yigin[E.yigin.length - 1]; return !!u && !E.katmanlar.length && /^(sohbet|oda)$/.test(u.ad); }
   // Android geri tuşu: true dönerse uygulama içinde bir şey kapandı
   window.handleBack = function () {
+    var oldu = geriYap();
+    if (window.E_geri) window.E_geri.vazgec();      // geri başka bir şeyi kapattıysa sürüklenen sayfa yerine döner
+    return oldu;
+  };
+  // Geri, açık sayfadan önce klavyeyi ya da GIF panelini mi kapatacak?
+  E.geriBaska = function () { return !!(klavyeAcik() && !sohbette() || E.panelDur && E.panelDur()); };
+  function geriYap() {
     if (E.$('.muhurlu')) return true;
     if (klavyeAcik() && !sohbette()) { document.activeElement.blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
@@ -340,7 +347,7 @@
     if (E.yigin.length) { E.sayfaKapat(); return true; }
     if ((E.oturum || E.misafir) && E.ekran !== 'sura') { E.git('sura'); return true; }
     return false;
-  };
+  }
 
   // ---------- tıklama dağıtımı ----------
   E.is = {};

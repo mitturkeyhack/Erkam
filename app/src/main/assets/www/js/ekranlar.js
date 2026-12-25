@@ -430,6 +430,8 @@
     }
     if (g) { g._ust=null; E.ustGuncelle(g); }
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (E.videoSec) E.videoSec(); }); });
+    // Ağır ekranın (Suffe kapakları) resmi hazır olunca WebView onu hemen göstersin: kısa süre kare iste
+    var son = performance.now() + 700; (function kare() { if (performance.now() < son) requestAnimationFrame(kare); })();
   };
   E.geriTazele = function () {
     var profil = E.$('#profil-alt');

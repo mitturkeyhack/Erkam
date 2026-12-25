@@ -179,7 +179,7 @@
   function cikis(el,kok,yatay,alt) {
     durdur();
     var golge=yatay && $('.sayfa-golge',el);
-    if (yatay) { kes(golge); kes(alt); el._cikiyor=true; } else kes(el.previousElementSibling);
+    if (yatay) { kes(golge); kes(alt); el._cikiyor=true; if (alt) alt._ciz=el; } else kes(el.previousElementSibling);
     var hedef=yatay?innerWidth:el.offsetHeight;
     // Yarım kalan giriş ya da geri dönüşün ekrandaki konumundan sürdür.
     var r=el.getBoundingClientRect();
@@ -193,11 +193,11 @@
       var oran=Math.min(1,v/hedef);
       if (!yatay && el.previousElementSibling) el.previousElementSibling.style.opacity=1-oran;
       if (golge) golge.style.opacity=1-oran;
-      if (alt && !alt._cikiyor) alt.style.transform=oran<1 ? 'translateX('+(-12*(1-oran))+'%)' : '';
+      if (alt && !alt._cikiyor && alt._ciz===el) alt.style.transform=oran<1 ? 'translateX('+(-12*(1-oran))+'%)' : '';
     }
     ciz(pos);
     function bitir() {
-      if (alt && !alt._cikiyor) alt.style.transform='';
+      if (alt && !alt._cikiyor && alt._ciz===el) { alt.style.transform=''; alt._ciz=null; }
       kok.remove();
       if (kapanan===kontrol) durdur();
       if (E.videoSec) E.videoSec();
@@ -236,15 +236,16 @@
     document.addEventListener('touchstart',yakala,{passive:false,capture:true});
     sur();
   }
-  E.suruklemeIptal = function () {
-    if (iz && iz.sistem) {                     // sistemin geri hareketi: kapanış sayfanın durduğu yerden sürer
-      cancelAnimationFrame(iz.kare); iz.el._cek=0; iz=null; return;
+  E.suruklemeIptal = function (kapanan) {
+    if (iz && iz.sistem) {
+      if (iz.el!==kapanan) { window.E_geri.vazgec(); return; }
+      cancelAnimationFrame(iz.kare); iz.el._cek=0; iz=null; return;      // kapanış sayfanın durduğu yerden sürer
     }
     if (iz) birak({type:'touchcancel'});
   };
   E.sayfaHareket = function (el, kapat) {
     var alt = alttaki(), x = el._cek || 0;
-    E.suruklemeIptal();
+    E.suruklemeIptal(kapat && el);
     if (!kapat) durdur();
     if (!kapat && $('.ic', el)) E.kaydir($('.ic', el));
     if (kapat && el._olcu) el._olcu.disconnect();
@@ -317,7 +318,7 @@
       if (Math.abs(dx)+Math.abs(dy)<6) return;
       if (d <= Math.abs(geri ? dy : dx) || !o.cancelable) { birak(o); return; }
       iz.basla = true;
-      cancelAnimationFrame(el._yay); kes(el);
+      cancelAnimationFrame(el._yay); el._ciz=null; kes(el);
       if (geri) kes(iz.golge);
       if (iz.tur==='tut') kes(el.previousElementSibling);
     }
@@ -377,9 +378,9 @@
   function jest() { try { return !!(window.Android && Android.jest && Android.jest()); } catch (h) { return false; } }
   window.E_geri = {
     bas: function () {
-      if (iz || az.matches || !E.yigin.length || E.katmanlar.length || $('#cekmece-kok').firstChild || $('.muhurlu,.emn') || E.panelDur && E.panelDur()) return;
+      if (iz || az.matches || !E.yigin.length || E.katmanlar.length || $('#cekmece-kok').firstChild || $('.muhurlu,.emn') || E.geriBaska()) return;
       var el=alttaki(); if (!el || el.inert) return;
-      cancelAnimationFrame(el._yay); kes(el); kes($('.sayfa-golge',el));
+      cancelAnimationFrame(el._yay); el._ciz=null; kes(el); kes($('.sayfa-golge',el));
       iz={sistem:true,basla:true,tur:'geri',el:el,golge:$('.sayfa-golge',el),en:innerWidth,d:0};
     },
     git: function (x) {
@@ -924,22 +925,25 @@
     if (!bellek.has(r)) { t.clearRect(0,0,1,1); t.fillStyle='rgba(0,0,0,0)'; t.fillStyle=r; t.fillRect(0,0,1,1); var d=t.getImageData(0,0,1,1).data; bellek.set(r,[d[0],d[1],d[2],d[3]/255]); }
     return bellek.get(r);
   }
+  // İnce çizgi olarak çizilen zeminler (backgroundSize 100% 1px) renk sayılmaz
   function oku(y,altta) {
-    var s=[0,0,0], kalan=1;
+    var s=[0,0,0], kalan=1, solma=altta && !E.$('.klavyeli') && E.$('#kabuk');      // alt gezinmenin altındaki solma sahte öğededir
+    function kat(r,op) { var k=coz(r), a=k[3]*op*kalan; if (a<.004) return; for (var i=0;i<3;i++) s[i]+=k[i]*a; kalan-=a; }
+    function sonRenk(g) { var m=g.slice(g.lastIndexOf('gradient(')).match(/(rgba?|color|oklab)\([^()]*\)/g); return m && m[altta?m.length-1:0]; }
     document.elementsFromPoint(innerWidth/2,y).some(function (e) {
-      var c=getComputedStyle(e), l=[], g=c.backgroundImage;
-      if (/gradient/.test(g)) { var m=g.match(/(rgba?|color|oklab)\([^()]*\)/g); if (m && !/^repeating/.test(g)) l.push(m[altta?m.length-1:0]); }
-      l.push(c.backgroundColor);
-      l.forEach(function (r) { var k=coz(r), a=k[3]*(+c.opacity)*kalan; if (a<.004) return; for (var i=0;i<3;i++) s[i]+=k[i]*a; kalan-=a; });
+      if (solma && solma.contains(e)) { var z=sonRenk(getComputedStyle(solma,'::after').backgroundImage); solma=null; if (z) kat(z,1); }
+      var c=getComputedStyle(e), g=c.backgroundImage, o=+c.opacity;
+      if (/gradient/.test(g) && /^(auto|cover|100% 100%)$/.test(c.backgroundSize) && !/^repeating/.test(g)) { var y1=sonRenk(g); if (y1) kat(y1,o); }
+      kat(c.backgroundColor,o);
       return kalan<.02;
     });
     return '#'+s.map(function (v) { return ('0'+Math.round(Math.min(255,v+(kalan>.02?kalan*255:0))).toString(16)).slice(-2); }).join('');
   }
   function bak() { if (document.hidden) return; var h=oku(1)+','+oku(innerHeight-2,true); if (h===sonHal) return; sonHal=h; h=h.split(','); try { Android.cubuk(h[0],h[1]); } catch (x) { /* köprü yok */ } }
-  E.cubukBak=function () { zaman.forEach(clearTimeout); zaman=[30,190,430].map(function (n) { return setTimeout(bak,n); }); };
+  E.cubukBak=function () { zaman.forEach(clearTimeout); zaman=[30,190,430,1000,2200].map(function (n) { return setTimeout(bak,n); }); };
   var g=new MutationObserver(E.cubukBak);
-  ['#uyg','#sayfalar','#katman','#cekmece-kok','#kabuk'].forEach(function (k) { var e=E.$(k); if (e) g.observe(e,{childList:true}); });
-  ['#giris','#acilis','#kabuk'].forEach(function (k) { var e=E.$(k); if (e) g.observe(e,{attributes:true,attributeFilter:['hidden','class']}); });
+  ['#uyg','#sayfalar','#katman','#cekmece-kok'].forEach(function (k) { var e=E.$(k); if (e) g.observe(e,{childList:true}); });
+  ['#giris','#acilis','#kabuk'].forEach(function (k) { var e=E.$(k); if (e) g.observe(e,{childList:true,attributes:true,attributeFilter:['hidden','class']}); });
   g.observe(document.documentElement,{attributes:true,attributeFilter:['data-tema','data-renk','class']});
   g.observe(document.body,{attributes:true,attributeFilter:['class']});
   var bek; document.addEventListener('scroll',function () { clearTimeout(bek); bek=setTimeout(bak,90); },{capture:true,passive:true});

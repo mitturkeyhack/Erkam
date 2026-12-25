@@ -172,8 +172,7 @@ public class MainActivity extends Activity {
     private void arayuzuKur() {
         Window w = getWindow();
         // Tablette ve katlanan telefonda ekran döner; telefonda dik kalır
-        if (getResources().getConfiguration().smallestScreenWidthDp >= 600)
-            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
+        yonAyarla(getResources().getConfiguration());
         kok = new FrameLayout(this) {
             /** Android 12 ve öncesi: klavye açıkken geri tuşunu klavye yutar; sohbetten tek seferde çıkılsın diye önce biz alırız. */
             @Override
@@ -522,6 +521,17 @@ public class MainActivity extends Activity {
         } catch (Throwable e) {
             hatayiKaydet("Video başlatılamadı", e);
         }
+    }
+
+    private void yonAyarla(android.content.res.Configuration c) {
+        setRequestedOrientation(c.smallestScreenWidthDp >= 600
+            ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        yonAyarla(c);
     }
 
     private boolean klavyeAcik() {
