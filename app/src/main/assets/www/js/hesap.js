@@ -69,6 +69,7 @@
   function yukle(el) {
     var ic = E.$('.oc', el);
     E.rpc('oturumlarim').then(function (l) {
+      l = l || [];
       var bu = l.filter(function (o) { return o.bu; })[0], digerleri = l.filter(function (o) { return !o.bu; });
       function kart(o) {
         var g = cihazGorunum(o);

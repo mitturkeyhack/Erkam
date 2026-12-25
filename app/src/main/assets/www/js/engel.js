@@ -32,7 +32,7 @@
     var ad = kisi.isim || 'bu yoldaşı';
     function yap() {
       return E.rpc('engelle', { p_kisi: id, p_tur: tur }).then(function () {
-        E.katmanKapat();
+        E.katmanimiKapat(el);
         E.tost(tur === 'engel' ? ad + ' engellendi.' : ad + ' sessize alındı.', 'iyi');
         yenile();
       });
@@ -45,10 +45,8 @@
   E.is['engel-kaldir'] = function (el) {
     var id = el.getAttribute('data-id');
     return E.rpc('engel_kaldir', { p_kisi: id }).then(function () {
-      E.katmanKapat();
+      E.katmanimiKapat(el);
       E.tost('Kaldırıldı.', 'iyi');
-      var t = E.yigin[E.yigin.length - 1];
-      if (t && t.ad === 'engeller' && t.yukle) t.yukle();
       yenile();
     });
   };

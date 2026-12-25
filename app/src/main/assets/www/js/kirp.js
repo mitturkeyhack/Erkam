@@ -140,7 +140,7 @@
         .then(function (ben) {
           E.ben = ben;
           if (eski) E.dosyaSil([eski]);
-          E.katmanKapat();
+          E.katmanimiKapat(p);
           E.kabukYenile(true);
         })
         .catch(function (h) {

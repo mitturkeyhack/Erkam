@@ -18,20 +18,6 @@
     return Math.floor(sn / 60) + ':' + (sn % 60 < 10 ? '0' : '') + (sn % 60);
   };
 
-  // ---------- dosya seçme (çoklu) ----------
-  E.dosyalarSec = function (tur, coklu) {
-    return new Promise(function (coz) {
-      var g = document.createElement('input');
-      g.type = 'file'; g.accept = tur || 'image/*'; g.multiple = !!coklu; g.style.display = 'none';
-      var bitti = false;
-      function son(l) { if (bitti) return; bitti = true; coz(l); if (g.parentNode) g.parentNode.removeChild(g); }
-      g.onchange = function () { son(Array.prototype.slice.call(g.files || [])); };
-      g.addEventListener('cancel', function () { son([]); });
-      document.body.appendChild(g);
-      g.click();
-    });
-  };
-
   // ---------- fotoğraf: en uzun kenar 1600 px, JPEG ----------
   E.fotoHazirla = function (dosya) {
     return new Promise(function (coz, red) {
@@ -98,7 +84,11 @@
   // hesap silinirken: kişinin klasöründeki tüm dosyalar (fotoğraf, video, kapak, avatar)
   E.dosyalarimiSil = function () {
     if (!E.sb || !E.ben || !E.ben.id) return Promise.resolve();
-    var kova = E.sb.storage.from('gorseller'), kok = E.ben.id, hepsi = [];
+    var kok = E.ben.id;
+    return Promise.all(['gorseller', 'sohbet'].map(function (ad) { return bosalt(E.sb.storage.from(ad), kok); }));
+  };
+  function bosalt(kova, kok) {
+    var hepsi = [];
     function tara(klasor, derinlik) {
       return kova.list(klasor, { limit: 1000 }).then(function (r) {
         var alt = [];
@@ -114,7 +104,7 @@
       for (var i = 0; i < hepsi.length; i += 100) parcalar.push(kova.remove(hepsi.slice(i, i + 100)));
       return Promise.all(parcalar);
     }).catch(function () { /* silme yine de devam etsin */ });
-  };
+  }
   E.yeniYol = function (ad, uzanti) {
     return E.ben.id + '/' + ad + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + uzanti;
   };

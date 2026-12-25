@@ -30,7 +30,7 @@
       var b = E.$('.alt-satir .n', kart);
       if (!b) return;
       b.className = 'n' + (r.nakledildi ? ' acik' : '');
-      b.innerHTML = ikon('repeat') + '<span>' + (r.nakil_sayisi || 0) + '</span>';
+      b.innerHTML = ikon('repeat') + '<span>' + E.sayiKisa(r.nakil_sayisi) + '</span>';
     });
     var k = E._kelamVeri[id];
     if (k) { k.nakledildi = r.nakledildi; k.nakil_sayisi = r.nakil_sayisi; }
@@ -45,18 +45,20 @@
       '<button class="nkl-v" data-is="katman-kapat">Vazgeç</button></div>', 'yaprak kisa');
     y.onclick = function (o) {
       var b = o.target.closest('[data-n]');
-      if (!b || b.disabled) return;
+      if (!b || b.disabled || k._nakilBekle) return;
       if (b.getAttribute('data-n') === 'iktibas') { E.katmanKapat(); E.iktibasEt(k); return; }
-      b.disabled = true;
+      b.disabled = true; k._nakilBekle = true;
       var eski={nakledildi:!!k.nakledildi,nakil_sayisi:k.nakil_sayisi||0};
       E.katmanKapat();
       nakilGuncelle(id,{nakledildi:!eski.nakledildi,nakil_sayisi:Math.max(0,eski.nakil_sayisi+(eski.nakledildi?-1:1))});
       E.rpc('kelam_nakil', { p_id: id }).then(function (r) {
+        k._nakilBekle = false;
+        if (!r) throw new Error('baglanti');
         nakilGuncelle(id, r);
         try { if (window.Android && Android.titret) Android.titret(15); } catch (e) { /* yok */ }
         E.tost(r.nakledildi ? 'Kelam yoldaşlarına nakledildi.' : 'Nakil geri alındı.', 'iyi');
         if (E.ekran === 'sura' && E._suraListe && !E.yigin.length) E._suraListe.yenile();
-      }).catch(function (h) { nakilGuncelle(id,eski); b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
+      }).catch(function (h) { k._nakilBekle = false; nakilGuncelle(id,eski); b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
     };
   };
   E.iktibasEt = function (k) {
@@ -74,7 +76,7 @@
     E.katmanKapat();
     var muhurler = (k.muhurler || []).slice();
     var y = E.katmanAc('<div class="tdl"><div class="tdl-b">' + ikon('file-document-edit-outline') + '<b>Kelamı Tadil Et</b><small>Kelamın altında "tadil edildi" yazacak.</small></div>' +
-      '<textarea class="girdi" maxlength="600" rows="5">' + esc(k.icerik || '') + '</textarea>' +
+      '<textarea class="girdi" maxlength="500" rows="5">' + esc(k.icerik || '') + '</textarea>' +
       (k.ust_id ? '' : '<input class="girdi tdl-m" placeholder="#mühürler (boşlukla ayır)" value="' + esc(muhurler.map(function (m) { return '#' + m; }).join(' ')) + '" autocapitalize="none">') +
       '<div class="dgm"><button class="cerceve" data-is="katman-kapat">Vazgeç</button><button class="dolu" id="tdl-k">Kaydet</button></div></div>', 'yaprak kisa');
     var alan = E.$('textarea', y), g = E.$('#tdl-k', y);
@@ -84,7 +86,8 @@
       var ml = mi ? mi.value.split(/[\s,#]+/).map(function (x) { return x.toLocaleLowerCase('tr'); }).filter(function (x) { return x.length >= 2; }) : [];
       g.disabled = true; g.innerHTML = '<span class="cark kucuk"></span>';
       E.rpc('kelam_tadil', { p_id: id, p_icerik: alan.value, p_muhurler: ml }).then(function (yeni) {
-        E.katmanKapat();
+        if (!yeni) throw new Error('baglanti');
+        E.katmanimiKapat(y);
         E._kelamVeri[id] = Object.assign(k, yeni);
         E.$$('[data-kelam="' + id + '"]').forEach(function (kart) {
           var acik = !!kart.closest('.sayfa') && t && t.ad === 'kelam' && t.veri && t.veri.kelam.id === id && kart.parentNode === E.$('.ic', kart.closest('.sayfa'));
@@ -134,6 +137,10 @@
       });
     }, { threshold: [0, 0.5] });
   }
+  E.gorulmeSifirla = function () {          // hesap değişince önceki hesabın gördükleri yenisini etkilemesin
+    Object.keys(bekleyen).forEach(function (id) { clearTimeout(bekleyen[id]); });
+    sira = {}; gonderildi = {}; bekleyen = {}; if (gozcu) gozcu.disconnect();
+  };
   E.gorulmeIzle = function (kap) {
     if (!gozcu || !kap) return;
     (kap.matches && kap.matches('[data-kelam]') ? [kap] : E.$$('[data-kelam]', kap)).forEach(function (k) {
@@ -163,7 +170,7 @@
     try { if (window.Android && Android.bildirimDurdur) Android.bildirimDurdur(); } catch (e) { /* yok */ }
     return E.rpc('uzlete_cekil').then(function () {
       E.yerelSil();
-      E.katmanKapat();
+      E.katmanimiKapat(el);
       E.tost('Uzlete çekildin. Hayırlı bir uzlet dileriz yoldaş.', 'iyi');
       setTimeout(function () { E.cikisYap(); }, 700);
     }, function (h) { el.disabled = false; el.textContent = 'Uzlete Çekil'; throw h; });

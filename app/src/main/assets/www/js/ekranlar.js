@@ -45,12 +45,12 @@
       (k.gorulme ? ' · <b>' + E.sayiKisa(k.gorulme) + '</b> görülme' : '') + '</div>';
     h += '<div class="alt-satir">' +
       '<button data-is="tasdik" data-id="' + k.id + '" class="t' + (k.tasdikledim ? ' acik' : '') + '">' +
-      ikon('star-crescent') + '<span>' + (k.tasdik_sayisi || 0) + '</span></button>';
+      ikon('star-crescent') + '<span>' + E.sayiKisa(k.tasdik_sayisi) + '</span></button>';
     if (!o.cevap) {
       h += '<button data-is="' + (o.acik ? 'cevap-odak' : 'kelam-ac') + '" data-id="' + k.id + '">' + ikon('cevap') +
-        '<span>' + (k.cevap_sayisi || 0) + '</span></button>';
+        '<span>' + E.sayiKisa(k.cevap_sayisi) + '</span></button>';
       h += '<button data-is="nakil" data-id="' + k.id + '" class="n' + (k.nakledildi ? ' acik' : '') + '" aria-label="Nakil">' + ikon('repeat') +
-        '<span>' + (k.nakil_sayisi || 0) + '</span></button>';
+        '<span>' + E.sayiKisa(k.nakil_sayisi) + '</span></button>';
       if (!o.acik) h += '<span class="gor" aria-label="Görülme">' + ikon('eye-outline') + '<span>' + E.sayiKisa(k.gorulme || 0) + '</span></span>';
     }
     E._kelamVeri[k.id] = k;
@@ -240,7 +240,7 @@
   }
   E.is.tasdik = function (el) {
     var id = el.getAttribute('data-id');
-    var once = el.classList.contains('acik'), sayi = +E.$('span', el).textContent;
+    var once = el.classList.contains('acik'), sayi = +(E._kelamVeri[id] || {}).tasdik_sayisi || 0;
     function yansit(acik, adet, bekle) {
       kelamDomGuncelle(id, function (kart) {
         var b = E.$('.alt-satir .t', kart);
@@ -252,15 +252,16 @@
         }
         b.classList.toggle('acik', acik);
         b.setAttribute('aria-pressed', String(acik));
-        E.$('span', b).textContent = adet;
+        E.$('span', b).textContent = E.sayiKisa(adet);
       });
     }
     yansit(!once, Math.max(0, sayi + (once ? -1 : 1)), true);
     if (!once) E.yak(el, sayi);
     else E.sondur(el);
     return E.rpc('tasdik_degistir', { p_kelam: id }).then(function (r) {
+      if (!r) throw new Error('baglanti');
       yansit(r.tasdikledim, r.tasdik_sayisi, false);
-    }, function (h) { E.sondur(el); yansit(once, sayi, false); throw h; });
+    }).catch(function (h) { E.sondur(el); yansit(once, sayi, false); throw h; });
   };
   E.heybeDurum=function (id,acik) {
     kelamDomGuncelle(id,function (kart) { kart.classList.toggle('heybede',!!acik); });
@@ -369,6 +370,7 @@
   E.bellekTemizle = function (misafirBasliyor) {
     E.tumKatmanlariKapat(); E.tumSayfalariKapat(); E.cekmeceKapat(true);
     if (E.kuyruk) E.kuyruk.temizle();
+    if (E.gorulmeSifirla) E.gorulmeSifirla();
     if (!misafirBasliyor) E.yerelSil();
     E.fener.temizle(); E._medya={};
     sekmeler = {};
@@ -464,7 +466,7 @@
       '<div class="cm-gb">Erkam</div>' +
       [['adap', 'scale-balance', 'Adap ve Usul'], ['gayemiz', 'compass-rose', 'Gayemiz'], ['nizam', 'cog', 'Nizam']].map(it).join('') +
       (b.rol === 'yonetim' ? '<div class="cm-gb">Yönetim</div><button class="cm-it cm-yon" data-is="yonetim-ac"><i>' + ikon('shield-crown-outline') + '</i>Yönetim Merkezi' +
-        (bekleyen ? '<span class="cm-rozet">' + bekleyen + '</span>' : '') + '</button>' : '') +
+        (bekleyen ? '<span class="cm-rozet">' + (bekleyen > 99 ? '99+' : bekleyen) + '</span>' : '') + '</button>' : '') +
       '</div><button class="cm-cik" data-is="cekmece-cikis"><i>' + ikon('logout') + '</i>Meclisten Ayrıl</button></div>';
   };
   E.is['cekmece-cikis'] = function () { E.cekmeceKapat(); return E.is.cikis(); };
@@ -581,7 +583,7 @@
         return '<div class="kart sohbet-satir" data-is="sohbet-ac" data-id="' + esc(k.id) + '">' + E.avatar(k) +
           '<div class="orta"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b><span>' + (s.benden ? 'Sen: ' : '') + esc(s.son) + '</span></div>' +
           '<div class="sag' + (s.okunmamis > 0 ? ' yeni' : '') + '">' + esc(E.kisaZaman(s.zaman)) +
-          (s.okunmamis > 0 ? '<span class="sayi">' + s.okunmamis + '</span>' : '') + '</div></div>';
+          (s.okunmamis > 0 ? '<span class="sayi">' + (s.okunmamis > 99 ? '99+' : s.okunmamis) + '</span>' : '') + '</div></div>';
       }, '<div class="bos-not">' + ikon('message-text-outline') +
         (c === 'okunmayan' ? 'Okunmamış mesajın yok.' : q ? 'Aradığın sohbet bulunamadı.' : 'Henüz bir sohbetin yok. Bir yoldaşa selam ver.') + '</div>');
       E.ilkListe(kap, "sohbetler");
@@ -675,7 +677,7 @@
       p_isim: E.$('#k-isim').value, p_kunye: E.$('#k-kunye').value, p_biyografi: E.$('#k-bio').value
     }).then(function (b) {
       E.ben = b;
-      E.git('profil');
+      if (el.isConnected) E.git('profil');
     }, function (h) { el.disabled = false; throw h; });
   };
 
@@ -798,7 +800,7 @@
     });
   };
   E.is['sifre-guncelle'] = function () {
-    var p = E.katmanAc('<h3>Şifre Güncelle</h3><p>Yeni şifren en az 6 karakter olmalı.</p>' +
+    var p = E.katmanAc('<h3>Şifre Güncelle</h3><p>Yeni şifren en az 8 karakter olmalı.</p>' +
       '<input class="girdi" type="password" id="s1" placeholder="Yeni şifre" autocomplete="new-password">' +
       '<input class="girdi" type="password" id="s2" placeholder="Yeni şifre (tekrar)" autocomplete="new-password">' +
       '<div class="dgm"><button class="cerceve" data-is="katman-kapat">İptal</button><button class="dolu" data-is="sifre-kaydet">Güncelle</button></div>', 'pencere');
@@ -806,13 +808,13 @@
   };
   E.is['sifre-kaydet'] = function (el) {
     var a = E.$('#s1').value, b = E.$('#s2').value;
-    if (a.length < 6) { E.tost('Şifre en az 6 karakter olmalı.', 'kotu'); return; }
+    if (a.length < 8) { E.tost('Şifre en az 8 karakter olmalı.', 'kotu'); return; }
     if (a !== b) { E.tost('Şifreler birbirini tutmuyor.', 'kotu'); return; }
     el.disabled = true;
     return E.sb.auth.updateUser({ password: a }).then(function (r) {
       el.disabled = false;
       if (r.error) throw r.error;
-      E.katmanKapat();
+      E.katmanimiKapat(el);
       E.tost('Şifren güncellendi.', 'iyi');
     }, function (h) { el.disabled = false; throw h; });
   };

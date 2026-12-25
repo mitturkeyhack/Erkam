@@ -38,10 +38,11 @@
   var AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
   var GUNLER = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   function iki(n) { return (n < 10 ? '0' : '') + n; }
-  E.saat = function (t) { var d = new Date(t); return iki(d.getHours()) + ':' + iki(d.getMinutes()); };
+  E.saat = function (t) { var d = new Date(t); return isNaN(d) ? '' : iki(d.getHours()) + ':' + iki(d.getMinutes()); };
   // "10 dk önce", "1 saat önce", "1 gün önce"
   E.once = function (t) {
     var d = new Date(t), sn = (Date.now() - d.getTime()) / 1000;
+    if (isNaN(sn)) return '';
     if (sn < 60) return 'Şimdi';
     if (sn < 3600) return Math.floor(sn / 60) + ' dk önce';
     if (sn < 86400) return Math.floor(sn / 3600) + ' saat önce';
@@ -60,11 +61,13 @@
   // kelam detayı için tam zaman: "00:44 · 12 Kas 2026"
   E.tamZaman = function (t) {
     var d = new Date(t);
+    if (isNaN(d)) return '';
     return '<b>' + E.saat(t) + '</b> · ' + d.getDate() + ' ' + AYLAR[d.getMonth()] + ' ' + d.getFullYear();
   };
   // sohbet listesi için: "10:45", "Dün", "Pzt", "3 Kas"
   E.kisaZaman = function (t) {
     var d = new Date(t), b = new Date();
+    if (isNaN(d)) return '';
     var gun = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
     if (gun <= 0) return E.saat(t);
     if (gun === 1) return 'Dün';
@@ -73,6 +76,7 @@
   };
   E.gunAdi = function (t) {
     var d = new Date(t), b = new Date();
+    if (isNaN(d)) return '';
     var gun = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
     if (gun <= 0) return 'Bugün';
     if (gun === 1) return 'Dün';
@@ -130,13 +134,16 @@
     onay_eksik: 'Devam etmek için metinleri onaylaman gerekiyor.',
     yas_kucuk: '15 yaşından küçükler meclise katılamaz.',
     dogum_gecersiz: 'Geçerli bir doğum tarihi seç.',
+    onay_gecersiz: 'Onay kaydedilemedi. Uygulamayı kapatıp yeniden dene.',
     basvuru_cok: 'Cevap bekleyen 3 başvurun var.',
     cevap_kisa: 'Cevap en az 5 karakter olmalı.'
   };
   E.hataMetni = function (h) {
     var m = (h && (h.message || h.error_description || h.msg)) || String(h || '');
     for (var k in HATA) if (m.indexOf(k) !== -1) return HATA[k];
-    if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return 'Bağlantı kurulamadı. İnternetini kontrol et.';
+    if (/^Yükleme başarısız/.test(m)) return /413|too large|exceeded the max/i.test(m) ? 'Dosya çok büyük.' : /row-level/i.test(m) ? 'Şu an buraya dosya yükleyemezsin. Günlük payın dolmuş olabilir.' : 'Dosya yüklenemedi. Biraz sonra yeniden dene.';
+    if (/[çğıöşüÇĞİÖŞÜ]/.test(m)) return m.slice(0, 140);      // uygulamanın kendi yazdığı açıklama
+    if (/Failed to fetch|NetworkError|Load failed|network|baglanti/i.test(m)) return 'Bağlantı kurulamadı. İnternetini kontrol et.';
     if (/Invalid login credentials/i.test(m)) return 'E-posta veya şifre hatalı.';
     if (/Token has expired|otp_expired|invalid.*otp|otp.*invalid/i.test(m)) return 'Kod hatalı ya da süresi dolmuş. Kontrol et ya da yeni kod iste.';
     if (/Email not confirmed/i.test(m)) return 'E-postan henüz tasdik edilmemiş.';
@@ -144,13 +151,14 @@
     if (/Error sending|sending (confirmation|recovery|magic)/i.test(m)) return 'E-posta gönderilemedi. Biraz sonra tekrar dene.';
     if (/User not found/i.test(m)) return 'Bu e-postayla kayıtlı bir yoldaş yok.';
     if (/already registered|already been registered/i.test(m)) return 'Bu e-posta ile zaten bir yoldaş kayıtlı.';
-    if (/Password should be at least/i.test(m)) return 'Şifre en az 6 karakter olmalı.';
+    if (/Password should be at least/i.test(m)) return 'Şifre en az 8 karakter olmalı.';
     if (/valid email|invalid format|is invalid/i.test(m)) return 'Geçerli bir e-posta adresi yaz.';
     if (/rate limit|too many|security purposes/i.test(m)) return 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.';
     if (/different from the old/i.test(m)) return 'Yeni şifre eskisinden farklı olmalı.';
     if (/check constraint|violates/i.test(m)) return 'Girdiğin bilgi kabul edilmedi.';
     if (/JWT|token/i.test(m)) return 'Oturumun kapanmış. Meclise yeniden gir.';
-    return 'Sistem Hatası: ' + m.slice(0, 140);
+    try { console.error('ERKAM', h); } catch (e) { /* yok */ }
+    return 'Bir aksilik oldu. Biraz sonra yeniden dene.';   // ham hata yazısı ekrana çıkmaz, kayda düşer
   };
 
   // ---------- sunucu ----------
@@ -214,16 +222,22 @@
         .then(function (r) { if (r.error) throw r.error; return yol; });
     });
   };
-  E.dosyaSec = function () {
+  // Eski Android'de vazgeçince haber gelmez: yarım kalan seçim, yenisi açılınca "seçilmedi" sayılır
+  var sonSecim = null;
+  E.dosyalarSec = function (tur, coklu) {
+    if (sonSecim) sonSecim([]);
     return new Promise(function (coz) {
-      var g = document.createElement('input');
-      g.type = 'file'; g.accept = 'image/*'; g.style.display = 'none';
-      g.onchange = function () { coz(g.files && g.files[0] ? g.files[0] : null); if (g.parentNode) g.parentNode.removeChild(g); };
-      g.addEventListener('cancel', function () { coz(null); if (g.parentNode) g.parentNode.removeChild(g); });
+      var g = document.createElement('input'), bitti = false;
+      g.type = 'file'; g.accept = tur || 'image/*'; g.multiple = !!coklu; g.style.display = 'none';
+      function son(l) { if (bitti) return; bitti = true; if (sonSecim === son) sonSecim = null; coz(l); g.remove(); }
+      sonSecim = son;
+      g.onchange = function () { son(Array.prototype.slice.call(g.files || [])); };
+      g.addEventListener('cancel', function () { son([]); });
       document.body.appendChild(g);
       g.click();
     });
   };
+  E.dosyaSec = function () { return E.dosyalarSec('image/*', false).then(function (l) { return l[0] || null; }); };
 
   // ---------- katmanlar (alt sayfa / pencere) ----------
   E.katmanAc = function (html, sinif) {
@@ -241,6 +255,17 @@
     var s = E.katmanlar.pop(); E.fener.guncelle(); if (E.videoSec) requestAnimationFrame(E.videoSec);
     if (s && s.parentNode) E.katmanHareket(s, true);
     if (s && s._kapaninca) s._kapaninca();
+  };
+  // Geç gelen yanıt yanlış ekranı kapatmasın: yalnız öğenin kendi katmanı ya da sayfası en üstteyse kapatılır
+  E.katmanimiKapat = function (el) {
+    var ust = E.katmanlar[E.katmanlar.length - 1];
+    if (!ust || !el || !ust.contains(el)) return false;
+    E.katmanKapat(); return true;
+  };
+  E.sayfamiKapat = function (el) {
+    var ust = E.yigin[E.yigin.length - 1];
+    if (!ust || !el || !ust.el || !ust.el.contains(el)) return false;
+    E.sayfaKapat(); return true;
   };
   E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(true); };
 
@@ -316,13 +341,21 @@
   E.is = {};
   document.addEventListener('click', function (o) {
     var el = o.target.closest('[data-is]');
-    if (!el || el.disabled || !el.isConnected || el.closest('[inert]')) return;
+    if (!el || el.disabled || el._mesgul || !el.isConnected || el.closest('[inert]')) return;
     if (el.closest('#kabuk') && (E.yigin.length || E.katmanlar.length)) return;
+    // Çift dokunuş: üstüne yeni ekran açılmış sayfa ve katman artık dokunuş almaz
+    var sayfa = el.closest('#sayfalar > .sayfa');
+    if (sayfa && (E.katmanlar.length || !E.yigin.length || E.yigin[E.yigin.length - 1].el !== sayfa)) return;
+    var katman = el.closest('#katman');
+    if (katman && !(E.katmanlar.length && E.katmanlar[E.katmanlar.length - 1].contains(el))) return;
     var f = E.is[el.getAttribute('data-is')];
     if (f) {
       try {
         var s = f(el, o);
-        if (s && s.catch) s.catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
+        if (s && s.then) {                      // iş bitene kadar aynı düğme ikinci kez çalışmaz
+          el._mesgul = true;
+          s.then(function () { el._mesgul = false; }, function (h) { el._mesgul = false; E.tost(E.hataMetni(h), 'kotu'); });
+        }
       } catch (h) { E.tost(E.hataMetni(h), 'kotu'); }
     }
   });

@@ -400,7 +400,7 @@
         a.href = URL.createObjectURL(new Blob([metin], { type: 'application/json' })); a.download = ad; a.click();
         ok = true;
       }
-      E.katmanKapat();
+      E.katmanimiKapat(el);
       E.tost(ok ? 'Dosya İndirilenler klasörüne kaydedildi: ' + ad : 'Dosya kaydedilemedi. Tekrar dene.', ok ? 'iyi' : 'kotu');
     }, function (h) { el.disabled = false; el.textContent = 'Hazırla ve İndir'; throw h; });
   };
@@ -432,7 +432,7 @@
         g.onclick = function () {
           g.disabled = true;
           E.rpc('kvkk_basvur', { p_tur: secili, p_metin: t.value }).then(function () {
-            E.sayfaKapat();
+            E.sayfamiKapat(el);
             E.tost('Başvurun alındı. En geç 30 gün içinde cevaplanacak.', 'iyi');
           }).catch(function (h) {
             g.disabled = false;
@@ -448,6 +448,7 @@
       html: E.sayfaBasligi('<div class="ad">Başvurularım</div>') + '<div class="ic kb" id="kb-liste"><div class="yukleniyor"><div class="cark"></div></div></div>',
       kur: function (el) {
         E.rpc('basvurularim').then(function (l) {
+          l = l || [];
           E.$('#kb-liste', el).innerHTML = l.length ? l.map(function (b) {
             return '<div class="kb-kart"><div class="kb-ust"><b>' + esc(E.KVKK_TUR[b.tur] || b.tur) + '</b><em class="' + b.durum + '">' + (b.durum === 'yeni' ? 'İnceleniyor' : 'Cevaplandı') + '</em></div>' +
               '<p>' + esc(b.metin) + '</p><small>' + esc(new Date(b.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })) + '</small>' +

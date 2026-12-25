@@ -395,7 +395,7 @@
         if (!evet) return;
         b.disabled = true;
         return E.rpc('yonetim_yoldas_islem', { p_kisi: k.id, p_islem: i }).then(function () {
-          E.katmanKapat(); yenile();
+          E.katmanimiKapat(p); yenile();
         });
       }).catch(function (h) { b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
     });

@@ -126,7 +126,7 @@
     setTimeout(function () { soru.focus(); }, 120);
     d.onclick = function () {
       d.disabled = true;
-      gonder(soru.value.trim(), ed.secenekler(), ed.saat()).then(function () { E.katmanKapat(); }, function () { durum(); });
+      gonder(soru.value.trim(), ed.secenekler(), ed.saat()).then(function () { E.katmanimiKapat(y); }, function () { durum(); });
     };
   };
 })();

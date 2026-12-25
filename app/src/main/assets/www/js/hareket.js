@@ -511,7 +511,7 @@
       if (aktif && aktif.tur!=='sura') aktif=null;
     }
     var engel=document.hidden || E.katmanlar.length || $('.muhurlu,.emn,.cekmece') ||
-      !$('#kabuk') || $('#kabuk').hidden || document.activeElement.matches('input,textarea');
+      !$('#kabuk') || $('#kabuk').hidden || !!document.activeElement && document.activeElement.matches('input,textarea');
     var sura=E.ekran==='sura' && !E.yigin.length;
     var sekme=$('#alt button');
     if (sekme) sekme.classList.toggle('haber',!!yeni.length && !sura);
@@ -571,7 +571,7 @@
         bitir(false);
       };
       hap.ontouchcancel=()=>{ dokun=null; if (hap) hap.style.transform=''; };
-      hap.ontouchstart=o=>{ if (!hap || hap._cevap) return; if (o.touches.length!==1) return hap.ontouchcancel(); dokun={y:o.touches[0].clientY,t:performance.now(),d:0}; };
+      hap.ontouchstart=o=>{ if (!hap || hap._cevap) return; if (o.touches.length!==1) return hap.ontouchcancel(); clearTimeout(saat); dokun={y:o.touches[0].clientY,t:performance.now(),d:0}; };   // parmak üstündeyken süre dolmasın
       hap.ontouchmove=o=>{
         if (!dokun || !hap) return;
         dokun.d=Math.min(aktif.tur==='mesaj'?70:0,o.touches[0].clientY-dokun.y);
@@ -584,7 +584,10 @@
           this.style.transform=''; cevapAc(this,aktif); dokun=null; return;
         }
         if (dokun.d+v*80 < -28) bitir(true);
-        else if (dokun.d) E.yay(this,dokun.d,0,v,x=>this.style.transform='translateY('+x+'px)');
+        else {
+          if (dokun.d) E.yay(this,dokun.d,0,v,x=>this.style.transform='translateY('+x+'px)');
+          if (aktif && aktif.tur!=='sura') { clearTimeout(saat); saat=setTimeout(()=>bitir(false),2500); }
+        }
         dokun=null;
       };
     }

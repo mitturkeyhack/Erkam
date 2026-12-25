@@ -45,7 +45,7 @@
     if (k && h < 620) E.sahne.yer(w / 2, h * .27, Math.min(150, w * .4));     // kısa ekranda düğmelere yer kalsın
     else if (k) E.sahne.yer(w / 2, h * .36, Math.min(200, w * .5));
     else E.sahne.yer(w / 2, 66, 66);
-    E.sahne.oran(girisModu === 'kod' ? kodPay() : girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan(E.$('#g-sifre').value) * .225 : 1).bicim(simgeSec());
+    E.sahne.oran(girisModu === 'kod' ? kodPay() : girisModu === 'kayit' && kayitAdim === 3 ? .1 + gucPuan((E.$('#g-sifre') || { value: '' }).value) * .225 : 1).bicim(simgeSec());
   }
   // Zarf, her hanede biraz daha yanar; kod tamamlanınca bütün noktalar ışır.
   function kodPay() { var k = E.$('#k-kod'); return .16 + .84 * (k ? k.value.length : 0) / KOD_BOY; }
@@ -171,7 +171,7 @@
     if (n === 1 && !/^[a-z0-9_]{3,20}$/.test(E.$('#g-kunye').value.trim())) return 'Künye 3-20 karakter olmalı; yalnızca küçük harf, rakam ve alt çizgi.';
     if (n === 1 && E.$('#g-kunye-not').classList.contains('kotu')) return 'Bu künye alınmış, başka bir künye dene.';
     if (n === 2 && !/^\S+@\S+\.\S+$/.test(E.$('#g-eposta').value.trim())) return 'Geçerli bir e-posta adresi yaz.';
-    if (n === 3 && E.$('#g-sifre').value.length < 6) return 'Şifre en az 6 karakter olmalı.';
+    if (n === 3 && E.$('#g-sifre').value.length < 8) return 'Şifre en az 8 karakter olmalı.';
   }
   function kayitIleri() {
     var h = kayitDenetle(kayitAdim);
@@ -215,13 +215,13 @@
     if (/[a-zçğıöşü]/.test(s) && /[A-ZÇĞİÖŞÜ]/.test(s)) p++;
     if (/\d/.test(s)) p++;
     if (/[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(s)) p++;
-    return s.length < 6 ? 0 : Math.max(1, Math.min(4, p));
+    return s.length < 8 ? 0 : Math.max(1, Math.min(4, p));
   }
   function gucCiz(s, el) {
     if (!el) return;
     var p = gucPuan(s), ad = ['', 'Zayıf', 'İdare eder', 'Güçlü', 'Çok güçlü'];
     el.className = 'guc g' + p;
-    E.$('span', el).textContent = s ? (p ? 'Şifre gücü: ' + ad[p] : 'En az 6 karakter olmalı.') : 'En az 8 karakter; harf ve rakam karıştır.';
+    E.$('span', el).textContent = s ? (p ? 'Şifre gücü: ' + ad[p] : 'En az 8 karakter olmalı.') : 'En az 8 karakter; harf ve rakam karıştır.';
   }
 
   function mesgul(evet, metin) {
@@ -425,7 +425,7 @@
     E.$('#y-sifre').oninput = function () { gucCiz(E.$('#y-sifre').value, E.$('.guc', g)); };
     E.$('#g-dugme').onclick = function () {
       var s1 = E.$('#y-sifre').value, s2 = E.$('#y-sifre2').value;
-      if (s1.length < 6) return yeniSifreCiz('Şifre en az 6 karakter olmalı.');
+      if (s1.length < 8) return yeniSifreCiz('Şifre en az 8 karakter olmalı.');
       if (s1 !== s2) return yeniSifreCiz('İki şifre birbirini tutmuyor.');
       var no = formNo;
       mesgul(true, 'Şifre mühürleniyor...');
@@ -460,7 +460,7 @@
     girenKimlik = oturum.user ? oturum.user.id : null;
     E.oturum = oturum;
     E.$('#acilis').hidden = false;
-    if (!E.$('#giris').hidden) { document.activeElement.blur(); E.gecisPerdesi(false); }
+    if (!E.$('#giris').hidden) { (document.activeElement && document.activeElement.blur && document.activeElement.blur()); E.gecisPerdesi(false); }
     posta=''; formNo++; E.$('#giris').hidden = true; E.$('#giris').replaceChildren();
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     E.yerelAc(girenKimlik);
