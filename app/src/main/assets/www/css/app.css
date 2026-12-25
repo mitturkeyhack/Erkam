@@ -323,10 +323,6 @@ html[data-tema="acik"] .anahtar.acik { background: var(--vurgu); border-color: v
 .madde .ic span { color: var(--soluk); font-size: 16px; line-height: 1.5; }
 .soz { margin: 8px 30px 12px; text-align: center; color: var(--vurgu); font-style: italic; font-size: 16px; line-height: 1.5; }
 .imza { margin: 0 30px 30px; text-align: center; color: var(--soluk2); font-size: 13px; }
-.gaye { padding: 26px 26px 28px; }
-.gaye svg { width: 40px; height: 40px; color: var(--vurgu); }
-.gaye h3 { margin: 18px 0 14px; color: var(--vurgu); font-size: 22px; font-weight: 800; }
-.gaye p { margin: 0; color: var(--yazi2); font-size: 16px; line-height: 1.6; }
 
 /* ---------- Tam ekran sayfalar ---------- */
 .sayfa { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--zemin); z-index: 10;

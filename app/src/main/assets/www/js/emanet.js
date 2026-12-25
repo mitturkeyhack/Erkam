@@ -53,8 +53,19 @@
       '<div id="em-uyari" role="alert" hidden>Geçersiz tarih; günü veya ayı kontrol et.</div>' };
   var AHID = { sekil: 'muhur', baslik: 'Son adım, ahdin.', son: true };
 
-  // Giriş filminin terminal satırları (en çok 34 karakter)
-  var FILM = ['[açık]  şûra, suffe, mesajlar', '[suffe] ağ, python, termux', '[durum] reklam: 0, takip: 0', '[kural] verin satılmaz'];
+  // Giriş filminde yazılan kod (satır en çok 34 karakter). m: anahtar söz, b: ad, s: işaret, a: metin, y: işlev, p: sayı
+  function filmKod(ad) {
+    if (ad.length > 12) ad = ad.slice(0, 11) + '…';
+    return [
+      [['m', 'const '], ['b', 'yoldaş'], ['s', ' = '], ['a', '"' + ad + '"']],
+      [['b', 'meclis.'], ['y', 'kapıyıAç'], ['s', '({']],
+      [['b', '  bölüm'], ['s', ': ['], ['a', '"şûra"'], ['s', ', '], ['a', '"suffe"'], ['s', '],']],
+      [['b', '  reklam'], ['s', ': '], ['p', '0'], ['s', ', '], ['b', 'takip'], ['s', ': '], ['p', '0'], ['s', ',']],
+      [['b', '  verin'], ['s', ': '], ['a', '"satılmaz"']],
+      [['s', '})']],
+      [['y', 'gir'], ['s', '('], ['b', 'yoldaş'], ['s', ')']]
+    ];
+  }
 
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   function ahidHtml(guncelleme) {
@@ -209,7 +220,7 @@
       if (!onay.sartlar || !onay.aydinlatma || (!dogumVar && !d)) return;
       gonder(d);
     };
-    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve terminal, ses dalgası, mahya.
+    // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve kod, ses dalgası, mahya.
     // Mahyanın boş satırında yoldaşın adı yanar, gün ağarır ve gerçek Şûra görünür. Bütün anlar müzikle aynı saattedir.
     function muhurle(genc) {
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
@@ -218,8 +229,8 @@
       sahne.innerHTML = '<div class="tn-hazir" role="status"></div>';
       var yazi = sahne.firstChild, ust = h * .38 + Math.min(w * .47, h * .3) + 26;
       if (!az) sahne.style.top = ust - 6 + 'px';
-      function yaz(html) { ter.bitir(); yazi.innerHTML = html; }
-      var ter = E.terminal(yazi), OLCU = E.FILM_OLCU;
+      function yaz(html) { ter.bitir(); if (kod) kod.bitir(); yazi.innerHTML = html; }
+      var ter = E.terminal(yazi), OLCU = E.FILM_OLCU, kod = null;
       var devir = null;
       // Şûra filmin altında hazırlanır; tuval, terminal ve "Geç" üstteki katmana taşınır.
       function devret() {
@@ -236,7 +247,7 @@
       }
       function son(hizli) {
         if (bitti || (!devir && !devret())) return;
-        bitti = true; filmZ.forEach(clearTimeout); E.gecisBitir = null; ter.bitir(); E.sesKis(muzik, hizli ? 500 : 1800);
+        bitti = true; filmZ.forEach(clearTimeout); E.gecisBitir = null; ter.bitir(); if (kod) kod.bitir(); E.sesKis(muzik, hizli ? 500 : 1800);
         var kb = E.$('#kabuk'), k = devir;
         if (hizli) k.classList.add('gidiyor', 'solar');
         setTimeout(function () {
@@ -265,14 +276,13 @@
         }, 16));
       }
       sirala([
-        [0, function () { ter.yaz('', 'komut', 'erkam:~$ '); }],
-        [550, function () { ter.sil(); ter.yaz('kapıyı aç', 'komut', 'erkam:~$ '); }],
+        // Satırların başlama ve bitme anları müziğin ölçüsüne bağlıdır
+        [0, function () {
+          kod = E.kodYaz(E.$('.ter', yazi), filmKod(ad || 'Yoldaş'), [[300, 1500], [1620, OLCU - 60], [OLCU, OLCU * 1.45], [OLCU * 1.5, OLCU * 1.95], [OLCU * 2, OLCU * 2.32], [OLCU * 2.36, OLCU * 2.42], [OLCU * 2.5, OLCU * 2.8]], saat);
+        }],
         [1550, function () { E.sahne.vur(); }],
-        [OLCU, function () { ter.sil(); E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).film({ saat: saat, ad: ad, ust: ust, imlec: function () { return E.$('.ter p:last-child i', yazi); } }).vur(); ter.yaz(FILM[0]); }],
-        [OLCU * 1.5, function () { ter.yaz(FILM[1]); }],
-        [OLCU * 2, function () { ter.yaz(FILM[2]); }],
-        [OLCU * 2.5, function () { ter.yaz(FILM[3]); }],
-        [OLCU * 3, function () { ter.sil(); yazi.classList.add('dar'); }],
+        [OLCU, function () { E.sahne.yer(w / 2, h * .38, Math.min(w * .47, h * .3)).film({ saat: saat, ad: ad, ust: ust, imlec: function () { return E.$('.ter p:last-child i', yazi); } }).vur(); }],
+        [OLCU * 3, function () { kod.bitir(); ter.sil(); var t = E.$('.ter', yazi); t.className = 'ter'; t.removeAttribute('aria-hidden'); yazi.classList.add('dar'); }],
         [OLCU * 3 + 280, function () { ter.yaz('Mahyada bir satır boş.'); }],
         [OLCU * 4, function () { ter.yaz('O satır senin.', 'altin'); }],
         [OLCU * 4.55, function () {

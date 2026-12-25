@@ -133,7 +133,7 @@
       else sonDugme();
       if (konum) g.scrollTop = y + eski.get(konum.ad).offsetTop - konum.ust;
     }
-    async function yukle(devam, kontrol) {
+    async function yukle(devam, kontrol, hemen) {
       if (hesap !== E.veri) return;
       if (mesgul) { if (!devam) tekrar = true; return; }
       mesgul = true; hata=false;
@@ -150,7 +150,7 @@
           if (hesap !== E.veri) return;
           if (sura && hesap.gizli) d=d.filter(k=>!hesap.gizli.has((k.yazar||{}).id) && !hesap.gizli.has((k.nakleden||{}).id));
           if (sura && !once && hazir) {
-            bekleyen=haberler(d);
+            if (!hemen) bekleyen=haberler(d);
             if (kontrol && liste.length>20) {
               var guncel=new Map(d.map(k=>[ad(k),k]));
               var sonTarih=d.length && Date.parse(tarih(d[d.length-1]));
@@ -224,6 +224,7 @@
         ciz(); E.yerel('sura',liste.slice(0,20));
       },
       yenile: function () { return yukle(false); },
+      hemen: function () { return yukle(false,false,true).then(function () { E.fener.kelam([]); }); },
       basaEkle: function (k) {
         if (mesgul) eklenen.unshift(k);
         liste = liste.filter(function (x) { return ad(x) !== ad(k); });
@@ -385,6 +386,11 @@
     if (E.ekran === 'suffe' && E.suffeYukle) return E.suffeYukle();
     if (E.ekran === 'mesajlar') return E.sohbetleriYukle();
   }
+  // Aşağı çekince: yeni kelamlar da beklemeden listeye girer
+  E.hemenTazele = function () {
+    if (E.ekran === 'sura' && E._suraListe) return E._suraListe.hemen();
+    if (sekmeler[E.ekran]) return tazele();
+  };
   E.git = function (ekran) {
     if (ekran === 'kunye') return E.kunyeSayfa();
     E.suruklemeIptal();
@@ -699,12 +705,16 @@
   // ---------- Gayemiz ----------
   EKRAN.gayemiz = function (g) {
     var m = [
-      ['history', 'Neden ERKAM?', 'İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi\'l-Erkam\'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.'],
-      ['shield-lock', 'Dijital Ahlak', 'Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır. ERKAM, nefret söyleminden uzak, bilgi paylaşımının esas olduğu, yoldaşlık hukukuna dayalı bir siber duruştur.'],
-      ['rocket-launch', 'Vizyonumuz', 'Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak. Bilginin infak edildiği, yardımlaşmanın kodlandığı ve dijital mahremiyetin bir hak olarak değil, bir kültür olarak yaşandığı bir gelecek tasarlıyoruz.']
+      ['Neden ERKAM?', 'İsmimizi, İslam tarihinin ilk gizli eğitim ve istişare merkezi olan Hz. Erkam bin Ebi\'l-Erkam\'ın evinden (Dar-ul Erkam) alıyoruz. O ev, bilginin, güvenin ve ahlakın sığınağıydı. Biz de bugün, dijital dünyanın karmaşasında mahremiyeti ve ahlaki değerleri merkeze alan bir "yoldaşlık evi" inşa ediyoruz.'],
+      ['Dijital Ahlak', 'Amacımız; algoritmaların insan psikolojisini yönettiği değil, insanın teknolojiyi kendi değerleri ve ahlakı doğrultusunda şekillendirdiği bir meclis kurmaktır. ERKAM, nefret söyleminden uzak, bilgi paylaşımının esas olduğu, yoldaşlık hukukuna dayalı bir siber duruştur.'],
+      ['Vizyonumuz', 'Siber güvenlikte uzmanlaşmış, teknolojiyle ahlakı harmanlayan bir yoldaş topluluğu oluşturmak. Bilginin infak edildiği, yardımlaşmanın kodlandığı ve dijital mahremiyetin bir hak olarak değil, bir kültür olarak yaşandığı bir gelecek tasarlıyoruz.']
     ];
-    g.innerHTML = '<div class="baslik cizgili">' + ikon('compass-rose') + '<h2>Gayemiz</h2></div>' +
-      m.map(function (x) { return '<div class="kart gaye">' + ikon(x[0]) + '<h3>' + x[1] + '</h3><p>' + esc(x[2]) + '</p></div>'; }).join('');
+    g.innerHTML = '<div class="gz"><h2>Gayemiz</h2>' + m.map(function (x, i) {
+      return '<section><svg viewBox="3 0 354 206" aria-hidden="true">' + E.GAYE[i] + '</svg><h3>' + x[0] + '</h3><p>' + esc(x[1]) + '</p></section>';
+    }).join('') + '</div>';
+    // Çizim ekrana girince kendini çizer
+    var goz = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('gor'); goz.unobserve(x.target); } }); }, { root: g, threshold: .3 });
+    E.$$('section', g).forEach(function (x) { goz.observe(x); });
   };
 
   // ---------- Nizam ----------

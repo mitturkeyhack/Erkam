@@ -612,7 +612,7 @@
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mesajlar', filter: 'alici=eq.' + kimlik }, function (o) {
           if (hesap!==E.veri) return;
           var ust = E.yigin[E.yigin.length - 1];
-          if (ust && ust.ad === 'sohbet' && ust.yenile) ust.yenile();
+          if (ust && ust.ad === 'sohbet' && ust.yenile) { if (ust.gel) ust.gel(o && o.new); ust.yenile(); }
           haber(o,true);
           E.beniYenile();
           if (E.ekran === 'mesajlar') E.sohbetleriYukle();
@@ -651,14 +651,19 @@
     clearInterval(nabiz); nabiz = null;
     if (kanal) { try { E.sb.removeChannel(kanal); } catch (e) { /* kapalı */ } kanal = null; }
   }
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) E.yeniKelamKontrol();
-    if (!document.hidden && E.oturum && E.ben) {
+  // Uygulamaya dönünce ya da bağlantı gelince kaçırılanlar kendiliğinden gelir
+  function yetis() {
+    if (document.hidden) return;
+    E.yeniKelamKontrol();
+    if (E.oturum && E.ben) {
       E.beniYenile();
+      if (E.ekran === 'mesajlar') E.sohbetleriYukle();
       var ust = E.yigin[E.yigin.length - 1];
       if (ust && ust.ad === 'sohbet' && ust.yenile) ust.yenile();
     }
-  });
+  }
+  document.addEventListener('visibilitychange', yetis);
+  addEventListener('online', yetis);
 
   // ---------- Biyometrik mühür ----------
   var biyoGeri = null;

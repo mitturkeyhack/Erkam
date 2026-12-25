@@ -195,11 +195,6 @@ html[data-tema=acik] .anahtar { background:var(--kutu); border-color:var(--cizgi
 #sura-liste .cark::before,#sura-liste .cark::after { height:156px; transform:translateY(156px) }
 @keyframes nefes { from { opacity:.46 } to { opacity:1 } }
 .bekliyor>svg { visibility:hidden }
-.cek-isik { position:absolute; pointer-events:none; z-index:9; color:var(--vurgu); width:84px; height:84px; left:calc(50% - 42px); top:calc(50% - 42px) }
-.cek-isik svg { width:100%; height:100% }
-.cek-isik.yan .yildiz { animation:dus var(--orta) var(--yay) both }
-.cek-isik { top:66px; width:44px; height:44px; left:calc(50% - 22px); background:var(--kart); padding:8px; border-radius:50% }
-.cek-isik:not(.yan) .yildiz { opacity:0 }
 @keyframes dus { from { transform:translateY(-9px); opacity:0 } to { transform:none; opacity:1 } }
 ::view-transition-old(root) { animation:none }
 ::view-transition-new(root) { animation:fecr var(--uzun) var(--cikis); mix-blend-mode:normal }
@@ -339,10 +334,6 @@ html[data-tema=koyu] #acilis:empty { background:var(--gece) }
 .balon.basarisiz { background:var(--kart); color:var(--yazi); border:1px solid var(--nar) }
 .balon.basarisiz small,.balon.basarisiz:not(:has(small)) { color:var(--hata); opacity:1; font-size:14px }
 .yeni-mesaj { position:absolute; bottom:90px; left:0; right:0; margin:auto; width:max-content; border-radius:24px; padding:12px 18px; color:var(--kontra); background:var(--vurgu) }
-.evre i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--vurgu); margin:0 1px; animation:evre 900ms alternate infinite }
-.evre i:nth-child(2) { animation-delay:150ms }
-.evre i:nth-child(3) { animation-delay:300ms }
-@keyframes evre { from { opacity:.3; clip-path:inset(0 65% 0 0) } to { opacity:1; clip-path:inset(0) } }
 .kelam.heybede .bas-menu { color:var(--vurgu); background:var(--vurgu-zemin) }
 .km1 .km-k { aspect-ratio:var(--oran,4/3) }
 .km1 .km-k img { height:100% }
@@ -623,3 +614,28 @@ html[data-renk=murdum] .sayfa[data-sayfa=kunye] { --kn:#33244A; --kn2:#4B3669 }
 .klavyeli .kn-foto i,.klavyeli .kn-hero small,.klavyeli .kn-dgm { display:none }
 .klavyeli .kn-hero b { margin:0; font-size:15px; max-width:56vw }
 .klavyeli .kn-alt { padding-bottom:10px }
+/* Karşıdaki yazıyor: üç nokta sırayla zıplar, gelen mesaj bu balondan açılır */
+.yz-b { align-self:flex-start; display:flex; align-items:center; gap:5px; height:42px; padding:0 16px; border-radius:20px 20px 20px 6px; background:var(--kart); border:1px solid var(--cizgi); transform-origin:0 100%; animation:yzGel .2s cubic-bezier(.2,.9,.25,1.12) both }
+.yz-b i { width:8px; height:8px; border-radius:50%; background:var(--yazi2); animation:yzNokta 1.05s cubic-bezier(.45,0,.55,1) infinite }
+.yz-b i:nth-child(2) { animation-delay:.14s } .yz-b i:nth-child(3) { animation-delay:.28s }
+.yz-b.git { opacity:0; transition:opacity .15s }
+@keyframes yzGel { from { opacity:0; transform:translateY(8px) scale(.7) } }
+@keyframes yzNokta { 0%,56%,to { transform:none; opacity:.45 } 28% { transform:translateY(-6px); opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .yz-b,.yz-b i { animation:none } }
+/* Gayemiz: her başlığın üstünde ince çizim */
+.gz { padding-bottom:34px }
+.gz h2 { margin:0; padding:18px 18px 14px; font:700 25px/1.15 var(--baslik); letter-spacing:-.035em }
+.gz section { margin-bottom:30px }
+.gz h3 { margin:18px 18px 8px; font:700 21px/1.2 var(--baslik); letter-spacing:-.03em; color:var(--yazi) }
+.gz p { margin:0 18px; font-size:16.5px; line-height:1.58; color:var(--yazi2) }
+.gz svg { display:block; width:calc(100% - 20px); margin:0 10px; aspect-ratio:354/206; fill:none; stroke:var(--yazi); stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
+.gz .d { fill:var(--zemin) } .gz .i { stroke-width:1.05; opacity:.62 }
+.gz .k { fill:#F0AE4B; stroke:none } .gz .k2 { stroke:#F0AE4B; stroke-width:1.7 } .gz .yl { stroke:var(--vurgu); stroke-width:1.1 }
+@media (prefers-reduced-motion:no-preference) {
+  .gz :is(.d,.i,.k2) { stroke-dasharray:1; stroke-dashoffset:1 }
+  .gz .gor :is(.d,.i,.k2) { animation:gzCiz .9s calc(var(--s)*13ms) cubic-bezier(.5,0,.3,1) forwards }
+  .gz :is(.k,.yl) { opacity:0 }
+  .gz .gor :is(.k,.yl) { animation:gzIsik .7s 1.5s forwards }
+}
+@keyframes gzCiz { to { stroke-dashoffset:0 } }
+@keyframes gzIsik { to { opacity:1 } }

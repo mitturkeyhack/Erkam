@@ -494,6 +494,37 @@
     };
   };
 
+  // ---------- kod düzenleyici: satırlar verilen anlarda, insan ritmiyle yazılır ----------
+  // satirlar: [[ [renk, metin], ... ], ...]; anlar: [[başla, bitir], ...] ms; saat(): geçen süre
+  E.kodYaz = function (kap, satirlar, anlar, saat) {
+    var im = document.createElement('i'), l = satirlar.map(function (s) {
+      var h = [], t = 0;                      // her harfin satır içindeki sırası, 0..1
+      s.forEach(function (p) { for (var c of p[1]) { t += .55 + Math.random() * .9 + (/[.,:;({]/.test(c) ? 1.6 : 0); h.push([p[0], c, t]); } });
+      h.forEach(function (x) { x[2] /= t; }); return h;
+    }), no = -1, el = null, yazilan = 0, kare = 0, bitti = false;
+    kap.className = 'ter kod'; kap.replaceChildren(); kap.setAttribute('aria-hidden', 'true');
+    function ilerle(t) {
+      while (no + 1 < l.length && t >= anlar[no + 1][0]) {
+        if (el) { ekle(1); el.parentNode.classList.remove('et'); }
+        no++; yazilan = 0;
+        var r = document.createElement('div'); r.className = 'et'; r.innerHTML = '<u>' + (no + 1) + '</u><p></p>';
+        kap.appendChild(r); el = r.lastChild; el.appendChild(im);
+      }
+      if (el) ekle((t - anlar[no][0]) / (anlar[no][1] - anlar[no][0]));
+    }
+    function ekle(o) {
+      var h = l[no], once = yazilan;
+      while (yazilan < h.length && h[yazilan][2] <= o + 1e-6) {
+        var x = h[yazilan++], son = im.previousSibling;
+        if (!son || son.className !== x[0]) { son = document.createElement('span'); son.className = x[0]; el.insertBefore(son, im); }
+        son.textContent += x[1];
+      }
+      im.className = yazilan > once || yazilan < h.length ? 'yaziyor' : '';
+    }
+    (function don() { if (bitti || !kap.isConnected) return; ilerle(saat()); kare = requestAnimationFrame(don); })();
+    return { bitir: function () { if (bitti) return; bitti = true; cancelAnimationFrame(kare); } };
+  };
+
   // ---------- açılış ve ekranlar arası geçiş ----------
   // Tek açılış sesi. Dosya eklenince buraya yolu yazılır; boşken açılış sessizdir.
   E.acilisSesi = '';
