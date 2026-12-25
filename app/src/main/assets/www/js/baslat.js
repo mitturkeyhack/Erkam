@@ -465,7 +465,7 @@
     if (E.acilisKaydet) setTimeout(E.acilisKaydet, 1500);
     E.yerelAc(girenKimlik);
     var kayit=E.yerel('ben');
-    if (kayit && E.tercih('biyometrik') !== '1') {
+    if (kayit && E.tercih('biyometrik') !== '1' && E.tercih('tanitim_' + kayit.id)) {   // tanıtımı henüz görmediyse önce sunucuya sorulur
       E.ben=kayit;
       if (!E.emanetGerekli()) {
         E.veri.hizli=true; E.$('#acilis').hidden=true; meclisiAc();
@@ -491,16 +491,24 @@
         E.yerel('ben',b);
         if (hesap.hizli) { E.rozetCiz(); return; }
       }
-      E.$('#acilis').hidden = true;
-      if (b.uzak) { uzakEkrani(); return; }
-      var ilerle = function () { if (E.emanetGerekli && E.emanetGerekli()) { E.emanetSihirbaz(meclisiAc); return; } meclisiAc(); };
-      if (b.uzlet && E.uzletEkrani) { E.uzletEkrani(ilerle); return; }
+      if (b.uzak) { E.$('#acilis').hidden = true; uzakEkrani(); return; }
+      var ilerle = function () {
+        if (E.emanetGerekli && E.emanetGerekli()) { E.$('#acilis').hidden = true; E.emanetSihirbaz(meclisiAc); return; }
+        E.tanitimBak().then(function (goster) {
+          if (hesap !== E.veri || !E.ben || E.ben.id !== b.id) return;
+          E.$('#acilis').hidden = true;
+          if (goster) E.emanetSihirbaz(meclisiAc, { bir: true }); else meclisiAc();
+        });
+      };
+      if (b.uzlet && E.uzletEkrani) { E.$('#acilis').hidden = true; E.uzletEkrani(ilerle); return; }
       ilerle();
     }).catch(function (h) {
       if (hesap !== E.veri) return;
       E.$('#acilis').hidden = true;
       if (/giris_gerekli|JWT|token|401/i.test(String(h && h.message))) { E.bellekTemizle(); E.cikisYap(); return; }
       if (hesap.hizli) return;
+      var kayit = E.yerel('ben');              // internet yok ama kayıtlı içerik var: onunla aç
+      if (kayit && kayit.id === girenKimlik && E.tercih('biyometrik') !== '1') { E.ben = kayit; if (!E.emanetGerekli()) { hesap.hizli = true; meclisiAc(); return; } E.ben = null; }
       var a = E.$('#acilis');
       a.hidden = false;
       a.innerHTML = ikon('wifi-off') + '<span>' + esc(E.hataMetni(h)) + '</span><button class="tekrar" id="a-tekrar">Tekrar dene</button><button class="tekrar" id="a-cik" style="margin-top:0">Çıkış yap</button>';

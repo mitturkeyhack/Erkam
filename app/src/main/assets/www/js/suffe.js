@@ -65,6 +65,10 @@
     return !d.sure_dk ? ['Hazırlanıyor', ''] : y >= 100 ? ['Tamamlandı', 'v'] : y > 0 ? ['Yüzde ' + y + ' okundu', 'v'] : [d.sure_dk + ' dk okuma', 'v'];
   }
 
+  // Konu adı kitapların arkasında büyük durur; uzun ad ekrana sığacak kadar küçülür
+  function rafAdi(ad) { return '<h3 style="--n:' + Math.max(8, ad.length) + '">' + esc(ad) + '</h3>'; }
+  function ayrac(d) { var y = d.sure_dk ? yuzdesi(d) : 0; return y ? '<span class="kt-ayrac" aria-hidden="true">' + (y >= 100 ? ikon('check') : y) + '</span>' : ''; }
+
   // ---------- Kütüphane ekranı ----------
   E.kitaplik = function (g) {
     var soz = '';
@@ -84,18 +88,18 @@
       if (!liste || !g.contains(liste) || liste._imza === imza) return;
       liste._imza = imza;
       var yarim = soz ? null : l.filter(function (d) { return d.sure_dk && d.yuzde > 0 && d.yuzde < 100; })[0], konum = {};
-      E.$$('.kt-raf', liste).forEach(function (r) { konum[r.dataset.raf] = r.lastElementChild.scrollLeft; });
+      E.$$('.kt-raf[data-raf]', liste).forEach(function (r) { konum[r.dataset.raf] = r.children[1].scrollLeft; });
       var suz = soz ? l.filter(function (d) { return duz(d.baslik + ' ' + (E.SUFFE_KAT[d.kategori] || '')).indexOf(soz) >= 0; }) : l;
-      liste.innerHTML = (yarim ? '<button class="kt-devam" data-is="ders-ac" data-id="' + esc(yarim.id) + '">' + E.kitapKapagi(yarim) + '<span><small>Kaldığın yer</small><b>' + esc(yarim.baslik) +
-          '</b><u><i style="width:' + yuzdesi(yarim) + '%"></i></u><em>Okumaya devam et</em></span></button>' : '') +
+      liste.innerHTML = (yarim ? '<section class="kt-raf kt-son">' + rafAdi('Devam') + '<button class="kt-devam" data-is="ders-ac" data-id="' + esc(yarim.id) + '">' + E.kitapKapagi(yarim) + '<span><small>Kaldığın yer</small><b>' + esc(yarim.baslik) +
+          '</b><u><i style="width:' + yuzdesi(yarim) + '%"></i></u><em>Okumaya devam et</em></span></button><i class="kt-tahta"></i></section>' : '') +
         KAT.map(function (r) {
           var k = suz.filter(function (d) { return rafi(d) === r[0]; });
-          return !k.length ? '' : '<section class="kt-raf" data-raf="' + r[0] + '"><h3>' + r[1] + '</h3><div>' + k.map(function (d) {
+          return !k.length ? '' : '<section class="kt-raf" data-raf="' + r[0] + '">' + rafAdi(r[1]) + '<div>' + k.map(function (d) {
             var s = durum(d);
-            return '<button class="ders" data-is="ders-ac" data-id="' + esc(d.id) + '" aria-label="' + esc(d.baslik) + ', ' + s[0] + '">' + E.kitapKapagi(d) + '<span class="kt-d ' + s[1] + '">' + s[0] + '</span></button>';
-          }).join('') + '</div></section>';
+            return '<button class="ders' + (s[1] ? '' : ' yok') + '" data-is="ders-ac" data-id="' + esc(d.id) + '" aria-label="' + esc(d.baslik) + ', ' + s[0] + '">' + E.kitapKapagi(d) + ayrac(d) + '</button>';
+          }).join('') + '</div><i class="kt-tahta"></i></section>';
         }).join('') + (suz.length ? '' : '<div class="bos-not">' + (soz ? 'Bu isimde kitap yok. Başka bir kelime dene.' : 'Kütüphanede henüz kitap yok.') + '</div>');
-      E.$$('.kt-raf', liste).forEach(function (r) { r.lastElementChild.scrollLeft = konum[r.dataset.raf] || 0; });
+      E.$$('.kt-raf[data-raf]', liste).forEach(function (r) { r.children[1].scrollLeft = konum[r.dataset.raf] || 0; });
     }
     E._suffeCiz = ciz;
     return ciz;

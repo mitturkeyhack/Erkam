@@ -50,7 +50,7 @@ button:active:not(:disabled) { transform:scale(.963); opacity:.8 }
 button:focus-visible { outline:2px solid var(--vurgu); outline-offset:-2px }
 html body :is(.giris .dugme:not(.misafir-dugme),.alt .orta i,button.dolu,.misafir-kapi .mk-dugme,.bl-pr,.nesir .nb .gonder,.yaz button,.yuzen,.profil-bas .kam) { color:var(--kontra) }
 html body :is(.giris .hata,.kirmizi,.satir.kirmizi,.cm-cik) { color:var(--hata) }
-html body :is(.sayi,.rozet,.nokta,.bl-cip i,.bl-nk,.bl-k.esik .bl-sil) { background:var(--nar); color:var(--beyaz) }
+html body :is(.rozet,.nokta,.bl-cip i,.bl-nk,.bl-k.esik .bl-sil) { background:var(--nar); color:var(--beyaz) }
 .emn-et { text-transform:none }
 html body *,html body *::after { transition-property:transform,opacity,clip-path }
 .giris { padding-inline:clamp(22px,7vw,60px) }
@@ -356,7 +356,6 @@ erkam-video { display:block }
 :root { --gol:#061e1a; --tepe:#0d4036; --tas:#126451; --duvar:#24836a; --kenar:#64c8a1; --klavye:0px }
 .alt button .nokta { min-width:9px; width:9px;height:9px; padding:0;top:10px;margin-left:6px;border:0;box-shadow:0 0 0 2px var(--kart);background:var(--nar) }
 #zil .rozet {font-size:10px;font-weight:600;line-height:16px;height:16px;min-width:16px;padding:0 3px}
-.sohbet-satir .sag .sayi {height:19px;min-width:19px;font-size:11px}
 .yk-hap:has(form) {flex-wrap:wrap;width:90%;border-radius:24px}
 .yk-hap form {display:flex;width:100%;gap:6px}
 .yk-hap input {flex:1;min-width:0;border-radius:18px;background:var(--kart);color:var(--yazi);padding:10px}
@@ -648,3 +647,10 @@ html[data-renk=murdum] .sayfa[data-sayfa=kunye] { --kn:#33244A; --kn2:#4B3669 }
 }
 @keyframes gzCiz { to { stroke-dashoffset:0 } }
 @keyframes gzIsik { to { opacity:1 } }
+/* Okunmamış mesaj sayısı: porselen */
+html body :is(.sohbet-satir .sayi,.cip .cip-say) { display:inline-grid; place-items:center; box-sizing:border-box; min-width:23px; height:23px; padding:0 6px; border-radius:12px; font:700 13px/1 var(--baslik); letter-spacing:0; background:#D9EDE5; color:#07583F; box-shadow:inset 0 0 0 1px rgba(7,88,63,.2) }
+html[data-tema=koyu] body :is(.sohbet-satir .sayi,.cip .cip-say) { background:#153E34; color:#83DAB5; box-shadow:inset 0 0 0 1px rgba(131,218,181,.24) }
+html body .cip .cip-say { margin-left:8px; font-style:normal; min-width:20px; height:20px; padding:0 5px; font-size:12px }
+.sohbet-satir .sag.yeni { font-weight:650 }
+.sohbet-satir:has(.sag.yeni) .orta span { color:var(--yazi); font-weight:550 }
+#kabuk:has(#govde[data-ekran=suffe]) { background:var(--kart) }

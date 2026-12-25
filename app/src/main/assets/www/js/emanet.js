@@ -79,10 +79,10 @@
   E.is['tanitim-izle']=function(){ E.emanetSihirbaz(function(){},{izle:true}); };
   E.emanetSihirbaz = function (tamam,ayar) {
     if (E.$('.emn')) return;
-    var izle=ayar && ayar.izle, kilit=false, kapandi=false;
-    var b = E.ben || {}, guncelleme = !izle && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
+    var izle=ayar && ayar.izle, bir=ayar && ayar.bir, kilit=false, kapandi=false;
+    var b = E.ben || {}, guncelleme = !izle && !bir && (b.emanet_surum || 0) > 0, dogumVar = !!b.dogum_var;
     var A = guncelleme ? [] : ANLAT.slice();
-    if (!izle) { if (!dogumVar) A.push(DOGUM); A.push(AHID); }
+    if (!izle && !bir) { if (!dogumVar) A.push(DOGUM); A.push(AHID); }
     var sira = 0, onay = { sartlar: false, aydinlatma: false }, tarih = null, tkr = null, tz = null;
     var kok = document.createElement('div');
     kok.className = 'emn tn';
@@ -118,9 +118,9 @@
       if (E.sahne.burada(kok)) E.sahne.bicim(sekil());
       geri.style.visibility = sira === 0 && !izle && !guncelleme ? 'hidden' : '';
       ileri.classList.toggle('son', !!a.son);
-      ileri.textContent = a.son ? 'Ahdimi veriyorum' : izle && sira === A.length - 1 ? 'Bitti' : 'Devam';
+      ileri.textContent = a.son ? 'Ahdimi veriyorum' : sira === A.length - 1 ? (izle ? 'Bitti' : 'Meclise gir') : 'Devam';
       if (a.dogum) dogumKur();
-      if (a.son) E.sesHazirla(E.ahitSesi);
+      if (a.son || bir && sira === A.length - 1) E.sesHazirla(E.ahitSesi);
       denetle();
     }
     function dogumKur() {
@@ -170,7 +170,7 @@
       var t=o.changedTouches[0],dx=t.clientX-bas.clientX,dy=t.clientY-bas.clientY;
       bas=null;
       if(Math.abs(dx)<Math.max(65,Math.abs(dy)*1.6)) return;
-      if(dx<0 && !A[sira].son && !(izle && sira===A.length-1)) ileri.click();
+      if(dx<0 && !A[sira].son && !((izle || bir) && sira===A.length-1)) ileri.click();
       if(dx>0 && sira) geri.click();
     },{passive:true});
     kok._geri=()=>geri.click();
@@ -205,6 +205,7 @@
       if(kilit) return;
       var a = A[sira], d = dogum();
       if (izle && sira === A.length - 1) { kapat(); tamam(); return; }
+      if (bir && sira === A.length - 1) { kilit=geri.disabled=sahne.inert=true; muhurle(false); return; }
       if (a.dogum && !d) return;
       if (a.dogum && yasKucukMu(d)) {
         var p = d.split('-'), yazi = (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0];
@@ -223,6 +224,7 @@
     // Ahit verilince küçük bir giriş filmi oynar (14 sn, dokununca geçilir): ay-yıldız ve kod, ses dalgası, mahya.
     // Mahyanın boş satırında yoldaşın adı yanar, gün ağarır ve gerçek Şûra görünür. Bütün anlar müzikle aynı saattedir.
     function muhurle(genc) {
+      E.tanitimGoruldu(b.id);
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
       var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [];
       kok.classList.add('bitti'); 
@@ -329,6 +331,19 @@
     }
     E._emanetKapat = kapat;
     ciz(); addEventListener('resize', yerles);
+  };
+  // Yeni tanıtımı ve filmi görmemiş üye ilk girişinde bir kez görür. Kayıt hesapta durur, telefon değişse de tekrar etmez.
+  E.tanitimGoruldu = function (id) {
+    E.tercih('tanitim_' + id, '1');
+    E.rpc('tanitim_goruldu').catch(function () { /* bu telefonda yine de bir daha açılmaz */ });
+  };
+  E.tanitimBak = function () {                // Promise<boolean>: gösterilsin mi? Sunucu gecikirse bekletme, sonraki girişte sor
+    var id = E.ben && E.ben.id;
+    if (!id || E.tercih('tanitim_' + id)) return Promise.resolve(false);
+    return Promise.race([E.rpc('tanitim_gorulmedi'), new Promise(function (c) { setTimeout(c, 3000, null); })]).then(function (r) {
+      if (r === false) E.tercih('tanitim_' + id, '1');
+      return r === true;
+    }).catch(function () { return false; });
   };
   E.emanetGerekli = function () { return E.ben && (E.ben.emanet_surum || 0) < H.surum; };
 
