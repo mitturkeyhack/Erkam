@@ -3,11 +3,25 @@
   var $ = E.$, hepsi = E.$$, az = matchMedia('(prefers-reduced-motion: reduce)');
   var yay = 'cubic-bezier(.2,.9,.25,1.12)', cik = 'cubic-bezier(.2,.8,.2,1)';
   var hizli = 140, orta = 260, uzun = 420;
+  // Titreşim yalnız kullanıcının yaptığı işin karşılığıdır; kaydırma, sekme, gelen mesaj ve açılışta yoktur.
+  // tik: çark, esik: çekme eşiği, hafif: tasdik/heybe, orta: basılı tut, ac/kapa: anahtar, basari, hata
+  var sonTitre = 0, sonDokunus = -1e4;
+  document.addEventListener('pointerdown', function () { sonDokunus = performance.now(); }, true);
   E.dokun = function (tur) {
+    var an = performance.now(), ara = tur === 'tik' ? 32 : tur === 'basari' || tur === 'hata' ? 0 : 120;
+    if (an - sonTitre < ara) return;
+    sonTitre = an;
     try {
-      if (window.Android && Android.titret) Android.titret({ hafif: 8, orta: 16, basari: 26 }[tur]);
+      if (!window.Android) return;
+      if (Android.dokun) Android.dokun(tur);
+      else if (Android.titret) Android.titret({ tik: 4, esik: 8, hafif: 8, ac: 10, kapa: 6, orta: 16, basari: 26, hata: 34 }[tur] || 8);
     } catch (e) { /* köprü isteğe bağlı */ }
   };
+  E.hataTitre = function () { if (performance.now() - sonDokunus < 8000) E.dokun('hata'); };
+  document.addEventListener('click', function (o) {
+    var b = o.target.closest && o.target.closest('button'), a = b && !b.disabled && $('.anahtar', b);
+    if (a) E.dokun(a.classList.contains('acik') ? 'kapa' : 'ac');
+  }, true);
   function oynat(el, kareler, sure, ters, bitir, gecikme, egri) {
     if (!el || !el.animate) { if (bitir) bitir(); return; }
     if (az.matches) {
@@ -35,7 +49,7 @@
     oynat($('svg', b), [{opacity:.35},{opacity:1}], hizli);
   };
   E.yak = function (b, sayi) {
-    E.dokun('orta');
+    E.dokun('hafif');
     oynat($('svg', b), [{transform:'scale(.65)'},{transform:'scale(1.25)'},{transform:'scale(1.08)'}], orta);
     var eski = document.createElement('i');
     eski.className = 'eski-sayi';
@@ -319,6 +333,7 @@
       el.style.transform = 'translateY('+iz.d+'px)';
       el.previousElementSibling.style.opacity = Math.max(0,1-iz.d/iz.boy);
     } else {
+      if (iz.d>=100 && !iz.esik) { iz.esik=true; E.dokun('esik'); }
       if (!iz.simge) {
         iz.simge = document.createElement('div'); iz.simge.className = 'cek-isik';
         iz.simge.innerHTML = simge(); $('#kabuk').appendChild(iz.simge);
@@ -354,7 +369,7 @@
     else E.yay(el,a.cek||a.d,0,hiz,function (v) { el.style.transform=v?'translate'+eksen+'('+v+'px)':''; });
     if (!a.simge) return;
     if (!tamam || mesafe < 100 || a.ekran !== E.ekran) { a.simge.remove(); return; }
-    a.simge.classList.add('yan'); E.dokun('hafif'); yenileniyor = a;
+    a.simge.classList.add('yan'); yenileniyor = a;
     var is = Promise.resolve().then(function () {
       if (yenileniyor!==a || a.ekran!==E.ekran) return;
       if (a.ekran==='sura') return E._suraListe && E._suraListe.yenile && E._suraListe.yenile();
@@ -836,7 +851,6 @@
   E.cekmeceAc = function () {
     if (iz) return;
     hazirla();
-    E.dokun('hafif');
     git(true, 0);
   };
   E.cekmeceKapat = function (aninda) {
@@ -872,7 +886,6 @@
     yaz(a.son);
     var hiz = performance.now() - a.t > 80 ? 0 : a.hiz;
     var acik = o.type !== 'touchcancel' && a.son + hiz * 160 > en * .5;
-    if (acik && !a.acik) E.dokun('hafif');
     git(acik, hiz);
   }
   document.addEventListener('touchstart', function (o) {

@@ -73,7 +73,7 @@
       if (!E.sahne.burada(g)) E.sahne.tasi(g);
       sahneYerles();
     });
-    if (E.$('.hata', form)) E.sahne.sars();
+    if (E.$('.hata', form)) { E.sahne.sars(); E.dokun('hata'); }
     else if (!sessiz) E.belir(form);
   }
   addEventListener('resize', function () { sahneYerles(); });
@@ -325,7 +325,7 @@
         k.textContent = v[i] || '';
         k.className = (i === v.length && document.activeElement === inp ? 'imlec' : '') + (v[i] ? ' dolu' : '');
       });
-      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { if (v.length === KOD_BOY) E.sahne.vur(); E.dokun('hafif'); } onceki = v.length; }
+      if (v.length !== onceki) { E.sahne.oran(kodPay()); if (v.length > onceki) { if (v.length === KOD_BOY) E.sahne.vur(); } onceki = v.length; }
       dgm.disabled = v.length !== KOD_BOY;
     }
     inp.oninput = function () {
@@ -357,7 +357,7 @@
     E.sb.auth.verifyOtp({ email: kodBilgi.eposta, token: kod, type: kayit ? 'signup' : 'recovery' }).then(function (r) {
       if (no !== formNo || E.$('#giris').hidden) return;
       if (r.error) throw r.error;
-      E.$('.kod-kutu').className = 'kod-kutu oldu'; E.sahne.oran(1).bicim('check-decagram'); E.sahne.vur();
+      E.$('.kod-kutu').className = 'kod-kutu oldu'; E.dokun('basari'); E.sahne.oran(1).bicim('check-decagram'); E.sahne.vur();
       if (kayit) { clearInterval(sayacZ); kodBilgi = null; girisModu = 'giris'; }   // oturum geldi: dinleyici meclise alır
       else { girisModu = 'yeniSifre'; girisCiz(); }
     }).catch(function (h) {

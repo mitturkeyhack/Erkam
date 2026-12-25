@@ -210,7 +210,7 @@
   };
   E.is['yoldas-edin'] = function (el) {
     var id = el.getAttribute('data-id');
-    el.disabled = true;
+    el.disabled = true; E.dokun('hafif');
     return E.rpc('yoldas_degistir', { p_kisi: id }).then(function (r) {
       var t = E.yigin[E.yigin.length - 1];
       if (t && t.yukle) return t.yukle();

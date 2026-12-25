@@ -590,7 +590,7 @@
       }
       if (i !== secili) {
         satir[secili].classList.remove('sec'); secili = i; satir[i].classList.add('sec');
-        E.dokun('hafif'); anons(); degisti();
+        E.dokun('tik'); anons(); degisti();
       }
     }
     el.addEventListener('scroll', function () { if (!z) z = requestAnimationFrame(egri); }, { passive: true });

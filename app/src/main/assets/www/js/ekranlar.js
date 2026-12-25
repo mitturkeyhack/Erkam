@@ -271,13 +271,12 @@
     if (k && k._heybeBekle) return;
     if (k) k._heybeBekle=true;
     if (k) k.heybemde=!eski;
-    E.heybeDurum(id,!eski);
+    E.heybeDurum(id,!eski); if (!eski) E.dokun('hafif');
     return E.rpc('heybe_degistir', { p_kelam: id }).then(function (acik) {
       if (k) delete k._heybeBekle;
       if (E._kelamVeri[id]) E._kelamVeri[id].heybemde = acik;
       var ust = E.yigin.length && E.yigin[E.yigin.length - 1].veri;
       if (ust && ust.kelam && ust.kelam.id === id) ust.kelam.heybemde = acik;
-      E.tost(acik ? 'Heybene eklendi.' : 'Heybeden çıkarıldı.', 'iyi');
       kelamDomGuncelle(id, function (kart) {
         var b = E.$('.alt-satir .heybe', kart);
         if (!b) return;

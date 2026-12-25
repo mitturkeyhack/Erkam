@@ -21,6 +21,7 @@
   // Bana gelen oda davetleri: listenin üstünde ve bildirimlerde. Karar verilince ikisinden de kalkar.
   E.odaDavetYanit = function (oda, kabul, ad) {
     return E.rpc('oda_davet_yanit', { p_oda: oda, p_kabul: kabul }).then(function (oldu) {
+      if (oldu && kabul) E.dokun('basari');
       E.veri.davetler = (E.veri.davetler || []).filter(function (x) { return x.oda !== oda; }); E.veri.odalar = null; E.beniYenile();
       if (oldu) E.tost((ad || 'Oda') + ' meclisine katıldın.', 'iyi'); return oldu;
     });

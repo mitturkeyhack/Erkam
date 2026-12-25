@@ -155,7 +155,7 @@
     if (!k) return;
     var metin = E.ulakMetni(k);
     el.disabled = true; el.classList.add('ulak-gidiyor');
-    try { if (window.Android && Android.titret) Android.titret(15); } catch (e) { /* köprü yok */ }
+    E.dokun('hafif');
     return E.ulakKarti(k).then(function (resim) { return resim; }, function () { return null; }).then(function (resim) {
       el.disabled = false; el.classList.remove('ulak-gidiyor');
       if (window.Android && Android.paylas) {

@@ -18,6 +18,7 @@ import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
@@ -723,6 +724,24 @@ public class MainActivity extends Activity {
                 PackageInfo p = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
                 return p.versionName;
             } catch (Exception e) { return "0.1"; }
+        }
+
+        /** Titreşim: telefonun kendi dokunma hissi. Sistemde kapalıysa sessiz kalır. */
+        @JavascriptInterface
+        public void dokun(final String tur) {
+            final int s = Build.VERSION.SDK_INT;
+            final int k;
+            switch (tur == null ? "" : tur) {
+                case "tik": k = s >= 34 ? HapticFeedbackConstants.SEGMENT_FREQUENT_TICK : HapticFeedbackConstants.CLOCK_TICK; break;
+                case "esik": k = s >= 34 ? HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE : HapticFeedbackConstants.CONTEXT_CLICK; break;
+                case "ac": k = s >= 34 ? HapticFeedbackConstants.TOGGLE_ON : HapticFeedbackConstants.CONTEXT_CLICK; break;
+                case "kapa": k = s >= 34 ? HapticFeedbackConstants.TOGGLE_OFF : HapticFeedbackConstants.CLOCK_TICK; break;
+                case "orta": k = HapticFeedbackConstants.LONG_PRESS; break;
+                case "basari": k = s >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY; break;
+                case "hata": k = s >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS; break;
+                default: k = HapticFeedbackConstants.CONTEXT_CLICK;
+            }
+            runOnUiThread(() -> { if (web != null) web.performHapticFeedback(k); });
         }
 
         @JavascriptInterface

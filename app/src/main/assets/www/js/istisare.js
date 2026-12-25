@@ -45,7 +45,7 @@
     var kap = el.closest('.istisare');
     if (kap) kap.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
     el.classList.add('bekle');
-    E.dokun('orta');
+    E.dokun('hafif');
     return E.rpc('istisare_oyla', { p_id: id, p_secim: s }).then(function (yeni) {
       if (!yeni) return;
       E.istisareGuncelle(yeni);

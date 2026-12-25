@@ -93,7 +93,8 @@
     function sekil() {
       var a = A[sira];
       if (!a.dogum || !tarih) return a.sekil;
-      return tarih[2] ? { yazi: String(tarih[2]) } : a.sekil;
+      var y = yas(dogum());
+      return y >= 0 ? { yazi: String(y) } : a.sekil;      // ışıklı rakam: doğum yılı değil, bugünkü yaş
     }
     function ciz(yon) {
       var a = A[sira];
@@ -132,12 +133,12 @@
       if (!g || !a || !y) return undefined;
       return y + '-' + (a < 10 ? '0' : '') + a + '-' + (g < 10 ? '0' : '') + g;
     }
-    function yasKucukMu(d) {
-      if (!d) return false;
-      var p = d.split('-'), y = +p[0], a = +p[1], g = +p[2], bugun = new Date();
-      var by = bugun.getFullYear(), ba = bugun.getMonth() + 1, bg = bugun.getDate();
-      return (by - y < 15) || (by - y === 15 && (ba < a || (ba === a && bg < g)));
+    function yas(d) {
+      if (!d) return -1;
+      var p = d.split('-'), a = +p[1], g = +p[2], b = new Date(), ba = b.getMonth() + 1;
+      return b.getFullYear() - p[0] - (ba < a || (ba === a && b.getDate() < g) ? 1 : 0);
     }
+    function yasKucukMu(d) { return !!d && yas(d) < 15; }
     function denetle() {
       var a = A[sira], d = dogum(), u = E.$('#em-uyari', kok);
       if (u) u.hidden = d !== false;

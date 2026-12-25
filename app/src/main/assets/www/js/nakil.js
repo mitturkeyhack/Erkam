@@ -49,13 +49,12 @@
       if (b.getAttribute('data-n') === 'iktibas') { E.katmanKapat(); E.iktibasEt(k); return; }
       b.disabled = true; k._nakilBekle = true;
       var eski={nakledildi:!!k.nakledildi,nakil_sayisi:k.nakil_sayisi||0};
-      E.katmanKapat();
+      E.katmanKapat(); if (!eski.nakledildi) E.dokun('hafif');
       nakilGuncelle(id,{nakledildi:!eski.nakledildi,nakil_sayisi:Math.max(0,eski.nakil_sayisi+(eski.nakledildi?-1:1))});
       E.rpc('kelam_nakil', { p_id: id }).then(function (r) {
         k._nakilBekle = false;
         if (!r) throw new Error('baglanti');
         nakilGuncelle(id, r);
-        try { if (window.Android && Android.titret) Android.titret(15); } catch (e) { /* yok */ }
         E.tost(r.nakledildi ? 'Kelam yoldaşlarına nakledildi.' : 'Nakil geri alındı.', 'iyi');
         if (E.ekran === 'sura' && E._suraListe && !E.yigin.length) E._suraListe.yenile();
       }).catch(function (h) { k._nakilBekle = false; nakilGuncelle(id,eski); b.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
