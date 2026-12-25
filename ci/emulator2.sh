@@ -7,9 +7,9 @@ adb install -r apk/Erkam.apk 2>&1 | tail -1 | sed 's/^/eskinin üstüne kurulum:
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep TotalTime | tee -a ekran/sonuc.txt; sleep 16; adb exec-out screencap -p > ekran/90-gercek-acilis.png
 adb shell dumpsys package $P | grep -E "versionName|versionCode" | head -2 | tee -a ekran/sonuc.txt
 dokun() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1; B=$(grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"[^\"]*\"" /tmp/u.xml | head -1 | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | tr '\n' ' '); if [ -n "$B" ]; then set -- $B; adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); echo "dokunuldu"; else echo "bulunamadı: $1" | tee -a ekran/sonuc.txt; fi; }
-adb shell input tap 540 2210; sleep 12; adb exec-out screencap -p > ekran/91-misafir.png
+adb shell input tap 540 2215; sleep 3; adb exec-out screencap -p > ekran/91a-misafir.png; adb shell pidof $P | sed 's/^/süreç: /' | tee -a ekran/sonuc.txt; sleep 9; adb exec-out screencap -p > ekran/91-misafir.png
 adb shell input tap 330 2180; sleep 8; adb exec-out screencap -p > ekran/92-misafir-suffe.png
-timeout 30 adb logcat -d | grep -E "FATAL EXCEPTION|ANR in com.mitturkeyhack|Process: com.mitturkeyhack" | wc -l | sed 's/^/gerçek sürüm çökme: /' | tee -a ekran/sonuc.txt
+timeout 30 adb logcat -d > /tmp/lc.txt; grep -iE "mitturkeyhack|fatal|died|lowmemory|lmkd|chromium|erkam|crash" /tmp/lc.txt | tail -160 > ekran/gunluk.txt; grep -E "FATAL EXCEPTION|ANR in com.mitturkeyhack|Process: com.mitturkeyhack" /tmp/lc.txt | wc -l | sed 's/^/gerçek sürüm çökme: /' | tee -a ekran/sonuc.txt
 adb uninstall $P
 adb install -r apk/ornek.apk; adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
 adb logcat -c; adb shell am start -W -n $P/.MainActivity | grep -E "TotalTime|Status"
