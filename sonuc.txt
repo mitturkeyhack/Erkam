@@ -1,0 +1,34 @@
+TAMAM  açılış, Şûra {"ek":3}
+oran 2.625 üst 61 pencere [ 412, 891 ] Mozilla/5.0 (Linux; Android 12; sdk_gphone64_x86_64 Build/SE1B.240122.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.193 Mobile Safari/537.36
+Android API 32
+TAMAM  ilk sohbet, tuş {"enUzunKare":[350,157]}
+TAMAM  ikinci sohbet, tuş {"enUzunKare":[373,148]}
+TAMAM  oda, tuş {"enUzunKare":[329,95]}
+TAMAM  menü: basılı tut "YanıtlaKopyalaİletŞikâyet etSil"
+TAMAM  menü: geri tuşu kapatır 
+TAMAM  menü: erken bırakma 360 
+TAMAM  menü: erken bırakma 420 
+TAMAM  menü: erken bırakma 480 
+TAMAM  menü: erken bırakma 540 
+TAMAM  menü: kaydırıp bırakınca ifade {"ic":true,"komsu":true}
+TAMAM  menü: açılma hızı [32,12,12,34,18]
+iz ["47touchstart:balon onlar ard uc ifli 570","558blur:TEXTAREA 570","560focusout:TEXTAREA 570","567focusin:TEXTAREA 570","568contextmenu:balon onlar ard uc ifli 570","782touchend:balon onlar ard uc ifli 570"] TEXTAREA
+TAMAM  menü: klavye açıkken 
+TAMAM  menü: ilet ve bütün ifadeler 
+TAMAM  klavyesiz tek geri 
+TAMAM  üstteki ok klavyeyle tek dokunuş 
+TAMAM  hızlı iki geri 
+TAMAM  profil 
+TAMAM  künye, tuş {"enUzunKare":[323,149]}
+TAMAM  fotoğraf paneli {"panel":true}
+TAMAM  ders, tuş {"enUzunKare":[190,143]}
+TAMAM  ders yazma ["## merhaba","d-icerik",true,570]
+TAMAM  sohbet, kenardan {"enUzunKare":[210,155]}
+TAMAM  oda, kenardan {"enUzunKare":[254,151]}
+TAMAM  JS hatası yok 
+kötü 0
+eski: Success     versionName=0.1.51
+üstüne: Success     versionName=0.1.70
+Status: ok
+çalışıyor: 8131
+çökme satırı: 0
