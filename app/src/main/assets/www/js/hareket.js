@@ -1009,7 +1009,7 @@
   }
   function git(acik, hiz) {
     kapaniyor = !acik;
-    kabuk.inert = acik;
+    kabuk.inert = acik; if (E.katIste) E.katIste();
     sil();
     if (!menu.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { yaz(acik ? en : 0); if (!acik) topla(); return; }
     var l = E.yayYolu(yer, acik ? en : 0, hiz || 0, en), ayar = { duration: (l.length - 1) * 1000 / 60, easing: 'linear', fill: 'both' };
@@ -1089,25 +1089,66 @@
     return bellek.get(r);
   }
   // İnce çizgi olarak çizilen zeminler (backgroundSize 100% 1px) renk sayılmaz
-  function oku(y,altta) {
-    var s=[0,0,0], kalan=1;
+  // ustsuz: perde ve yan menü sayılmaz (onları kat() her karede ayrıca çizer)
+  var tabanlar=['',''];
+  function oku(y,altta,ustsuz) {
+    var s=[0,0,0], kalan=1, ilk=null;
     function kat(r,op) { var k=coz(r), a=k[3]*op*kalan; if (a<.004) return; for (var i=0;i<3;i++) s[i]+=k[i]*a; kalan-=a; }
     function sonRenk(g) { var m=g.slice(g.lastIndexOf('gradient(')).match(/(rgba?|color|oklab)\([^()]*\)/g); return m && m[altta?m.length-1:0]; }
     document.elementsFromPoint(innerWidth/2,y).some(function (e) {
+      if (ustsuz && e.closest('#cekmece-kok,#katman .perde')) return false;
+      if (!ilk) ilk=e;
       var c=getComputedStyle(e), g=c.backgroundImage, o=+c.opacity;
       if (/gradient/.test(g) && /^(auto|cover|100% 100%)$/.test(c.backgroundSize) && !/^repeating/.test(g)) { var y1=sonRenk(g); if (y1) kat(y1,o); }
       kat(c.backgroundColor,o);
       return kalan<.02;
     });
-    return '#'+s.map(function (v) { return ('0'+Math.round(Math.min(255,v+(kalan>.02?kalan*255:0))).toString(16)).slice(-2); }).join('');
+    // Menü ya da pencere açıkken alttaki ekran dokunuşa kapalıdır ve burada görünmez: açılmadan önceki renk geçerli kalır
+    var taban=tabanlar[+!!altta];
+    if (ustsuz && taban && (E.katmanlar.length || E.$('#cekmece-kok').firstChild) && (!ilk || ilk.matches('#uyg,body,html'))) return taban;
+    var r='#'+s.map(function (v) { return ('0'+Math.round(Math.min(255,v+(kalan>.02?kalan*255:0))).toString(16)).slice(-2); }).join(''); if (ustsuz) tabanlar[+!!altta]=r; return r;
   }
   // Hareketle gezinen telefonda (cubuk>0) ana ekran çizginin altından akar; sayfa ve pencerelerde o şerit kendi renklerine boyanır
   var cubuk=0, serit=document.createElement('div'), D=document.documentElement;
   serit.id='alt-serit'; document.body.appendChild(serit);
   window.E_cubuk=function (n) { n=Math.max(0,Math.round((+n||0)*100)/100); if (n===cubuk) return; cubuk=n; D.style.setProperty('--cubuk',n+'px'); E.cubukBak(); };
-  function bak() { if (document.hidden) return; var y=innerHeight-cubuk-2, h=oku(1)+','+oku(y,true);
+  function bak() { if (document.hidden) return; var y=innerHeight-cubuk-2, h=(kat?oku(1,false,true):oku(1))+','+oku(y,true,altKat())+(kat?','+oku1(8):'');
     if (cubuk) { var e=document.elementFromPoint(innerWidth/2,y), ana=!!(e && e.closest('#kabuk,#cekmece-kok,#sayfalar,#katman')); var once=serit.classList.contains('acik'); serit.style.transition=once?'':'opacity 140ms'; if (!ana) serit.style.backgroundColor=h.split(',')[1]; serit.classList.toggle('acik',!ana); }   // gizliyken eski rengi görünmesin
-    if (h===sonHal) return; sonHal=h; h=h.split(','); try { Android.cubuk(h[0],h[1]); } catch (x) { /* köprü yok */ } }
+    if (h===sonHal) return; sonHal=h; h=h.split(','); try { if (kat) Android.cubuk(h[0],h[1],h[2]); else Android.cubuk(h[0],h[1]); } catch (x) { /* köprü yok */ } }
+  // Yan menü ve karartma: hareket sürdüğü sürece her karede çubuğa da çizilir, bitince döngü durur
+  var kat=!!Android.cubukKat, katSon='', katDon=0, ayni=0;
+  function oku1(x) { var e=document.elementFromPoint(x,1), c=e&&e.closest('.cekmece'); if (c) return menuRenk(c); var k=karartma(), u=coz(oku(1,false,true)); return onalti([0,1,2].map(function (i) { return u[i]*(1-k[3])+k[i]*k[3]; })); }
+  function onalti(l) { return '#'+l.slice(0,3).map(function (v) { return ('0'+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2); }).join(''); }
+  // Düğmeyle gezinen telefonda alttaki şerit de menüyle birlikte kararır; alttan çıkan pencerede şerit pencerenin rengini alır
+  function altKat() { return kat && !cubuk && !E.$('#katman :is(.yaprak,.nesir,.izle)'); }
+  var mr=null, mrAnahtar='';
+  function menuRenk(c) {      // menünün en üst kenarındaki renk; tema değişene kadar bir kez okunur
+    var a=D.dataset.tema+D.dataset.renk; if (mr && mrAnahtar===a) return mr;
+    var b=c.firstElementChild, g=b?getComputedStyle(b):null, m=g&&g.backgroundImage.match(/(rgba?|color|oklab)\([^()]*\)/), r=coz(m?m[0]:g&&coz(g.backgroundColor)[3]>.9?g.backgroundColor:getComputedStyle(c).backgroundColor);
+    mrAnahtar=a; return mr=onalti(r);
+  }
+  function karartma() {
+    var r=[0,0,0], a=0;
+    E.$$('#katman .perde,#cekmece-kok .perde').forEach(function (p) {
+      var el=p.nextElementSibling; if (el && (el.matches('.nesir,.izle') || el.classList.contains('nesir-disk'))) return;      // tam ekran pencere çubuğa kendi rengini verir
+      var c=getComputedStyle(p), k=coz(c.backgroundColor), o=k[3]*c.opacity, y=o+a*(1-o); if (y<.002) return;
+      for (var i=0;i<3;i++) r[i]=(k[i]*o+r[i]*a*(1-o))/y; a=y;
+    });
+    return [r[0],r[1],r[2],a];
+  }
+  function katCiz() {
+    katDon=0; var k=karartma(), c=E.$('#cekmece-kok .cekmece'), en=c?Math.max(0,c.getBoundingClientRect().right):0;
+    var h=['#'+('0'+Math.round(k[3]*255).toString(16)).slice(-2)+onalti(k).slice(1,7),Math.round(en*10)/10,c?menuRenk(c):'#000000',c?onalti(coz(getComputedStyle(c).backgroundColor)):'#000000',altKat()], s=h.join();
+    if (s!==katSon) { katSon=s; ayni=0; try { Android.cubukKat(h[0],h[1],h[2],h[3],h[4]); } catch (x) { /* köprü yok */ } } else ayni++;
+    if (ayni<24 && !document.hidden) katDon=requestAnimationFrame(katCiz);
+  }
+  function katIste() { if (!kat) return; ayni=0; if (!katDon) katDon=requestAnimationFrame(katCiz); }
+  if (kat) {
+    E.katIste=katIste; var kh=E.katmanHareket; E.katmanHareket=function () { var r=kh.apply(this,arguments); katIste(); return r; };
+    var kg=new MutationObserver(katIste); ['#katman','#cekmece-kok'].forEach(function (k) { var e=E.$(k); if (e) kg.observe(e,{childList:true}); });
+    ['touchmove','touchend','touchcancel'].forEach(function (a) { document.addEventListener(a,function () { if (E.katmanlar.length || E.$('#cekmece-kok').firstChild) katIste(); },{passive:true}); });
+    document.addEventListener('visibilitychange',katIste);
+  }
   E.cubukBak=function () { zaman.forEach(clearTimeout); zaman=[30,190,430,1000,2200].map(function (n) { return setTimeout(bak,n); }); };
   var g=new MutationObserver(E.cubukBak);
   ['#uyg','#sayfalar','#katman','#cekmece-kok'].forEach(function (k) { var e=E.$(k); if (e) g.observe(e,{childList:true}); });
