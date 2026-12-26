@@ -61,6 +61,8 @@ const ozet = async () => { const l = await js('_iz'); return { kare: l.length, e
   await adim('ders yazma', async () => { await ders(); await dokun('.dz-kat'); await bekle(900); foto('y-kategori'); await dokun('[data-sc=adap]'); await bekle(900); await klavye('#d-icerik'); await dokun('[data-alt]'); sh('adb shell input text merhaba'); await bekle(1200); foto('y-ders-yaz'); const v = await js("[document.querySelector('#d-icerik').value,document.activeElement.id,document.querySelector('.dz-arac').getBoundingClientRect().bottom<=innerHeight+1,innerHeight]"); if (!/^## \S/.test(v[0]) || v[1] !== 'd-icerik' || !v[2]) throw new Error(JSON.stringify(v)); return v; });
   if (api >= 29) {
     sh('adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural'); await bekle(5000);
+    if (api < 33) { try { ws.close(); } catch (e) { /* kapalı */ } sh('adb shell am force-stop ' + P + '; adb shell am start -W -n ' + P + '/.MainActivity'); await bekle(8000); await baglan(); await js("(document.querySelector('#eski-gec')||{click(){}}).click();1"); await kosul("window.E&&document.querySelectorAll('#sura-liste .kelam').length>0", 40000); await js(kare); await bekle(1500); }
+
     await iki('sohbet, kenardan', sohbet, kenar); await iki('oda, kenardan', oda, kenar);
   }
   await adim('JS hatası yok', async () => { const l = await js('window._hata'); if (l && l.length) throw new Error(l.join(' | ')); });
