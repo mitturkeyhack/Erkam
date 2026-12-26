@@ -162,8 +162,9 @@
   }
 
   // kamera düğmesi: görsel varsa küçük bir menü, yoksa doğrudan seç
-  E.is['gorsel-degis'] = function (el) {
-    var tur = el.getAttribute('data-tur'), t = TUR[tur];
+  E.is['gorsel-degis'] = function (el) { return E.gorselDegis(el.getAttribute('data-tur'), el.dataset.g); };
+  E.gorselDegis = function (tur, is) {
+    var t = TUR[tur];
     var var_ = tur === 'avatar' ? E.ben.avatar_yol : E.ben.kapak_yol;
     function kaldir() {
       E.sor(t.baslik, 'Görselin kaldırılacak.', 'Kaldır', true).then(function (evet) {
@@ -174,8 +175,8 @@
         });
       });
     }
-    if (!var_ || el.dataset.g === 'sec') return secVeKirp(tur);
-    if (el.dataset.g === 'kaldir') return kaldir();
+    if (!var_ || is === 'sec') return secVeKirp(tur);
+    if (is === 'kaldir') return kaldir();
     var p = E.katmanAc('<div class="gs-ust">' + (tur === 'avatar'
         ? E.avatar(E.ben, 'gs-av')
         : '<span class="gs-kp" style="background-image:url(\'' + E.esc(E.gorselUrl(var_)) + '\')"></span>') +

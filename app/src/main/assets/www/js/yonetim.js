@@ -490,42 +490,72 @@
     yukle();
   }
 
+  var KAT_IKON = { siber: 'shield-check', yazilim: 'console', adap: 'handshake', ilmihal: 'star-crescent', siyer: 'book-open-variant' };
   function dersDuzenle(d, yenile) {
     d = d || { kategori: 'siber', baslik: '', ozet: '', icerik: '', sure_dk: 10, yayinda: true };
-    var kat = d.kategori, yay = d.yayinda;
+    var kat = d.kategori, yay = !!d.yayinda;
+    function yayYazi() {
+      return [[false, 'Taslak'], [true, 'Yayında']].map(function (x) {
+        return '<button role="radio" aria-checked="' + (yay === x[0]) + '" data-y="' + (x[0] ? 1 : 0) + '">' + (yay === x[0] ? ikon('check') : '') + x[1] + '</button>';
+      }).join('');
+    }
     E.sayfaAc({
       ad: 'ders-duzen',
-      html: E.sayfaBasligi('<div class="ad">' + (d.id ? 'Dersi Düzenle' : 'Yeni Ders') + '</div>', '<button class="ym-kaydet">Kaydet</button>') +
-        '<div class="ic ym-form">' +
-          '<label>Kategori</label><div class="ym-cipler">' + Object.keys(KAT).map(function (k) {
-            return '<button data-k="' + k + '"' + (k === kat ? ' class="on"' : '') + '>' + KAT[k] + '</button>';
-          }).join('') + '</div>' +
-          '<label>Başlık</label><input class="alan" id="d-baslik" maxlength="80" value="' + esc(d.baslik) + '" placeholder="Örn: Güçlü şifre nasıl oluşturulur?">' +
-          '<label>Kısa özet</label><input class="alan" id="d-ozet" maxlength="160" value="' + esc(d.ozet) + '" placeholder="Ders kartında görünecek bir cümle">' +
-          '<label>Okuma süresi (dakika)</label><input class="alan" id="d-sure" type="number" min="1" max="120" value="' + (d.sure_dk || 10) + '">' +
-          '<label>İçerik</label><div class="ym-ipucu">' + ikon('information-outline') + '<span>Paragrafları boş bir satırla ayır. Alt başlık için satırın başına <b>## </b> yaz.</span></div>' +
-          '<textarea class="alan ym-icerik" id="d-icerik" placeholder="## Giriş&#10;Dersin ilk paragrafı...">' + esc(d.icerik) + '</textarea>' +
-          '<button class="ym-anahtar" data-y>' + E.$anahtar(yay) + '<span><b>Yayında</b><small>Kapalıysa taslak olarak kalır, yoldaşlar görmez</small></span></button>' +
-          (d.id ? '<button class="ym-dsil">' + ikon('delete-outline') + 'Dersi sil</button>' : '') +
+      html: E.sayfaBasligi('<div class="ad">' + (d.id ? 'Dersi Düzenle' : 'Yeni Ders') + '</div>',
+          '<button class="ust-kaydet dz-kaydet">Kaydet</button>' + (d.id ? '<button class="ikb dz-sil" aria-label="Dersi sil">' + ikon('delete-outline') + '</button>' : '')) +
+        '<div class="ic dz">' +
+          '<div class="dz-ust"><div><span id="dz-kat">Kategori</span><button class="dz-kat" aria-labelledby="dz-kat dz-katad"><b id="dz-katad">' + esc(KAT[kat] || kat) + '</b>' + ikon('chevron-down') + '</button></div>' +
+          '<label><span>Okuma süresi</span><div>' + ikon('clock-outline') + '<input id="d-sure" type="number" inputmode="numeric" min="1" max="120" value="' + (d.sure_dk || 10) + '"><b>dk</b></div></label></div>' +
+          '<div class="dz-kart">' +
+            '<label class="dz-bas"><span>Başlık</span><textarea id="d-baslik" rows="1" maxlength="80" enterkeyhint="next" placeholder="Örn: Güçlü şifre nasıl oluşturulur?">' + esc(d.baslik) + '</textarea></label>' +
+            '<label class="dz-oz"><span>Kısa özet</span><textarea id="d-ozet" rows="1" maxlength="160" enterkeyhint="next" placeholder="Ders kartında görünecek bir cümle">' + esc(d.ozet) + '</textarea></label>' +
+            '<label class="dz-met"><span>İçerik<small>Alt başlık için ## yaz</small></span><textarea id="d-icerik" placeholder="Dersini yaz…">' + esc(d.icerik) + '</textarea></label>' +
+          '</div>' +
+          '<div class="dz-arac"><button data-alt>Alt başlık</button><span></span></div>' +
+          '<div class="dz-alt"><div class="dz-yay" role="radiogroup" aria-label="Yayın durumu">' + yayYazi() + '</div><button class="dolu dz-kaydet">Kaydet</button></div>' +
         '</div>',
       kur: function (el) {
+        var metin = E.$('#d-icerik', el), say = E.$('.dz-arac span', el);
+        function kelime() { say.textContent = (metin.value.replace(/^##\s*/gm, '').match(/\S+/g) || []).length + ' kelime'; }
+        var sure = E.$('#d-sure', el);
+        function sureEn() { sure.style.width = Math.max(2, sure.value.length) + 'ch'; }
+        sure.addEventListener('input', sureEn); sureEn();
+        E.uzayanAlan(E.$('#d-baslik', el), true); E.uzayanAlan(E.$('#d-ozet', el), true);
+        metin.addEventListener('input', kelime); kelime();
+        // Araç düğmesi yazı alanının seçimini ve klavyeyi bozmasın
+        E.$('.dz-arac', el).addEventListener('mousedown', function (o) { o.preventDefault(); });
+        el.addEventListener('keydown', function (o) {
+          if (o.key !== 'Enter' || !o.target.matches('#d-baslik,#d-ozet')) return;
+          (o.target.id === 'd-baslik' ? E.$('#d-ozet', el) : metin).focus();
+        });
+        function altBaslik() {
+          var v = metin.value, y = metin.selectionStart, bas = v.lastIndexOf('\n', y - 1) + 1, son = v.indexOf('\n', y);
+          if (son < 0) son = v.length;
+          if (/^##/.test(v.slice(bas, son))) return;
+          var dolu = v.slice(bas, son).trim(), ek = dolu ? (/\n$/.test(v.slice(0, y)) ? '## ' : '\n\n## ') : '## ', yer = dolu ? son : bas;
+          metin.focus(); metin.setRangeText(ek, yer, yer, 'end'); metin.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        function kaydet() {
+          var dg = E.$$('.dz-kaydet', el); dg.forEach(function (x) { x.disabled = true; });
+          E.rpc('yonetim_ders_kaydet', {
+            p_id: d.id || null, p_kategori: kat, p_baslik: E.$('#d-baslik', el).value, p_ozet: E.$('#d-ozet', el).value,
+            p_icerik: metin.value, p_sure: +E.$('#d-sure', el).value || 10, p_yayinda: yay
+          }).then(function () { E.veri.suffe = null; E.sayfamiKapat(metin); yenile(); E.tost('Ders kaydedildi.', 'iyi'); })
+            .catch(function (h) { dg.forEach(function (x) { x.disabled = false; }); E.tost(E.hataMetni(h), 'kotu'); });
+        }
         el.addEventListener('click', function (o) {
-          var c = o.target.closest('[data-k]');
-          if (c) { kat = c.getAttribute('data-k'); [].forEach.call(c.parentNode.children, function (x) { x.classList.toggle('on', x === c); }); return; }
-          if (o.target.closest('[data-y]')) { yay = !yay; E.$('[data-y]', el).innerHTML = E.$anahtar(yay) + '<span><b>Yayında</b><small>Kapalıysa taslak olarak kalır, yoldaşlar görmez</small></span>'; return; }
-          if (o.target.closest('.ym-dsil')) {
-            return E.sor('Dersi Sil', '"' + d.baslik + '" dersi ve yoldaşların ilerlemesi silinecek.', 'Sil', true).then(function (e) {
-              if (e) return E.rpc('yonetim_ders_sil', { p_id: d.id }).then(function () { E.sayfaKapat(); yenile(); });
+          var t = o.target, c = t.closest('[data-y]');
+          if (t.closest('.dz-kat')) {
+            E.secimAc('Kategori', Object.keys(KAT).map(function (k) { return { id: k, ikon: KAT_IKON[k], ad: KAT[k], on: k === kat }; }), function (k) {
+              kat = k; E.$('#dz-katad', el).textContent = KAT[k];
+            });
+          } else if (c) { yay = c.getAttribute('data-y') === '1'; c.parentNode.innerHTML = yayYazi(); }
+          else if (t.closest('[data-alt]')) altBaslik();
+          else if (t.closest('.dz-kaydet')) kaydet();
+          else if (t.closest('.dz-sil')) {
+            E.sor('Dersi Sil', '"' + d.baslik + '" dersi ve yoldaşların ilerlemesi silinecek.', 'Sil', true).then(function (e) {
+              if (e) return E.rpc('yonetim_ders_sil', { p_id: d.id }).then(function () { E.veri.suffe = null; E.sayfamiKapat(metin); yenile(); });
             }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
-          }
-          var kb = o.target.closest('.ym-kaydet');
-          if (kb) {
-            kb.disabled = true;
-            E.rpc('yonetim_ders_kaydet', {
-              p_id: d.id || null, p_kategori: kat, p_baslik: E.$('#d-baslik', el).value, p_ozet: E.$('#d-ozet', el).value,
-              p_icerik: E.$('#d-icerik', el).value, p_sure: +E.$('#d-sure', el).value || 10, p_yayinda: yay
-            }).then(function () { E.veri.suffe = null; E.sayfaKapat(); yenile(); E.tost('Ders kaydedildi.', 'iyi'); })
-              .catch(function (h) { kb.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
           }
         });
       }

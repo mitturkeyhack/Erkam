@@ -615,8 +615,9 @@
     var h = '<div class="kapak"><div class="cerceve-kapak"><div class="ortu"' + kapak + '>' + (kapak ? '' : E.nakis(p.kunye)) + '</div></div>' + (benim ? '<button class="dgm" data-is="gorsel-degis" data-tur="kapak" aria-label="Kapak görseli">' + ikon('camera-plus') + '</button>' : '') + '</div>' +
       '<div class="profil-bas"><div class="buyuk">' + E.avatar(p) +
       (benim ? '<button class="kam" data-is="gorsel-degis" data-tur="avatar" aria-label="Profil görseli">' + ikon('camera') + '</button>' : '') + '</div>' +
+      (benim ? '<button class="pr-duz" data-is="cekmece-git" data-ekran="kunye">Künyeyi düzenle</button>' : '') +
       '<h3>' + esc(p.isim) + E.rozetVar(p) + '</h3><div class="kunye">@' + esc(p.kunye) + '</div>' +
-      '<div class="bio"><span>' + esc(p.biyografi || '') + '</span>' + (benim ? '<button data-is="cekmece-git" data-ekran="kunye" aria-label="Düzenle">' + ikon('pencil') + '</button>' : '') + '</div>';
+      (p.biyografi ? '<div class="bio">' + esc(p.biyografi) + '</div>' : '');
     if (!benim) {
       var d = p.iliski === 'onayli' ? ['cerceve', 'account-check', 'Yoldaşsınız'] : p.iliski === 'bekliyor' ? ['cerceve', 'account-clock', 'İstek Gönderildi'] : ['dolu', 'account-plus', 'Yoldaş Edin'];
       h += '<div class="profil-dgm"><button class="' + d[0] + '" data-is="yoldas-edin" data-id="' + esc(p.id) + '">' + ikon(d[1]) + d[2] + '</button>' +
@@ -661,41 +662,53 @@
     ciz(); bak();
   };
   // ---------- Künye ----------
-  // Çift bölme: üstte kapak ve canlı önizleme, altta form. Menüden de profilden de aynı sayfa açılır.
+  // Tek sayfa: üstte gerçek kapak ve fotoğraf, altında tek grupta alanlar. Klavye açılınca kapak çekilir.
   E.kunyeSayfa = function () {
     var ust = E.yigin[E.yigin.length - 1];
     if (ust && ust.ad === 'kunye') return;
     var b = E.ben, sayfa;
     function gorsel() {
       if (!sayfa || !sayfa.isConnected) return;
-      E.$('.kn-foto>span', sayfa).innerHTML = E.avatar(E.ben);
-      E.$('[data-kn=kaldir]', sayfa).disabled = !E.ben.avatar_yol;
+      E.$$('.kn-av', sayfa).forEach(function (x) { x.innerHTML = E.avatar(E.ben); });
+      var o = E.$('.ortu', sayfa), yol = E.ben.kapak_yol;
+      o.style.backgroundImage = yol ? 'url("' + E.gorselUrl(yol) + '")' : '';
+      o.innerHTML = yol ? '' : E.nakis(E.ben.kunye);
     }
     E.sayfaAc({
       ad: 'kunye',
-      html: '<section class="kn-kapak"><svg class="kn-desen" viewBox="0 0 360 228" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#9FC7B7" aria-hidden="true"><path d="M0 40H360M0 96H360M0 152H360M0 208H360M60 0V228M140 0V228M220 0V228M300 0V228"/><path d="M276 16h56v56h-56z"/><path d="m304 4.400 39.600 39.600-39.600 39.600-39.600-39.600z"/></svg>' +
-        '<header class="kn-ust"><button class="ikb" data-is="geri" aria-label="Geri">' + ikon('arrow-left') + '</button><h2>Künyeyi Nakşet</h2></header>' +
-        '<div class="kn-hero"><button class="kn-foto" data-is="gorsel-degis" data-tur="avatar" aria-label="Profil görselini değiştir"><span></span><i>' + ikon('camera') + '</i></button><b></b><span></span><small></small></div></section>' +
-        '<div class="kn-panel"><div class="kn-ic"><div class="kn-dgm"><button data-is="gorsel-degis" data-tur="avatar" data-g="sec">Fotoğraf seç</button><button data-kn="kaldir" data-is="gorsel-degis" data-tur="avatar" data-g="kaldir">Kaldır</button></div>' +
-        '<label for="k-isim">İsim</label><div class="kn-g"><input id="k-isim" maxlength="40" autocomplete="off" value="' + esc(b.isim) + '"></div>' +
-        '<label for="k-kunye">Kullanıcı adı</label><div class="kn-g"><u>@</u><input id="k-kunye" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" value="' + esc(b.kunye) + '"></div>' +
-        '<label for="k-bio">Biyografi <em></em></label><div class="kn-g"><textarea id="k-bio" maxlength="160">' + esc(b.biyografi || '') + '</textarea></div></div>' +
-        '<footer class="kn-alt"><button data-is="kunye-kaydet" disabled>Künyeyi kaydet</button></footer></div>',
+      html: E.sayfaBasligi('<div class="ad">Künyeyi Nakşet</div>', '<button class="ust-kaydet" data-is="kunye-kaydet">Kaydet</button>') +
+        '<div class="ic"><div class="kn-gor"><div class="kapak"><div class="cerceve-kapak"><div class="ortu"></div></div>' +
+        '<button class="kn-kd" data-is="kunye-gorsel" data-tur="kapak">' + ikon('camera') + 'Kapağı değiştir</button></div>' +
+        '<button class="kn-foto" data-is="kunye-gorsel" data-tur="avatar" aria-label="Profil fotoğrafını değiştir"><span class="kn-av"></span><i>' + ikon('camera') + '</i></button></div>' +
+        '<div class="kn-kucuk" aria-hidden="true"><span class="kn-av"></span><div><b></b><small></small></div></div>' +
+        '<div class="kn-gr"><label><span>İsim</span><input id="k-isim" maxlength="40" autocomplete="off" value="' + esc(b.isim) + '"></label>' +
+        '<label><span>Kullanıcı adı</span><div><u>@</u><input id="k-kunye" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" value="' + esc(b.kunye) + '"></div></label>' +
+        '<label><span>Biyografi<em></em></span><textarea id="k-bio" rows="1" maxlength="160">' + esc(b.biyografi || '') + '</textarea></label></div></div>',
       kur: function (el) {
         sayfa = el;
-        var isim = E.$('#k-isim', el), kunye = E.$('#k-kunye', el), bio = E.$('#k-bio', el), say = E.$('.kn-ic em', el), kaydet = E.$('.kn-alt button', el);
+        var isim = E.$('#k-isim', el), kunye = E.$('#k-kunye', el), bio = E.$('#k-bio', el), say = E.$('.kn-gr em', el), kaydet = E.$('.ust-kaydet', el);
         function guncelle() {
           var i = isim.value.trim(), k = kunye.value.trim().replace(/^@+/, ''), n = bio.value.length;
-          E.$('.kn-hero>b', el).textContent = i || 'İsmin'; E.$('.kn-hero>span', el).textContent = '@' + (k || 'kullaniciadi'); E.$('.kn-hero>small', el).textContent = bio.value.replace(/\s+/g, ' ').trim();
+          E.$('.kn-kucuk b', el).textContent = i || 'İsmin'; E.$('.kn-kucuk small', el).textContent = '@' + (k || 'kullaniciadi');
           say.textContent = n + ' / 160'; say.className = n >= 160 ? 'tam' : n >= 140 ? 'az' : '';
-          kaydet.disabled = !i || !k || (i === (b.isim || '') && k === b.kunye && bio.value.trim() === (b.biyografi || '').trim());
+          kaydet.disabled = !i || !k;
+          kaydet._ayni = i === (b.isim || '') && k === b.kunye && bio.value.trim() === (b.biyografi || '').trim();
         }
-        el.addEventListener('input', guncelle); gorsel(); guncelle(); E._kunyeGorsel = gorsel;
+        el.addEventListener('input', guncelle); E.uzayanAlan(bio); gorsel(); guncelle(); E._kunyeGorsel = gorsel;
       },
       kapaninca: function () { sayfa = null; E._kunyeGorsel = null; }
     });
   };
+  E.is['kunye-gorsel'] = function (el) {
+    var tur = el.getAttribute('data-tur'), foto = tur === 'avatar';
+    if (!(foto ? E.ben.avatar_yol : E.ben.kapak_yol)) return E.gorselDegis(tur, 'sec');
+    E.secimAc(foto ? 'Profil fotoğrafı' : 'Kapak', [
+      { id: 'sec', ikon: 'image-outline', ad: 'Fotoğraf seç' },
+      { id: 'kaldir', ikon: 'delete-outline', ad: foto ? 'Fotoğrafı kaldır' : 'Kapağı kaldır', kirmizi: true }
+    ], function (is) { E.gorselDegis(tur, is); });
+  };
   E.is['kunye-kaydet'] = function (el) {
+    if (el._ayni) { E.sayfamiKapat(el); return; }          // değişen bir şey yok
     el.disabled = true;
     return E.rpc('profil_guncelle', {
       p_isim: E.$('#k-isim').value, p_kunye: E.$('#k-kunye').value, p_biyografi: E.$('#k-bio').value

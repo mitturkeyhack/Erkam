@@ -24,7 +24,7 @@ final class GeriIzi implements OnBackAnimationCallback {
 
     @Override public void onBackStarted(BackEvent o) {
         bas = o.getTouchX();
-        izli = !Float.isNaN(bas);                 // geri düğmesinde parmak yoktur
+        izli = !Float.isNaN(bas) && !m.klavyeAcik();   // geri düğmesinde parmak yoktur; klavye açıkken sayfa değil klavye kapanır
         if (izli) m.geriIzle("bas()");
     }
 
