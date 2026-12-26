@@ -941,7 +941,7 @@ html[data-tema=acik] .acm { background:var(--kart) }
 .kelam.tdl-acik { margin:12px; border:1.5px solid var(--vurgu); border-radius:22px }
 .kelam.tdl-acik>:is(.metin,.alt-satir,.muhurler,.zaman,.istisare),.tdl-acik .bas :is(.bas-menu,.tur) { display:none }
 .tdy-a { scroll-margin:150px 0 116px }
-.klavyeli .tdy-a { scroll-margin-bottom:26px }
+.klavyeli .tdy-a { scroll-margin-bottom:calc(20px + var(--cubuk, 0px)) }
 .tdy textarea,.tdy input { display:block; width:100%; padding:0; border:0; background:none; color:var(--yazi); font:inherit; outline:0; resize:none }
 .tdy textarea { min-height:75px; max-height:44vh; font-size:16.5px; line-height:1.5; overflow-y:auto }
 .tdy input { height:44px; font-size:15px; font-weight:600; color:var(--vurgu-yazi) }

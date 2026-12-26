@@ -95,7 +95,7 @@
       E.$$('.tdl-acik', kok).forEach(function (x) { x.classList.remove('tdl-acik'); }); E.$$('.tadilde', kok).forEach(function (x) { x.classList.remove('tadilde'); }); kok.classList.remove('tadilde');
     }
     // Klavye açılınca ve yazı uzadıkça Kaydet görünür kalır
-    var gorSaat; function gor() { clearTimeout(gorSaat); gorSaat = setTimeout(function () { if (!bitti && y.contains(document.activeElement)) E.$('.tdy-a', y).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 90); }
+    var gorSaat; function gor(ikinci) { clearTimeout(gorSaat); gorSaat = setTimeout(function () { if (bitti || !y.contains(document.activeElement)) return; E.$('.tdy-a', y).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); if (ikinci !== true) gor(true); }, ikinci === true ? 450 : 90); }
     window.addEventListener('resize', gor); alan.addEventListener('input', gor);
     function degisti() { return alan.value.trim() !== (k.icerik || '').trim() || !!mi && mi.value.trim() !== eskiM; }
     function vazgec(sonra) {
