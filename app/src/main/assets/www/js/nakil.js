@@ -91,9 +91,12 @@
     // Akış tazelenip kart yeniden çizilirse yazılan yazı yeni karta taşınır
     var goz = new MutationObserver(yer), saat = setInterval(dk, 5000);
     function bitir() {
-      if (bitti) return; bitti = true; goz.disconnect(); clearInterval(saat); if (tadil === is) tadil = null; y.remove();
+      if (bitti) return; bitti = true; goz.disconnect(); clearInterval(saat); if (tadil === is) tadil = null; window.removeEventListener('resize', gor); y.remove();
       E.$$('.tdl-acik', kok).forEach(function (x) { x.classList.remove('tdl-acik'); }); E.$$('.tadilde', kok).forEach(function (x) { x.classList.remove('tadilde'); }); kok.classList.remove('tadilde');
     }
+    // Klavye açılınca ve yazı uzadıkça Kaydet görünür kalır
+    var gorSaat; function gor() { clearTimeout(gorSaat); gorSaat = setTimeout(function () { if (!bitti && y.contains(document.activeElement)) E.$('.tdy-a', y).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 90); }
+    window.addEventListener('resize', gor); alan.addEventListener('input', gor);
     function degisti() { return alan.value.trim() !== (k.icerik || '').trim() || !!mi && mi.value.trim() !== eskiM; }
     function vazgec(sonra) {
       sonra = typeof sonra === 'function' ? sonra : null;
@@ -103,7 +106,7 @@
     var is = tadil = { bitir: bitir, vazgec: vazgec, gorunur: function () { var u = E.yigin[E.yigin.length - 1]; return y.isConnected && (u ? u.el : E.$('#kabuk')) === kok && (u || y.offsetParent); } };
     y.addEventListener('focusin', function (o) { y._odak = o.target.matches('textarea,input') ? o.target : null; }); y.addEventListener('focusout', function () { setTimeout(function () { if (y.isConnected && !y.contains(document.activeElement)) y._odak = null; }, 0); });
     yer(); if (bitti) return; goz.observe(kok, { childList: true, subtree: true }); dk(); E.uzayanAlan(alan);
-    setTimeout(function () { if (bitti) return; alan.focus({ preventScroll: true }); alan.setSelectionRange(alan.value.length, alan.value.length); setTimeout(function () { if (!bitti) y.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 320); }, 120);
+    setTimeout(function () { if (bitti) return; alan.focus({ preventScroll: true }); alan.setSelectionRange(alan.value.length, alan.value.length); setTimeout(gor, 230); }, 120);
     E.$('.tdy-v', y).onclick = vazgec;
     g.onclick = function () {
       if (!degisti()) { bitir(); return; }
