@@ -238,10 +238,11 @@
         k.medya.length + ' medya</span>' : '';
       return '<div class="ym-sk' + (s.durum === 'yeni' ? ' yeni' : '') + '" data-id="' + s.id + '">' +
         '<div class="ym-skb">' + ikon('flag') + '<span><b>@' + esc(b.kunye || '?') + '</b> şikâyet etti · ' + esc(E.once(s.olusturma)) + '</span></div>' +
-        '<div class="ym-sebep">' + esc(s.sebep) + '</div>' +
+        '<div class="ym-sebep">' + esc(s.sebep) + (s.tur && s.tur !== 'kelam' ? ' · ' + ({ kisi: 'Hesap', mesaj: 'Özel mesaj', oda_mesaj: 'Oda mesajı' })[s.tur] : '') + '</div>' + (s.aciklama ? '<p class="ym-ack">' + esc(s.aciklama) + '</p>' : '') +
         (k ? '<div class="ym-onizle" data-kelam="' + esc(k.id) + '"><div class="ym-yazar">' + E.avatar(h) + '<b>' + esc(h.isim || '') + '</b><small>@' + esc(h.kunye || '') + '</small>' + rozetler(h) + '</div>' +
           '<p>' + esc(k.icerik || '') + '</p>' + medya + '</div>'
-          : '<div class="ym-onizle silik">Kelam zaten kaldırılmış.</div>') +
+          : '<div class="ym-onizle' + (s.kanit || s.tur === 'kisi' ? '"' + (h.kunye ? ' data-is="yoldas" data-kunye="' + esc(h.kunye) + '"' : '') : ' silik"') + '><div class="ym-yazar">' + E.avatar(h) + '<b>' + esc(h.isim || '') + '</b><small>@' + esc(h.kunye || '') + '</small>' + rozetler(h) + '</div>' +
+            (s.kanit ? '<p>' + esc(s.kanit.icerik || '') + '</p>' + (s.kanit.ek ? '<span class="ym-medya">' + ikon('image-outline') + (s.kanit.ek === 'foto' ? 'Fotoğraflı mesaj' : 'GIF') + '</span>' : '') + (s.kanit.oda ? '<small>' + esc(s.kanit.oda) + ' odasında</small>' : '') + (!s.tur || s.tur === 'kelam' ? '<small>Kelam silinmiş, bu şikâyet anındaki kopyası.</small>' : '') : s.tur === 'kisi' ? '' : '<p>Kelam zaten kaldırılmış.</p>') + '</div>') +
         (s.durum === 'yeni' ? '<div class="ym-dgm">' +
           (k ? '<button class="kir" data-k="sil" data-kelam="' + esc(k.id) + '">' + ikon('delete-outline') + 'Kelamı kaldır</button>' : '') +
           (h.id ? '<button class="sar" data-k="sustur" data-kisi="' + esc(h.id) + '">' + ikon('volume-off') + 'Sustur</button>' : '') +
@@ -416,7 +417,7 @@
       if (i === 'profil') { E.katmanKapat(); E.yoldasSayfa(k.kunye); return; }
       if (i === 'sustur') {
         E.katmanKapat();
-        return susturSor(k.id).then(function (r) { if (r) { E.tost('@' + k.kunye + ' susturuldu.', 'iyi'); yenile(); } });
+        return susturSor(k.id).then(function (r) { if (r) { E.dokun('basari'); yenile(); } });
       }
       var sor = SOR[i] ? E.sor(SOR[i][0], SOR[i][1], SOR[i][2], i !== 'yonetici_yap') : Promise.resolve(true);
       sor.then(function (evet) {
@@ -455,9 +456,9 @@
       E.sor('Duyuruyu Gönder', 'Bu duyuru meclisteki herkese bildirim olarak gidecek; bildirimi açık olanların telefonuna da düşecek.', 'Gönder').then(function (evet) {
         if (!evet) return;
         g.disabled = true;
-        return E.rpc('yonetim_duyuru', { p_metin: v }).then(function (n) {
+        return E.rpc('yonetim_duyuru', { p_metin: v }).then(function () {
           a.value = ''; a.oninput();
-          E.tost('Duyuru ' + n + ' yoldaşa gönderildi.', 'iyi');
+          E.dokun('basari');
           gecmis();
         });
       }).catch(function (h) { g.disabled = false; E.tost(E.hataMetni(h), 'kotu'); });
@@ -540,7 +541,7 @@
           E.rpc('yonetim_ders_kaydet', {
             p_id: d.id || null, p_kategori: kat, p_baslik: E.$('#d-baslik', el).value, p_ozet: E.$('#d-ozet', el).value,
             p_icerik: metin.value, p_sure: +E.$('#d-sure', el).value || 10, p_yayinda: yay
-          }).then(function () { E.veri.suffe = null; E.sayfamiKapat(metin); yenile(); E.tost('Ders kaydedildi.', 'iyi'); })
+          }).then(function () { E.veri.suffe = null; E.sayfamiKapat(metin); yenile(); E.dokun('basari'); })
             .catch(function (h) { dg.forEach(function (x) { x.disabled = false; }); E.tost(E.hataMetni(h), 'kotu'); });
         }
         el.addEventListener('click', function (o) {

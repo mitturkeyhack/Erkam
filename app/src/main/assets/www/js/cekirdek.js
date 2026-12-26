@@ -18,6 +18,7 @@
     });
   };
   E.ikon = function (ad, sinif) {
+    var c = (window.IKON_CIZGI || {})[ad]; if (c) return '<svg class="ik cz' + (sinif ? ' ' + sinif : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + c + '</svg>';
     var d = (window.IKON || {})[ad] || (window.IKON || {})['alert-circle-outline'] || '';
     return '<svg class="ik' + (sinif ? ' ' + sinif : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   };
@@ -100,6 +101,13 @@
     setTimeout(kapat, dugme ? 5000 : 3200);
   };
 
+  // Sonucu ekranda görünen işte yazı çıkmaz, yalnız E.dokun('basari'). Ekranda izi kalmayan işte (şifre, şikâyet) basılan düğme
+  // kısa bir an onay işaretine döner, sonra sonra() çalışır. E.tost: hata, geri alma ve başka yerden görülmeyen bilgi içindir.
+  E.oldu = function (dugme, yazi, sonra) {
+    dugme.disabled = true; dugme.classList.add('oldu'); dugme.innerHTML = E.ikon('check') + '<span>' + E.esc(yazi) + '</span>'; dugme.setAttribute('role', 'status'); E.dokun('basari');
+    setTimeout(sonra, 750);
+  };
+
   // ---------- hata çevirisi ----------
   var HATA = {
     giris_gerekli: 'Oturumun kapanmış. Meclise yeniden gir.',
@@ -109,7 +117,7 @@
     isim_gecersiz: 'İsim 2-40 karakter olmalı.',
     biyografi_uzun: 'Biyografi en fazla 160 karakter olabilir.',
     kelam_yok: 'Aradığın kelam mecliste bulunamadı.',
-    yetki_yok: 'Bu kelamı görme yetkin yok.',
+    yetki_yok: 'Buna yetkin yok.',
     yoldas_yok: 'Yoldaş bulunamadı.',
     kendin: 'Bunu kendine yapamazsın.',
     yol_gecersiz: 'Görsel yüklenemedi.',
@@ -128,6 +136,13 @@
     istisare_secenek: 'En az iki farklı seçenek yazmalısın (en çok dört).',
     istisare_yok: 'Bu istişare artık yok.',
     oda_yok: 'Bu meclis odasına erişimin yok.',
+    oda_susturuldun: 'Bu odada bir süreliğine susturuldun.',
+    oda_yazma_kapali: 'Bu odada yalnız yöneticiler yazar.',
+    uye_yok: 'Bu yoldaş artık odada değil.',
+    sabit_cok: 'Bir odada en fazla 10 sabit mesaj olur. Önce birini kaldır.',
+    sikayet_hedef: 'Şikâyet gönderilemedi.',
+    PGRST202: 'Bu iş için sunucunun da güncellenmesi gerekiyor. Biraz sonra yeniden dene.',
+    'schema cache': 'Bu iş için sunucunun da güncellenmesi gerekiyor. Biraz sonra yeniden dene.',
     oda_adi: 'Oda adı 2-40 karakter olmalı.',
     oda_cok: 'En fazla 20 oda kurabilirsin.',
     tadil_suresi: 'Tadil süresi (15 dakika) doldu.',
@@ -275,6 +290,15 @@
   };
   E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(true); };
 
+  // Üç noktanın yanında açılan küçük pencere. el: basılan düğme; satirlar: hazır düğmeler
+  E.acilirMenu = function (el, html) {
+    var p = E.katmanAc(html, 'acm'), k = p.previousElementSibling.getBoundingClientRect(), r = el && el.isConnected ? el.getBoundingClientRect() : { right: k.right - 8, top: k.top + 56, bottom: k.top + 100 };
+    var h = p.offsetHeight, alt = r.bottom - k.top - 4, sigar = alt + h <= k.height - 12, y = Math.max(8, Math.min(sigar ? alt : r.top - k.top - h + 4, k.height - h - 12));
+    p.style.top = y + 'px'; p.style.right = Math.max(10, k.right - r.right + 4) + 'px'; p.style.transformOrigin = '92% ' + (sigar ? '0' : '100%');
+    p.setAttribute('role', 'menu');
+    if (p.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    return p;
+  };
   // Alttan seçim listesi. satirlar: { id, ikon, ad, on, kirmizi }; dokununca önce liste kapanır, sonra sec(id) çalışır
   E.secimAc = function (baslik, satirlar, sec) {
     var p = E.katmanAc('<div class="sc"><h3>' + E.esc(baslik) + '</h3>' + satirlar.map(function (x) {
@@ -381,6 +405,7 @@
     if (!E.$('#giris').hidden && E.girisGeri) return E.girisGeri();
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild && !E.cekmeceKapaniyor()) { E.cekmeceKapat(); return true; }
     if (E.fener && E.fener.kapat()) return true;
+    if (E.tadilGeri && E.tadilGeri()) return true;
     if (E.yigin.length) { E.sayfaKapat(); return true; }
     if ((E.oturum || E.misafir) && E.ekran !== 'sura') { E.git('sura'); return true; }
     return false;

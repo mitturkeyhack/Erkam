@@ -540,8 +540,28 @@
   EKRAN.mesajlar = function (g) {
     g.innerHTML = '<div class="baslik"><h2>Mesajlar</h2></div><div class="serit">' + ikon('shield-lock') + '<span>Kelamlarınız Dar-ul Erkam\'ın manevi emanetinde, mahremdir.</span></div>' +
       '<label class="ara-kutu">' + ikon('magnify') + '<input id="mesaj-ara" placeholder="Sohbet veya yoldaş ara..." autocomplete="off"></label>' +
-      '<div class="cipler" id="mesaj-cip"></div><div id="mesaj-liste"><div class="yukleniyor"><div class="cark"></div></div></div>';
+      '<div class="cipler" id="mesaj-cip"></div><div id="mesaj-liste"><div class="yukleniyor"><div class="cark"></div></div></div><div id="mesaj-yoldas"></div>';
     E.$('#yuzen-kok').innerHTML = '<button class="yuzen" data-is="yeni-mesaj" aria-label="Yeni mesaj">' + ikon('message-plus') + '</button>';
+    // Hiç yazışılmamış yoldaşlar da çıkar: dokununca boş sohbet açılır
+    var araNo = 0, araBekle, araSon = { q: '', l: [] };
+    function yoldasAra(q, sohbetler) {
+      var no = ++araNo, hesap = E.veri, yer = E.$('#mesaj-yoldas'); clearTimeout(araBekle);
+      if (!yer) return;
+      function goster(l) {
+        var var_ = new Set(sohbetler.map(function (s) { return s.kisi && s.kisi.id; }));
+        l = l.filter(function (k) { return k && k.id !== (E.ben || {}).id && !var_.has(k.id); });
+        var bos = E.$('#mesaj-liste .bos-not'); if (bos) bos.hidden = l.length > 0;
+        yer.innerHTML = l.length ? '<div class="bolum">Yoldaşlar</div>' + l.map(function (k) {
+          return '<div class="kart sohbet-satir" data-is="sohbet-ac" data-id="' + esc(k.id) + '">' + E.avatar(k) + '<div class="orta"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b><span>@' + esc(k.kunye || '') + ', henüz yazışmadınız</span></div></div>';
+        }).join('') : '';
+      }
+      if (!q) { araSon = { q: '', l: [] }; yer.innerHTML = ''; return; }
+      goster(araSon.q && q.indexOf(araSon.q) === 0 ? araSon.l.filter(function (k) { return (k.isim + ' ' + k.kunye).toLocaleLowerCase('tr').indexOf(q) !== -1; }) : []);
+      if (araSon.q === q) return;
+      araBekle = setTimeout(function () {
+        E.rpc('ara', { p_q: q }).then(function (r) { if (no !== araNo || hesap !== E.veri || !yer.isConnected) return; araSon = { q: q, l: (r && r.yoldaslar) || [] }; goster(araSon.l); }, function () { /* bağlantı yoksa yalnız sohbetler */ });
+      }, 260);
+    }
     function ciz() {
       var c = E.veri.mesajCip, q = (E.$('#mesaj-ara').value || '').toLocaleLowerCase('tr');
       var odaSay = (E.ben && E.ben.okunmamis_oda) || 0;
@@ -556,7 +576,7 @@
       E.$('#yuzen-kok').innerHTML = c === 'meclis'
         ? '<button class="yuzen" data-is="oda-kur" aria-label="Meclis odası kur">' + ikon('account-multiple-plus-outline') + '</button>'
         : '<button class="yuzen" data-is="yeni-mesaj" aria-label="Yeni mesaj">' + ikon('message-plus') + '</button>';
-      if (c === 'meclis') { kap._cizim=null; if (E.odaListesi) E.odaListesi(kap, q); return; }
+      if (c === 'meclis') { yoldasAra('', []); kap._cizim=null; if (E.odaListesi) E.odaListesi(kap, q); return; }
       var d = (E.veri.sohbetler || []).filter(function (s) {
         if (c === 'okunmayan' && !(s.okunmamis > 0)) return false;
         if (!q) return true;
@@ -570,6 +590,7 @@
           (s.okunmamis > 0 ? '<span class="sayi">' + (s.okunmamis > 99 ? '99+' : s.okunmamis) + '</span>' : '') + '</div></div>';
       }, '<div class="bos-not">' + ikon('message-text-outline') +
         (c === 'okunmayan' ? 'Okunmamış mesajın yok.' : q ? 'Aradığın sohbet bulunamadı.' : 'Henüz bir sohbetin yok. Bir yoldaşa selam ver.') + '</div>');
+      yoldasAra(c === 'tumu' && q.trim().length > 1 ? q.trim() : '', d);
       E.ilkListe(kap, "sohbetler");
     }
     E._mesajCiz = ciz;
@@ -757,7 +778,7 @@
     var b = E.ben;
     var surum = '0.1';
     try { if (window.Android && Android.surum) surum = Android.surum(); } catch (e) { /* köprü yok */ }
-    g.innerHTML = '<div class="baslik">' + ikon('cog') + '<h2>Nizam</h2></div>' +
+    g.innerHTML = '<div class="baslik">' + ikon('cog') + '<h2>Nizam</h2></div><div class="srm-yer"></div>' +
       '<div class="bolum">Güvenlik ve gizlilik</div><div class="grup">' +
       '<button class="satir" data-is="ayar-biyometrik"><span class="ikon-kutu">' + ikon('fingerprint') + '</span><span class="orta"><b>Biyometrik Mühür</b><span>Girişte parmak izi / yüz tanıma ister</span></span>' + anahtar(E.tercih('biyometrik') === '1') + '</button>' +
       '<button class="satir" data-is="ayar-izole"><span class="ikon-kutu">' + ikon('incognito-circle') + '</span><span class="orta"><b>İzole Kimlik (Gizli Hesap)</b><span>Profilini sadece tasdikli yoldaşlar görür</span></span>' + anahtar(b.izole) + '</button>' +
@@ -772,7 +793,7 @@
       (E.acilisSesi ? '<button class="satir" data-is="ayar-acilis-ses"><span class="ikon-kutu">' + ikon('volume-high') + '</span><span class="orta"><b>Açılış Sesi</b><span>Uygulama açılırken çalar</span></span>' + anahtar(E.tercih('acilis-ses') !== 'kapali') + '</button>' : '') +
       '<button class="satir" data-is="bildirim-ayar-ac" ><span class="ikon-kutu">' + ikon('bell-ring') + '</span><span class="orta"><b>Bildirim Ayarları</b><span>' + (E.tercih('bildirim') !== '0' ? 'Hangi bildirimlerin telefonuna geleceğini seç' : 'Telefon bildirimleri kapalı') + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="bolum">Meclis huzuru</div><div class="grup">' +
-      '<button class="satir" data-is="engeller-ac"><span class="ikon-kutu">' + ikon('account-cancel-outline') + '</span><span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
+      '<button class="satir" data-is="engeller-ac"><span class="ikon-kutu">' + ikon('engel') + '</span><span class="orta"><b>Engellenenler ve Sessize Alınanlar</b><span>Kimi görmek istemediğini sen seçersin</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="bolum">Emanet ve hukuk</div><div class="grup">' +
       '<button class="satir" data-is="emanet-ac"><span class="ikon-kutu">' + ikon('shield-check-outline') + '</span><span class="orta"><b>Emanet ve Hukuk</b><span>KVKK, gizlilik, şartlar, verilerimi indir</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="bolum">Hesap yönetimi</div><div class="grup">' +
@@ -780,11 +801,13 @@
       '<button class="satir" data-is="eposta-degistir"><span class="ikon-kutu">' + ikon('email-edit-outline') + '</span><span class="orta"><b>E-posta Adresi</b><span>' + esc((E.oturum && E.oturum.user && E.oturum.user.email) || '') + '</span></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir" data-is="sifre-guncelle"><span class="ikon-kutu">' + ikon('key-chain') + '</span><span class="orta"><b>Şifre Güncelle</b></span>' + ikon('chevron-right', 'ok') + '</button>' +
       '<button class="satir" data-is="cihazlar-ac"><span class="ikon-kutu">' + ikon('devices') + '</span><span class="orta"><b>Oturum Açık Cihazlar</b><span>Hangi telefonlarda giriş yapılı</span></span>' + ikon('chevron-right', 'ok') + '</button>' +
-      '<button class="satir kirmizi" data-is="cikis"><span class="ikon-kutu">' + ikon('logout') + '</span><span class="orta"><b>Meclisten Ayrıl (Çıkış Yap)</b></span></button></div>' +
+      '<button class="satir" data-is="cikis" aria-expanded="false"><span class="ikon-kutu">' + ikon('logout-variant') + '</span><span class="orta"><b>Meclisten Ayrıl</b></span></button>' +
+      '<div class="cks" inert><div><p>Bu telefondaki oturumun kapanacak. Emin misin?</p><div class="cks-d"><button class="cerceve" data-is="cikis">Kal</button><button class="dolu" data-is="cikis-evet">Çıkış yap</button></div></div></div></div>' +
       '<div class="grup"><button class="satir" data-is="uzlet-ac"><span class="ikon-kutu">' + ikon('uzlet') + '</span><span class="orta"><b>Uzlete Çekil</b><span>Hesabını silmeden bir süre gizle</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="grup"><button class="satir kirmizi" data-is="hesap-sil"><span class="ikon-kutu">' + ikon('account-remove') + '</span><span class="orta"><b>Hesabımı Kalıcı Olarak Sil</b></span></button></div>' +
-      (E.playSurumu && E.playSurumu() ? '' : '<div class="grup"><button class="satir" data-is="guncelleme-denetle"><span class="ikon-kutu">' + ikon('cellphone-arrow-down') + '</span><span class="orta"><b>Güncellemeleri Denetle</b><span>Şu an: ERKAM v' + esc(surum) + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>') +
+      '<div class="grup"><button class="satir" data-is="surumler-ac"><span class="ikon-kutu">' + ikon('history') + '</span><span class="orta"><b>Sürümler ve Yenilikler</b><span class="srm-d">Kullandığın sürüm ' + esc(surum) + '</span></span>' + ikon('chevron-right', 'ok') + '</button></div>' +
       '<div class="surum">ERKAM v' + esc(surum) + '</div>';
+    E.surumKarti(E.$('.srm-yer', g), E.$('.srm-d', g));
   };
   E.is['ayar-acilis-ses'] = function (el) {
     var acik = E.tercih('acilis-ses') === 'kapali';
@@ -855,17 +878,20 @@
     return E.sb.auth.updateUser({ password: a }).then(function (r) {
       el.disabled = false;
       if (r.error) throw r.error;
-      E.katmanimiKapat(el);
-      E.tost('Şifren güncellendi.', 'iyi');
+      E.oldu(el, 'Güncellendi', function () { E.katmanimiKapat(el); });
     }, function (h) { el.disabled = false; throw h; });
   };
-  E.is.cikis = function () {
-    return E.sor('Meclisten Ayrıl', 'Oturumun bu cihazda kapatılacak.', 'Çıkış Yap', true).then(function (evet) {
+  // Pencere açılmaz: Nizam'da satırın altı açılıp orada sorar. Sol menüden gelince Nizam'da değilse kısa soru çıkar.
+  E.is.cikis = function (el) {
+    var s = el && el.closest('.grup'), k = s && E.$('.cks', s);
+    if (k) { var ac = k.inert; k.inert = !ac; k.classList.toggle('acik', ac); E.$('[aria-expanded]', s).setAttribute('aria-expanded', ac); if (ac) setTimeout(function () { k.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 200); return; }
+    return E.sor('Meclisten Ayrıl', 'Bu telefondaki oturumun kapanacak. Kelamların ve mesajların yerinde kalır.', 'Çıkış yap').then(function (evet) {
       if (evet) return E.cikisYap();
     });
   };
+  E.is['cikis-evet'] = function () { return E.cikisYap(); };
   E.is['hesap-sil'] = function () {
-    return E.sor('Hesabımı Sil', 'Künyen, kelamların, mesajların ve heyben kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Kalıcı Olarak Sil', true).then(function (evet) {
+    return E.sor('Hesabımı Sil', 'Künyen, kelamların, sohbet ve oda mesajların, heyben kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Kalıcı Olarak Sil', true).then(function (evet) {
       if (!evet) return;
       return E.dosyalarimiSil().then(function () { return E.rpc('hesabimi_sil'); }).then(function () {
         E.tost('Hesabın silindi. Yolun açık olsun yoldaş.');

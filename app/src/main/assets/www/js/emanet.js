@@ -478,8 +478,7 @@
         g.onclick = function () {
           g.disabled = true;
           E.rpc('kvkk_basvur', { p_tur: secili, p_metin: t.value }).then(function () {
-            E.sayfamiKapat(el);
-            E.tost('Başvurun alındı. En geç 30 gün içinde cevaplanacak.', 'iyi');
+            E.oldu(g, 'Başvurun alındı', function () { E.sayfamiKapat(el); });
           }).catch(function (h) {
             g.disabled = false;
             E.tost(String(h && h.message).indexOf('basvuru_cok') !== -1 ? 'Cevap bekleyen 3 başvurun var. Önce onların sonuçlanmasını bekle.' : E.hataMetni(h), 'kotu');

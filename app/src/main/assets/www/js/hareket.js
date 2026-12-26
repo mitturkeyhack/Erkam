@@ -359,7 +359,7 @@
     E.suruklemeIptal();
     if (!kapat) durdur();
     var el = sar.lastElementChild, yaz = el.matches('.nesir');
-    if (el.matches('.mm')) {                     // mesaj menüsü: kendi içinde açılır, burada yalnız perde ve kapanış
+    if (el.matches('.mm,.acm')) {                     // mesaj menüsü: kendi içinde açılır, burada yalnız perde ve kapanış
       if (!kapat) { gecis(sar.firstElementChild,[{opacity:0},{opacity:1}],120); return; }
       gecis(el,[{opacity:1},{opacity:0}],90); gecis(sar.firstElementChild,[{opacity:1},{opacity:0}],90,false,kaldir(sar)); return;
     }

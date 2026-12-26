@@ -2,7 +2,6 @@
 (function () {
   'use strict';
   var E = window.E;
-  var INDIR = 'https://github.com/mitturkeyhack/Erkam/releases/latest/download/Erkam.apk';
 
   // ---------- paylaşılacak yazı ----------
   E.ulakMetni = function (k) {
@@ -17,8 +16,8 @@
     satir.push('— ' + (y.isim || 'Bir yoldaş') + (y.kunye ? ' (@' + y.kunye + ')' : ''));
     if (k.muhurler && k.muhurler.length) satir.push(k.muhurler.map(function (m) { return '#' + m; }).join(' '));
     satir.push('');
-    satir.push('🌙 Meclise sen de katıl, ERKAM\'ı indir (Android):');
-    satir.push(INDIR);
+    satir.push('🌙 Meclise sen de katıl. ERKAM\'ı Google Play\'den indir:');
+    satir.push(E.PLAY_ADRES);
     return satir.join('\n');
   };
 
@@ -62,87 +61,63 @@
   }
 
   E.ulakKarti = function (k, resimsiz) {
-    var y = k.yazar || {}, W = 1080, P = 64, KP = 56, KW = W - P * 2, IW = KW - KP * 2;
-    var FONT = '"Inter","Roboto","Segoe UI",sans-serif';
+    var y = k.yazar || {}, W = 1080, P = 60, KP = 58, KW = W - P * 2, IW = KW - KP * 2;
+    var F = 'Figtree,Roboto,sans-serif', B = 'Alexandria,Figtree,sans-serif';
     var m = E.medyaListesi(k)[0];
     var medyaUrl = resimsiz || !m ? null : E.gorselUrl(m.tur === 'video' ? m.kapak : m.yol);
-    return Promise.all([resimsiz ? null : resimAl(y.avatar_yol ? E.gorselUrl(y.avatar_yol) : null), resimAl(medyaUrl)]).then(function (r) {
+    var yazi = document.fonts && document.fonts.load ? Promise.all(['500 60px Figtree', '700 60px Figtree', '700 60px Alexandria'].map(function (f) { return document.fonts.load(f, 'Aşğ'); })).catch(function () { /* sistem yazısı */ }) : null;
+    return Promise.all([resimsiz ? null : resimAl(y.avatar_yol ? E.gorselUrl(y.avatar_yol) : null), resimAl(medyaUrl), yazi]).then(function (r) {
       var av = r[0], md = r[1];
       var c = document.createElement('canvas'), x = c.getContext('2d');
-      // yüksekliği hesapla
-      x.font = '500 44px ' + FONT;
-      var icerik = (k.icerik || '').trim();
-      if (icerik.length > 600) icerik = icerik.slice(0, 597) + '…';
+      var icerik = (k.icerik || '').trim(), n = icerik.length, boy = md ? 46 : n > 420 ? 44 : n > 220 ? 48 : n > 90 ? 58 : 66, ara = Math.round(boy * 1.46);
+      if (n > 600) icerik = icerik.slice(0, 597) + '…';
+      x.font = '500 ' + boy + 'px ' + F;
       var sat = icerik ? satirlaraBol(x, icerik, IW) : [];
       if (sat.length > 16) { sat = sat.slice(0, 16); sat[15] = sat[15].replace(/.{0,2}$/, '') + '…'; }
       var mh = md ? Math.min(620, Math.round(IW * md.height / md.width)) : 0;
-      var muh = (k.muhurler || []).slice(0, 5);
-      var kartH = KP + 104 + 34 + sat.length * 64 + (mh ? mh + 30 : 0) + (muh.length ? 86 : 0) + KP - 10;
-      var H = 190 + kartH + 170;
+      var muh = (k.muhurler || []).slice(0, 5), ust = 208, avB = 124;
+      var kartH = KP + avB + (sat.length ? 40 + sat.length * ara : 0) + (mh ? mh + 36 : 0) + (muh.length ? 84 : 0) + KP - 6;
+      var H = ust + kartH + 150;
       c.width = W; c.height = H;
-      // zemin: gece mavisi → zümrüt
-      var g = x.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#0f172a'); g.addColorStop(0.6, '#0b3b33'); g.addColorStop(1, '#047857');
-      x.fillStyle = g; x.fillRect(0, 0, W, H);
-      x.globalAlpha = 0.07; hilal(x, W - 120, 150, 520, '#ffffff'); x.globalAlpha = 1;
-      // üst: logo
-      hilal(x, P + 34, 98, 68, '#10b981');
-      x.fillStyle = '#ffffff'; x.font = '800 58px ' + FONT; x.textBaseline = 'middle';
-      x.fillText('ERKAM', P + 86, 100);
-      x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '600 30px ' + FONT; x.textAlign = 'right';
-      x.fillText('Yoldaş Meclisi', W - P, 100); x.textAlign = 'left';
-      // kart
-      var ky = 190;
-      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
-      yuvarlak(x, P, ky, KW, kartH, 48); x.fillStyle = '#ffffff'; x.fill(); x.restore();
-      var sx = P + KP, sy = ky + KP;
-      // yazar
-      x.save(); x.beginPath(); x.arc(sx + 50, sy + 50, 50, 0, Math.PI * 2); x.closePath();
-      if (av) { x.clip(); x.drawImage(av, sx, sy, 100, 100); }
-      else { x.fillStyle = '#d1fae5'; x.fill(); x.fillStyle = '#047857'; x.font = '800 46px ' + FONT; x.textAlign = 'center';
-        x.fillText((y.isim || 'Y').charAt(0).toLocaleUpperCase('tr'), sx + 50, sy + 52); x.textAlign = 'left'; }
+      var g = x.createLinearGradient(0, 0, W * .55, H);
+      g.addColorStop(0, '#0B2A33'); g.addColorStop(1, '#0A4A5C');
+      x.fillStyle = g; x.fillRect(0, 0, W, H); x.textBaseline = 'middle';
+      hilal(x, P + 44, 108, 84, '#7CD3EA');
+      x.fillStyle = '#fff'; x.font = '700 58px ' + B; x.fillText('ERKAM', P + 108, 111);
+      yuvarlak(x, P, ust, KW, kartH, 62); x.fillStyle = '#fff'; x.fill();
+      var sx = P + KP, sy = ust + KP, r2 = avB / 2;
+      x.save(); x.beginPath(); x.arc(sx + r2, sy + r2, r2, 0, Math.PI * 2); x.closePath();
+      if (av) { var ao = Math.max(avB / av.width, avB / av.height); x.clip(); x.drawImage(av, sx + r2 - av.width * ao / 2, sy + r2 - av.height * ao / 2, av.width * ao, av.height * ao); }
+      else { x.fillStyle = '#0B6C86'; x.fill(); x.fillStyle = '#fff'; x.font = '700 54px ' + F; x.textAlign = 'center'; x.fillText((y.isim || 'Y').charAt(0).toLocaleUpperCase('tr'), sx + r2, sy + r2 + 3); x.textAlign = 'left'; }
       x.restore();
-      x.fillStyle = '#059669'; x.font = '800 40px ' + FONT; x.fillText(y.isim || 'Yoldaş', sx + 128, sy + 32);
-      if (y.rol === 'yonetim' || y.onayli) {
-        var nw = x.measureText(y.isim || 'Yoldaş').width;
-        E.rozetCanvas(x, sx + 128 + nw + 10, sy + 12, 40);
-      }
-      x.fillStyle = '#94a3b8'; x.font = '500 32px ' + FONT; x.fillText('@' + (y.kunye || ''), sx + 128, sy + 76);
-      // metin
-      var ty = sy + 104 + 34 + 32;
-      x.fillStyle = '#0f172a'; x.font = '500 44px ' + FONT;
-      sat.forEach(function (s, i) { x.fillText(s, sx, ty + i * 64); });
-      ty += sat.length * 64 - 32;
-      // medya
+      var rozet = y.rol === 'yonetim' || y.onayli, ad = y.isim || 'Yoldaş', enAd = IW - avB - 32 - (rozet ? 58 : 0);
+      x.fillStyle = '#0A2029'; x.font = '700 48px ' + F;
+      while (x.measureText(ad).width > enAd && ad.length > 2) ad = ad.replace(/…$/, '').slice(0, -1) + '…';
+      x.fillText(ad, sx + avB + 32, sy + 36);
+      if (rozet) E.rozetCanvas(x, sx + avB + 32 + x.measureText(ad).width + 12, sy + 14, 44);
+      x.fillStyle = '#4F6973'; x.font = '500 42px ' + F; x.fillText('@' + (y.kunye || ''), sx + avB + 32, sy + 92);
+      var ty = sy + avB;
+      x.fillStyle = '#0A2029'; x.font = '500 ' + boy + 'px ' + F;
+      if (sat.length) { ty += 40; sat.forEach(function (s, i) { x.fillText(s, sx, ty + ara / 2 + i * ara); }); ty += sat.length * ara; }
       if (md) {
-        ty += 30;
-        x.save(); yuvarlak(x, sx, ty, IW, mh, 30); x.clip();
+        ty += 36;
+        x.save(); yuvarlak(x, sx, ty, IW, mh, 34); x.clip();
         var o = Math.max(IW / md.width, mh / md.height), dw = md.width * o, dh = md.height * o;
         x.drawImage(md, sx + (IW - dw) / 2, ty + (mh - dh) / 2, dw, dh); x.restore();
         if (m.tur === 'video') {
-          x.fillStyle = 'rgba(15,23,42,.6)'; x.beginPath(); x.arc(sx + IW / 2, ty + mh / 2, 62, 0, Math.PI * 2); x.fill();
+          x.fillStyle = 'rgba(7,21,28,.62)'; x.beginPath(); x.arc(sx + IW / 2, ty + mh / 2, 62, 0, Math.PI * 2); x.fill();
           x.fillStyle = '#fff'; x.beginPath(); x.moveTo(sx + IW / 2 - 20, ty + mh / 2 - 32); x.lineTo(sx + IW / 2 + 34, ty + mh / 2); x.lineTo(sx + IW / 2 - 20, ty + mh / 2 + 32); x.fill();
         }
         ty += mh;
       }
-      // mühürler
       if (muh.length) {
-        ty += 34; var mx = sx; x.font = '800 30px ' + FONT;
-        muh.forEach(function (t) {
-          var w = x.measureText('#' + t).width + 40;
-          if (mx + w > sx + IW) return;
-          yuvarlak(x, mx, ty, w, 54, 18); x.fillStyle = '#ecfdf5'; x.fill();
-          x.fillStyle = '#047857'; x.fillText('#' + t, mx + 20, ty + 28); mx += w + 14;
-        });
+        ty += 56; var mx = sx; x.font = '600 40px ' + F; x.fillStyle = '#0B6C86';
+        muh.forEach(function (t) { var w = x.measureText('#' + t).width; if (mx + w > sx + IW) return; x.fillText('#' + t, mx, ty); mx += w + 22; });
       }
-      // alt bilgi
-      var ay = 190 + kartH + 86;
-      x.fillStyle = '#ffffff'; x.font = '800 36px ' + FONT; x.textAlign = 'center';
-      x.fillText('Meclise sen de katıl', W / 2, ay);
-      x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '600 28px ' + FONT;
-      x.fillText('ERKAM · Android için indir', W / 2, ay + 48);
-      x.textAlign = 'left';
-      return c.toDataURL('image/jpeg', 0.9);
+      var ay = ust + kartH + 74;
+      x.font = '500 40px ' + F; x.fillStyle = '#B3CBD4'; x.fillText('Yoldaş meclisi', P + 6, ay);
+      x.font = '600 40px ' + F; x.fillStyle = '#fff'; x.textAlign = 'right'; x.fillText('Google Play\'de: ERKAM', W - P - 6, ay); x.textAlign = 'left';
+      return c.toDataURL('image/jpeg', 0.92);
     }).catch(function (h) {
       if (!resimsiz) return E.ulakKarti(k, true);   // resimler tuvali kirlettiyse resimsiz dene
       throw h;

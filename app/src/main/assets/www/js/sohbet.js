@@ -159,7 +159,7 @@
   function altYazi(m) { return m.ek && m.ek.t === 'foto' && m.icerik !== E.FOTO_YAZI; }
   E.altYazi = altYazi;
   E.emojiler = function () { return EMOJI.map(function (k) { return [k[1], k[2].split(' ').filter(destek)]; }); };
-  E.gifKaydet = function (ek) { var k = (E.yerel('gifler') || []).filter(function (x) { return x.y !== ek.y; }); k.unshift({ t: ek.t, y: ek.y, g: ek.g, u: ek.u }); E.yerel('gifler', k.slice(0, 40)); E.tost("GIF'lerine eklendi."); };
+  E.gifKaydet = function (ek) { var k = (E.yerel('gifler') || []).filter(function (x) { return x.y !== ek.y; }); k.unshift({ t: ek.t, y: ek.y, g: ek.g, u: ek.u }); E.yerel('gifler', k.slice(0, 40)); E.dokun('basari'); };
   E.metinKoy = function (el, m) {           // bağlantılar tıklanır; geri kalan düz yazıdır
     String(m).split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]])/).forEach(function (p, i) {
       if (i % 2) { var a = document.createElement('a'); a.href = p; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = p; el.appendChild(a); } else if (p) el.appendChild(document.createTextNode(p));
@@ -444,6 +444,7 @@
     addEventListener('resize', olc);
     if (s.taslak) { var t = E.yerel('taslak/' + s.taslak); if (t) { alan.value = t; } } tazele();
     return { alan: alan, dgm: dgm, kapat: kapat, yanitla: function (m, ad) { modAc('yanit', m, ad); }, duzenle: function (m, is) { modAc('duzen', m, 'Mesajı düzenle', is); }, silindi: function (id) { if (mod && mod.m.id === id) modKapat(); },
+      yaz: function (m) { if (kilit) return; alan.value = m; tazele(); alan.dispatchEvent(new Event('input')); alan.focus({ preventScroll: true }); alan.selectionStart = alan.selectionEnd = m.length; },
       yanitAl: function () { var y = mod && mod.tur === 'yanit' ? mod.m : null; if (y) modKapat(); return y; }, kilitle: function () { modKapat(); kilit = true; alan.blur(); if (!panel.hidden) kapat(); alan.disabled = true; E.$$('button', yaz).forEach(function (b) { b.disabled = true; }); }, birak: function () { modKapat(); if (s.taslak && E.oturum) E.yerel('taslak/' + s.taslak, alan.value.trim() ? alan.value : null); if (!panel.hidden) kapat(); removeEventListener('resize', olc); } };
   };
   // Android 13 ve sonrası kopyalamayı kendisi haber verir; ikinci bir haber çıkarma.
@@ -572,7 +573,7 @@
           });
           if (yz) l.push(yz);
           E.sirala(kap, l);
-          if (mesajlar.length || yz) { if (!kap.parentNode) ic.replaceChildren(kap); } else ic.innerHTML = '<div class="bos-not">' + ikon('message-text-outline') + 'Selam ile başla yoldaş.</div>';
+          if (mesajlar.length || yz) { if (!kap.parentNode) ic.replaceChildren(kap); } else if (!E.$('.sb-selam', ic)) { ic.innerHTML = '<div class="sb-selam"><p>' + esc(String(kisi.isim || 'Yoldaş').split(' ')[0]) + ' ile ilk mesajın</p>' + ['Selamün aleyküm', 'Hayırlı günler', 'Kelamını okudum, eline sağlık'].map(function (x) { return '<button>' + x + '</button>'; }).join('') + '</div>'; ic.firstChild.onclick = function (o) { var b = o.target.closest('button'); if (b) { E.dokun('hafif'); yazi.yaz(b.textContent); } }; }
         }
         // Yeni gelenler: yazıyor balonu varsa ilk gelen mesaj onun içinden büyür
         function gelis(yeni) {
@@ -661,6 +662,7 @@
           ic: ic, on: '', hedef: kisi.id, ciz: ciz, ozellik: function () { return ozellik; }, bul: function (id) { return satir.get(id); }, menu: function (b) { var r = b.getBoundingClientRect(); E.mesajMenu(b, is, { x: r.left, y: r.top }); },
           sil: function (m, herkes) { E.mesajSil(m, herkes, { on: '', kaldir: kaldir, sur: durum, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); var b = koy(m); duzenle(); if (b) E.balonHareket(b, m.benden); sakla(); } }); },
           vazgec: function (m) { cikar(m); duzenle(); },
+          sikayet: function (m) { E.sikayet({ kisi: kisi, metin: m.icerik, hedef: { p_mesaj: m.id }, baslik: 'Mesajı' }); },
           yanitla: function (m) { yazi.yanitla(m, m.benden ? 'Kendi mesajın' : kisi.isim || 'Yoldaş'); },
           duzenle: function (m) { yazi.duzenle(m, function (y) { E.mesajDuzenle(m, y, is); }); },
           yenile: function (m) { if (!kapandi) { kur2(m); sakla(); } }
