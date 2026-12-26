@@ -107,3 +107,5 @@ begin
   y := replace(y, 'm.tur = ''mesaj'' and m.gonderen is distinct from p.id)', 'm.tur = ''mesaj'' and m.gonderen is distinct from p.id and not (p.id = any(m.gizli)))');
   execute y;
 end $goc$;
+
+notify pgrst, 'reload schema';
