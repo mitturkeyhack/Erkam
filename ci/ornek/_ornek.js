@@ -148,6 +148,9 @@
     oda_mesaj_sil: function (p) { for (var k in ODAM) ODAM[k] = ODAM[k].filter(function (x) { return x.id !== p.p_id; }); return true; },
     oda_mesaj_gizle: function (p) { for (var k in ODAM) ODAM[k].forEach(function (x) { if (x.id === p.p_id) x._gizli = p.p_gizle; }); return true; },
     odalarim: function () { return ODA; },
+    // 028
+    sohbet_temizle: function (p) { if (window.ORNEK_27) return Promise.reject(new Error('PGRST202')); (window._temiz = window._temiz || []).push(p); SOH[p.p_kisi] = []; var k = LISTE.filter(function (s) { return s.kisi.id === p.p_kisi; })[0]; if (k) { if (p.p_kalsin) { k.son = ''; k.okunmamis = 0; k.benden = false; } else LISTE.splice(LISTE.indexOf(k), 1); } return 1; },
+    oda_temizle: function (p) { (window._temiz = window._temiz || []).push(p); ODAM[p.p_oda].forEach(function (x) { x._gizli = 1; }); var o = odaBul(p.p_oda); o.son = null; o.okunmamis = 0; return 1; },
     oda_davetlerim: function () { return DAVET; },
     oda_davet_yanit: function (p) { var v = DAVET.filter(function (x) { return x.oda === p.p_oda; })[0]; DAVET = DAVET.filter(function (x) { return x.oda !== p.p_oda; }); BIL = BIL.filter(function (b) { return b.oda !== p.p_oda; });
       if (v && p.p_kabul) { ODA.unshift({ id: v.oda, ad: v.ad, uye_sayisi: v.uye_sayisi + 1, son: { tur: 'sistem', icerik: 'Sadullah Akça odaya katıldı.' }, uyeler: [P.yusuf, P.elif], zaman: once(0), son_mesaj: once(0), okunmamis: 0, rol: 'uye' }); ODAM[v.oda] = [om(230, P.yusuf, 'Selamün aleyküm, bu akşam başlıyoruz.', 2 * sa), om(231, null, 'Sadullah Akça odaya katıldı.', 0)]; }
@@ -239,7 +242,7 @@
   function yeniMesaj(y, metin, ek) {
     var x = m(++sayac + 1000, false, metin, 0, false, ek); (SOH[y.id] = SOH[y.id] || []).push(x);
     var s = LISTE.filter(function (l) { return l.kisi.id === y.id; })[0];
-    s.son = metin; s.zaman = once(0); s.benden = false; s.okunmamis = (s.okunmamis || 0) + 1; ben.okunmamis_mesaj++;
+    if (!s) return; s.son = metin; s.zaman = once(0); s.benden = false; s.okunmamis = (s.okunmamis || 0) + 1; ben.okunmamis_mesaj++;
     LISTE.sort(function (a, b) { return new Date(b.zaman) - new Date(a.zaman); });
     yay('postgres_changes', { table: 'mesajlar', event: 'INSERT' }, { eventType: 'INSERT', new: { id: x.id, gonderen: y.id, alici: 'ben', icerik: metin, olusturma: x.olusturma } });
   }
