@@ -75,6 +75,8 @@
   };
   E.balonDokun = function (kap, s) {          // alıntı, hap ve çift dokunuş
     var son = 0, sonB = null;
+    // Renkli emojiler ilk çizimde yavaştır: sohbet açılınca görünmeden bir kez çizilir, menü beklemez
+    if (!E.ifadeIsindi) { E.ifadeIsindi = true; setTimeout(function () { var e = document.createElement('div'); e.className = 'mm-isit'; e.setAttribute('aria-hidden', 'true'); e.textContent = IFADE.join(''); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 900); }, 700); }
     kap.addEventListener('click', function (o) {
       var b = o.target.closest('.balon'), y = o.target.closest('.yn'); if (!b || !b._m) return;
       if (y) { E.yanitaGit(s.bul(+y.dataset.y)); return; }
@@ -124,7 +126,7 @@
     }
     E.menuAcik = {}; yaz(l); yerles(); saat = setInterval(yerles, 120);     // arada yeni mesaj gelirse menü baloncukla birlikte yer değiştirir
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && liste.animate) [t, liste].forEach(function (e) { if (e) e.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 120, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-    sar._kapaninca = function () { bitti = true; clearInterval(saat); var in_ = E.menuAcik; E.menuAcik = null; if (in_ && in_.alt && s.ic.isConnected) in_.alt(); document.removeEventListener('touchmove', izle); document.removeEventListener('touchend', birak); document.removeEventListener('touchcancel', birak); s.ic.style.overflowY = ''; };
+    sar._kapaninca = function () { bitti = true; clearInterval(saat); setTimeout(function () { document.removeEventListener('mousedown', odak, true); }, 60); var in_ = E.menuAcik; E.menuAcik = null; if (in_ && in_.alt && s.ic.isConnected) in_.alt(); document.removeEventListener('touchmove', izle); document.removeEventListener('touchend', birak); document.removeEventListener('touchcancel', birak); s.ic.style.overflowY = ''; };
     function calis(d) {
       if (!d || bitti) return;
       if (d.dataset.e) { E.katmanimiKapat(kok); E.ifadeBirak(m, d.dataset.e, s); return; }
@@ -133,7 +135,8 @@
       if (!i[2]) { yaz([['delete-outline', 'Benden sil', function () { s.sil(m, false); }], ['delete-sweep-outline', 'Herkesten sil', function () { s.sil(m, true); }, 1]]); if (t) t.classList.add('git'); son = ''; yerles(); return; }   // kendi mesajı: aynı yerde iki seçenek
       E.katmanimiKapat(kok); i[2]();
     }
-    kok.addEventListener('mousedown', function (o) { o.preventDefault(); });        // yazı alanı seçiliyse klavye kapanmasın
+    function odak(o) { o.preventDefault(); }
+    document.addEventListener('mousedown', odak, true);                            // yazı alanı seçiliyse klavye kapanmasın, mesaj yerinden oynamasın
     kok.addEventListener('click', function (o) { if (performance.now() > hazir) calis(o.target.closest('button')); });
     // Parmağını kaldırmadan kaydır, bırak: altındaki seçilir
     function izle(o) {
@@ -141,8 +144,8 @@
       var e = document.elementFromPoint(p.clientX, p.clientY), d = e && e.closest('.mm button'); if (d === uz) return;
       if (uz) uz.classList.remove('uz'); uz = d; if (d) { d.classList.add('uz'); E.dokun('tik'); }
     }
-    function birak(o) { document.removeEventListener('touchmove', izle); document.removeEventListener('touchend', birak); document.removeEventListener('touchcancel', birak); s.ic.style.overflowY = ''; sar._acilisBitis = hazir = performance.now() + 120; var d = uz; uz = null; if (d) d.classList.remove('uz'); if (d && o.type === 'touchend') calis(d); }
-    if (nokta.parmak) { s.ic.style.overflowY = 'hidden'; document.addEventListener('touchmove', izle, { passive: true }); document.addEventListener('touchend', birak); document.addEventListener('touchcancel', birak); }
+    function birak(o) { if (o.cancelable) o.preventDefault(); document.removeEventListener('touchmove', izle); document.removeEventListener('touchend', birak); document.removeEventListener('touchcancel', birak); s.ic.style.overflowY = ''; sar._acilisBitis = hazir = performance.now() + 120; var d = uz; uz = null; if (d) d.classList.remove('uz'); if (d && o.type === 'touchend') calis(d); }
+    if (nokta.parmak) { s.ic.style.overflowY = 'hidden'; document.addEventListener('touchmove', izle, { passive: true }); document.addEventListener('touchend', birak, { passive: false }); document.addEventListener('touchcancel', birak); }
   };
 
   // ---------- bütün ifadeler ----------
