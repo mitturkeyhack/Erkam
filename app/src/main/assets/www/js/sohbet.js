@@ -509,14 +509,14 @@
     var z, x, y, dokunus = 0, acilan = -1, basili = false;
     function birak() { clearTimeout(z); z = null; }
     // WebView uzun basınca yazı alanının odağını alır; klavye kapanıp mesaj parmağın altından kaymasın
-    function tutOdak(o) { if (basili && !o.relatedTarget && o.target.matches('textarea') && o.target.isConnected) o.target.focus({ preventScroll: true }); }
+    function tutOdak(o) { if (basili && !E.odakBirak && !o.relatedTarget && o.target.matches('textarea') && o.target.isConnected) o.target.focus({ preventScroll: true }); }
     function tut(b) { birak(); if (acilan === dokunus || E.kaydiriyor) return; acilan = dokunus; kap._tuttu = Date.now(); if (!E.katmanlar.length && b.isConnected) f(b, { x: x, y: y, parmak: basili }); }
     kap.addEventListener('touchstart', function (o) {
       birak(); if (o.touches.length > 1) return;
       dokunus++; basili = true; var b = o.target.closest('.balon'); if (!b) return; document.addEventListener('focusout', tutOdak, true);
       x = o.touches[0].clientX; y = o.touches[0].clientY; z = setTimeout(tut, 300, b);
     }, { passive: true });
-    kap.addEventListener('touchmove', function (o) { if (z && Math.hypot(o.touches[0].clientX - x, o.touches[0].clientY - y) > 9) birak(); }, { passive: true });
+    kap.addEventListener('touchmove', function (o) { if (z && Math.hypot(o.touches[0].clientX - x, o.touches[0].clientY - y) > 9) { birak(); document.removeEventListener('focusout', tutOdak, true); } }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (a) { kap.addEventListener(a, function () { birak(); basili = false; document.removeEventListener('focusout', tutOdak, true); if (a === 'touchend' && acilan === dokunus) kap._tuttu = Date.now(); }, { passive: true }); });
     kap.addEventListener('contextmenu', function (o) { var b = o.target.closest('.balon'); if (!b) return; o.preventDefault(); if (!basili) { dokunus++; x = o.clientX; y = o.clientY; } tut(b); });
     kap.addEventListener('click', function (o) { if (Date.now() - (kap._tuttu || 0) < 500) { o.stopPropagation(); o.preventDefault(); } }, true);
