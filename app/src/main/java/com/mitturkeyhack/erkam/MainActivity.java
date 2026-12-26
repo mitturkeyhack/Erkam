@@ -874,14 +874,18 @@ public class MainActivity extends Activity {
 
         /** Üst ve alt çubuğun arkası, ekranın o kenarındaki renge bürünür; simgeler okunur renkte kalır. */
         @JavascriptInterface
-        public void cubuk(final String ust, final String alt) {
-            final int u, a;
-            try { u = Color.parseColor(ust); a = Color.parseColor(alt); } catch (Exception e) { return; }
+        public void cubuk(final String ust, final String alt) { cubuk(ust, alt, ust); }
+
+        /** simge: saatin arkasında gerçekten görünen renk (menü ya da karartma varken ust'ten farklıdır) */
+        @JavascriptInterface
+        public void cubuk(final String ust, final String alt, final String simge) {
+            final int u, a, s;
+            try { u = Color.parseColor(ust); a = Color.parseColor(alt); s = Color.parseColor(simge); } catch (Exception e) { return; }
             runOnUiThread(() -> {
                 try {
                     if (zemin == null) return;
                     zemin.git(u, a);
-                    boolean ua = Color.luminance(u) > .4f, aa = Color.luminance(a) > .4f;
+                    boolean ua = Color.luminance(s) > .4f, aa = Color.luminance(a) > .4f;
                     Window w = getWindow();
                     if (Build.VERSION.SDK_INT >= 30) {
                         WindowInsetsController c = w.getInsetsController();
@@ -895,6 +899,15 @@ public class MainActivity extends Activity {
                     }
                 } catch (Throwable ignored) { }
             });
+        }
+
+        /** Açılan pencerenin karartması ve yan menü, durum çubuğunda da aynı anda görünür. en: css pikseli */
+        @JavascriptInterface
+        public void cubukKat(final String karartma, final float en, final String menu, final String menuAlt, final boolean altta) {
+            final int k, m, n;
+            try { k = Color.parseColor(karartma); m = Color.parseColor(menu); n = Color.parseColor(menuAlt); } catch (Exception e) { return; }
+            final float px = en * getResources().getDisplayMetrics().density;
+            runOnUiThread(() -> { if (zemin != null) zemin.kat(k, px, m, n, altta); });
         }
 
         /** Alttaki gezinme çizgisinin boyu (css pikseli); düğmeyle gezinen telefonda 0. */

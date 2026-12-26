@@ -16,6 +16,9 @@ final class Zemin extends Drawable {
     private final ArgbEvaluator kar = new ArgbEvaluator();
     private int ust = MainActivity.KOYU, alt = MainActivity.KOYU;
     private boolean bagli = false;
+    private int perde = 0, menuRenk = 0, menuAlt = 0;      // durum çubuğunun üstündeki karartma ve açılan yan menü
+    private float menuEn = 0;
+    private boolean altta = false;
     private ValueAnimator gecis;
 
     Zemin(View v) { this.v = v; }
@@ -24,6 +27,17 @@ final class Zemin extends Drawable {
     void ilk(int renk) {
         if (bagli) return;
         ust = alt = renk;
+        invalidateSelf();
+    }
+
+    /** Karartma ve yan menü, sayfadakiyle aynı karede çubuğa da çizilir. */
+    void kat(int karartma, float en, int renk, int renkAlt, boolean altta) {
+        if (karartma == perde && en == menuEn && renk == menuRenk && altta == this.altta) return;
+        perde = karartma;
+        menuEn = en;
+        menuRenk = renk;
+        menuAlt = renkAlt;
+        this.altta = altta;
         invalidateSelf();
     }
 
@@ -50,6 +64,19 @@ final class Zemin extends Drawable {
         c.drawRect(getBounds(), p);
         p.setColor(ust);
         c.drawRect(getBounds().left, 0, getBounds().right, orta, p);
+        katCiz(c, 0, orta, menuRenk);
+        if (altta && v.getPaddingBottom() > 0) katCiz(c, getBounds().bottom - v.getPaddingBottom(), getBounds().bottom, menuAlt);
+    }
+
+    private void katCiz(Canvas c, int y0, int y1, int renk) {
+        if ((perde >>> 24) != 0) {
+            p.setColor(perde);
+            c.drawRect(getBounds().left, y0, getBounds().right, y1, p);
+        }
+        if (menuEn > 0) {
+            p.setColor(renk);
+            c.drawRect(v.getPaddingLeft(), y0, v.getPaddingLeft() + menuEn, y1, p);
+        }
     }
 
     @Override public void setAlpha(int a) { }
