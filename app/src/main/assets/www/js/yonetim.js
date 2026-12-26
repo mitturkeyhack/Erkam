@@ -532,7 +532,7 @@
           var v = metin.value, y = metin.selectionStart, bas = v.lastIndexOf('\n', y - 1) + 1, son = v.indexOf('\n', y);
           if (son < 0) son = v.length;
           if (/^##/.test(v.slice(bas, son))) return;
-          var dolu = v.slice(bas, son).trim(), ek = dolu ? (/\n$/.test(v.slice(0, y)) ? '## ' : '\n\n## ') : '## ', yer = dolu ? son : bas;
+          var yeni = y > bas && v.slice(bas, son).trim(), ek = yeni ? '\n\n## ' : '## ', yer = yeni ? son : bas;   // satırın içindeyse altına yeni başlık açar
           metin.focus(); metin.setRangeText(ek, yer, yer, 'end'); metin.dispatchEvent(new Event('input', { bubbles: true }));
         }
         function kaydet() {
