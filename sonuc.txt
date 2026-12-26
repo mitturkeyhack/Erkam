@@ -1,0 +1,33 @@
+KÖTÜ   açılış, Şûra beklenen olmadı: window.E&&document.querySelector('#acilis').hidden&&document.querySelectorAll('#sura-liste
+oran 2.625 üst 103 pencere [ 412, 843 ] Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36
+Android API 30
+KÖTÜ   ilk sohbet, tuş E.ekran!=='mesajlar'&&E.git('mesajlar') → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:25
+KÖTÜ   ikinci sohbet, tuş E.ekran!=='mesajlar'&&E.git('mesajlar') → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:25
+KÖTÜ   oda, tuş beklenen olmadı: innerHeight<723
+KÖTÜ   klavyesiz tek geri E.ekran!=='mesajlar'&&E.git('mesajlar') → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:25
+KÖTÜ   üstteki ok klavyeyle tek dokunuş E.ekran!=='mesajlar'&&E.git('mesajlar') → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:25
+KÖTÜ   hızlı iki geri E.ekran!=='mesajlar'&&E.git('mesajlar') → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:25
+KÖTÜ   profil E.git('profil');1 → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:3
+KÖTÜ   künye, tuş E.git('profil');1 → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:3
+KÖTÜ   fotoğraf paneli E.git('profil');1 → TypeError: Cannot read property 'dataset' of null
+    at Object.E.git (https://appassets.androidplatform.net/js/ekranlar.js:404:64)
+    at <anonymous>:1:3
+KÖTÜ   ders, tuş yok: #d-icerik
+KÖTÜ   ders yazma yok: .dz-kat
+KÖTÜ   sohbet, kenardan zaman aşımı Runtime.evaluate
+kötü 13
+çökme satırı: 0
