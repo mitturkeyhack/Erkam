@@ -1,0 +1,29 @@
+TAMAM  açılış, Şûra {"ek":1}
+oran 2.625 üst 128 pencere [ 412, 866 ] Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36
+    [[0,"0,0,866"],[446,"touchstart"],[520,"touchend"],[686,"0,-124,866"],[903,"121,-87,866"],[1105,"406,-2,866"],[1197,"-,0,866"]]
+TAMAM  ok dugmesi {"acikSayfa":0}
+    [[0,"0,0,554"],[542,"touchstart"],[608,"touchend"],[922,"0,-124,554"],[1138,"24,-116,866"],[1281,"377,-10,866"],[1470,"-,0,866"]]
+TAMAM  ok dugmesi klavyeyle {"acikSayfa":0}
+    [[0,"0,0,866"],[281,"touchstart"],[352,"touchend"],[509,"0,-124,866"],[645,"172,-72,866"],[822,"406,-2,866"],[1042,"-,0,866"]]
+TAMAM  ok dugmesi GIF paneliyle {"acikSayfa":0}
+    [[0,"0,0,866"],[179,"touchstart"],[203,"touchcancel"],[491,"13,-120,866"],[521,"24,-116,866"],[745,"26,-116,866"],[835,"GERİ"],[1131,"232,-54,866"],[1371,"-,0,866"]]
+TAMAM  kenardan {"acikSayfa":0}
+    [[0,"0,0,866"],[97,"touchstart"],[142,"touchcancel"],[163,"0,-124,866"],[256,"3,-123,866"],[334,"15,-119,866"],[391,"21,-117,866"],[474,"22,-117,866"],[929,"75,-101,866"],[1022,"97,-94,866"],[1212,"157,-77,866"],[1310,"168,-73,866"],[1600,"GERİ"],[1631,"169,-73,866"],[1829,"327,-26,866"],[2016,"-,0,866"]]
+TAMAM  kenardan yavas {"acikSayfa":0}
+    [[0,"0,0,554"],[250,"touchstart"],[278,"touchcancel"],[928,"GERİ"],[1741,"0,0,866"]]
+TAMAM  kenardan klavyeyle {"acikSayfa":1}
+    [[0,"0,0,866"],[281,"touchstart"],[363,"touchcancel"],[588,"0,-124,866"],[765,"147,-79,866"],[866,"GERİ"],[1262,"227,-55,866"],[1455,"-,0,866"]]
+TAMAM  kenardan GIF paneliyle {"acikSayfa":0}
+    [[0,"0,0,866"],[168,"touchstart"],[215,"touchcancel"],[295,"23,-117,866"],[485,"26,-116,866"],[731,"130,-85,866"],[759,"GERİ"],[1121,"215,-59,866"],[1367,"-,0,866"]]
+TAMAM  sagdan {"acikSayfa":0}
+    [[0,"0,0,866"],[114,"touchstart"],[155,"touchcancel"],[205,"0,-124,866"],[604,"46,-110,866"],[637,"99,-94,866"],[788,"137,-82,866"],[2432,"91,-96,866"],[2755,"0,-124,866"],[2907,"0,0,866"]]
+TAMAM  vazgec {"acikSayfa":1}
+    [[0,"0,0,554"],[159,"GERİ"],[399,"0,0,866"]]
+TAMAM  sistem geri klavyeyle {"acikSayfa":1}
+TAMAM  Neşret klavyeyle geri [554,[866,1],0]
+TAMAM  çubuk renkleri 
+TAMAM  tablet dik {"yenidenBasladi":false,"pencere":[800,1152]}
+TAMAM  tablet yatay 
+TAMAM  JS hatası yok 
+kötü 0
+çökme satırı: 0
