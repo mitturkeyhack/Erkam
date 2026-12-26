@@ -1039,6 +1039,7 @@
     if (o.touches.length !== 1) { birak(o); return; }
     var p = o.touches[0], dx = p.clientX - iz.x, dy = p.clientY - iz.y;
     if (!iz.basla) {
+      if (E.secimAcik && E.secimAcik()) { birak(o); return; }
       if (Math.abs(dx) + Math.abs(dy) < 12) return;
       if (Math.abs(dx) < Math.abs(dy) * 2 || (!iz.acik && dx < 0)) { birak(o); return; }
       iz.basla = true; var pay = dx > 0 ? 12 : -12; iz.x += pay; dx -= pay;      // yalnız eşik düşülür: yavaş telefonda menü parmağın gerisinde kalmaz
@@ -1064,7 +1065,7 @@
     git(acik, hiz);
   }
   document.addEventListener('touchstart', function (o) {
-    if (iz || o.touches.length !== 1 || !E.ben || E.misafir || E.katmanlar.length || E.yigin.length || $('.muhurlu,.emn')) return;
+    if (iz || o.touches.length !== 1 || !E.ben || E.misafir || E.katmanlar.length || E.yigin.length || $('.muhurlu,.emn') || E.secimAcik && E.secimAcik()) return;
     var acik = !!kok().firstChild, k = $('#kabuk');
     if (k.hidden || (!acik && (!k.contains(o.target) || (o.target.closest('input,textarea,video,.cipler,.sekmeler,.km,.alt') || E.yanaKayar(o.target))))) return;
     var p = o.touches[0];

@@ -1023,3 +1023,20 @@ html[data-tema=acik] .acm { background:var(--kart) }
 button.oldu { display:flex; align-items:center; justify-content:center; gap:8px; opacity:1 }
 button.oldu svg { width:22px; height:22px; animation:oldu .28s var(--yay) both }
 @keyframes oldu { from { transform:scale(.4); opacity:0 } }
+
+/* Mesajlar: seçerek silme ve noktalı kilit */
+.sec-ust { position:absolute; top:0; left:0; right:0; z-index:6; background:color-mix(in srgb,var(--vurgu) 13%,var(--kart)); border-bottom:1px solid var(--cizgi); gap:4px }
+.sec-ust h2 { flex:1; min-width:0; margin:0 6px; font-size:18px; font-weight:700; letter-spacing:-.02em; color:var(--yazi) }
+.sec-ust .kir { color:var(--hata) }
+#yuzen-kok.saklan { visibility:hidden }
+.sohbet-satir { position:relative; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; transition:background-color .14s }
+.sohbet-satir.secili { background:color-mix(in srgb,var(--vurgu) 12%,var(--kart)) }
+.sohbet-satir.secili::before { content:""; position:absolute; z-index:1; left:18px; top:50%; width:48px; height:48px; margin-top:-24px; border-radius:50%; background:var(--vurgu); animation:sec-tik .16s cubic-bezier(.2,.8,.2,1) }
+.sohbet-satir.secili::after { content:""; position:absolute; z-index:2; left:37px; top:50%; width:7px; height:15px; margin-top:-11px; border:solid var(--kontra); border-width:0 2.6px 2.6px 0; transform:rotate(42deg) }
+@keyframes sec-tik { from { transform:scale(.6); opacity:0 } }
+.serit.nk-serit { gap:6px; margin:0 18px 0 8px; padding:0 }
+.nk-kilit { flex:none; width:64px; height:64px; color:var(--vurgu); -webkit-tap-highlight-color:transparent }
+@media (prefers-reduced-motion:reduce) { .sohbet-satir.secili::before { animation:none } }
+.oda-satir.secili::before { width:50px; height:50px; margin-top:-25px }
+.oda-satir.secili::after { left:38px }
+.kart.sohbet-satir.oda-satir.secili .oda-av { box-shadow:none }
