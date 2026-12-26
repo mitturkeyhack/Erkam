@@ -248,14 +248,14 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest istek) {
                 Uri u = istek.getUrl();
-                if (u == null || !ALAN.equals(u.getHost())) return null;
+                if (!bizden(u)) return null;
                 return varlikSun(u.getPath());
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest istek) {
                 Uri u = istek.getUrl();
-                if (u != null && ALAN.equals(u.getHost())) return false;
+                if (bizden(u)) return false;
                 String s = u == null || u.getScheme() == null ? "" : u.getScheme().toLowerCase(java.util.Locale.ROOT);
                 if (!s.equals("https") && !s.equals("http") && !s.equals("mailto") && !s.equals("market")) return true;   // başka şemalar telefonda işlem başlatabilir
                 try {
@@ -406,6 +406,18 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
         } catch (Exception e) { /* yok */ }
     }
+    /** Yalnız uygulamanın kendi https kökü; aynı adın başka şeması ya da kapısı sayılmaz. */
+    private static boolean bizden(Uri u) {
+        return u != null && "https".equals(u.getScheme()) && ALAN.equals(u.getAuthority());
+    }
+
+    /** Güncelleme yalnız GitHub'ın kendi sunucularından ve https ile iner; yönlendirme başka yere götüremez. */
+    private static boolean guncellemeYeri(java.net.URL u) {
+        String h = u.getHost().toLowerCase(java.util.Locale.ROOT);
+        return "https".equals(u.getProtocol()) && (h.equals("github.com") || h.endsWith(".githubusercontent.com"));
+    }
+    private static final long GUNCELLEME_SINIR = 200L * 1024 * 1024;
+
     private void guncellemeyiIndir(String adres) {
         guncellemeIptal = false;
         File hedef = guncellemeDosyasi(), gecici = new File(hedef.getPath() + ".part");
@@ -413,6 +425,7 @@ public class MainActivity extends Activity {
             java.net.URL url = new java.net.URL(adres);
             java.net.HttpURLConnection h = null;
             for (int i = 0; i < 6; i++) {           // github → objects.githubusercontent.com yönlendirmesi
+                if (!guncellemeYeri(url)) throw new java.io.IOException("Güncelleme adresi geçersiz");
                 h = (java.net.HttpURLConnection) url.openConnection();
                 h.setInstanceFollowRedirects(false);
                 h.setConnectTimeout(15000); h.setReadTimeout(20000);
@@ -430,6 +443,7 @@ public class MainActivity extends Activity {
                     if (guncellemeIptal) throw new java.io.IOException("iptal");
                     out.write(tampon, 0, n);
                     alinan += n;
+                    if (alinan > GUNCELLEME_SINIR) throw new java.io.IOException("Dosya beklenenden büyük");
                     int y = boy > 0 ? (int) (alinan * 100 / boy) : -1;
                     if (y != son) { son = y; guncellemeBildir("ilerleme", y, null); }
                 }
@@ -471,7 +485,9 @@ public class MainActivity extends Activity {
     private void hedefAl(Intent i) {
         if (i == null) return;
         String h = i.getStringExtra("hedef");
-        if (h != null && !h.isEmpty()) { bekleyenHedef = h; i.removeExtra("hedef"); }
+        if (h == null) return;
+        i.removeExtra("hedef");   // bu ekranı başka bir uygulama da açabilir: yalnız bildiğimiz biçim kabul edilir
+        if (h.matches("(kelam|profil|oda|davet|sohbet):[A-Za-z0-9_-]{1,64}")) bekleyenHedef = h;
     }
 
     @Override
