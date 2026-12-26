@@ -21,7 +21,7 @@
 
   // Bu sürümün ve öncekilerin yenilikleri. Mağazadaki daha yeni sürümünküler sunucudan gelir (surum_listesi).
   var YENILIK = [
-    { s: '0.1.76', t: '', y: [
+    { s: '0.1.77', t: '', y: [
       ['shield-crown-outline', 'Oda yönetimi', 'Yönetici seç, yazmayı kapat, üyeyi sustur'],
       ['emoticon-outline', 'Mesaja ifade ve yanıt', 'Mesaja basılı tut, seç'],
       ['igne', 'Sabit mesaj', 'Önemli mesaj odanın üstünde durur'],
