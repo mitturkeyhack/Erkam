@@ -1,0 +1,55 @@
+TAMAM  açılış, Şûra {"ek":5}
+oran 2.625 üst 128 pencere [ 412, 866 ] Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36
+TAMAM  hareketle gezinme aç "24px  rgb(5, 32, 26) 866"
+TAMAM  menünün altı 
+TAMAM  sekme ilk suffe {"kare":8,"enUzun":4976,"ort":677}
+TAMAM  sekme ilk mesajlar {"kare":7,"enUzun":830,"ort":139.5}
+TAMAM  sekme ilk profil {"kare":11,"enUzun":232,"ort":67.5}
+TAMAM  sekme ilk sura {"kare":16,"enUzun":90,"ort":46.7}
+TAMAM  sekme sonra profil {"kare":14,"enUzun":159,"ort":52}
+TAMAM  sekme sonra suffe {"kare":11,"enUzun":220,"ort":67.5}
+TAMAM  sekme sonra mesajlar {"kare":13,"enUzun":215,"ort":54.2}
+TAMAM  sekme sonra sura {"kare":12,"enUzun":160,"ort":61.8}
+TAMAM  sekme sonra suffe {"kare":8,"enUzun":407,"ort":130.3}
+TAMAM  sekme sonra sura {"kare":10,"enUzun":282,"ort":76.8}
+TAMAM  hızlı sekme ["mesajlar",1,0,"1"]
+TAMAM  sol menü "24px  rgb(5, 32, 26) 866"
+TAMAM  sohbet ve klavye ["24px  rgb(5, 32, 26) 866","24px  rgb(5, 32, 26) 554",[530,530]]
+TAMAM  uzun basma, telefon ayarı 300 ["1/1","1/1","1/1"]
+TAMAM  uzun basma, telefon ayarı 400 ["1/1","1/1","1/1"]
+TAMAM  uzun basma, telefon ayarı 420 ["1/1","1/1","1/1"]
+TAMAM  uzun basma, telefon ayarı 500 ["1/1","1/1","1/1"]
+TAMAM  uzun basma, telefon ayarı 1000 ["1/1","1/1","1/1"]
+TAMAM  benden sil "SilindiGeri al"
+TAMAM  kelam sil 
+TAMAM  çubuk menü yarıda acik 
+TAMAM  çubuk üç nokta acik 
+TAMAM  çubuk Neşret acik 
+TAMAM  çubuk menü yarıda koyu 
+TAMAM  çubuk üç nokta koyu 
+TAMAM  çubuk Neşret koyu 
+TAMAM  küçük menü ve şikâyet 
+TAMAM  yerinde tadil [554,"TEXTAREA"]
+TAMAM  yerinde ayrıl 
+TAMAM  oda yönetimi 
+TAMAM  sabit mesaj 
+TAMAM  kapalı oda 
+TAMAM  hazır selamlar "Selamün aleyküm"
+TAMAM  kilit ve seçerek silme [4,3]
+TAMAM  sohbeti temizle 
+TAMAM  odada seçme 
+TAMAM  başarı yazısı çıkmadı 
+TAMAM  kitap rafı geri kaydırma [76,0]
+TAMAM  raf dışında menü açılır [[1,1,1],0,592.3809814453125]
+TAMAM  Neşret aç kapa 0 [[554,"TEXTAREA","none"],[866,0,"none","1"]]
+TAMAM  Neşret aç kapa 1 [[554,"TEXTAREA","none"],[866,0,"none","1"]]
+TAMAM  Neşret aç kapa 2 [[554,"TEXTAREA","none"],[866,0,"none","1"]]
+TAMAM  ayarlardan tanıtım ve film ["Giriş filmini izle",[false,0,"sura"]]
+TAMAM  meclis odası ve kitaptan çıkış 
+TAMAM  tanıtım ve film 1 4021
+TAMAM  tanıtım ve film 2 4347
+TAMAM  tablet boyu: film ve Neşret [[800,1152],4433]
+TAMAM  üç düğmeli gezinme "0px acik rgb(5, 32, 26) 818"
+TAMAM  JS hatası yok 
+kötü 0
+çökme satırı: 0

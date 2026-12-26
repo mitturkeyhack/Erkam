@@ -1,0 +1,418 @@
+12-26 17:53:07.105  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.111  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:c8c50b7b: onShown
+12-26 17:53:07.590  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.699  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.712  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.755  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.757  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.760  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.768  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.770  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.790  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.810  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.846  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.900  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.911  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.941  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.958  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:07.991  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.011  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.014  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.026  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.028  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.052  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.071  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.077  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.093  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.098  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.105  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.110  5963  6320 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.115  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.134  5963  6620 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.156  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.163  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.168  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.177   517   903 D OomAdjuster: Not killing cached processes
+12-26 17:53:08.181  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.198  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.219  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.243  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.257  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.284  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.305  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.366  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.427  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.452  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.506  5963  6536 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.539  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.567  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.588  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.591  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.616  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.618  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.620  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.646  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.674  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.691  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.705  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.723  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.727  5963  6320 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.749  5963  6497 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.752  5963  6320 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:08.809  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:b7322e09: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:08.823  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:DISPLAY_HAL, 40705, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:DISPLAY_HAL, 40727, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed App frame:UNKNOWN: 10, 40735, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 10, 40735, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 40757, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 40772, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.186  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 66, 40787, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:09.191  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:96cefe5c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:53:09.192   517  2601 I ImeTracker: com.mitturkeyhack.erkam:96cefe5c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:09.195  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:b7322e09: onHidden
+12-26 17:53:12.951  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:12.994  5963  6618 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.083  5963  6416 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.194  5963  6416 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.237   517   536 D OomAdjuster: Not killing cached processes
+12-26 17:53:13.329  5963  6533 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.385  5963  6320 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.419  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.512  5963  6535 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.698  5963  6533 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.708  5963  6533 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.726  5963  6533 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.739  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.766  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.775  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.781  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.805  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.808  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.811  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.840  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.850  5963  6148 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.856  5963  6148 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.860  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.865  5963  6416 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.870  5963  6528 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.874  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.885  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.892  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.897  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.901  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.904  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.912  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.917  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.921  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.925  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.928  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.932  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.935  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.938  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.941  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.944  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.946  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.954  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.965  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.968  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.971  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.974  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.976  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.982  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.985  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.990  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.993  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.996  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:13.999  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.008  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.014  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.019  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.029  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.040  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.050  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.058  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.066  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.073  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.079  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.083  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.086  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.090  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.093  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.097  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.101  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.105  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.109  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.113  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.117  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.121  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.125  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.129  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.137  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.142  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.148  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.156  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.163  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.171  5963  6325 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.175  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.179  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.184  5963  6136 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.190  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.194  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.198  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.201  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.205  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.208  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.212  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.216  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.220  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.224  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.228  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.232  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.239  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.250  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.255  5963  6617 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.259  5963  6530 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.263  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:14.267  5963  6591 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:53:16.473   517   574 I AppsFilter: interaction: PackageSetting{25e1c20 com.mitturkeyhack.erkam/10192} -> PackageSetting{3c2733f com.google.android.contacts/10156} BLOCKED
+12-26 17:53:18.353   517   905 D OomAdjuster: Not killing cached processes
+12-26 17:53:19.634  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:53:23.663   517   550 D OomAdjuster: Not killing cached processes
+12-26 17:53:24.121  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:53:24.123  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:8e834ee2: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:53:24.127  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:53:24.284  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:53:24.744  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:8e834ee2: onShown
+12-26 17:53:26.947  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:fb111ad2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:26.954  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:53:27.323  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:a7074f06: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:53:27.323   517   902 I ImeTracker: com.mitturkeyhack.erkam:a7074f06: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:27.324  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:fb111ad2: onHidden
+12-26 17:53:28.738   517   599 D OomAdjuster: Not killing cached processes
+12-26 17:53:29.135  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:43b19b74: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:29.136   517  2516 I ImeTracker: com.mitturkeyhack.erkam:43b19b74: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:34.544  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:53:34.544  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:f928304a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:53:34.545   517   599 D OomAdjuster: Not killing cached processes
+12-26 17:53:34.546  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:53:34.551  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:53:34.940  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:f928304a: onShown
+12-26 17:53:35.017  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:36.837  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:7b5b7d1e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:36.842  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:53:37.209  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:4d05057a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:53:37.210   517   536 I ImeTracker: com.mitturkeyhack.erkam:4d05057a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:37.211  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:7b5b7d1e: onHidden
+12-26 17:53:38.322  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:53:39.835  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:90da7ce: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:39.836   517   599 I ImeTracker: com.mitturkeyhack.erkam:90da7ce: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:40.596   517   536 D OomAdjuster: Not killing cached processes
+12-26 17:53:44.312  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:88f2016d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:53:44.316  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:53:44.319  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:53:44.375  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:53:44.895  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:88f2016d: onShown
+12-26 17:53:45.243  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.578  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:f223b6b1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:47.578   517   599 D OomAdjuster: Not killing cached processes
+12-26 17:53:47.584  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:53:47.894  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.902  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:c8ab15ee: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:53:47.903   517  2084 I ImeTracker: com.mitturkeyhack.erkam:c8ab15ee: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:47.903  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:f223b6b1: onHidden
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 66, 50270, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 50294, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 66, 50317, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 50332, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 50339, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 50347, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 50354, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed App frame:UNKNOWN: 10, 50361, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 10, 50361, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:47.903  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 80, 50376, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:53:49.611  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:6a8f5c1f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:49.611   517   902 I ImeTracker: com.mitturkeyhack.erkam:6a8f5c1f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:53.297   517   902 D OomAdjuster: Not killing cached processes
+12-26 17:53:55.669  3312  6843 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-26 17:53:55.670  3312  6843 W libc    : Access denied finding property "service.adb.tls.port"
+12-26 17:53:56.872  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:63201422: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:53:56.872   517  2084 I ImeTracker: com.mitturkeyhack.erkam:63201422: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:53:58.431  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:53:58.706   517   550 D OomAdjuster: Not killing cached processes
+12-26 17:54:04.513   517  2655 D OomAdjuster: Not killing cached processes
+12-26 17:54:10.037   517  2655 D OomAdjuster: Not killing cached processes
+12-26 17:54:15.073  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:86938b71: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:54:15.073   517  2084 I ImeTracker: com.mitturkeyhack.erkam:86938b71: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:54:19.185  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:3da758a3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:54:19.187   517   902 I ImeTracker: com.mitturkeyhack.erkam:3da758a3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:54:22.450  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=15 initialSelEnd=15 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:54:22.450  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:b19a84ba: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:54:22.451   517  1088 D OomAdjuster: Not killing cached processes
+12-26 17:54:22.453  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=15 initialSelEnd=15 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:54:22.458  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=15 initialSelEnd=15 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:54:23.008  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:b19a84ba: onShown
+12-26 17:54:24.214  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:d6fe8aac: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:54:24.247  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:f11cfd79: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:54:24.248   517   599 I ImeTracker: com.mitturkeyhack.erkam:f11cfd79: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:54:24.249  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:54:24.606  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:55f5b663: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:54:24.610   517  2516 I ImeTracker: com.mitturkeyhack.erkam:55f5b663: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:54:24.610  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:d6fe8aac: onHidden
+12-26 17:54:29.038   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:54:33.349  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:54:35.021  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:54:37.515   517   599 D OomAdjuster: Not killing cached processes
+12-26 17:54:50.410  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:3b388641: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:54:50.410   517  2084 I ImeTracker: com.mitturkeyhack.erkam:3b388641: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:54:52.058   517   550 D OomAdjuster: Not killing cached processes
+12-26 17:54:52.088  5963  7102 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:54:52.295  5963  7102 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 17:54:52.523  3312  3356 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-26 17:54:52.529  3312  3356 W libc    : Access denied finding property "service.adb.tls.port"
+12-26 17:54:52.658   517   618 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-26 17:54:52.833     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-26 17:54:52.835     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-26 17:54:52.837     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-26 17:54:52.854     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 7124
+12-26 17:54:52.688   133   133 I lowmemorykiller: lmkd data connection established
+12-26 17:54:52.717   133   133 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-26 17:54:52.717   133   133 I lowmemorykiller: Properties reinitilized
+12-26 17:54:52.717  7124  7124 I lowmemorykiller: lmkd updated properties successfully
+12-26 17:54:52.717   133   133 I lowmemorykiller: lmkd data connection dropped
+12-26 17:54:52.717   133   133 I lowmemorykiller: closing lmkd data connection
+12-26 17:54:52.890     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7124) exited with status 0 oneshot service took 0.050000 seconds in background
+12-26 17:54:52.892     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 7124) process group...
+12-26 17:54:57.464   517  1088 D OomAdjuster: Not killing cached processes
+12-26 17:55:04.985   517  1088 D OomAdjuster: Not killing cached processes
+12-26 17:55:11.823   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:55:13.304  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:55:13.306  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:84f268e4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:55:13.326  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:55:13.393  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:55:13.815  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:84f268e4: onShown
+12-26 17:55:17.158  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:50e1d7bd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:55:17.159   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:55:17.166  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:55:17.644  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:4d26fbb3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:55:17.645   517  2516 I ImeTracker: com.mitturkeyhack.erkam:4d26fbb3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:55:17.645  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:50e1d7bd: onHidden
+12-26 17:55:17.646  3190  3190 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 67070, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.650  3190  3190 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 67078, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.650  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 67086, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.650  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 67094, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.650  3190  3190 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 67102, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.652  3190  3190 W FrameTracker: Missed App frame:UNKNOWN: 10, 67110, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.652  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 10, 67110, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.652  3190  3190 W FrameTracker: Missed App frame:UNKNOWN: 88, 67125, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:17.652  3190  3190 W FrameTracker: Missed SF frame:UNKNOWN: 88, 67125, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:21.351  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:55:21.353  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:4ca013a7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:55:21.355  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:55:21.487  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:55:21.953  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:4ca013a7: onShown
+12-26 17:55:23.486  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:fd438f83: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:55:23.486   517   599 D OomAdjuster: Not killing cached processes
+12-26 17:55:23.493  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:55:23.903  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:17f89edd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:55:23.904   517  2516 I ImeTracker: com.mitturkeyhack.erkam:17f89edd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:55:23.905  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:fd438f83: onHidden
+12-26 17:55:26.141  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:68016f1a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:55:26.142  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:55:26.148  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:55:26.243  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:55:26.665  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:68016f1a: onShown
+12-26 17:55:28.219  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:55:28.338  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:19350228: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:55:28.350  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:55:28.500   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:55:28.745  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:c3e1f3ba: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:55:28.749   517  2516 I ImeTracker: com.mitturkeyhack.erkam:c3e1f3ba: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:55:28.749  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:19350228: onHidden
+12-26 17:55:32.325  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:34.413   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:55:34.534  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:55:37.030  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:55:37.192   517  2516 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3190 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c callingPack=com.mitturkeyhack.erkam req=1 flags=0x0 sdk=36
+12-26 17:55:39.278  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:55:41.326   517  2516 D OomAdjuster: Not killing cached processes
+12-26 17:56:02.928   517  2393 D OomAdjuster: Not killing cached processes
+12-26 17:56:06.315   517  2657 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3190 clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c
+12-26 17:56:13.453   517  2657 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3190 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c callingPack=com.mitturkeyhack.erkam req=1 flags=0x0 sdk=36
+12-26 17:56:17.990   517  2657 D OomAdjuster: Not killing cached processes
+12-26 17:56:28.035   517  2657 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3190 clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c
+12-26 17:56:35.007   517  2657 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3190 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c callingPack=com.mitturkeyhack.erkam req=1 flags=0x0 sdk=36
+12-26 17:56:49.760  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:56:50.181  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:56:50.241   517  2657 D OomAdjuster: Not killing cached processes
+12-26 17:56:50.435  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:56:50.442   517   539 V WindowManager:     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} leash=Surface(name=WindowToken{a65a010 type=2024 android.os.BinderProxy@c0e7cd3})/@0x9786d3c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} leash=Surface(name=WindowToken{70ca0a2 type=2024 android.os.BinderProxy@bbc0c84})/@0xd9cd32f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} leash=Surface(name=WindowToken{e6428ee type=2019 android.os.BinderProxy@752d0f0})/@0x2a1d0e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} leash=Surface(name=WindowToken{d2dfb77 type=2000 android.os.BinderProxy@5a9dc38})/@0x8def709 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{WCT{RemoteToken{16d484b Task{439def4 #8 type=standard A=10192:com.mitturkeyhack.erkam}}} m=CHANGE f=NONE p=WCT{RemoteToken{fad734b DefaultTaskDisplayArea@157882722}} leash=Surface(name=Task=8)/@0xc70e40d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{WCT{RemoteToken{fad734b DefaultTaskDisplayArea@157882722}} m=CHANGE f=NONE p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x694da8c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0},{WCT{RemoteToken{feefc1a Display{#0 state=ON size=1440x2304 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x7423b11 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1440, 2304) d=0}]}
+12-26 17:56:50.862  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:56:51.339  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:56:53.210  2062  2168 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity}
+12-26 17:56:57.565   517  2124 D OomAdjuster: Not killing cached processes
+12-26 17:57:00.586   517  2124 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3190 clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c
+12-26 17:57:07.494   517   902 D OomAdjuster: Not killing cached processes
+12-26 17:57:07.789   517  2393 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3190 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c callingPack=com.mitturkeyhack.erkam req=1 flags=0x0 sdk=36
+12-26 17:57:12.503   517   902 D OomAdjuster: Not killing cached processes
+12-26 17:57:12.680  3312  3677 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-26 17:57:12.681  3312  3677 W libc    : Access denied finding property "service.adb.tls.port"
+12-26 17:57:13.503  1791  7478 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-26 17:57:13.622  1791  2382 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-26 17:57:17.696   517  2030 D OomAdjuster: Not killing cached processes
+12-26 17:57:23.532   517  2030 D OomAdjuster: Not killing cached processes
+12-26 17:57:24.472  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, true)
+12-26 17:57:24.477  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:41fc8c2e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:57:24.485  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null}, false)
+12-26 17:57:24.645  1567  1567 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-26 17:57:25.494  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:41fc8c2e: onShown
+12-26 17:57:27.347  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:36dace7a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:57:27.356  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:27.658  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:1f09406f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:57:27.660   517  1838 I ImeTracker: com.mitturkeyhack.erkam:1f09406f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:57:27.660  3190  3190 I ImeTracker: com.mitturkeyhack.erkam:36dace7a: onHidden
+12-26 17:57:28.834   517  2030 D OomAdjuster: Not killing cached processes
+12-26 17:57:28.942  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:29.095  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:29.599  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:29.702   517   539 V WindowManager:     info={id=10 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=WindowToken{a65a010 type=2024 android.os.BinderProxy@c0e7cd3})/@0x9786d3c sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=WindowToken{70ca0a2 type=2024 android.os.BinderProxy@bbc0c84})/@0xd9cd32f sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=WindowToken{d2dfb77 type=2000 android.os.BinderProxy@5a9dc38})/@0x8def709 sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{16d484b Task{439def4 #8 type=standard A=10192:com.mitturkeyhack.erkam}}} m=CHANGE f=NONE p=WCT{RemoteToken{fad734b DefaultTaskDisplayArea@157882722}} leash=Surface(name=Task=8)/@0xc70e40d sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{fad734b DefaultTaskDisplayArea@157882722}} m=CHANGE f=NONE p=WCT{RemoteToken{feefc1a Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x694da8c sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{feefc1a Display{#0 state=ON size=1080x2400 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x7423b11 sb=Rect(0, 0 - 1440, 2304) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-26 17:57:30.025  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:30.112  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:30.240  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:31.174  2062  2168 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity}
+12-26 17:57:35.793  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.mitturkeyhack.erkam>
+12-26 17:57:37.153  3419  3419 W ziparchive: Unable to open '/data/app/~~hquSmxHshZ9c8DfdKkElRQ==/com.mitturkeyhack.erkam-lVAxTzprMag0UTd7nljevw==/base.dm': No such file or directory
+12-26 17:57:37.153  3419  3419 W ziparchive: Unable to open '/data/app/~~hquSmxHshZ9c8DfdKkElRQ==/com.mitturkeyhack.erkam-lVAxTzprMag0UTd7nljevw==/base.dm': No such file or directory
+12-26 17:57:37.208   517   550 D OomAdjuster: Not killing cached processes
+12-26 17:57:37.248  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:37.253  3190  3190 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=com.mitturkeyhack.erkam.GeriIzi@adb6829
+12-26 17:57:37.254   517   535 D CoreBackPreview: Window{3747097 u0 com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity}: Setting back callback null
+12-26 17:57:37.267   517   903 W InputManager-JNI: Input channel object '3747097 com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 17:57:37.523  3419  3419 E misc    : isReadonlyFilesystem(): statfs(/data/app/~~hquSmxHshZ9c8DfdKkElRQ==/com.mitturkeyhack.erkam-lVAxTzprMag0UTd7nljevw==/base.apk) failed: Operation not permitted
+12-26 17:57:37.589   517  2516 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3190 clientId=android.media.AudioManager@804ed1forg.chromium.content.browser.AudioFocusDelegate@f52986c
+12-26 17:57:37.633   517  2655 D CoreBackPreview: Window{1099a2f u0 com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6082379, mPriority=-1, mIsAnimationCallback=false}
+12-26 17:57:37.634   517  2655 D CoreBackPreview: Window{1099a2f u0 com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4dc28be, mPriority=1000000, mIsAnimationCallback=true}
+12-26 17:57:37.723   517  2655 I WindowManager: finishDrawing of relaunch: Window{1099a2f u0 com.mitturkeyhack.erkam/com.mitturkeyhack.erkam.MainActivity} 527ms
+12-26 17:57:37.936  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, true)
+12-26 17:57:38.392  3190  3190 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.mitturkeyhack.erkam>
+12-26 17:57:38.689   517  2544 I ImeTracker: com.mitturkeyhack.erkam:a7257187: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 17:57:38.689   517  2544 I ImeTracker: com.mitturkeyhack.erkam:a7257187: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:57:38.691  1567  1567 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mitturkeyhack.erkam fieldId=0 fieldName=null extras=null}, false)
+12-26 17:50:10.001   517   536 I am_proc_died: [0,955,WebViewLoader-x86_64,-700,0]
+12-26 17:50:10.001   517   536 I am_low_memory: 3
+12-26 17:50:14.985   517   903 I wm_finish_activity: [0,205186816,5,com.android.settings/.FallbackHome,app-request]
+12-26 17:50:16.448   517   535 I am_kill : [0,1094,com.google.android.apps.nexuslauncher,100,stop com.google.android.apps.nexuslauncher due to from pid 1933]
+12-26 17:50:16.458   517   542 I wm_destroy_activity: [0,205186816,5,com.android.settings/.FallbackHome,finish-idle]
+12-26 17:50:17.592   517   592 I wm_finish_activity: [0,119397672,6,com.google.android.googlesdksetup/.DefaultActivity,app-request]
+12-26 17:50:21.354   517   542 I wm_destroy_activity: [0,119397672,6,com.google.android.googlesdksetup/.DefaultActivity,finish-idle]
+12-26 17:50:42.360   517   574 I am_kill : [0,3866,com.android.intentresolver,0,change com.android.intentresolver]
+12-26 17:50:43.486   517   574 I am_kill : [0,3926,com.android.nfc,905,change com.android.nfc]
+12-26 17:50:44.652   517   574 I am_kill : [0,2457,com.google.android.gm,0,change com.google.android.gm]
+12-26 17:50:47.463   517   574 I am_kill : [0,4204,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-26 17:51:31.889   517   574 I am_kill : [0,4268,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-26 17:52:42.083   517   905 I am_proc_died: [0,1422,com.google.android.gms.persistent,0,5]
+12-26 17:52:42.123   517  2657 I am_proc_died: [0,1473,com.google.android.gms,0,10]
+12-26 17:52:44.941   517  2395 I am_proc_died: [0,4453,com.google.android.gms.ui,0,10]
+12-26 17:52:55.433   517  2657 I am_proc_died: [0,1043,com.android.settings,935,19]
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
