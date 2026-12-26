@@ -372,6 +372,7 @@
   E.geriBaska = function () { return !!(klavyeAcik() || E.panelDur && E.panelDur()); };
   function geriYap() {
     if (E.$('.muhurlu')) return true;
+    if (E.menuAcik) { E.katmanKapat(); return true; }                          // mesaj menüsü klavyenin üstünde durur, önce o kapanır
     if (klavyeAcik()) { indirildi = performance.now(); if (yazilan()) yazilan().blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.gecisBitir) return E.gecisBitir();
