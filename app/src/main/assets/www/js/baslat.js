@@ -644,6 +644,8 @@
         ozelKanal = E.sb.channel('kisi:' + kimlik, { config: { private: true } }).on('broadcast', { event: 'sil' }, function (o) {
           if (hesap !== E.veri || !o || !o.payload) return;
           E.mesajGitti(o.payload.id); if (E.ekran === 'mesajlar') E.sohbetleriYukle();
+        }).on('broadcast', { event: 'guncel' }, function (o) {       // ifade ya da düzenleme
+          if (hesap === E.veri && o && o.payload) E.mesajGuncel(o.payload.id);
         }).subscribe();
       }, izin = E.sb.realtime && E.sb.realtime.setAuth ? E.sb.realtime.setAuth() : null;
       if (izin && izin.then) izin.then(kur, kur); else kur();

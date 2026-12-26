@@ -139,7 +139,10 @@
     dogum_gecersiz: 'Geçerli bir doğum tarihi seç.',
     onay_gecersiz: 'Onay kaydedilemedi. Uygulamayı kapatıp yeniden dene.',
     basvuru_cok: 'Cevap bekleyen 3 başvurun var.',
-    cevap_kisa: 'Cevap en az 5 karakter olmalı.'
+    cevap_kisa: 'Cevap en az 5 karakter olmalı.',
+    mesaj_yok: 'Bu mesaj artık yok.',
+    duzenlenemez: 'Bu mesaj düzenlenemez.',
+    ifade_gecersiz: 'Bu ifade kullanılamıyor.'
   };
   E.hataMetni = function (h) {
     var m = (h && (h.message || h.error_description || h.msg)) || String(h || '');

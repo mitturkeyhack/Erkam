@@ -539,10 +539,66 @@ html body .yaz.sb .sb-gif.acik { color:var(--vurgu) }
 .pn-alt button { width:64px; height:48px; display:grid; place-items:center; border-radius:24px; color:var(--yazi2) }
 .pn-alt button.acik { background:var(--vurgu-zemin); color:var(--vurgu) }
 .pn-alt .pn-sil { position:absolute; right:8px; width:52px }
-.ms-sec { padding:6px 10px 12px }
-.ms-sec button { display:flex; align-items:center; gap:14px; width:100%; padding:14px 12px; border-radius:14px; font-size:16px; font-weight:600; text-align:left }
-.ms-sec button:active { background:var(--kutu) }
-.ms-sec svg { width:23px; height:23px; color:var(--yazi2) }
+/* Mesaj menüsü: baloncuğa dokunulmaz, perdede yeri açık kalır */
+#katman .perde:has(+.mm) { background:rgba(2,9,13,.62) }
+.mm { position:absolute; inset:0; z-index:31; pointer-events:none; -webkit-user-select:none; user-select:none }
+.mm>* { position:absolute; pointer-events:auto; background:var(--kutu); border:1px solid var(--cizgi) }
+html[data-tema=acik] .mm>* { background:var(--kart) }
+.mm-t { display:flex; width:min(100% - 16px,318px); padding:4px; border-radius:28px }
+.mm-t.git { display:none }
+.mm-t button { flex:1 1 0; min-width:0; height:46px; border-radius:23px; display:grid; place-items:center; overflow:visible }
+.mm-t button span { display:block; font-size:26px; line-height:32px; height:32px; white-space:nowrap; text-align:center }
+.mm-t svg { width:22px; height:22px; color:var(--yazi2) }
+.mm-t .on { background:var(--vurgu-zemin); box-shadow:inset 0 0 0 1.5px var(--vurgu-cizgi) }
+.mm-t .uz { transform:translateY(-8px) scale(1.25) }
+.mm-l { width:204px; padding:6px; border-radius:20px }
+.mm-l button { display:flex; align-items:center; gap:13px; width:100%; height:46px; padding:0 13px; border-radius:14px; color:var(--yazi); font-size:16px; font-weight:600; text-align:left }
+.mm-l.sik button { height:42px }
+.mm-l button:is(:active,.uz) { background:var(--vurgu-zemin); transform:none }
+.mm-l svg { flex:none; width:22px; height:22px; color:var(--yazi2) }
+.mm-l .kir,.mm-l .kir svg { color:var(--hata) }
+/* İfade hapı baloncuğun alt köşesine oturur; satır aralığı onun kadar açılır, komşu mesaja taşmaz */
+.sb-ic .balon.ifli:not(.oda-m>*),.sb-ic .oda-m:has(>.ifli) { margin-bottom:15px }
+.balon .if { position:absolute; z-index:1; bottom:-17px; display:flex; align-items:center; gap:2px; height:26px; padding:0 7px; border:2px solid var(--zemin); border-radius:13px; background:var(--kutu); color:var(--yazi) }
+html[data-tema=acik] .balon .if { background:var(--kart) }
+.balon .if::after { content:""; position:absolute; inset:-9px -8px }
+.balon.ben .if { right:10px }
+.balon.onlar .if { left:10px }
+.balon .if.ben { background:var(--vurgu-zemin) }
+.balon .if span { font-size:15px; line-height:20px }
+.balon .if b { margin-left:2px; font-size:12.5px; font-weight:700; line-height:20px }
+.balon .dzn { margin-right:6px; font-style:normal }
+.balon .yn { position:relative; display:block; width:calc(100% + 10px); min-width:112px; margin:0 -5px 6px; padding:5px 10px 6px 13px; overflow:hidden; border-radius:12px; background:rgba(255,255,255,.12); color:inherit; text-align:left }
+.balon.onlar .yn { background:var(--zemin) }
+.balon .yn::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--vurgu) }
+.balon.ben .yn::before { background:#7FD8BA }
+html[data-renk=cini] .balon.ben .yn::before { background:#7CD3EA }
+html[data-renk=murdum] .balon.ben .yn::before { background:#D3B4F0 }
+.balon .yn b { display:block; font-size:13.5px; font-weight:700; line-height:18px }
+.balon .yn span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14.5px; line-height:19px; opacity:.9; overflow-wrap:anywhere }
+.sb-ic .balon.ekli .yn { width:auto; margin:0 0 4px; border-radius:16px }
+.sb-ic .balon.ciklr .yn { background:var(--kutu); color:var(--yazi) }
+.balon.isik::after { content:""; position:absolute; inset:0; border-radius:inherit; background:var(--vurgu); pointer-events:none; animation:balonIsik 1.2s ease-out both }
+@keyframes balonIsik { 0%,35% { opacity:.34 } to { opacity:0 } }
+.sb-mod { display:flex; align-items:center; gap:12px; padding:9px 6px 3px 18px; animation:belir var(--hizli) }
+.sb-mod[hidden] { display:none }
+.sb-mod svg { flex:none; width:22px; height:22px; color:var(--vurgu-yazi,var(--vurgu)) }
+.sb-mod div { flex:1; min-width:0 }
+.sb-mod :is(b,span) { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.sb-mod b { font-size:14px; line-height:19px }
+.sb-mod span { font-size:14px; line-height:19px; color:var(--yazi2) }
+.sb-mod button { flex:none; width:46px; height:44px; display:grid; place-items:center }
+.sb-mod button svg { color:var(--yazi2) }
+html body .yaz.sb.duzen .sb-sag { display:none }
+.if-hep { padding:0 14px 20px }
+.if-hep h4 { margin:12px 4px 6px; font-size:14px; font-weight:600; color:var(--yazi2) }
+.if-hep>div { display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)) }
+.if-hep button { height:48px; font-size:28px; line-height:1.2 }
+.yaprak .ilt-ara { margin:0 18px 8px }
+.ilt .kisi-satir>span:not(.avatar,.oda-av) { flex:1; min-width:0 }
+.ilt .kisi-satir :is(b,span span) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.ilt .kisi-satir button { flex:none; min-width:92px; min-height:44px; padding:0 14px; border-radius:14px; background:var(--vurgu); color:var(--kontra); font-size:14.5px; font-weight:700 }
+.ilt .kisi-satir button:disabled { background:var(--kutu); color:var(--yazi2) }
 @media (prefers-reduced-motion:reduce) { .yk-tur::after,.iz-isik,.ust .marka .yanik { animation:none } }
 
 /* Oda daveti */
