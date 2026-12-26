@@ -391,7 +391,7 @@
       });
     }
     if (katman) {
-      var p = E.katmanAc('<div class="hk-yaprak"><div class="hk-tutamac"></div><button class="hk-kapat" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button><div class="hk-kay">' + govde + '</div>' +
+      var p = E.katmanAc('<div class="hk-yaprak"><button class="hk-kapat" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button><div class="hk-kay">' + govde + '</div>' +
         '<button class="dolu hk-tamam" data-is="katman-kapat">Okudum</button></div>', 'yaprak hk-tam');
       kur(p);
     } else {
