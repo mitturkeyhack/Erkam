@@ -355,7 +355,8 @@
   };
 
   var sistemKlavye = false;      // telefon klavyeyi, pencere küçülmeden önce de bilir
-  function klavyeAcik() { return (sistemKlavye || document.documentElement.classList.contains('klavyeli')) && document.activeElement && document.activeElement.matches('input,textarea'); }
+  function yazilan() { var a = document.activeElement; return a && a.matches('input,textarea') ? a : null; }
+  function klavyeAcik() { return sistemKlavye || (document.documentElement.classList.contains('klavyeli') && !!yazilan()); }
   // Android geri tuşu: true dönerse uygulama içinde bir şey kapandı
   window.handleBack = function (klavye) {
     sistemKlavye = klavye === true;
@@ -368,7 +369,7 @@
   E.geriBaska = function () { return !!(klavyeAcik() || E.panelDur && E.panelDur()); };
   function geriYap() {
     if (E.$('.muhurlu')) return true;
-    if (klavyeAcik()) { document.activeElement.blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
+    if (klavyeAcik()) { if (yazilan()) yazilan().blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.gecisBitir) return E.gecisBitir();
     if (E.panelDur && E.panelDur()) { E.panelKapat(); return true; }          // yalnız büyütülmüş ya da aranan GIF paneli önce kapanır

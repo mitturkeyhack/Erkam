@@ -922,10 +922,11 @@
 })(window.E);
 
 (function(E){
-  var kok=document.documentElement, son=0, kopru=false, vv=window.visualViewport, acik=0, enBoy=innerHeight;
+  var kok=document.documentElement, son=0, kopru=false, vv=window.visualViewport, acik=0, enEn=innerWidth, enBoy=innerHeight, boylar={};
   // Klavye telefonda pencereyi kısaltır: yazı alanı seçiliyken pencere kısaldıysa klavye açıktır (alt çubuk gizlenir)
   function yazilan(){ var a=document.activeElement; return a&&a.matches&&a.matches('input,textarea')?a:null; }
   function klavyeBak(){
+    if(innerWidth!==enEn){ boylar[enEn]=enBoy; enEn=innerWidth; enBoy=boylar[enEn]||0; }     // tablet dönünce eski boy klavye sanılmasın
     enBoy=Math.max(enBoy,innerHeight);
     var v=acik>0||(innerHeight<enBoy-120&&!!yazilan());
     kok.classList.toggle('klavyeli',v); return v;

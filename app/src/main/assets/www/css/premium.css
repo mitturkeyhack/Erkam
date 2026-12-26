@@ -646,7 +646,7 @@ html[data-tema=acik] .yr.y { color:#03603F }
 .dz-ust svg { flex:none; width:20px; height:20px; color:var(--yazi2) }
 .dz-ust input { width:3ch; height:46px; font-size:15.5px; font-weight:650; text-align:right; -moz-appearance:textfield; appearance:textfield }
 .dz-ust input::-webkit-inner-spin-button { display:none }
-.dz-kart { flex:1 1 280px; min-height:280px; margin:0 16px; padding:14px 16px 6px; display:flex; flex-direction:column; border:1px solid var(--cizgi); border-radius:20px; background:var(--kart) }
+.dz-kart { flex:1 0 auto; min-height:280px; margin:0 16px; padding:14px 16px 6px; display:flex; flex-direction:column; border:1px solid var(--cizgi); border-radius:20px; background:var(--kart) }
 .dz-kart label { flex:none; display:block }
 .dz-kart label>span { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:2px; font-size:14px; font-weight:700; color:var(--vurgu-yazi,var(--vurgu)) }
 .dz-kart small { font-size:13px; font-weight:450; color:var(--yazi2) }
@@ -655,7 +655,7 @@ html[data-tema=acik] .yr.y { color:#03603F }
 .dz .dz-bas textarea::placeholder { font-weight:450 }
 .dz-oz { padding-bottom:14px; border-bottom:1px solid var(--cizgi) }
 .dz .dz-oz textarea { color:var(--yazi2) }
-.dz-kart .dz-met { flex:1 0 110px; display:flex; flex-direction:column; min-height:110px; padding-top:12px }
+.dz-kart .dz-met { flex:1 0 130px; display:flex; flex-direction:column; min-height:130px; padding-top:12px }
 .dz .dz-met textarea { flex:1; min-height:0; line-height:1.55; overflow-y:auto; overscroll-behavior:contain }
 .dz textarea::placeholder { color:var(--soluk); opacity:1 }
 .dz-arac { flex:none; display:none; align-items:center; justify-content:space-between; padding:4px 16px; font-size:14px; color:var(--yazi2) }
@@ -675,7 +675,7 @@ html[data-tema=acik] .yr.y { color:#03603F }
 .klavyeli :is(.dz-alt,.ust .dz-sil) { display:none }
 .klavyeli .dz-kart { margin-bottom:10px }
 .klavyeli .dz:has(#d-icerik:focus) :is(.dz-ust,.dz-bas,.dz-oz,.dz-met small) { display:none }
-.klavyeli .dz:has(#d-icerik:focus) .dz-kart { min-height:0; margin-bottom:0; animation:belir var(--hizli) }
+.klavyeli .dz:has(#d-icerik:focus) .dz-kart { flex:1 1 0; min-height:0; margin-bottom:0; animation:belir var(--hizli) }
 .klavyeli .dz:has(#d-icerik:focus) .dz-met { min-height:0; padding-top:0 }
 .klavyeli .dz:has(#d-icerik:focus) .dz-arac { display:flex }
 
