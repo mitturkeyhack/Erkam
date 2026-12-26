@@ -21,11 +21,12 @@
 
   // Bu sürümün ve öncekilerin yenilikleri. Mağazadaki daha yeni sürümünküler sunucudan gelir (surum_listesi).
   var YENILIK = [
-    { s: '0.1.70', t: '', y: [
+    { s: '0.1.76', t: '', y: [
       ['shield-crown-outline', 'Oda yönetimi', 'Yönetici seç, yazmayı kapat, üyeyi sustur'],
       ['emoticon-outline', 'Mesaja ifade ve yanıt', 'Mesaja basılı tut, seç'],
       ['igne', 'Sabit mesaj', 'Önemli mesaj odanın üstünde durur'],
       ['image-outline', 'Sohbette fotoğraf ve GIF', 'Emoji ve çıkartmalarla birlikte'],
+      ['temizle', 'Sohbeti sil ve temizle', 'Basılı tut, birkaçını birden seç'],
       ['pencil-outline', 'Yerinde tadil', 'Kelamını olduğu yerde düzenle'],
       ['flag-outline', 'Mesaj ve hesap şikâyeti', 'Sebebini seç, yönetime bildir'],
       ['palette-outline', 'Yenilenen görünüm', 'Akıcı geçişler, yeni profil ve Suffe rafı']] },

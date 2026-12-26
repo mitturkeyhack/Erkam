@@ -214,8 +214,9 @@ public class MainActivity extends Activity {
 
         // Durum çubuğu, gezinme çubuğu ve klavye için boşluk bırak
         kok.setOnApplyWindowInsetsListener((v, insets) -> {
-            if (Build.VERSION.SDK_INT >= 30) jest = insets.getInsets(WindowInsets.Type.systemGestures()).left > 0;
-            else if (Build.VERSION.SDK_INT >= 29) jest = insets.getSystemGestureInsets().left > 0;
+            // Gezinme şekli uygulama açıkken değişince kenar payı eski kalabilir; altta dokunulan düğme varsa kesin düğmeli gezinmedir
+            if (Build.VERSION.SDK_INT >= 30) jest = insets.getInsets(WindowInsets.Type.systemGestures()).left > 0 && insets.getInsets(WindowInsets.Type.tappableElement()).bottom == 0;
+            else if (Build.VERSION.SDK_INT >= 29) jest = insets.getSystemGestureInsets().left > 0 && insets.getTappableElementInsets().bottom == 0;
             if (Build.VERSION.SDK_INT >= 30) {
                 Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime() | WindowInsets.Type.displayCutout());
                 // Hareketle gezinmede sayfa alttaki çizginin arkasına uzanır; boyunu arayüz bilir. Klavye açıkken de aynı kalır ki yazı alanı zıplamasın.
