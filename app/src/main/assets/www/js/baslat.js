@@ -664,8 +664,15 @@
     if (kanal) { try { E.sb.removeChannel(kanal); } catch (e) { /* kapalı */ } kanal = null; }
   }
   // Uygulamaya dönünce ya da bağlantı gelince kaçırılanlar kendiliğinden gelir
+  // Biyometrik mühür açıkken uygulama bir dakikadan uzun arka planda kaldıysa dönüşte yeniden sorulur
+  var ayrilis = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { ayrilis = Date.now(); return; }
+    var sure = ayrilis ? Date.now() - ayrilis : 0; ayrilis = 0;
+    if (sure > 60000 && E.ben && E.oturum && !E.misafir && !E.filmde && E.tercih('biyometrik') === '1') kilitle();
+  });
   function yetis() {
-    if (document.hidden) return;
+    if (document.hidden || E.$('.muhurlu')) return;     // mühürlüyken açık sohbet okundu sayılmasın
     E.yeniKelamKontrol();
     if (E.oturum && E.ben) {
       E.beniYenile();
@@ -699,9 +706,10 @@
     el.className = 'muhurlu';
     el.innerHTML = ikon('fingerprint') + '<h3>ERKAM: Kimliğini Tasdik Et</h3><p>Meclise girmek için biyometrik mührünü bas.</p>' +
       '<button id="m-ac">Mührü Bas</button><button class="ince" id="m-cik">Şifre Kullan (çıkış yap)</button>';
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     E.$('#uyg').appendChild(el);
     function dene() {
-      E.biyometrikSor(function (tamam) { if (tamam && el.parentNode) { el.parentNode.removeChild(el); E.fener.guncelle(); } });
+      E.biyometrikSor(function (tamam) { if (tamam && el.parentNode) { el.parentNode.removeChild(el); E.fener.guncelle(); yetis(); } });
     }
     E.$('#m-ac', el).onclick = dene;
     E.$('#m-cik', el).onclick = function () { E.cikisYap(); };

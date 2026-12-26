@@ -9,6 +9,8 @@
     <application
         android:name=".ErkamUygulama"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/aktarma"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="ERKAM"

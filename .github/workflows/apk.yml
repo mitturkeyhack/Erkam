@@ -16,21 +16,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           gradle-version: '8.13'
 
       - name: Supabase istemcisini indir
         run: |
           mkdir -p /tmp/sb && cd /tmp/sb && npm init -y >/dev/null
-          npm install --no-audit --no-fund --silent @supabase/supabase-js@2.121.0 esbuild
+          npm install --no-audit --no-fund --silent --ignore-scripts @supabase/supabase-js@2.121.0 esbuild@0.28.2
           node -e '
             const fs = require("fs"), path = require("path"), cp = require("child_process");
             const d = "/tmp/sb/node_modules/@supabase/supabase-js";
@@ -69,7 +69,7 @@ jobs:
         run: |
           cd ci
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --silent puppeteer-core
+          npm install --no-audit --no-fund --silent --ignore-scripts puppeteer-core@26.3.0
           CHROME_BIN="$(which google-chrome || which chromium-browser || which chromium)" node deneme.js
 
       - name: Deneme raporunu yayınla
@@ -97,12 +97,9 @@ jobs:
             echo "Kalıcı imza anahtarı kullanılıyor."
             echo "IMZA_DOSYA=$RUNNER_TEMP/imza.p12" >> "$GITHUB_ENV"
           else
-            IMZA_SIFRE="$(openssl rand -hex 16)"
-            echo "::add-mask::$IMZA_SIFRE"
-            keytool -genkeypair -keystore "$RUNNER_TEMP/imza.jks" -storetype JKS -storepass "$IMZA_SIFRE" -keypass "$IMZA_SIFRE" \
-              -alias erkam -keyalg RSA -keysize 2048 -validity 10950 -dname "CN=Erkam, O=mitturkeyhack, C=TR"
-            echo "::warning::IMZA_ANAHTARI sırrı yok; geçici anahtar kullanıldı."
-            echo "IMZA_DOSYA=$RUNNER_TEMP/imza.jks" >> "$GITHUB_ENV"
+            # Başka anahtarla imzalanan sürüm üyelerin telefonuna kurulamaz; yayınlamak yerine dur
+            echo "::error::IMZA_ANAHTARI sırrı yok; sürüm çıkarılmadı."
+            exit 1
           fi
           echo "IMZA_SIFRE=$IMZA_SIFRE" >> "$GITHUB_ENV"
 
@@ -157,7 +154,7 @@ jobs:
           if [ -n "$son" ] && [ "$son" -gt "$GITHUB_RUN_NUMBER" ]; then echo "enyeni=false" >> "$GITHUB_OUTPUT"; else echo "enyeni=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Release yayınla
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: v0.1.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
