@@ -228,7 +228,7 @@
       if (!izle) E.tanitimGoruldu(b.id);         // ayarlardan yeniden izleyen zaten görmüştür
       var ad = String(E.ben.isim || '').trim().split(/\s+/)[0] || '', kisa = ad && ad.length <= 9;
       var w = kok.clientWidth, h = kok.clientHeight, az = matchMedia('(prefers-reduced-motion: reduce)').matches, bitti = false, bas = 0, muzik = null, filmZ = [];
-      kok.classList.add('bitti'); 
+      kok.classList.add('bitti'); if (E.cubukBak) E.cubukBak(); 
       sahne.innerHTML = '<div class="tn-hazir" role="status"></div>';
       var yazi = sahne.firstChild, ust = h * .38 + Math.min(w * .47, h * .3) + 26;
       if (!az) sahne.style.top = ust - 6 + 'px';
@@ -320,7 +320,7 @@
       kok.addEventListener('click', dokun);      // dokunan bekletilmez
     }
     function kucukEkrani() {
-      kok.classList.add('bitti');
+      kok.classList.add('bitti'); if (E.cubukBak) E.cubukBak();
       sahne.innerHTML='<div class="tn-hazir"><h2>Biraz daha büyümelisin</h2><p></p></div>';
       var bilgi=E.$('p',sahne);
       function sil(){
