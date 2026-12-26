@@ -7,8 +7,12 @@ on:
         description: 'Release etiketi'
         required: false
       mod:
-        description: 'tam | geri'
+        description: 'tam | geri | sekme | klavye'
         required: false
+      api:
+        description: 'Android API'
+        required: false
+        default: '34'
 permissions:
   contents: write
 jobs:
@@ -45,17 +49,17 @@ jobs:
           cd ci && npm init -y >/dev/null && npm i --no-audit --no-fund --silent ws
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ github.event.inputs.api || '34' }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/emulator${{ github.event.inputs.mod == 'geri' && '3' || github.event.inputs.mod == 'sekme' && '4' || '2' }}.sh
+          script: bash ci/emulator${{ github.event.inputs.mod == 'geri' && '3' || github.event.inputs.mod == 'sekme' && '4' || github.event.inputs.mod == 'klavye' && '5' || '2' }}.sh
       - name: Sonucu yayınla
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          D="ci-emulator-${{ github.event.inputs.mod || 'tam' }}"
+          D="ci-emulator-${{ github.event.inputs.mod || 'tam' }}${{ github.event.inputs.mod == 'klavye' && github.event.inputs.api || '' }}"
           cd ekran && find . -size 0 -delete; git init -q && git checkout -q -b "$D" && git add -A && git -c user.name=erkam-ci -c user.email=ci@erkam.invalid commit -q -m "Emülatör #${GITHUB_RUN_NUMBER}" && git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$D"
