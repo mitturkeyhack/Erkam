@@ -98,6 +98,7 @@
     { id: 6, tur: 'nakil', kimden: P.yusuf, metin: 'Bugün okuduğum ders', kelam_id: 'b2', olusturma: once(3 * gun), okundu: true }
   ];
   function bul(id) { return K.concat(benK, C).filter(function (k) { return k.id === id; })[0]; }
+  function odaBul(id) { return ODA.filter(function (o) { return o.id === id; })[0]; }
   function kunyeBul(k) { if (k === ben.kunye) return ben; for (var a in P) if (P[a].kunye === k) return P[a]; return null; }
   var sayac = 100;
   function kop(x) { if (!x) return null; x = Object.assign({}, x); if (window.ORNEK_ESKI) return x; x.duzenlendi = !!x.duzenlendi; x.yanit = x.yanit || null; x.ifadeler = (x.ifadeler || []).map(function (i) { return Object.assign({}, i); }); return x; }
@@ -157,7 +158,11 @@
       ODA.unshift({ id: id, ad: p.p_ad, uye_sayisi: l.length + 1, son: { tur: 'sistem', icerik: 'Odayı kurdun.' }, uyeler: l, zaman: once(0), son_mesaj: once(0), okunmamis: 0, rol: 'kurucu', benim: true }); ODAM[id] = [om(++sayac + 1000, null, 'Sadullah Akça "' + p.p_ad + '" meclis odasını kurdu.', 0)]; return id; },
     oda_uye_ekle: function (p) { var o = ODA.filter(function (x) { return x.id === p.p_oda; })[0], n = 0; for (var a in P) if (p.p_kisiler.indexOf(P[a].id) >= 0) { if (P[a] === P.zeynep) (BEKLEYEN[o.id] = BEKLEYEN[o.id] || []).push(P[a]); else { o.uyeler.push(P[a]); o.uye_sayisi++; n++; } } return n; },
     oda_getir: function (p) { var o = ODA.filter(function (x) { return x.id === p.p_oda; })[0]; if (!o) return null; o.okunmamis = 0;
-      return { oda: { id: o.id, ad: o.ad, olusturma: once(3 * gun), ben_kurucu: !!o.benim }, uyeler: [ben].concat(o.uyeler), mesajlar: p.p_once ? [] : ODAM[o.id].filter(function (x) { return !x._gizli; }).map(kop), ozellik: window.ORNEK_ESKI ? undefined : 1 }; },
+      var rol = window.ORNEK_ROL || (o.benim ? 'kurucu' : 'uye'), yeni = !window.ORNEK_ESKI && !window.ORNEK_26, roller = o.roller || {}, yon = rol !== 'uye', msj = ODAM[o.id].filter(function (x) { return !x._gizli; });
+      return { oda: Object.assign({ id: o.id, ad: o.ad, olusturma: once(3 * gun), ben_kurucu: rol === 'kurucu' }, yeni ? { rolum: rol, sustum: window.ORNEK_SUSTUM || null, izin: Object.assign({ yaz: true, ekle: false, sabit: false }, o.izin) } : {}),
+        uyeler: [Object.assign({}, ben, { oda_rol: rol, katilma: once(3 * gun) })].concat(o.uyeler.map(function (k, i) { return Object.assign({}, k, { oda_rol: roller[k.id] || (rol !== 'kurucu' && !i ? 'kurucu' : 'uye'), katilma: once(2 * gun), sus: yon && o.sus && o.sus[k.id] || null }); })),
+        sabitler: (o.sabit || []).map(function (i) { return msj.filter(function (x) { return x.id === i; })[0]; }).filter(Boolean).map(function (x) { return { id: x.id, icerik: x.icerik, isim: x.kisi ? x.kisi.isim : ben.isim }; }),
+        mesajlar: p.p_once ? [] : msj.map(kop), ozellik: window.ORNEK_ESKI ? undefined : window.ORNEK_26 ? 1 : 2 }; },
     oda_yeni: function (p) { return ODAM[p.p_oda].filter(function (x) { return !x._gizli && x.id > p.p_sonra; }); },
     oda_mesaj_gonder: function (p) { var y = om(++sayac + 1000, ben, p.p_icerik, 0, p.p_ek); y.anahtar = p.p_anahtar; if (p.p_yanit) y.yanit = alinti(ODAM[p.p_oda], p.p_yanit); ODAM[p.p_oda].push(y);
       if (!window.ORNEK_SUS) setTimeout(function () { ODAM[p.p_oda].push(om(++sayac + 1000, P.zeynep, 'Tamamdır, not aldım.', 0)); yay('broadcast', { event: 'mesaj' }); }, 3200); return y; },
@@ -173,6 +178,17 @@
     revacta: function () { return { pencere: '7 gün', liste: [{ muhur: 'agguvenligi', sayi: 14, yoldas: 8 }, { muhur: 'suffe', sayi: 11, yoldas: 7 }, { muhur: 'adap', sayi: 9, yoldas: 6 }, { muhur: 'yazilim', sayi: 6, yoldas: 4 }] }; },
     muhur_gundemi: function () { return [{ muhur: 'suffe', sayi: 11 }, { muhur: 'adap', sayi: 9 }, { muhur: 'yazilim', sayi: 6 }]; },
     emanet_onayla: function () { ben.emanet_surum = 99999; ben.dogum_var = true; return { genc: false }; }, hesabimi_sil: function () { return true; },
+    // 027: oda yönetimi, sabit, şikâyet, sürüm (window.ORNEK_ROL: 'uye' | 'yonetici' ile bakış değişir, window.ORNEK_26: eski sunucu)
+    oda_mesaj_sabitle: function (p) { for (var k in ODAM) if (ODAM[k].some(function (x) { return x.id === p.p_id; })) { var o = odaBul(k); o.sabit = (o.sabit || []).filter(function (i) { return i !== p.p_id; }); if (p.p_sabit) { o.sabit.unshift(p.p_id); ODAM[k].push(om(++sayac + 1000, null, 'Sadullah Akça bir mesajı sabitledi.', 0)); } } return !!p.p_sabit; },
+    oda_uye_rol: function (p) { var o = odaBul(p.p_oda); o.roller = o.roller || {}; o.roller[p.p_kisi] = p.p_yonetici ? 'yonetici' : 'uye'; return true; },
+    oda_uye_sustur: function (p) { var o = odaBul(p.p_oda); o.sus = o.sus || {}; o.sus[p.p_kisi] = p.p_dakika ? new Date(Date.now() + p.p_dakika * 6e4).toISOString() : null; return o.sus[p.p_kisi]; },
+    oda_uye_mesajlari_sil: function (p) { ODAM[p.p_oda] = ODAM[p.p_oda].filter(function (x) { return !x.kisi || x.kisi.id !== p.p_kisi || x.tur === 'sistem'; }); return 1; },
+    oda_uye_cikar: function (p) { var o = odaBul(p.p_oda); o.uyeler = o.uyeler.filter(function (k) { return k.id !== p.p_kisi; }); o.uye_sayisi--; return true; },
+    oda_izin_ayarla: function (p) { var o = odaBul(p.p_oda); o.izin = Object.assign({ yaz: true, ekle: false, sabit: false }, o.izin); o.izin[p.p_izin] = p.p_herkes; return p.p_herkes; },
+    oda_duzenle: function (p) { odaBul(p.p_oda).ad = p.p_ad; return true; }, oda_ayril: function (p) { window._ayril = p; ODA = ODA.filter(function (o) { return o.id !== p.p_oda; }); return true; },
+    sikayet_et: function (p) { (window._sikayet = window._sikayet || []).push(p); return true; }, surum_listesi: function () { return window.ORNEK_SURUM || []; },
+    kelam_tadil: function (p) { var k = bul(p.p_id); k.icerik = p.p_icerik; k.muhurler = p.p_muhurler; k.tadil = true; return k; }, kelam_seckin: function (p) { window._seckin = p.p_id; var v = ben.seckin && ben.seckin.id === p.p_id; return !v; },
+    engel_durumu: function () { return {}; }, engelle: function (p) { (window._engel = window._engel || []).push(p); return true; },
     kunye_musait: function () { return true; }, izole_ayarla: function (p) { ben.izole = !ben.izole; return ben; }
   };
   // GIF araması: gerçek arama KLIPY anahtarı girilince açılır; burada elde çizilmiş on örnek var
