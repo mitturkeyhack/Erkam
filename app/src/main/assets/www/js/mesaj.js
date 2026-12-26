@@ -93,15 +93,19 @@
   }
   function tepeden(x, a, b) { return Math.max(a, Math.min(b, x)); }
   // s: { ic, on, ozellik(), sil(m, herkes), vazgec(m), yanitla(m), duzenle(m), hedef, ciz(m) }; nokta: parmağın yeri
+  // Odada ayrıca: yazamaz() yanıt ve düzenlemeyi, silebilir() başkasının mesajını silmeyi, sabit(m) sabitleme satırını belirler; sikayet(m) iki yerde de vardır
   E.mesajMenu = function (b, s, nokta) {
     var m = b._m, gitti = gittiMi(m), yeniler = gitti && s.ozellik(), gif = m.ek && /^(gif|sesgif)$/.test(m.ek.t), yazili = !m.ek || E.altYazi(m), l = [];
     if (m.hata) { l.push(['refresh', 'Tekrar gönder', function () { E.kuyruk.gonder(m.q); }]); l.push(['close', 'Vazgeç, sil', function () { E.kuyruk.sil(m.q); s.vazgec(m); }, 1]); }
-    if (yeniler) l.push(['yanitla', 'Yanıtla', function () { s.yanitla(m); }]);
+    var yazar = !(s.yazamaz && s.yazamaz()), sb = gitti && s.sabit && s.sabit(m);
+    if (yeniler && yazar) l.push(['yanitla', 'Yanıtla', function () { s.yanitla(m); }]);
     if (yazili) l.push(['content-copy', 'Kopyala', function () { E.kopyala(m.icerik); }]);
     if (gitti && !m.istisare) l.push(['send', 'İlet', function () { E.ilet(m, s.hedef); }]);
     if (gif && gitti) l.push(['bookmark-outline', "GIF'i kaydet", function () { E.gifKaydet(m.ek); }]);
-    if (yeniler && m.benden && !m.ek && !m.istisare && Date.now() - Date.parse(m.olusturma) < 9e5) l.push(['pencil-outline', 'Düzenle', function () { s.duzenle(m); }]);
-    if (gitti) l.push(['delete-outline', 'Sil', m.benden ? null : function () { s.sil(m, false); }, 1]);
+    if (sb) l.push(sb);
+    if (yeniler && yazar && m.benden && !m.ek && !m.istisare && Date.now() - Date.parse(m.olusturma) < 9e5) l.push(['pencil-outline', 'Düzenle', function () { s.duzenle(m); }]);
+    if (gitti && !m.benden && s.sikayet) l.push(['flag-outline', 'Şikâyet et', function () { s.sikayet(m); }]);
+    if (gitti) l.push(['delete-outline', 'Sil', m.benden || s.silebilir && s.silebilir(m) ? null : function () { s.sil(m, false); }, 1]);
     if (!l.length) return;
     E.dokun('orta');
     var benim = benimki(m), kok = E.katmanAc((yeniler ? '<div class="mm-t" role="group" aria-label="İfade bırak">' + IFADE.concat(benim && IFADE.indexOf(benim) < 0 ? [benim] : []).slice(benim && IFADE.indexOf(benim) < 0 ? 1 : 0).map(function (e) { return '<button data-e="' + esc(e) + '"' + (e === benim ? ' class="on"' : '') + '><span>' + esc(e) + '</span></button>'; }).join('') + '<button data-arti aria-label="Bütün ifadeler">' + ikon('plus') + '</button></div>' : '') + '<div class="mm-l"></div>', 'mm');

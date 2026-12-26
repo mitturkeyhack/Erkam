@@ -9,31 +9,34 @@
     if (t && t.yukle) t.yukle();
   }
 
-  // kisi: {id, isim, kunye}; durum: engel_durumu sonucu (yoksa sorulur)
-  E.engelMenu = function (kisi, durum) {
+  E.meclisYenile = yenile;
+
+  // kisi: {id, isim, kunye}; durum: engel_durumu sonucu (yoksa sorulur); el: basılan üç nokta
+  E.engelMenu = function (kisi, durum, el) {
     if (!kisi || !kisi.id || (E.ben && kisi.id === E.ben.id)) return;
     function ac(d) {
-      var ad = esc(kisi.isim || ('@' + (kisi.kunye || 'yoldaş')));
-      var h = '<div class="yi" style="padding:10px 0 16px"><div class="eng-bas">' + E.avatar(kisi) + '<span><b>' + ad + '</b>' + (kisi.kunye ? '<small>@' + esc(kisi.kunye) + '</small>' : '') + '</span></div>';
-      if (d.ben === 'sessiz') h += '<button class="secenek" data-is="engel-kaldir" data-id="' + esc(kisi.id) + '">' + ikon('volume-high') + 'Sessizden Çıkar<small>Kelamları yeniden görünür</small></button>';
-      else if (d.ben !== 'engel') h += '<button class="secenek" data-is="engel-yap" data-tur="sessiz" data-id="' + esc(kisi.id) + '">' + ikon('volume-off') + 'Sessize Al<small>Kelamlarını görmezsin, o bilmez</small></button>';
-      if (d.ben === 'engel') h += '<button class="secenek" data-is="engel-kaldir" data-id="' + esc(kisi.id) + '">' + ikon('account-lock-open-outline') + 'Engeli Kaldır<small>Yeniden görüşürsünüz</small></button>';
-      else h += '<button class="secenek kirmizi" data-is="engel-yap" data-tur="engel" data-id="' + esc(kisi.id) + '">' + ikon('account-cancel-outline') + 'Engelle<small>Birbirinizi göremezsiniz</small></button>';
-      h += '<button class="secenek" data-is="katman-kapat">' + ikon('close') + 'Vazgeç</button></div>';
+      function satir(is, simge, ad, ek, kirmizi) { return '<button role="menuitem" data-is="' + is + '" data-id="' + esc(kisi.id) + '" data-kisi="' + esc(kisi.id) + '"' + (ek || '') + (kirmizi ? ' class="kir"' : '') + '>' + ikon(simge) + '<span>' + ad + '</span></button>'; }
       E._engelKisi = kisi;
-      E.katmanAc(h, 'yaprak kisa');
+      E.acilirMenu(el, (d.ben === 'sessiz' ? satir('engel-kaldir', 'volume-high', 'Sessizden çıkar') : d.ben !== 'engel' ? satir('engel-yap', 'sessiz', 'Sessize al', ' data-tur="sessiz"') : '') +
+        satir('kisi-sikayet', 'flag-outline', 'Şikâyet et') + '<i></i>' +
+        (d.ben === 'engel' ? satir('engel-kaldir', 'account-lock-open-outline', 'Engeli kaldır') : satir('engel-yap', 'engel', 'Engelle', ' data-tur="engel"', true)));
     }
     if (durum) return ac(durum);
     E.rpc('engel_durumu', { p_kisi: kisi.id }).then(function (d) { ac(d || {}); }, function () { ac({}); });
   };
+  E.is['kisi-sikayet'] = function () {
+    var k = E._engelKisi, t = E.yigin[E.yigin.length - 1], d = t && t.profil && t.profil.engel; if (!k) return;
+    E.katmanKapat();
+    E.sikayet({ kisi: k, metin: k.biyografi || '@' + (k.kunye || ''), hedef: { p_kisi: k.id }, baslik: 'Hesabı', sessizsiz: !!(d && d.ben) });
+  };
 
   E.is['engel-yap'] = function (el) {
-    var id = el.getAttribute('data-id'), tur = el.getAttribute('data-tur'), kisi = E._engelKisi || { id: id };
+    var id = el.getAttribute('data-kisi') || el.getAttribute('data-id'), tur = el.getAttribute('data-tur'), kisi = E._engelKisi || { id: id };
     var ad = kisi.isim || 'bu yoldaşı';
     function yap() {
       return E.rpc('engelle', { p_kisi: id, p_tur: tur }).then(function () {
         E.katmanimiKapat(el);
-        E.tost(tur === 'engel' ? ad + ' engellendi.' : ad + ' sessize alındı.', 'iyi');
+        E.dokun('basari');
         yenile();
       });
     }
@@ -46,14 +49,14 @@
     var id = el.getAttribute('data-id');
     return E.rpc('engel_kaldir', { p_kisi: id }).then(function () {
       E.katmanimiKapat(el);
-      E.tost('Kaldırıldı.', 'iyi');
+      E.dokun('basari');
       yenile();
     });
   };
 
-  E.is['yoldas-menu'] = function () {
+  E.is['yoldas-menu'] = function (el) {
     var t = E.yigin[E.yigin.length - 1];
-    if (t && t.profil) E.engelMenu(t.profil, t.profil.engel);
+    if (t && t.profil) E.engelMenu(t.profil, t.profil.engel, el);
   };
 
   // ---------- Engellenenler ve sessize alınanlar ----------

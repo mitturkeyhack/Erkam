@@ -96,14 +96,14 @@
         if (b.getAttribute('data-k') === 'hepsi') {
           E.sor('Diğer cihazlardan çık', 'Bu telefon hariç tüm cihazlarda ERKAM oturumun kapatılacak.', 'Çıkış Yap', true).then(function (e) {
             if (!e) return;
-            E.rpc('diger_oturumlari_kapat').then(function (n) { E.tost(n + ' cihazda oturum kapatıldı.', 'iyi'); yukle(el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
+            E.rpc('diger_oturumlari_kapat').then(function () { E.dokun('basari'); yukle(el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
           });
           return;
         }
         var kartEl = b.closest('.oc-kart'), id = kartEl.getAttribute('data-id'), ad = E.$('.oc-ad b', kartEl).textContent;
         E.sor('Oturumu kapat', ad + ' cihazındaki ERKAM oturumu kapatılacak.', 'Oturumu Kapat', true).then(function (e) {
           if (!e) return;
-          E.rpc('oturum_kapat', { p_id: id }).then(function () { E.tost(ad + ' cihazında oturum kapatıldı.', 'iyi'); yukle(el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
+          E.rpc('oturum_kapat', { p_id: id }).then(function () { E.dokun('basari'); yukle(el); }).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); });
         });
       };
     }).catch(function (h) { ic.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });

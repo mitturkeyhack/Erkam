@@ -19,11 +19,70 @@
       .slice(0, 6);
   }
 
-  // elle: Nizam'dan basıldıysa sonuç ne olursa olsun haber ver
-  E.guncellemeDenetle = function (elle) {
-    if (E.playSurumu()) { if (elle) E.tost('Güncellemeler Google Play üzerinden gelir.'); return Promise.resolve(); }
-    var simdiki = buSurum();
-    if (!simdiki) { if (elle) E.tost('Güncelleme yalnızca Android uygulamasında denetlenir.'); return Promise.resolve(); }
+  // Bu sürümün ve öncekilerin yenilikleri. Mağazadaki daha yeni sürümünküler sunucudan gelir (surum_listesi).
+  var YENILIK = [
+    { s: '0.1.70', t: '', y: [
+      ['shield-crown-outline', 'Oda yönetimi', 'Yönetici seç, yazmayı kapat, üyeyi sustur'],
+      ['emoticon-outline', 'Mesaja ifade ve yanıt', 'Mesaja basılı tut, seç'],
+      ['igne', 'Sabit mesaj', 'Önemli mesaj odanın üstünde durur'],
+      ['image-outline', 'Sohbette fotoğraf ve GIF', 'Emoji ve çıkartmalarla birlikte'],
+      ['pencil-outline', 'Yerinde tadil', 'Kelamını olduğu yerde düzenle'],
+      ['flag-outline', 'Mesaj ve hesap şikâyeti', 'Sebebini seç, yönetime bildir'],
+      ['palette-outline', 'Yenilenen görünüm', 'Akıcı geçişler, yeni profil ve Suffe rafı']] },
+    { s: '0.1.50', t: '2026-12-17', y: [['', 'Misafir girişi: üye olmadan gezme']] },
+    { s: '0.1.41', t: '2026-11-13', y: [['', 'Bildirimleri türüne göre seçme'], ['', 'Engelleme ve sessize alma']] },
+    { s: '0.1.35', t: '2026-11-12', y: [['', 'İstişare'], ['', 'Meclis odaları'], ['', 'Nakil, iktibas ve tadil'], ['', 'Uzlete çekilme']] }
+  ];
+  function surumListesi(uzak) {
+    var l = YENILIK.slice(), bu = buSurum();
+    (uzak || []).forEach(function (x) { if (x && no(x.s) && Array.isArray(x.y)) { l = l.filter(function (y) { return y.s !== x.s; }); l.push(x); } });
+    l.sort(function (a, b) { return no(b.s) - no(a.s); });
+    // Kullanılan sürüm listedekilerin arasına düşüyorsa kendinden önceki son maddeleri taşır
+    var i = l.findIndex(function (x) { return no(x.s) <= no(bu); });
+    return l.map(function (x, n) { return Object.assign({ bu: n === i, yeni: bu && no(x.s) > no(bu) }, x); });
+  }
+  var PLAY = 'com.mitturkeyhack.erkam', durum = null;
+  E.PLAY_ADRES = 'https://play.google.com/store/apps/details?id=' + PLAY;
+  // Yeni sürüm var mı? Play sürümü sunucudaki listeye, GitHub sürümü GitHub'a bakar. On dakikada bir sorulur.
+  function sor() {
+    if (durum && Date.now() - durum.z < 6e5) return durum.p;
+    var bu = buSurum(), p = E.rpc('surum_listesi').catch(function () { return null; }).then(function (uzak) {
+      var l = surumListesi(uzak || []);
+      if (!bu) return { liste: l };
+      if (E.playSurumu()) return { liste: l, belirsiz: !uzak || !uzak.length, yeni: l[0] && l[0].yeni ? { s: l[0].s, y: l[0].y } : null };
+      return sonGithub(bu).then(function (g) { return { liste: l, yeni: g && { s: g.tag.replace(/^v/, ''), y: (l.filter(function (x) { return no(x.s) === no(g.tag); })[0] || { y: g.notlar.map(function (n) { return ['', n]; }) }).y, g: g } }; }, function () { return { liste: l, belirsiz: true }; });
+    }).then(function (d) { if (d.belirsiz) durum = null; return d; });
+    durum = { z: Date.now(), p: p }; return p;
+  }
+  function madde(x) { return x[0] ? '<div class="srm-m"><i>' + ikon(x[0]) + '</i><div><b>' + esc(x[1]) + '</b>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</div></div>' : '<p>' + esc(x[1]) + '</p>'; }
+  function dugme(play) { return '<button class="dolu srm-g" data-is="surum-guncelle">' + ikon('download') + (play ? 'Play Store\'da güncelle' : 'Şimdi güncelle') + '</button>'; }
+  // Nizam'ın üstündeki kart yalnız yeni sürüm varken görünür
+  E.surumKarti = function (yer, yazi) {
+    sor().then(function (d) {
+      if (!yer || !yer.isConnected) return;
+      if (yazi && buSurum()) yazi.textContent = d.yeni || d.belirsiz ? 'Kullandığın sürüm ' + buSurum() : 'Uygulaman güncel, sürüm ' + buSurum();
+      if (!d.yeni) return;
+      yer.innerHTML = '<div class="srm-k"><div class="srm-b"><h3>Yeni sürüm hazır</h3><span>' + esc(buSurum()) + ' › ' + esc(d.yeni.s) + '</span></div>' + d.yeni.y.slice(0, 3).map(madde).join('') + dugme(E.playSurumu()) + '</div>';
+    });
+  };
+  E.is['surum-guncelle'] = function () {
+    if (E.playSurumu()) { location.href = 'market://details?id=' + PLAY; return; }
+    return sor().then(function (d) { if (d.yeni && d.yeni.g) goster(d.yeni.g); else return E.guncellemeDenetle(true); });
+  };
+  E.is['surumler-ac'] = function () {
+    E.sayfaAc({ ad: 'surumler', html: E.sayfaBasligi('<div class="ad">Sürümler</div>') + '<div class="ic srm"></div><div class="srm-alt" hidden></div>', kur: function (el) {
+      function ciz(d) {
+        E.$('.ic', el).innerHTML = d.liste.map(function (x) {
+          return '<section class="' + (x.yeni ? 'yeni' : x.bu ? 'bu' : '') + '"><h3>' + esc(x.bu ? buSurum() : x.s) + (x.t ? '<small>' + esc(new Date(x.t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })) + '</small>' : '') + '</h3>' + (x.yeni ? '<em class="y">Bu telefonda yok</em>' : x.bu ? '<em>Kullandığın sürüm</em>' : '') + x.y.map(madde).join('') + '</section>';
+        }).join('');
+        var a = E.$('.srm-alt', el); a.hidden = !d.yeni; if (d.yeni) a.innerHTML = dugme(E.playSurumu());
+      }
+      ciz({ liste: surumListesi() }); sor().then(function (d) { if (el.isConnected) ciz(d); });
+    } });
+  };
+
+  // GitHub'daki en yüksek numaralı sürüm; elimizdekinden yeni değilse null
+  function sonGithub(simdiki) {
     return fetch(API, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
       if (!r.ok) throw new Error('github ' + r.status);
       return r.json();
@@ -32,9 +91,20 @@
       var s = (Array.isArray(l) ? l : [l]).filter(function (x) { return x && !x.draft && !x.prerelease && (x.assets || []).some(function (a) { return /\.apk$/i.test(a.name); }); })
         .sort(function (a, b) { return no(b.tag_name) - no(a.tag_name); })[0] || {};
       var tag = s.tag_name || '', apk = (s.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
-      if (!apk || no(tag) <= no(simdiki)) { if (elle) E.tost('ERKAM güncel. En son sürümü kullanıyorsun.', 'iyi'); return; }
-      if (!elle && E.tercih('guncelleme_ertele') === tag + '|' + bugun()) return;
-      goster({ tag: tag, eski: simdiki, url: apk.browser_download_url, boy: apk.size, notlar: notlar(s.body), tarih: s.published_at });
+      if (!apk || no(tag) <= no(simdiki)) return null;
+      return { tag: tag, eski: simdiki, url: apk.browser_download_url, boy: apk.size, notlar: notlar(s.body), tarih: s.published_at };
+    });
+  }
+
+  // elle: Nizam'dan basıldıysa sonuç ne olursa olsun haber ver
+  E.guncellemeDenetle = function (elle) {
+    if (E.playSurumu()) { if (elle) E.tost('Güncellemeler Google Play üzerinden gelir.'); return Promise.resolve(); }
+    var simdiki = buSurum();
+    if (!simdiki) { if (elle) E.tost('Güncelleme yalnızca Android uygulamasında denetlenir.'); return Promise.resolve(); }
+    return sonGithub(simdiki).then(function (g) {
+      if (!g) { if (elle) E.tost('ERKAM güncel. En son sürümü kullanıyorsun.', 'iyi'); return; }
+      if (!elle && E.tercih('guncelleme_ertele') === g.tag + '|' + bugun()) return;
+      goster(g);
     }).catch(function () { if (elle) E.tost('Güncelleme denetlenemedi. İnternetini kontrol et.', 'kotu'); });
   };
 
@@ -105,5 +175,4 @@
   }
   E._guncellemeGoster = goster;   // önizleme için
 
-  E.is['guncelleme-denetle'] = function () { E.guncellemeDenetle(true); };
 })();
