@@ -22,9 +22,11 @@ const IZLE = `window._iz=[];window._izle=(ms)=>{const b=performance.now();_iz=[]
 const ozet = async () => { const l = await js('_iz'); return { kare: l.length, enAz: Math.min(...l), enCok: Math.max(...l), son: l[l.length - 1] }; };
 (async () => {
   await bekle(12000); for (let i = 0; i < 4; i++) { try { await baglan(); await js('1'); break; } catch (_) { try { ws.close(); } catch (e) { /* kapalı */ } sh('adb shell am force-stop ' + P + '; adb shell am start -W -n ' + P + '/.MainActivity'); await bekle(8000); } }
+  await js("(document.querySelector('#eski-gec')||{click(){}}).click();1"); await bekle(1500);
   await adim('açılış, Şûra', async () => ({ ek: await kosul("window.E&&document.querySelector('#acilis').hidden&&document.querySelectorAll('#sura-liste .kelam').length>0", 40000) }));
   await bekle(1500); oran = await js('devicePixelRatio'); ust = +(sh('adb shell dumpsys window displays').match(/statusBars[^\n]*?frame=\[0,0\]\[\d+,(\d+)\]/) || [0, 0])[1] || 0;
   if (!ust) { const h = +sh('adb shell wm size').match(/x(\d+)/)[1]; ust = Math.max(0, Math.round((h - (await js('innerHeight')) * oran) * .55)); }
+  { const h = +sh('adb shell wm size').match(/x(\d+)/)[1], f = Math.round(h - (await js('innerHeight')) * oran), c = Math.round((await js("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cubuk'))||0")) * oran); if (c && ust < f - 20) ust = f; }
   console.log('oran', oran, 'üst', ust, 'pencere', await js('[innerWidth,innerHeight]'), await js('navigator.userAgent')); foto('01-sura');
 
   const api = +sh('adb shell getprop ro.build.version.sdk'); console.log('Android API', api);
