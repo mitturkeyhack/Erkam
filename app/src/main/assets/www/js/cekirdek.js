@@ -272,6 +272,30 @@
   };
   E.tumKatmanlariKapat = function () { while (E.katmanlar.length) E.katmanKapat(true); };
 
+  // Alttan seçim listesi. satirlar: { id, ikon, ad, on, kirmizi }; dokununca önce liste kapanır, sonra sec(id) çalışır
+  E.secimAc = function (baslik, satirlar, sec) {
+    var p = E.katmanAc('<div class="sc"><h3>' + E.esc(baslik) + '</h3>' + satirlar.map(function (x) {
+      return '<button data-sc="' + E.esc(x.id) + '" class="' + (x.on ? 'on' : x.kirmizi ? 'kirmizi' : '') + '"' + (x.on ? ' aria-current="true"' : '') + '>' +
+        E.ikon(x.ikon) + '<span>' + E.esc(x.ad) + '</span>' + (x.on ? E.ikon('check') : '') + '</button>';
+    }).join('') + '</div>', 'yaprak kisa');
+    p.addEventListener('click', function (o) {
+      var b = o.target.closest('[data-sc]');
+      if (b && E.katmanimiKapat(b)) sec(b.getAttribute('data-sc'));
+    });
+    return p;
+  };
+  // Yazı alanı içindekine göre uzar. tek: satır başı kabul etmeyen alan
+  E.uzayanAlan = function (t, tek) {
+    function boy() { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+    if (tek) t.addEventListener('keydown', function (o) { if (o.key === 'Enter') o.preventDefault(); });
+    t.addEventListener('input', function () {
+      if (tek && /[\r\n]/.test(t.value)) t.value = t.value.replace(/[\r\n]+/g, ' ');
+      boy();
+    });
+    if (window.ResizeObserver) { var en = 0; new ResizeObserver(function () { if (t.clientWidth && t.clientWidth !== en) { en = t.clientWidth; boy(); } }).observe(t); }
+    boy();
+  };
+
   // evet/hayır penceresi
   E.sor = function (baslik, metin, evet, kirmizi) {
     return new Promise(function (coz) {
@@ -330,19 +354,21 @@
       ic + (sag || '<span class="bos"></span>') + '</div>';
   };
 
-  function klavyeAcik() { return document.documentElement.classList.contains('klavyeli') && document.activeElement && document.activeElement.matches('input,textarea'); }
-  function sohbette() { var u = E.yigin[E.yigin.length - 1]; return !!u && !E.katmanlar.length && /^(sohbet|oda)$/.test(u.ad); }
+  var sistemKlavye = false;      // telefon klavyeyi, pencere küçülmeden önce de bilir
+  function klavyeAcik() { return (sistemKlavye || document.documentElement.classList.contains('klavyeli')) && document.activeElement && document.activeElement.matches('input,textarea'); }
   // Android geri tuşu: true dönerse uygulama içinde bir şey kapandı
-  window.handleBack = function () {
+  window.handleBack = function (klavye) {
+    sistemKlavye = klavye === true;
     var oldu = geriYap();
+    sistemKlavye = false;
     if (window.E_geri) window.E_geri.vazgec();      // geri başka bir şeyi kapattıysa sürüklenen sayfa yerine döner
     return oldu;
   };
   // Geri, açık sayfadan önce klavyeyi ya da GIF panelini mi kapatacak?
-  E.geriBaska = function () { return !!(klavyeAcik() && !sohbette() || E.panelDur && E.panelDur()); };
+  E.geriBaska = function () { return !!(klavyeAcik() || E.panelDur && E.panelDur()); };
   function geriYap() {
     if (E.$('.muhurlu')) return true;
-    if (klavyeAcik() && !sohbette()) { document.activeElement.blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
+    if (klavyeAcik()) { document.activeElement.blur(); try { Android.klavyeKapat(); } catch (h) { /* köprü yok */ } return true; }
     if (E.katmanlar.length) { E.katmanKapat(); return true; }
     if (E.gecisBitir) return E.gecisBitir();
     if (E.panelDur && E.panelDur()) { E.panelKapat(); return true; }          // yalnız büyütülmüş ya da aranan GIF paneli önce kapanır

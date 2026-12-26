@@ -175,7 +175,7 @@ public class MainActivity extends Activity {
         // Tablette ve katlanan telefonda ekran döner; telefonda dik kalır
         yonAyarla(getResources().getConfiguration());
         kok = new FrameLayout(this) {
-            /** Android 12 ve öncesi: klavye açıkken geri tuşunu klavye yutar; sohbetten tek seferde çıkılsın diye önce biz alırız. */
+            /** Android 12 ve öncesi: klavye açıkken geri tuşunu klavye yutar; yazı alanı da bırakılsın diye önce biz alırız (ilk geri klavyeyi, ikincisi ekranı kapatır). */
             @Override
             public boolean dispatchKeyEventPreIme(android.view.KeyEvent o) {
                 if (o.getKeyCode() == android.view.KeyEvent.KEYCODE_BACK && Build.VERSION.SDK_INT < 33 && klavyeAcik()) {
@@ -559,7 +559,7 @@ public class MainActivity extends Activity {
 
     private float cubukCss() { return cubukPx / getResources().getDisplayMetrics().density; }
 
-    private boolean klavyeAcik() {
+    boolean klavyeAcik() {
         if (kok == null) return false;
         WindowInsets i = kok.getRootWindowInsets();
         if (i == null) return false;
@@ -574,7 +574,7 @@ public class MainActivity extends Activity {
 
     void geriTusu() {
         if (web == null || !sayfaHazir) { finish(); return; }
-        web.evaluateJavascript("(window.handleBack&&window.handleBack())?'1':'0'", r -> {
+        web.evaluateJavascript("(window.handleBack&&window.handleBack(" + klavyeAcik() + "))?'1':'0'", r -> {
             if (r == null || !r.contains("1")) finish();
         });
     }
