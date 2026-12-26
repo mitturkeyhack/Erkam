@@ -268,6 +268,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 sayfaHazir = true;
+                // Sayfa yüklenirken değişen kenar payının haberi kaybolmuş olabilir; güncel değeri yeniden bildir
+                view.evaluateJavascript("window.E_cubuk&&E_cubuk(" + cubukCss() + ")", null);
             }
 
             @Override
