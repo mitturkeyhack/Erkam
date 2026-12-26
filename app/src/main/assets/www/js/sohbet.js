@@ -151,11 +151,15 @@
     var p = E.katmanAc('<button class="izle-x" data-is="katman-kapat" aria-label="Kapat">' + ikon('close') + '</button><img alt="Fotoğraf" src="' + esc(url) + '">', 'izle'); E.fotograf(p, kaynak, function () {});
   };
   // Balonun içi: ek, varsa fotoğrafın altındaki yazı, yoksa düz metin
-  E.balonIci = function (b, m, ek) {
+  E.balonIci = function (b, m, ek, isim) {
+    if (m.yanit) b.appendChild(E.yanitEl(m.yanit, isim));
     if (!ek) { E.metinKoy(b, m.icerik); return; } b.appendChild(ek);
     if (altYazi(m)) { var y = document.createElement('div'); y.className = 'ek-yazi'; E.metinKoy(y, m.icerik); b.appendChild(y); }
   };
   function altYazi(m) { return m.ek && m.ek.t === 'foto' && m.icerik !== E.FOTO_YAZI; }
+  E.altYazi = altYazi;
+  E.emojiler = function () { return EMOJI.map(function (k) { return [k[1], k[2].split(' ').filter(destek)]; }); };
+  E.gifKaydet = function (ek) { var k = (E.yerel('gifler') || []).filter(function (x) { return x.y !== ek.y; }); k.unshift({ t: ek.t, y: ek.y, g: ek.g, u: ek.u }); E.yerel('gifler', k.slice(0, 40)); E.tost("GIF'lerine eklendi."); };
   E.metinKoy = function (el, m) {           // bağlantılar tıklanır; geri kalan düz yazıdır
     String(m).split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]])/).forEach(function (p, i) {
       if (i % 2) { var a = document.createElement('a'); a.href = p; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = p; el.appendChild(a); } else if (p) el.appendChild(document.createTextNode(p));
@@ -211,11 +215,11 @@
   // Öge: { hedef: '<kişi>' | 'oda-<oda>', icerik, ek, dosya, an (anahtar), olusturma, bekle, hata }. Sayfalar 'durum', 'onay' ve 'yuzde' olaylarını dinler.
   var bekleyen = [], zincir = {}, dinleyen = new Set(), nesil = 0, kuySira = 0;
   function duyur(q, olay, veri) { dinleyen.forEach(function (d) { if (d.hedef === q.hedef) d.f(q, olay, veri); }); }
-  function kuySakla() { E.yerel('bekleyen', bekleyen.filter(function (q) { return !q.dosya && !q.kesin; }).map(function (q) { return { hedef: q.hedef, icerik: q.icerik, ek: q.ek, an: q.an, olusturma: q.olusturma }; })); }
+  function kuySakla() { E.yerel('bekleyen', bekleyen.filter(function (q) { return !q.dosya && !q.kesin; }).map(function (q) { return { hedef: q.hedef, icerik: q.icerik, ek: q.ek, an: q.an, olusturma: q.olusturma, yanit: q.yanit }; })); }
   function kimlik() { return E.oturum && E.oturum.user && E.oturum.user.id; }
   E.kuyruk = {
-    yeni: function (hedef, icerik, ek, dosya) {
-      var q = { hedef: hedef, icerik: icerik, ek: ek || null, dosya: dosya || null, an: E.anahtar(), olusturma: new Date().toISOString(), bekle: true, no: 9e15 + ++kuySira };
+    yeni: function (hedef, icerik, ek, dosya, yanit) {
+      var q = { hedef: hedef, icerik: icerik, ek: ek || null, dosya: dosya || null, an: E.anahtar(), yanit: yanit || null, olusturma: new Date().toISOString(), bekle: true, no: 9e15 + ++kuySira };
       bekleyen.push(q); kuySakla(); return q;
     },
     gonder: function (q) {
@@ -227,7 +231,8 @@
         ayni();
         return ekYukle(q, ben, ayni, function (y) { duyur(q, 'yuzde', y); }).then(function () {
           ayni(); if (!q.bekle) return;
-          return (oda ? E.rpc('oda_mesaj_gonder', { p_oda: q.hedef.slice(4), p_icerik: q.icerik, p_ek: q.ek, p_anahtar: q.an }) : E.rpc('mesaj_gonder', { p_alici: q.hedef, p_icerik: q.icerik, p_ek: q.ek, p_anahtar: q.an }))
+          var g = { p_icerik: q.icerik, p_ek: q.ek, p_anahtar: q.an }; if (q.yanit) g.p_yanit = q.yanit.id; g[oda ? 'p_oda' : 'p_alici'] = oda ? q.hedef.slice(4) : q.hedef;
+          return E.rpc(oda ? 'oda_mesaj_gonder' : 'mesaj_gonder', g)
             .then(function (y) { ayni(); if (!y || typeof y.id !== 'number') throw new Error('baglanti'); E.kuyruk.bitti(q, y); });   // boş yanıt: anahtarı aynı kaldığı için güvenle yeniden denenir
         });
       }).catch(function (h) {
@@ -250,22 +255,23 @@
 
   // ---------- iki sohbet sayfasının ortak parçaları ----------
   // Kuyruktaki öge için sayfanın kendi balon kaydı
-  E.bekleyenBalon = function (q) { return { id: Symbol(), no: q.no, tur: 'mesaj', benden: true, kisi: E.ben, icerik: q.icerik, ek: q.ek, olusturma: q.olusturma, bekle: q.bekle, hata: q.hata, an: q.an, q: q }; };
+  E.bekleyenBalon = function (q) { return { id: Symbol(), no: q.no, tur: 'mesaj', benden: true, kisi: E.ben, icerik: q.icerik, ek: q.ek, yanit: q.yanit, olusturma: q.olusturma, bekle: q.bekle, hata: q.hata, an: q.an, q: q }; };
   E.sirala = function (kap, l) {             // düğümleri sırala; yerinde duranlara (oynayan GIF) dokunma
     var var_ = new Set(l); Array.from(kap.childNodes).forEach(function (x) { if (!var_.has(x)) x.remove(); });
     var y = kap.firstChild; l.forEach(function (x) { if (x === y) y = y.nextSibling; else kap.insertBefore(x, y); });
   };
   E.gunSatiri = function (g) { var e = document.createElement('div'); e.className = 'gun'; e.textContent = g; return e; };
-  E.balonSinifi = function (m, ek) { return ek ? ' ekli' + (m.ek.t === 'cikartma' ? ' ciklr' : altYazi(m) ? ' yazili' : '') : !m.istisare && yalnizEmoji(m.icerik) ? ' iri' : ''; };
+  E.balonSinifi = function (m, ek) { return (m.yanit ? ' yntl' : '') + (ek ? ' ekli' + (m.ek.t === 'cikartma' ? ' ciklr' : altYazi(m) ? ' yazili' : '') : !m.istisare && !m.yanit && yalnizEmoji(m.icerik) ? ' iri' : ''); };
   E.balonDurum = function (b, m, okundu) {   // okundu: birebirde true/false, odada tanımsız
     b.classList.toggle('bekleyen', !!m.bekle); b.classList.toggle('basarisiz', !!m.hata);
-    b.lastElementChild.innerHTML = m.hata ? 'Gönderilemedi, dokun ve tekrar dene' : esc(E.saat(m.olusturma)) + (m.benden && (m.bekle || okundu !== undefined) ? '<i class="tik' + (okundu ? ' ok' : '') + '">' + ikon(m.bekle ? 'clock-outline' : okundu ? 'check-all' : 'check') + '</i>' : '');
+    b.lastElementChild.innerHTML = m.hata ? 'Gönderilemedi, dokun ve tekrar dene' : (m.duzenlendi ? '<i class="dzn">düzenlendi</i>' : '') + esc(E.saat(m.olusturma)) + (m.benden && (m.bekle || okundu !== undefined) ? '<i class="tik' + (okundu ? ' ok' : '') + '">' + ikon(m.bekle ? 'clock-outline' : okundu ? 'check-all' : 'check') + '</i>' : '');
   };
   E.sohbetKaydir = function (el, ic, eskiler) {
     var d = E.$('.sb-in', el), s = E.$('b', d), n = 0, son = 0, icBoy = 0;
     function fark() { return ic.scrollHeight - ic.scrollTop - ic.clientHeight; }
     function yeni(k) { n += k; s.textContent = Math.min(99, n); s.hidden = !n; d.hidden = !n && fark() < 260; son = fark(); }
     function alt(yumusak) {
+      if (E.menuAcik) { E.menuAcik.alt = function () { alt(true); }; return; }          // mesaj menüsü açıkken konuşma yerinden oynamaz; kapanınca iner
       if (yumusak && fark() > ic.clientHeight * 2) ic.scrollTop = ic.scrollHeight - ic.clientHeight * 2;   // uzun yolun yalnız sonu kayar
       ic.scrollTo({ top: ic.scrollHeight, behavior: yumusak && !az.matches ? 'smooth' : 'auto' }); n = son = 0; s.hidden = true; if (!yumusak) d.hidden = true;
     }
@@ -280,15 +286,23 @@
   // s: { yer, ekler (html), gonder(metin, ek, dosya), yaz(b), taslak }
   E.yazAlani = function (kok, s) {
     kok.className = 'sb-kok';
-    kok.innerHTML = '<button class="sb-in" aria-label="En son mesaja in" hidden>' + ikon('chevron-down') + '<b hidden></b></button><div class="yaz sb"><textarea rows="1" maxlength="2000" placeholder="' + esc(s.yer) + '"></textarea><button class="sb-gon" aria-label="Gönder" disabled>' + ikon('send') + '</button><button class="sb-emo" aria-label="Emoji, çıkartma ve GIF">' + ikon('emoticon-outline') + '</button><span class="sb-sag">' + (s.ekler || '') + '<button class="sb-gif" aria-label="GIF gönder">' + ikon('file-gif-box') + '</button><button class="sb-fot" aria-label="Fotoğraf gönder">' + ikon('image-outline') + '</button></span></div><div class="sb-panel" hidden></div>';
-    var yaz = E.$('.yaz', kok), gifD = E.$('.sb-gif', kok), alan = E.$('textarea', kok), emo = E.$('.sb-emo', kok), dgm = E.$('.sb-gon', kok), panel = E.$('.sb-panel', kok), sekme = 'emoji', kurulu = false, pn = 0, gecis = 0, boy0 = innerHeight, en0 = innerWidth, sonOdak = 0, son0 = innerHeight, kilit = false, gifDur = null;
+    kok.innerHTML = '<button class="sb-in" aria-label="En son mesaja in" hidden>' + ikon('chevron-down') + '<b hidden></b></button><div class="sb-mod" hidden></div><div class="yaz sb"><textarea rows="1" maxlength="2000" placeholder="' + esc(s.yer) + '"></textarea><button class="sb-gon" aria-label="Gönder" disabled>' + ikon('send') + '</button><button class="sb-emo" aria-label="Emoji, çıkartma ve GIF">' + ikon('emoticon-outline') + '</button><span class="sb-sag">' + (s.ekler || '') + '<button class="sb-gif" aria-label="GIF gönder">' + ikon('file-gif-box') + '</button><button class="sb-fot" aria-label="Fotoğraf gönder">' + ikon('image-outline') + '</button></span></div><div class="sb-panel" hidden></div>';
+    var yaz = E.$('.yaz', kok), gifD = E.$('.sb-gif', kok), alan = E.$('textarea', kok), emo = E.$('.sb-emo', kok), dgm = E.$('.sb-gon', kok), panel = E.$('.sb-panel', kok), sekme = 'emoji', kurulu = false, pn = 0, gecis = 0, boy0 = innerHeight, en0 = innerWidth, sonOdak = 0, son0 = innerHeight, kilit = false, gifDur = null, mod = null, modEl = E.$('.sb-mod', kok);
     function gonder() { if (!kilit) return s.gonder.apply(null, arguments); }
     function tazele() { yaz.dataset.yazi = alan.value; dgm.disabled = kilit || !alan.value.trim(); yaz.classList.toggle('dolu', !!alan.value); if (s.yaz) s.yaz(!dgm.disabled); }
     yaz.style.setProperty('--sag', E.$$('.sb-sag button', yaz).length); yaz.classList.toggle('uc', !!s.ekler);
     E.$('.sb-fot', yaz).onclick = function () { E.dosyalarSec('image/*', true).then(function (l) { l = l.filter(function (f) { return /^image\//.test(f.type); }); if (l.length > 10) E.tost('Bir seferde en fazla 10 fotoğraf gider.'); if (l.length) { if (!panel.hidden) kapat(); E.fotoGonder(l.slice(0, 10), gonder); } }); };
     alan.addEventListener('input', tazele);
+    // Yazı alanının üstündeki şerit: yanıtlanan mesaj ya da düzenlenen kendi mesajın
+    function modKapat() { var e = mod; if (!e) return; mod = null; modEl.hidden = true; modEl.replaceChildren(); yaz.classList.remove('duzen'); if (e.tur === 'duzen') { alan.value = e.onceki; tazele(); } }
+    function modAc(tur, m, ad, is) {
+      modKapat(); mod = { tur: tur, m: m, is: is, onceki: alan.value }; modEl.hidden = false; yaz.classList.toggle('duzen', tur === 'duzen');
+      modEl.innerHTML = ikon(tur === 'duzen' ? 'pencil-outline' : 'yanitla') + '<div><b>' + esc(ad) + '</b><span>' + esc(m.icerik) + '</span></div><button aria-label="Vazgeç">' + ikon('close') + '</button>';
+      E.$('button', modEl).onmousedown = function (o) { o.preventDefault(); }; E.$('button', modEl).onclick = modKapat;
+      if (tur === 'duzen') { alan.value = m.icerik; tazele(); } alan.focus({ preventScroll: true }); alan.selectionStart = alan.selectionEnd = alan.value.length;
+    }
     dgm.onmousedown = function (o) { o.preventDefault(); };
-    dgm.onclick = function () { var m = alan.value.trim(); if (!m) return; alan.value = ''; tazele(); if (s.taslak) E.yerel('taslak/' + s.taslak, null); gonder(m); };
+    dgm.onclick = function () { var m = alan.value.trim(), e = mod; if (!m) return; if (e && e.tur === 'duzen') { modKapat(); if (m !== e.m.icerik) e.is(m); return; } alan.value = ''; tazele(); if (s.taslak) E.yerel('taslak/' + s.taslak, null); gonder(m); };
     alan.addEventListener('paste', function (o) { var f = o.clipboardData && o.clipboardData.files[0]; if (f && /^image\/(gif|webp)/.test(f.type)) { o.preventDefault(); sec(f); } });
     function ac(t) {
       if (document.activeElement !== alan && Date.now() - sonOdak > 900 && panel.hidden) boy0 = innerHeight;   // klavye kapalı: pencerenin gerçek boyu
@@ -429,29 +443,14 @@
     }
     addEventListener('resize', olc);
     if (s.taslak) { var t = E.yerel('taslak/' + s.taslak); if (t) { alan.value = t; } } tazele();
-    return { alan: alan, dgm: dgm, kapat: kapat, kilitle: function () { kilit = true; alan.blur(); if (!panel.hidden) kapat(); alan.disabled = true; E.$$('button', yaz).forEach(function (b) { b.disabled = true; }); }, birak: function () { if (s.taslak && E.oturum) E.yerel('taslak/' + s.taslak, alan.value.trim() ? alan.value : null); if (!panel.hidden) kapat(); removeEventListener('resize', olc); } };
+    return { alan: alan, dgm: dgm, kapat: kapat, yanitla: function (m, ad) { modAc('yanit', m, ad); }, duzenle: function (m, is) { modAc('duzen', m, 'Mesajı düzenle', is); }, silindi: function (id) { if (mod && mod.m.id === id) modKapat(); },
+      yanitAl: function () { var y = mod && mod.tur === 'yanit' ? mod.m : null; if (y) modKapat(); return y; }, kilitle: function () { modKapat(); kilit = true; alan.blur(); if (!panel.hidden) kapat(); alan.disabled = true; E.$$('button', yaz).forEach(function (b) { b.disabled = true; }); }, birak: function () { modKapat(); if (s.taslak && E.oturum) E.yerel('taslak/' + s.taslak, alan.value.trim() ? alan.value : null); if (!panel.hidden) kapat(); removeEventListener('resize', olc); } };
   };
   // Android 13 ve sonrası kopyalamayı kendisi haber verir; ikinci bir haber çıkarma.
   E.kopyala = function (t) {
     function haber() { E.tost('Kopyalandı.'); }
     try { if (window.Android && Android.kopyala) { if (!Android.kopyala(t)) haber(); return; } } catch (e) { /* aşağıdan dene */ }
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(haber, function () { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); var oldu = false; try { oldu = document.execCommand('copy'); } catch (e) { /* izin yok */ } a.remove(); if (oldu) haber(); else E.tost('Kopyalanamadı.', 'kotu'); });
-  };
-  // Basılı tutunca açılan seçenekler. sil(m, herkes): sayfanın silme işlevi, vazgec(m): gitmemiş mesajı kaldırma
-  E.mesajSecenek = function (m, sil, vazgec) {
-    var l = [], gitti = typeof m.id === 'number', gif = m.ek && /^(gif|sesgif)$/.test(m.ek.t);
-    if (m.hata) { l.push(['refresh', 'Tekrar gönder', function () { E.kuyruk.gonder(m.q); }]); l.push(['close', 'Vazgeç, sil', function () { E.kuyruk.sil(m.q); vazgec(m); }]); }
-    if (!m.ek || altYazi(m)) l.push(['content-copy', altYazi(m) ? 'Yazıyı kopyala' : 'Kopyala', function () { E.kopyala(m.icerik); }]);
-    if (gif && gitti) l.push(['bookmark-outline', "GIF'i kaydet", function () { var k = (E.yerel('gifler') || []).filter(function (x) { return x.y !== m.ek.y; }); k.unshift({ t: m.ek.t, y: m.ek.y, g: m.ek.g, u: m.ek.u }); E.yerel('gifler', k.slice(0, 40)); E.tost("GIF'lerine eklendi."); }]);
-    if (gitti) l.push(['delete-outline', 'Benden sil', function () { sil(m, false); }, m.benden ? 'Karşı tarafta kalır' : 'Yalnız senin ekranından kalkar']);
-    if (gitti && m.benden) l.push(['delete-outline', 'Herkesten sil', function () {
-      E.sor('Herkesten silinsin mi?', 'Mesaj iki taraftan da iz bırakmadan kalkar. Geri alınamaz.', 'Herkesten sil', true).then(function (e) { if (e) sil(m, true); });
-    }, 'Gönderimi geri al', 'nar']);
-    if (!l.length) return; E.dokun('orta');
-    var y = E.katmanAc('<div class="ms-on"><b>' + (m.benden ? 'Sen' : esc((m.kisi || {}).isim || 'Yoldaş')) + '</b><span>' + esc(m.icerik.slice(0, 160)) + '</span></div><div class="yi ms-sec">' +
-      l.map(function (x, i) { return '<button data-i="' + i + '"' + (x[4] ? ' class="' + x[4] + '"' : '') + '><i>' + ikon(x[0]) + '</i><span>' + x[1] + (x[3] ? '<small>' + x[3] + '</small>' : '') + '</span></button>'; }).join('') + '</div>', 'yaprak kisa');
-    var secildi = false;                      // kapanırken ikinci dokunuş işi yeniden yapmasın
-    y.addEventListener('click', function (o) { var b = o.target.closest('[data-i]'); if (b && !secildi) { secildi = true; E.katmanimiKapat(y); l[+b.dataset.i][2](); } });
   };
   // Silinen balon uygulamanın noktalarına ayrılıp söner, komşuları yerine kayar. degistir(): asıl kaldırma işi
   function noktala(b, r, k, sayfa, kart) {
@@ -502,21 +501,22 @@
     }).catch(function (h) { s.geri(m); E.tost(E.hataMetni(h), 'kotu'); });
   };
   // Karşı taraf gönderimi geri aldı: açık sohbette varsa kalkar
+  E.mesajGuncel = function (id) { E.yigin.forEach(function (t) { if (t.mesajGuncel) t.mesajGuncel(id); }); };
   E.mesajGitti = function (id) { E.yigin.forEach(function (t) { if (t.mesajGitti) t.mesajGitti(id); }); };
-  // f(öge): parmak 420 ms yerinde durunca. Aynı uzun basmayı Android da haber verir (contextmenu), üstelik kimi telefonda bizden önce;
+  // f(öge, nokta): parmak 300 ms yerinde durunca. Aynı uzun basmayı Android da haber verir (contextmenu), üstelik kimi telefonda bizden önce;
   // hangisi önce gelirse gelsin bir dokunuş yalnız bir kez açar.
   E.basiliTut = function (kap, f) {
     var z, x, y, dokunus = 0, acilan = -1, basili = false;
     function birak() { clearTimeout(z); z = null; }
-    function tut(b) { birak(); if (acilan === dokunus) return; acilan = dokunus; kap._tuttu = Date.now(); if (!E.katmanlar.length && b.isConnected) f(b); }
+    function tut(b) { birak(); if (acilan === dokunus || E.kaydiriyor) return; acilan = dokunus; kap._tuttu = Date.now(); if (!E.katmanlar.length && b.isConnected) f(b, { x: x, y: y, parmak: basili }); }
     kap.addEventListener('touchstart', function (o) {
       birak(); if (o.touches.length > 1) return;
       dokunus++; basili = true; var b = o.target.closest('.balon'); if (!b) return;
-      x = o.touches[0].clientX; y = o.touches[0].clientY; z = setTimeout(tut, 420, b);
+      x = o.touches[0].clientX; y = o.touches[0].clientY; z = setTimeout(tut, 300, b);
     }, { passive: true });
     kap.addEventListener('touchmove', function (o) { if (z && Math.hypot(o.touches[0].clientX - x, o.touches[0].clientY - y) > 9) birak(); }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (a) { kap.addEventListener(a, function () { birak(); basili = false; if (a === 'touchend' && acilan === dokunus) kap._tuttu = Date.now(); }, { passive: true }); });
-    kap.addEventListener('contextmenu', function (o) { var b = o.target.closest('.balon'); if (!b) return; o.preventDefault(); if (!basili) dokunus++; tut(b); });
+    kap.addEventListener('contextmenu', function (o) { var b = o.target.closest('.balon'); if (!b) return; o.preventDefault(); if (!basili) { dokunus++; x = o.clientX; y = o.clientY; } tut(b); });
     kap.addEventListener('click', function (o) { if (Date.now() - (kap._tuttu || 0) < 500) { o.stopPropagation(); o.preventDefault(); } }, true);
   };
 
@@ -529,7 +529,7 @@
       ad: 'sohbet', kisiId: kisi.id,
       html: E.sayfaBasligi('<button class="ad" data-is="yoldas" data-kunye="' + esc(kisi.kunye || '') + '">' + bas(kisi) + '</button>') + '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
-        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, canli = new Set(), nesil = 0;
+        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, ozellik = false, canli = new Set(), nesil = 0;
         kap.className = 'balonlar';
         yazan = E.yaziyorKanal(kisi.id);
         yazi = E.yazAlani(el.lastElementChild, { yer: 'Kelamını nakşet...', yaz: function (b) { if (yazan) yazan(b); }, taslak: kisi.id, gonder: yolla });
@@ -538,13 +538,26 @@
           var b = satir.get(m.id); if (!b) return; E.balonDurum(b, m, !!m.okundu);
           b.setAttribute('aria-label', (m.benden ? 'Sen: ' : '') + m.icerik + (m.benden && m.okundu ? ', okundu' : ''));
         }
-        function koy(m) {                    // yeni satır; sırasını duzenle() verir
-          if (silinen.has(m.id)) return null; var v = satir.get(m.id); if (v) { if (m.okundu && !v._m.okundu) { v._m.okundu = true; durum(v._m); } return null; }
+        function yap(m) {
           var b = document.createElement('div'), ek = m.ek && E.ekEl(m.ek);
           b.className = 'balon ' + (m.benden ? 'ben' : 'onlar') + E.balonSinifi(m, ek);
-          E.balonIci(b, m, ek);
-          b.appendChild(document.createElement('small')); b._m = m; satir.set(m.id, b); mesajlar.push(m); durum(m); return b;
+          E.balonIci(b, m, ek, kisi.isim);
+          b.appendChild(document.createElement('small')); b._m = m; satir.set(m.id, b); durum(m); E.balonIfade(b, m, true); return b;
         }
+        function koy(m) {                    // yeni satır; sırasını duzenle() verir
+          if (silinen.has(m.id)) return null; var v = satir.get(m.id); if (v) { if (m.okundu && !v._m.okundu) { v._m.okundu = true; durum(v._m); } isle(v._m, m); return null; }
+          mesajlar.push(m); return yap(m);
+        }
+        // Düzenlenen yazı ya da değişen ifade: yalnız o baloncuk yenilenir
+        function kur2(v) {
+          var b = satir.get(v.id); if (!b) return; var dip = kay.dipte(), c = yap(v); ['ard', 'uc'].forEach(function (x) { c.classList.toggle(x, b.classList.contains(x)); }); if (b.parentNode) b.replaceWith(c); if (dip) kay.alt(true);
+        }
+        function isle(v, y) { var n = satir.has(v.id) && E.mesajIsle(v, y); if (n === 'metin') kur2(v); else if (n) ciz(v); }
+        function ciz(m) { if (kapandi) return; var b = satir.get(m.id), dip = kay.dipte(); if (b) { E.balonIfade(b, m); if (dip) kay.alt(true); sakla(); } }
+        tanim.mesajGuncel = function (id) {
+          var v = !kapandi && satir.get(id); if (!v || !ozellik) return;
+          E.rpc('mesaj_al', { p_id: id }).then(function (y) { if (!kapandi && y && satir.has(id)) { isle(satir.get(id)._m, y); sakla(); } }, function () { /* yoklama getirir */ });
+        };
         function duzenle() {
           // Yolda olan mesaj hep sondadır: telefonun saati geriyse ya da öndeki yeni onaylandıysa araya girmesin
           function an(m) { return m.bekle && typeof m.id !== 'number' ? 9e15 : Date.parse(m.olusturma); }
@@ -600,6 +613,7 @@
           return E.rpcTek('sohbet_getir', { p_kisi: kisi.id }).then(function (d) {
             if (kapandi || hesap !== E.veri) return;
             if (!d || d.engel && (d.engel.ben === 'engel' || d.engel.o)) { E.yerel('oda/' + kisi.id, null); mesajlar = []; satir.clear(); canli.clear(); yz = null; alindi = false; nesil++; kap.replaceChildren(); ic.replaceChildren(); yazi.kilitle(); return; }
+            ozellik = !!d.ozellik;
             if (d.kisi) { kisi = d.kisi; var ad = E.$('.ust .ad', el), im = JSON.stringify(kisi); if (ad && ad._k !== im) { ad._k = im; ad.dataset.kunye = kisi.kunye; ad.innerHTML = bas(kisi); } }
             var dip = kay.dipte(), l = d.mesajlar || [], gelen = new Set(l.map(function (m) { return m.id; })), enk = l.length ? l[0].id : Infinity, yeni = [];
             // Sunucudan silinen balon kalkar; istekten sonra onaylanan yerel balon ve daha eski geçmiş korunur.
@@ -628,7 +642,7 @@
         }
         function yolla(metin, ek, dosya) {
           if (hesap !== E.veri || !E.oturum) { if (dosya) URL.revokeObjectURL(ek.y); return; }   // fotoğraf hazırlanırken hesap değişti
-          var q = E.kuyruk.yeni(kisi.id, metin, ek, dosya);
+          var y = yazi.yanitAl(), q = E.kuyruk.yeni(kisi.id, metin, ek, dosya, y && E.yanitOzet(y, kisi.isim));
           if (!kapandi) { var b = koy(E.bekleyenBalon(q)); duzenle(); E.balonHareket(b, true); kay.alt(); }
           E.kuyruk.gonder(q);
         }
@@ -639,13 +653,17 @@
           m.bekle = q.bekle; m.hata = q.hata; durum(m); if (veri && q.kesin) E.tost(E.hataMetni(veri), 'kotu');
         });
         kap.addEventListener('click', function (o) { var b = o.target.closest('.basarisiz'); if (b && b._m.hata) E.kuyruk.gonder(b._m.q); });
-        function kaldir(m) { var b = satir.get(m.id); if (!b) return; silinen.add(m.id); satir.delete(m.id); mesajlar = mesajlar.filter(function (x) { return x !== m; }); E.balonDagit(b, function () { b.remove(); duzenle(); sakla(); }); }
+        function kaldir(m) { var b = satir.get(m.id); if (!b) return; yazi.silindi(m.id); silinen.add(m.id); satir.delete(m.id); mesajlar = mesajlar.filter(function (x) { return x !== m; }); E.balonDagit(b, function () { b.remove(); duzenle(); sakla(); }); }
         tanim.mesajGitti = function (id) { var m = mesajlar.filter(function (x) { return x.id === id; })[0]; if (m) kaldir(m); };
-        E.basiliTut(kap, function (b) {
-          E.mesajSecenek(b._m, function (m, herkes) {
-            E.mesajSil(m, herkes, { on: '', kaldir: kaldir, sur: durum, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); var b = koy(m); duzenle(); if (b) E.balonHareket(b, m.benden); sakla(); } });
-          }, function (m) { cikar(m); duzenle(); });
-        });
+        var is = {
+          ic: ic, on: '', hedef: kisi.id, ciz: ciz, ozellik: function () { return ozellik; }, bul: function (id) { return satir.get(id); }, menu: function (b) { var r = b.getBoundingClientRect(); E.mesajMenu(b, is, { x: r.left, y: r.top }); },
+          sil: function (m, herkes) { E.mesajSil(m, herkes, { on: '', kaldir: kaldir, sur: durum, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); var b = koy(m); duzenle(); if (b) E.balonHareket(b, m.benden); sakla(); } }); },
+          vazgec: function (m) { cikar(m); duzenle(); },
+          yanitla: function (m) { yazi.yanitla(m, m.benden ? 'Kendi mesajın' : kisi.isim || 'Yoldaş'); },
+          duzenle: function (m) { yazi.duzenle(m, function (y) { E.mesajDuzenle(m, y, is); }); },
+          yenile: function (m) { if (!kapandi) { kur2(m); sakla(); } }
+        };
+        E.basiliTut(kap, function (b, n) { E.mesajMenu(b, is, n); }); E.balonDokun(kap, is);
         ag = function () { if (!kapandi) yukle(false); }; addEventListener('online', ag);
         var hazir = E.veri.hazirSohbet, kayit = hazir && hazir.id === kisi.id ? hazir.l : E.yerel('oda/' + kisi.id); E.veri.hazirSohbet = null;
         if (kayit) kayit.forEach(koy); E.kuyruk.hedefin(kisi.id).forEach(function (q) { koy(E.bekleyenBalon(q)); });

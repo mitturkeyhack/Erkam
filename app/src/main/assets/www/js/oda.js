@@ -11,6 +11,7 @@
     '<rect width="48" height="48" fill="#0A3B57"/><circle cx="24" cy="18" r="7.500" fill="#F7E3B0"/><rect y="25" width="48" height="23" fill="#0E5A7C"/><path d="M18 28.500h12M15.500 32.500h17M19 36.500h10M21.500 40.500h5" stroke="#F7E3B0" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M0 42q12-5 24 0t24 0v6H0z" fill="#062B40"/>',
     '<rect width="48" height="48" fill="#1C2B57"/><circle cx="12" cy="12" r="1.200" fill="#fff"/><circle cx="26" cy="8" r="1" fill="#fff"/><circle cx="38" cy="15" r="1.300" fill="#fff"/><path d="M0 31q14-12 28-2 8 5 20 0v19H0z" fill="#C98A44"/><path d="M0 40q16-10 30-1 8 4 18 0v9H0z" fill="#8F5A24"/>'
   ];
+  E.odaAvatar = odaAvatar;
   function odaAvatar(o) {
     var s = 7;
     Array.from(String(o.id || o.ad || '')).forEach(function (c) { s = (Math.imul(s, 31) + c.codePointAt(0)) >>> 0; });
@@ -158,7 +159,7 @@
         '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
         // sonId yalnız sunucudan çekilenlerle ilerler: kendi mesajım araya giren bir yoldaşın mesajını atlatmasın
-        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), sonId = 0, eskiBitti = false, eskiAl = false, kay;
+        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), sonId = 0, ozellik = false, eskiBitti = false, eskiAl = false, kay;
         kap.className = 'balonlar';
         yazi = E.yazAlani(el.lastElementChild, { yer: 'Kelamını söyle...', taslak: 'oda-' + id, ekler: '<button class="yaz-ist" aria-label="İstişare aç">' + ikon('poll') + '</button>',
           gonder: yolla });
@@ -192,7 +193,7 @@
           if (m.istisare) b.insertAdjacentHTML('beforeend', '<span class="ist-soru">' + ikon('poll') + '</span>');
           E.balonIci(b, m, ek);
           if (m.istisare) b.insertAdjacentHTML('beforeend', E.istisareHtml(m.istisare));
-          b.appendChild(document.createElement('small')); E.balonDurum(b, m);
+          b.appendChild(document.createElement('small')); E.balonDurum(b, m); E.balonIfade(b, m, true);
           if (!m.benden) {
             e = document.createElement('div'); e.className = 'oda-m' + (yeniKisi ? ' ilk' : ''); e._b = b;
             e.innerHTML = yeniKisi ? '<button class="oda-mav" data-is="yoldas" data-kunye="' + esc(k.kunye || '') + '">' + E.avatar(k) + '</button>' : '<span class="oda-mav"></span>';
@@ -209,9 +210,9 @@
             var g = E.gunAdi(m.olusturma), kim = m.tur === 'sistem' ? null : m.benden ? 'ben' : (m.kisi || {}).id || '?', i = m.istisare, imza, s;
             if (g !== sonGun) { l.push(E.gunSatiri(sonGun = g)); sonKisi = null; }
             var yeniKisi = !m.benden && m.tur !== 'sistem' && sonKisi !== kim, ard = kim && sonKisi === kim; sonKisi = kim;
-            imza = yeniKisi + (i ? [i.toplam, i.benim, i.bitti].join(':') : ''); s = satir.get(m.id);
+            imza = yeniKisi + (m.duzenlendi ? m.icerik : '') + (m.yanit ? m.yanit.id + m.yanit.icerik : '') + (i ? [i.toplam, i.benim, i.bitti].join(':') : ''); s = satir.get(m.id);
             if (!s || s._im !== imza) { if (!s) yeniler.push(m); s = satirYap(m, yeniKisi); s._im = imza; satir.set(m.id, s); }
-            s._b.classList.toggle('ard', !!ard); duran.add(m.id); l.push(s);
+            s._b.classList.toggle('ard', !!ard); if (m.tur !== 'sistem') E.balonIfade(s._b, m); duran.add(m.id); l.push(s);
           });
           satir.forEach(function (_, k) { if (!duran.has(k)) satir.delete(k); });
           if (!mesajlar.length) { ic.innerHTML = '<div class="bos-not">' + ikon('account-group-outline') + 'Meclise ilk selamı sen ver.</div>'; return; }
@@ -241,14 +242,14 @@
           return E.rpc('oda_getir', { p_oda: id, p_once: null, p_limit: 80 }).then(function (d) {
             if (kapandi || hesap !== E.veri) return;
             if (!d || !d.oda) throw new Error('baglanti');
-            d.uyeler = d.uyeler || []; veri = d; tanim.veri = d;
+            ozellik = !!d.ozellik; d.uyeler = d.uyeler || []; veri = d; tanim.veri = d;
             var l = d.mesajlar || [], enk = l.length ? l[0].id : Infinity, bende = new Map();
             l.forEach(function (m) { if (m.benden && m.anahtar) mesajlar.forEach(function (x) { if (x.q && x.an === m.anahtar) E.kuyruk.bitti(x.q, m); }); });
             mesajlar.forEach(function (m) { bende.set(m.id, m); });
             // Bekleyenler, istek sürerken onaylananlar ve yukarı kaydırılarak açılan geçmiş korunur.
             // Son 80 mesaj elimizdekilere değmiyorsa arada boşluk vardır: eskiyi bırak, yukarı kaydırınca sırayla gelsin.
             var gelen = new Set(l.map(function (m) { return m.id; })), kopuk = l.length >= 80 && anlik.size > 0 && !l.some(function (m) { return anlik.has(m.id); }); if (kopuk) eskiBitti = false;
-            mesajlar = mesajlar.filter(function (m) { return typeof m.id !== 'number' || !gelen.has(m.id) && (!anlik.has(m.id) || m.id < enk && !kopuk); }).concat(l.map(function (m) { var v = bende.get(m.id); return v ? Object.assign(v, m) : m; }));
+            mesajlar = mesajlar.filter(function (m) { return typeof m.id !== 'number' || !gelen.has(m.id) && (!anlik.has(m.id) || m.id < enk && !kopuk); }).concat(l.map(function (m) { var v = bende.get(m.id); if (v) E.mesajKoru(v, m); return v ? Object.assign(v, m) : m; }));
             if (l.length) sonId = Math.max(sonId, l[l.length - 1].id); if (l.length < 80) eskiBitti = true;
             basCiz(); ciz(ilk); sakla(); E.okunduSay('oda', id);
           }).catch(function (h) {
@@ -283,7 +284,7 @@
         }
         function yolla(metin, ek, dosya) {
           if (hesap !== E.veri || !E.oturum) { if (dosya) URL.revokeObjectURL(ek.y); return; }   // fotoğraf hazırlanırken hesap değişti
-          var q = E.kuyruk.yeni('oda-' + id, metin, ek, dosya); if (!kapandi) { mesajlar.push(E.bekleyenBalon(q)); ciz(true); } E.kuyruk.gonder(q);
+          var y = yazi.yanitAl(), q = E.kuyruk.yeni('oda-' + id, metin, ek, dosya, y && E.yanitOzet(y, (y.kisi || {}).isim)); if (!kapandi) { mesajlar.push(E.bekleyenBalon(q)); ciz(true); } E.kuyruk.gonder(q);
         }
         birakDinle = E.kuyruk.dinle('oda-' + id, function (q, olay, veri) {
           var m = mesajlar.filter(function (x) { return x.q === q; })[0], e = m && satir.get(m.id); if (!m || kapandi) return;
@@ -292,12 +293,21 @@
           m.bekle = q.bekle; m.hata = q.hata; if (e) E.balonDurum(e._b, m); if (veri && !ayrildi(veri) && q.kesin) E.tost(E.hataMetni(veri), 'kotu');
         });
         kap.addEventListener('click', function (o) { var b = o.target.closest('.basarisiz'); if (b && b._m.hata) E.kuyruk.gonder(b._m.q); });
-        function kaldir(m) { var e = satir.get(m.id); if (!e || silinen.has(m.id)) return; silinen.add(m.id); E.balonDagit(e._b, function () { ciz(); sakla(); }); }
-        E.basiliTut(kap, function (b) {
-          E.mesajSecenek(b._m, function (m, herkes) {
-            E.mesajSil(m, herkes, { on: 'oda_', kaldir: kaldir, sur: function (m) { var e = satir.get(m.id); if (e) E.balonDurum(e._b, m); }, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); satir.delete(m.id); if (!mesajlar.some(function (x) { return x.id === m.id; })) mesajlar.push(m); ciz(); sakla(); } });
-          }, function (m) { mesajlar = mesajlar.filter(function (x) { return x !== m; }); ciz(); });
-        });
+        function kaldir(m) { var e = satir.get(m.id); if (!e || silinen.has(m.id)) return; yazi.silindi(m.id); silinen.add(m.id); E.balonDagit(e._b, function () { ciz(); sakla(); }); }
+        function bulM(mid) { return mesajlar.filter(function (x) { return x.id === mid; })[0]; }
+        function guncel(mid) {              // ifade ya da düzenleme: yalnız o mesaj iner
+          if (kapandi || !ozellik || !bulM(mid)) return;
+          E.rpc('oda_mesaj_al', { p_id: mid }).then(function (y) { var m = !kapandi && y && bulM(mid); if (m && E.mesajIsle(m, y)) { ciz(); sakla(); } }, function () { /* tazeleme getirir */ });
+        }
+        var is = {
+          ic: ic, on: 'oda_', hedef: 'oda-' + id, ciz: function () { if (!kapandi) { ciz(); sakla(); } }, ozellik: function () { return ozellik; }, bul: function (mid) { var e = satir.get(mid); return e && e._b; }, menu: function (b) { var r = b.getBoundingClientRect(); E.mesajMenu(b, is, { x: r.left, y: r.top }); },
+          sil: function (m, herkes) { E.mesajSil(m, herkes, { on: 'oda_', kaldir: kaldir, sur: function (m) { var e = satir.get(m.id); if (e) E.balonDurum(e._b, m); }, geri: function (m) { if (kapandi) return; m.bekle = false; silinen.delete(m.id); satir.delete(m.id); if (!mesajlar.some(function (x) { return x.id === m.id; })) mesajlar.push(m); ciz(); sakla(); } }); },
+          vazgec: function (m) { mesajlar = mesajlar.filter(function (x) { return x !== m; }); ciz(); },
+          yanitla: function (m) { yazi.yanitla(m, m.benden ? 'Kendi mesajın' : (m.kisi || {}).isim || 'Yoldaş'); },
+          duzenle: function (m) { yazi.duzenle(m, function (y) { E.mesajDuzenle(m, y, is); }); },
+          yenile: function () { if (!kapandi) { ciz(); sakla(); } }
+        };
+        E.basiliTut(kap, function (b, n) { E.mesajMenu(b, is, n); }); E.balonDokun(kap, is);
         function abone() {
           if (!E.sb || !E.sb.channel) return;
           var kur = function () {
@@ -305,6 +315,7 @@
             kanal = E.sb.channel('oda:' + id, { config: { private: true } })
               .on('broadcast', { event: 'mesaj' }, function () { yeniCek(); })
               .on('broadcast', { event: 'sil' }, function (o) { var m = o && o.payload && mesajlar.filter(function (x) { return x.id === o.payload.id; })[0]; if (m) kaldir(m); })
+              .on('broadcast', { event: 'guncel' }, function (o) { if (o && o.payload) guncel(o.payload.id); })
               .on('broadcast', { event: 'oy' }, function (o) {
                 var ist = o && o.payload && o.payload.istisare;
                 if (!ist) return;

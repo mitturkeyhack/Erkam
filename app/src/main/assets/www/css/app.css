@@ -1561,12 +1561,6 @@ html:not([data-tema="acik"]) .ba-ik.koyu { background: #020617; }
 .ust .oda-bas .oda-av { width: 40px; height: 40px; }
 .obl-b .oda-av { width: 76px; height: 76px; margin: 0 auto; }
 /* Mesaj seçenekleri ve silme */
-.ms-on { margin: 4px 18px 6px; padding: 10px 14px; border-left: 3px solid var(--kandil); border-radius: 4px 14px 14px 4px; background: var(--kutu); }
-.ms-on b { display: block; font-size: 13.5px; } .ms-on span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.4; color: var(--yazi2); }
-html body .ms-sec button { padding: 9px 10px; }
-.ms-sec i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--kutu); }
-.ms-sec small { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 500; color: var(--soluk); }
-.ms-sec .nar { color: var(--hata); } .ms-sec .nar i { background: var(--tehlike-zemin); } html body .ms-sec .nar svg { color: var(--hata); }
 .dagil { position: absolute; z-index: 6; pointer-events: none; }
 #tost .tost-is { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 5px 6px 5px 18px; pointer-events: auto; }
 #tost .tost-is button { min-height: 44px; padding: 0 16px; border-radius: 12px; color: #F0AE4B; font-weight: 700; }

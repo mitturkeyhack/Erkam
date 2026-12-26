@@ -359,6 +359,10 @@
     E.suruklemeIptal();
     if (!kapat) durdur();
     var el = sar.lastElementChild, yaz = el.matches('.nesir');
+    if (el.matches('.mm')) {                     // mesaj menüsü: kendi içinde açılır, burada yalnız perde ve kapanış
+      if (!kapat) { gecis(sar.firstElementChild,[{opacity:0},{opacity:1}],120); return; }
+      gecis(el,[{opacity:1},{opacity:0}],90); gecis(sar.firstElementChild,[{opacity:1},{opacity:0}],90,false,kaldir(sar)); return;
+    }
     if (!yaz && !el.matches('.yaprak')) { pencereHareket(sar, el, kapat); return; }
     if (!kapat && !yaz) el.insertAdjacentHTML('afterbegin','<div class="tut"></div>');
     if (yaz) { nesirHareket(sar, el, kapat); return; }
@@ -440,8 +444,9 @@
     var d = geri ? dx : dy, el = iz.el;
     if (!iz.basla) {
       if (Math.abs(dx)+Math.abs(dy)<6) return;
+      if (geri && E.katmanlar.length) { birak(o); return; }          // basılı tutma menüsü açıldı: parmak artık menünün
       if (d <= Math.abs(geri ? dy : dx) || !o.cancelable) { birak(o); return; }
-      iz.basla = true;
+      iz.basla = true; E.kaydiriyor = true;                          // bu sırada basılı tutma menüsü açılmaz
       // Hareket sürerken yakalandıysa bulunduğu yerden devam eder
       var tm=getComputedStyle(el).transform, dm=tm && tm!=='none' ? new DOMMatrix(tm) : null; iz.on=dm ? Math.max(0,geri ? dm.e : dm.f) : 0;
       cancelAnimationFrame(el._yay); el._ciz=null; kes(el);
@@ -476,7 +481,7 @@
     if (!iz || iz.sistem) return;
     document.removeEventListener('touchmove',tasi);
     if (iz.kare) { cancelAnimationFrame(iz.kare); if (o.type==='touchend') cizIz(); }
-    var a = iz; iz = null;
+    var a = iz; iz = null; E.kaydiriyor = false;
     if (!a.basla) return;
     if (!a.el.isConnected || a.el.inert) { if (a.alt) a.alt.style.transform = ''; return; }
     var el = a.el, tamam = o.type === 'touchend' && !o.touches.length && el.isConnected;
