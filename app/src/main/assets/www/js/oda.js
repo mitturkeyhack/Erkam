@@ -63,7 +63,7 @@
       if (hesap !== E.veri) return;
       E.veri.odalar = d || [];
       if (E.veri.mesajCip === 'meclis' && E.$('#mesaj-liste') === kap) ciz();
-    }).catch(function (h) { if (!E.veri.odalar) kap._odaHtml = null, kap.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
+    }).catch(function (h) { if (hesap === E.veri && !E.veri.odalar && E.veri.mesajCip === 'meclis' && E.$('#mesaj-liste') === kap) kap._odaHtml = null, kap.innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>'; });
   };
   E.is['oda-ac'] = function (el) {
     var id = el.getAttribute('data-id');
@@ -331,8 +331,9 @@
           ciz(); sabitCiz(); sakla();
         }
         tanim.kisiSil = kisiSil;
-        tanim.bosalt = function () {        // benden silindi: gönderilmeyi bekleyenler kalır
-          if (kapandi) return; var l = mesajlar.filter(function (m) { return typeof m.id === 'number'; }); temizlendi = eskiBitti = true;
+        tanim.kimlikler = function () { return new Set(mesajlar.filter(function (m) { return typeof m.id === 'number'; }).map(function (m) { return m.id; })); };
+        tanim.bosalt = function (kimler) {        // benden silindi: gönderilmeyi bekleyenler ve yeni gelen kalır
+          if (kapandi) return; var l = mesajlar.filter(function (m) { return kimler.has(m.id); }); temizlendi = eskiBitti = true;
           E.balonlariUcur(ic, function () { if (kapandi) return; l.forEach(function (m) { yazi.silindi(m.id); silinen.add(m.id); }); ciz(true); sabitCiz(); sakla(); yukle(false); });
         };
         function bulM(mid) { return mesajlar.filter(function (x) { return x.id === mid; })[0]; }
@@ -413,6 +414,7 @@
   var IZIN = [['yaz', 'message-text-outline', 'Kim yazabilir'], ['ekle', 'account-plus-outline', 'Kim yoldaş ekleyebilir'], ['sabit', 'igne', 'Kim mesaj sabitleyebilir']];
   // Odadan çıkış sorusu: kurucu önce odayı kime bırakacağını seçer (oda bilgisi ve üç nokta menüsü ortak kullanır)
   E.odaAyrilSor = function (t, baslik, metin, evet, gitti) {
+    if (!t.veri) { E.tost('Oda bilgisi henüz gelmedi. Birazdan yeniden dene.', 'kotu'); return; }      // son üye uyarısız çıkmasın
     var od = (t.veri || {}).oda || {}, rol = od.rolum || (od.ben_kurucu ? 'kurucu' : 'uye'), digerleri = ((t.veri || {}).uyeler || []).filter(function (k) { return k.id !== E.ben.id; });
     function ayril(yeni) { var p = { p_oda: t.odaId }; if (yeni) p.p_yeni = yeni; E.rpc('oda_ayril', p).then(gitti).catch(function (h) { E.tost(E.hataMetni(h), 'kotu'); }); }
     if (rol !== 'kurucu' || !digerleri.length || !od.izin) {

@@ -14,6 +14,7 @@ grant select on public.sohbet_kalan to authenticated;
 drop policy if exists kalan_kendi on public.sohbet_kalan;
 create policy kalan_kendi on public.sohbet_kalan for select to authenticated using (kisi = (select auth.uid()));
 
+drop function if exists public.sohbet_temizle(uuid, timestamptz);
 create or replace function public.sohbet_temizle(p_kisi uuid, p_sinir timestamptz default null, p_kalsin boolean default false)
 returns integer language plpgsql security definer set search_path = '' as $$
 declare v_ben uuid := (select auth.uid()); v_n integer;

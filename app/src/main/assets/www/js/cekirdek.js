@@ -414,7 +414,7 @@
 
   // ---------- tıklama dağıtımı ----------
   E.is = {};
-  E.TEMIZ_IKON = 'delete-sweep-outline';
+  E.TEMIZ_IKON = 'temizle';
   document.addEventListener('click', function (o) {
     var el = o.target.closest('[data-is]');
     if (!el || el.disabled || el._mesgul || !el.isConnected || el.closest('[inert]')) return;

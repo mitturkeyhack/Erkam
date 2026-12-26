@@ -657,8 +657,9 @@
         });
         kap.addEventListener('click', function (o) { var b = o.target.closest('.basarisiz'); if (b && b._m.hata) E.kuyruk.gonder(b._m.q); });
         function kaldir(m) { var b = satir.get(m.id); if (!b) return; yazi.silindi(m.id); silinen.add(m.id); satir.delete(m.id); mesajlar = mesajlar.filter(function (x) { return x !== m; }); E.balonDagit(b, function () { b.remove(); duzenle(); sakla(); }); }
-        tanim.bosalt = function () {        // benden silindi: gönderilmeyi bekleyenler kalır
-          if (kapandi) return; var l = mesajlar.filter(function (m) { return typeof m.id === 'number'; }); temizlendi = eskiBitti = true; nesil++;
+        tanim.kimlikler = function () { return new Set(mesajlar.filter(function (m) { return typeof m.id === 'number'; }).map(function (m) { return m.id; })); };
+        tanim.bosalt = function (kimler) {        // benden silindi: gönderilmeyi bekleyenler ve yeni gelen kalır
+          if (kapandi) return; var l = mesajlar.filter(function (m) { return kimler.has(m.id); }); temizlendi = eskiBitti = true; nesil++;
           E.balonlariUcur(ic, function () { if (kapandi) return; l.forEach(function (m) { yazi.silindi(m.id); silinen.add(m.id); cikar(m); }); duzenle(); kay.alt(); sakla(); yukle(false); });
         };
         tanim.mesajGitti = function (id) { var m = mesajlar.filter(function (x) { return x.id === id; })[0]; if (m) kaldir(m); };

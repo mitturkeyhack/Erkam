@@ -12,7 +12,7 @@
   function cik(id, yeni) { var p = { p_oda: id }; if (yeni) p.p_yeni = yeni; return E.rpc('oda_ayril', p).then(function (r) { E.yerel('meclis/' + id, null); return r; }); }
   function hata(h) { E.tost(E.hataMetni(h), 'kotu'); }
   function listeAl(tur) {
-    if (tur === 'oda') return E.rpc('odalarim').then(function (d) { E.veri.odalar = d || []; if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz(); }, function () { /* sonraki açılışta gelir */ });
+    var hesap = E.veri; if (tur === 'oda') return E.rpc('odalarim').then(function (d) { if (hesap !== E.veri) return; E.veri.odalar = d || []; if (E.ekran === 'mesajlar' && E._mesajCiz) E._mesajCiz(); }, function () { /* sonraki açılışta gelir */ });
     return E.sohbetleriYukle();
   }
 
@@ -80,19 +80,20 @@
   }
   // Mesajlar ekranı kurulunca bir kez bağlanır
   E.secimBagla = function (kap) {
-    var z, x, y, dokunus = 0, acilan = -1;      // bir dokunuş yalnız bir kez seçer; aynı dokunuşun ardından gelen tıklama sayılmaz
+    var z, x, y, basilan = null, dokunus = 0, acilan = -1;      // bir dokunuş yalnız bir kez seçer; aynı dokunuşun ardından gelen tıklama sayılmaz
     function birak() { clearTimeout(z); z = null; }
     function tut(s) {
       birak(); if (!s.isConnected) s = satirlar().filter(function (k) { return k.dataset.id === s.dataset.id; })[0] || s;      // liste bu sırada tazelendiyse satırın yenisi
       if (acilan === dokunus || !s.isConnected || E.katmanlar.length || E.yigin.length || E.$('#cekmece-kok').firstChild) return; acilan = dokunus; if (acik()) degis(s); else basla(s); }
     function degis(s) { var id = s.dataset.id; if (sec.l.has(id)) sec.l.delete(id); else sec.l.add(id); E.dokun('hafif'); ciz(); }
-    kap.addEventListener('touchstart', function (o) { birak(); dokunus++; var s = o.touches.length === 1 && o.target.closest('.sohbet-satir'); if (!s) return; x = o.touches[0].clientX; y = o.touches[0].clientY; z = setTimeout(tut, 380, s); }, { passive: true });
+    kap.addEventListener('touchstart', function (o) { birak(); dokunus++; var s = o.touches.length === 1 && o.target.closest('.sohbet-satir'); basilan = s ? s.dataset.id : null; if (!s) return; x = o.touches[0].clientX; y = o.touches[0].clientY; z = setTimeout(tut, 380, s); }, { passive: true });
     kap.addEventListener('touchmove', function (o) { if (z && Math.hypot(o.touches[0].clientX - x, o.touches[0].clientY - y) > 9) birak(); }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (a) { kap.addEventListener(a, birak, { passive: true }); });
     kap.addEventListener('contextmenu', function (o) { var s = o.target.closest('.sohbet-satir'); if (!s) return; o.preventDefault(); if (o.pointerType === 'mouse') { dokunus++; tut(s); acilan = -1; } else tut(s); });
     kap.addEventListener('click', function (o) {
       var s = o.target.closest('.sohbet-satir'), ayni = acilan === dokunus; if (ayni) { acilan = -1; o.stopPropagation(); o.preventDefault(); return; }
-      if (s && acik()) { o.stopPropagation(); o.preventDefault(); degis(s); }
+      if (s && basilan && basilan !== s.dataset.id) { basilan = null; o.stopPropagation(); o.preventDefault(); return; }      // parmak kalkmadan liste yeniden sıralandı
+      basilan = null; if (s && acik()) { o.stopPropagation(); o.preventDefault(); degis(s); }
     }, true);
   };
   // Liste baştan çizilince: artık olmayan sohbet seçili kalmasın
@@ -111,7 +112,8 @@
     E.katmanKapat(); var t = acikSayfa('oda') || acikSayfa('sohbet'), oda = t && t.ad === 'oda', hesap = E.veri; if (!t) return;
     E.sor('Sohbet temizlensin mi?', 'Mesajlar yalnız senden silinir, ' + (oda ? 'odadakiler' : t.kisiAd()) + ' görmeye devam eder.', 'Temizle', true).then(function (e) {
       if (!e || hesap !== E.veri) return;
-      temizle(t.ad, oda ? t.odaId : t.kisiId, true).then(function () { if (hesap !== E.veri) return; E.dokun('basari'); if (t.bosalt) t.bosalt(); if (oda) E.veri.odalar = null; }).catch(hata);
+      var l = t.kimlikler ? t.kimlikler() : null;      // yanıt beklenirken gelen yeni mesaj silinenlere karışmasın
+      temizle(t.ad, oda ? t.odaId : t.kisiId, true).then(function () { if (hesap !== E.veri) return; E.dokun('basari'); if (l) t.bosalt(l); if (oda) E.veri.odalar = null; }).catch(hata);
     });
   };
   E.is['sohbet-sil'] = function () {
@@ -130,7 +132,7 @@
   };
   // Ekrandaki balonlar sırayla yükselip söner, sonra liste boşalır
   E.balonlariUcur = function (ic, sonra) {
-    var r = ic.getBoundingClientRect(), l = az.matches || !ic.animate ? [] : E.$$('.balon,.gun,.oda-sis,.oda-mav', ic).filter(function (b) { var q = b.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom; });
+    var r = ic.getBoundingClientRect(), l = az.matches || !ic.animate ? [] : E.$$('.balon:not(.bekleyen,.basarisiz),.oda-sis', ic).filter(function (b) { var q = b.getBoundingClientRect(); return q.bottom > r.top && q.top < r.bottom; });
     if (!l.length) { sonra(); return; }
     var ara = Math.min(22, 260 / l.length); ic.inert = true;
     l.forEach(function (b, i) { b.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px) scale(.97)' }], { duration: 200, delay: i * ara, easing: 'ease-in', fill: 'forwards' }); });
