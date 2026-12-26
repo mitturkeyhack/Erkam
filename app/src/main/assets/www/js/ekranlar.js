@@ -421,7 +421,7 @@
     } else {
       yuzen.append(kayit.dugme);
       if (ekran === 'suffe' && E.veri.suffe) E._suffeCiz();
-      if (ekran === 'mesajlar' && E.veri.sohbetler) E._mesajCiz();
+      if (ekran === 'mesajlar') { if (E.veri.sohbetler) E._mesajCiz(); E.kilitOyna(); }
     }
     g._ust = null; E.ustGuncelle(g);
     // Tazeleme ve video seçimi geçiş bitince başlar, hareketin karelerini çalmaz
@@ -487,7 +487,7 @@
   // Yeni filtre veya hesap seçilirse eski çizimin kalan karelerini bırak.
   E.satirlariCiz = function (kap,liste,satir,bos) {
     var hesap=E.veri, is={}, i=0;
-    kap._cizim=is;
+    kap._cizim=is; kap._odaHtml=null;
     kap.innerHTML=liste.length?'':bos;
     function parcala() {
       if (hesap!==E.veri || kap._cizim!==is) return;
@@ -538,7 +538,7 @@
 
   // ---------- Mesajlar ----------
   EKRAN.mesajlar = function (g) {
-    g.innerHTML = '<div class="baslik"><h2>Mesajlar</h2></div><div class="serit">' + ikon('shield-lock') + '<span>Kelamlarınız Dar-ul Erkam\'ın manevi emanetinde, mahremdir.</span></div>' +
+    g.innerHTML = '<div class="baslik"><h2>Mesajlar</h2></div><div class="serit nk-serit">' + E.kilitHtml() + '<span>Kelamlarınız Dar-ul Erkam\'ın manevi emanetinde, mahremdir.</span></div>' +
       '<label class="ara-kutu">' + ikon('magnify') + '<input id="mesaj-ara" placeholder="Sohbet veya yoldaş ara..." autocomplete="off"></label>' +
       '<div class="cipler" id="mesaj-cip"></div><div id="mesaj-liste"><div class="yukleniyor"><div class="cark"></div></div></div><div id="mesaj-yoldas"></div>';
     E.$('#yuzen-kok').innerHTML = '<button class="yuzen" data-is="yeni-mesaj" aria-label="Yeni mesaj">' + ikon('message-plus') + '</button>';
@@ -584,8 +584,8 @@
       });
       E.satirlariCiz(kap,d,function (s) {
         var k = s.kisi || {};
-        return '<div class="kart sohbet-satir" data-is="sohbet-ac" data-id="' + esc(k.id) + '">' + E.avatar(k) +
-          '<div class="orta"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b><span>' + (s.benden ? 'Sen: ' : '') + esc(s.son) + '</span></div>' +
+        return '<div class="kart sohbet-satir' + E.secimSinif(k.id) + '" data-is="sohbet-ac" data-id="' + esc(k.id) + '">' + E.avatar(k) +
+          '<div class="orta"><b>' + esc(k.isim || 'Yoldaş') + E.rozetVar(k) + '</b><span>' + (s.benden ? 'Sen: ' : '') + (esc(s.son) || '<i>Mesaj yok</i>') + '</span></div>' +
           '<div class="sag' + (s.okunmamis > 0 ? ' yeni' : '') + '">' + esc(E.kisaZaman(s.zaman)) +
           (s.okunmamis > 0 ? '<span class="sayi">' + (s.okunmamis > 99 ? '99+' : s.okunmamis) + '</span>' : '') + '</div></div>';
       }, '<div class="bos-not">' + ikon('message-text-outline') +
@@ -593,7 +593,8 @@
       yoldasAra(c === 'tumu' && q.trim().length > 1 ? q.trim() : '', d);
       E.ilkListe(kap, "sohbetler");
     }
-    E._mesajCiz = ciz;
+    E._mesajCiz = function () { ciz(); E.secimTazele(); };
+    E.secimBagla(E.$('#mesaj-liste')); E.kilitKur(E.$('.nk-kilit', g));
     E.$('#mesaj-ara').oninput = ciz;
     E.veri.sohbetler=E.veri.sohbetler||E.yerel('sohbet');
     if (E.veri.sohbetler) ciz();
@@ -610,7 +611,7 @@
       if (!ayni && E.ekran === 'mesajlar' && E._mesajCiz && E.$('#mesaj-liste')) E._mesajCiz();
     }).catch(function (h) {
       if (hesap === E.veri && !E.veri.sohbetler && E.ekran === 'mesajlar' && E.$('#mesaj-liste')) {
-        E.$('#mesaj-liste').innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>';
+        E.$('#mesaj-liste')._odaHtml = null; E.$('#mesaj-liste').innerHTML = '<div class="bos-not">' + ikon('wifi-off') + esc(E.hataMetni(h)) + '</div>';
       }
     });
   };

@@ -529,10 +529,10 @@
     var yazan, yazi, hesap = E.veri, mesajlar = [], zaman = null, kapandi = false, ag, birakDinle;
     function bas(k) { return E.avatar(k) + '<span class="kes">' + esc(k.isim || 'Yoldaş') + '<small>' + (k.kunye ? '@' + esc(k.kunye) : '') + '</small></span>'; }
     var tanim = {
-      ad: 'sohbet', kisiId: kisi.id,
-      html: E.sayfaBasligi('<button class="ad" data-is="yoldas" data-kunye="' + esc(kisi.kunye || '') + '">' + bas(kisi) + '</button>') + '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
+      ad: 'sohbet', kisiId: kisi.id, kisiAd: function () { return String(kisi.isim || 'Yoldaş').split(' ')[0]; },
+      html: E.sayfaBasligi('<button class="ad" data-is="yoldas" data-kunye="' + esc(kisi.kunye || '') + '">' + bas(kisi) + '</button>', '<button class="ikb" data-is="sohbet-menu" aria-label="Seçenekler">' + ikon('dots-vertical') + '</button>') + '<div class="ic sb-ic"><div class="yukleniyor"><div class="cark"></div></div></div><div></div>',
       kur: function (el) {
-        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, ozellik = false, canli = new Set(), nesil = 0;
+        var ic = E.$('.ic', el), kap = document.createElement('div'), satir = new Map(), silinen = new Set(), kay, eskiBitti = false, eskiAl = false, alindi = false, yz = null, suren = null, yine = false, ozellik = false, canli = new Set(), nesil = 0, temizlendi = false;
         kap.className = 'balonlar';
         yazan = E.yaziyorKanal(kisi.id);
         yazi = E.yazAlani(el.lastElementChild, { yer: 'Kelamını nakşet...', yaz: function (b) { if (yazan) yazan(b); }, taslak: kisi.id, gonder: yolla });
@@ -573,7 +573,7 @@
           });
           if (yz) l.push(yz);
           E.sirala(kap, l);
-          if (mesajlar.length || yz) { if (!kap.parentNode) ic.replaceChildren(kap); } else if (!E.$('.sb-selam', ic)) { ic.innerHTML = '<div class="sb-selam"><p>' + esc(String(kisi.isim || 'Yoldaş').split(' ')[0]) + ' ile ilk mesajın</p>' + ['Selamün aleyküm', 'Hayırlı günler', 'Kelamını okudum, eline sağlık'].map(function (x) { return '<button>' + x + '</button>'; }).join('') + '</div>'; ic.firstChild.onclick = function (o) { var b = o.target.closest('button'); if (b) { E.dokun('hafif'); yazi.yaz(b.textContent); } }; }
+          if (mesajlar.length || yz) { if (!kap.parentNode) ic.replaceChildren(kap); } else if (temizlendi) ic.innerHTML = '<div class="bos-not">' + ikon('message-text-outline') + 'Sohbet temiz. İlk sözü sen söyle.</div>'; else if (!E.$('.sb-selam', ic)) { ic.innerHTML = '<div class="sb-selam"><p>' + esc(String(kisi.isim || 'Yoldaş').split(' ')[0]) + ' ile ilk mesajın</p>' + ['Selamün aleyküm', 'Hayırlı günler', 'Kelamını okudum, eline sağlık'].map(function (x) { return '<button>' + x + '</button>'; }).join('') + '</div>'; ic.firstChild.onclick = function (o) { var b = o.target.closest('button'); if (b) { E.dokun('hafif'); yazi.yaz(b.textContent); } }; }
         }
         // Yeni gelenler: yazıyor balonu varsa ilk gelen mesaj onun içinden büyür
         function gelis(yeni) {
@@ -657,6 +657,10 @@
         });
         kap.addEventListener('click', function (o) { var b = o.target.closest('.basarisiz'); if (b && b._m.hata) E.kuyruk.gonder(b._m.q); });
         function kaldir(m) { var b = satir.get(m.id); if (!b) return; yazi.silindi(m.id); silinen.add(m.id); satir.delete(m.id); mesajlar = mesajlar.filter(function (x) { return x !== m; }); E.balonDagit(b, function () { b.remove(); duzenle(); sakla(); }); }
+        tanim.bosalt = function () {        // benden silindi: gönderilmeyi bekleyenler kalır
+          if (kapandi) return; var l = mesajlar.filter(function (m) { return typeof m.id === 'number'; }); temizlendi = eskiBitti = true; nesil++;
+          E.balonlariUcur(ic, function () { if (kapandi) return; l.forEach(function (m) { yazi.silindi(m.id); silinen.add(m.id); cikar(m); }); duzenle(); kay.alt(); sakla(); yukle(false); });
+        };
         tanim.mesajGitti = function (id) { var m = mesajlar.filter(function (x) { return x.id === id; })[0]; if (m) kaldir(m); };
         var is = {
           ic: ic, on: '', hedef: kisi.id, ciz: ciz, ozellik: function () { return ozellik; }, bul: function (id) { return satir.get(id); }, menu: function (b) { var r = b.getBoundingClientRect(); E.mesajMenu(b, is, { x: r.left, y: r.top }); },

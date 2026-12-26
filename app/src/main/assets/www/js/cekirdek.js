@@ -406,6 +406,7 @@
     if (E.$('#cekmece-kok') && E.$('#cekmece-kok').firstChild && !E.cekmeceKapaniyor()) { E.cekmeceKapat(); return true; }
     if (E.fener && E.fener.kapat()) return true;
     if (E.tadilGeri && E.tadilGeri()) return true;
+    if (!E.yigin.length && E.secimGeri && E.secimGeri()) return true;
     if (E.yigin.length) { E.sayfaKapat(); return true; }
     if ((E.oturum || E.misafir) && E.ekran !== 'sura') { E.git('sura'); return true; }
     return false;
@@ -413,6 +414,7 @@
 
   // ---------- tıklama dağıtımı ----------
   E.is = {};
+  E.TEMIZ_IKON = 'delete-sweep-outline';
   document.addEventListener('click', function (o) {
     var el = o.target.closest('[data-is]');
     if (!el || el.disabled || el._mesgul || !el.isConnected || el.closest('[inert]')) return;
